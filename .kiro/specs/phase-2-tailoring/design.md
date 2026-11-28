@@ -1,6 +1,6 @@
 # Design: Phase 2 — Provenance-verified tailoring, match score, gap finder
 
-**Status:** draft for owner review (2026-11-28). Requirements: `requirements.md`. Decisions for the owner: see "Decisions for the owner" at the end.
+**Status:** approved by the owner 2026-11-28. Requirements: `requirements.md`. Decisions for the owner: see "Decisions for the owner" at the end.
 
 ## Overview
 
@@ -70,6 +70,7 @@ ALTER TABLE feedback ADD COLUMN fact_ids TEXT;  -- JSON, for wrong_content repor
 | `public/shared/aliases.js` (new) | Built-in skill aliases (~150 entries); `canon(term)`; `makeAliasIndex(extra)`. Shared so the browser can show "JS = JavaScript" hints. |
 | `public/shared/terms.js` (new) | `findTerms(line, vocab)` → the org / title / tool / skill / name-like terms in a line (R4.2); `ORDINARY_WORDS`. |
 | `src/provenance.js` (new) | **The checker.** `checkLine(line, ctx)` → `{status, flag_reason, kind, fact_versions}`; `checkResume(lines, ctx)`; `sourcedPct(lines)`; `markStale(lines, facts)`. Pure, no I/O. Replaces `validateTailor`'s line logic; `validate.js` keeps its link / leak helpers, which `provenance.js` imports. |
+| `src/joblink.js` (new) | `checkJobUrl(url)` (refuses non-http(s), non-default ports, IP-address hosts, local/internal names, LinkedIn/JobStreet), `fetchJob(url, fetcher)` (manual redirects re-checked, 5 s, 2 MB), site readers: MyCareersFuture feed (`api.mycareersfuture.gov.sg/v2/jobs/<32-hex id>`), Greenhouse (`boards-api.greenhouse.io/v1/boards/<board>/jobs/<id>`), Lever (`api.lever.co/v0/postings/<co>/<id>`), else `JobPosting` JSON-LD, else page text (HTML → text). |
 | `src/match.js` (new) | `matchScore(parsed, bank, lines, aiCoverage, knownGaps)` → `{score, matched, missing}` with the formula comment (R20). |
 | `src/select.js` (new) | `selectFacts(bank, parsed, limit=60)` (R13). |
 | `src/prompts.js` | `parseJobPrompt` + `checkParsedJob`; `tailorPrompt` v2 (lines with kind + fact_ids; responsibilities coverage; known gaps never listed as targets). |
@@ -84,6 +85,7 @@ ALTER TABLE feedback ADD COLUMN fact_ids TEXT;  -- JSON, for wrong_content repor
 
 | Route | What |
 |---|---|
+| `POST /api/job-link` | `{url}` → `{text, title, company, source}` or 422 "copy and paste" (`src/joblink.js`, R12.2). No AI; rate-limited 10/hour/user. |
 | `POST /api/tailor` | `{jobDescription, title?, company?, template?}` → parses, generates, checks, saves; returns the resume view. Counts 1 tailor use. |
 | `GET /api/resumes` | My resumes: id, job title, company, score, sourced %, created. |
 | `GET /api/resumes/:id` | Resume view. **Marks stale lines first** (R11), so every view is honest. |
@@ -187,6 +189,7 @@ Order matters only for which reason is shown; a line gets the first reason found
 5. Migration 0007, db CRUD, export + account delete (AT-X.1, X.2, X.3).
 6. Job parse prompt + check, `select.js`, tailor prompt v2, `tailoring.js`, new routes.
 7. Eval fixtures (10 banks × 10 JDs + injection JD) + admin "Run tailoring check"; privacy policy update.
+7b. `joblink.js` + `POST /api/job-link` + link box on the Tailor page (AT-2.25, 2.26).
 
 **2c — The resume screen**
 8. Resume page: lines, flags + actions, override, stale + Re-check, export bar, My resumes (AT-2.17, 2.18 E2E).
@@ -201,6 +204,6 @@ Rollout: one migration (0007) + deploy at the end of 2b (the old tailor screen k
 ## Decisions for the owner
 
 - **D1 — approved 2026-11-28.** Save job descriptions and tailored resumes on the server? (recommended: yes)** Needed for stale detection across visits, re-checking on export, "Report this line", and Phase 3's job tracker. They're private to the user, listed under My resumes with delete, in Download my data, erased with the account. The privacy policy changes from "never stored" to "stored until you delete them". *Alternative:* keep them in the browser only — then stale lines are only caught while the page is open, reports can't point at a line, and Phase 3 would need this change anyway.
-- **D2. Job description from a link — owner asked to investigate (2026-11-28).** Tested with plain requests: MyCareersFuture works through its public data feed (job id from the link; the page itself is JavaScript-only); Greenhouse and Lever career sites work (public job feeds / structured job data in the page); other company career pages vary; JobStreet refuses automated requests (403); LinkedIn's terms forbid automated reading of its pages. Tests ran from a home connection, not Cloudflare's network. Original note: LinkedIn, MyCareersFuture and JobStreet block automated fetches or need JavaScript to show the job, so it would mostly fail, and fetching links for users is a security risk that needs careful guarding. Can be added later.
+- **D2 — approved 2026-11-28: link box for supported sites** (MyCareersFuture, Greenhouse, Lever, plain career pages; never LinkedIn or JobStreet). Investigation: Tested with plain requests: MyCareersFuture works through its public data feed (job id from the link; the page itself is JavaScript-only); Greenhouse and Lever career sites work (public job feeds / structured job data in the page); other company career pages vary; JobStreet refuses automated requests (403); LinkedIn's terms forbid automated reading of its pages. Tests ran from a home connection, not Cloudflare's network. Original note: LinkedIn, MyCareersFuture and JobStreet block automated fetches or need JavaScript to show the job, so it would mostly fail, and fetching links for users is a security risk that needs careful guarding. Can be added later.
 - **D3 — approved 2026-11-28.** PDF built in the browser with a bundled library (recommended)**, giving a real "Download PDF" button that works the same on phones. *Alternative:* the browser's Print → Save as PDF, which needs no library but is clumsy on phones and looks different per browser.
-- **D4. Real-AI tailoring check on demand from the admin page (recommended)**: 100 resumes, about US$0.25 and ~10 minutes per run, before each release. *The plan asks for nightly* — that would be ~US$7.50 a month, more than the whole US$5 budget.
+- **D4 — approved 2026-11-28: option (a), before each release.** Real-AI tailoring check on demand from the admin page: 100 resumes, about US$0.25 and ~10 minutes per run, before each release. *The plan asks for nightly* — that would be ~US$7.50 a month, more than the whole US$5 budget.

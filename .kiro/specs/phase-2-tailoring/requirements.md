@@ -2,7 +2,7 @@
 
 **Goal:** paste a job description and get a tailored resume where every line is traceable to the user's own facts, plus a clear match score and a list of gaps to fill **with real facts only**.
 
-**Status:** draft for owner review (2026-11-28). Nothing is built yet.
+**Status:** approved by the owner 2026-11-28 (D1 yes, D2 links for supported sites, D3 yes, D4 before each release).
 
 Split into four shippable parts (plan §8.5):
 
@@ -21,6 +21,7 @@ Split into four shippable parts (plan §8.5):
 | Tools / employers / skills in a line are not checked | Every org, job title, tool and skill in a line must be in its cited facts (alias-aware: "JS" = "JavaScript") |
 | Fit score = match + ½ partial over all requirements | Match score = 50% must-have skills + 30% responsibilities + 20% nice-to-haves; skills coverage is checked in code, not by the AI |
 | Gaps listed, no action | Each gap asks "Do you have real experience with X?" → Yes opens an add-fact form, No marks a known gap |
+| Paste the job text only | Paste the text **or a link** (MyCareersFuture, Greenhouse, Lever, most plain career pages) |
 | Download .docx or copy text | **Download PDF** and **Download Word**, 2 templates; blocked while any line needs attention |
 
 ## 2a — The checker (deterministic code, never an AI call)
@@ -85,7 +86,10 @@ A claim SHALL also be flagged if it contains a link or email not in its cited fa
 
 ### R12. Job description intake
 1. The user SHALL paste the job description (max 20,000 characters, as today). Job title and company MAY be typed; otherwise they're taken from the parse.
-2. A link field is **not** offered in Phase 2 (owner decision D2).
+2. The user MAY paste a link instead (owner decision D2). The server SHALL fetch it only if it is `http`/`https` on the default port, the host is not an IP address or local/internal name (`localhost`, `*.local`, `*.internal`, private and link-local ranges), with a 5-second timeout, at most 2 MB, at most 3 redirects (each re-checked), no cookies, and a per-user limit (10 links/hour). Supported: MyCareersFuture (public job data feed, job id from the link), Greenhouse and Lever (public job feeds), and any page with `JobPosting` structured data or readable text. LinkedIn and JobStreet links SHALL NOT be fetched (LinkedIn's terms forbid it; JobStreet blocks it); for those and for any failure the user SHALL see "This site doesn't let us read it. Copy the job text and paste it here instead." The fetched text SHALL be shown in the paste box for the user to check before Generate; it is treated as untrusted like pasted text.
+   - **AT-2.25 [U]** Links to `localhost`, `127.0.0.1`, `10.x`, `192.168.x`, `169.254.169.254`, `[::1]`, a non-default port, `file:` or `ftp:` are refused without any fetch; a redirect to any of them is refused.
+   - **AT-2.26 [U]** With recorded responses: a MyCareersFuture link → its data feed is called and the description returned as text; Greenhouse and Lever links → their feeds; a page with `JobPosting` data → its description; a LinkedIn or JobStreet link → no fetch, the "copy and paste" message; a timeout or a 3 MB page → the same message.
+   - **AT-2.27 [Manual]** After deploy, one real link per supported site works from the live site.
 3. The job description SHALL be parsed by the AI into `parsed_requirements`: `must_have_skills[]`, `nice_to_have_skills[]`, `responsibilities[]`, `seniority`, `keywords[]`, `title`, `company`. Parse results are checked in code: every skill and responsibility must be text that appears (loosely) in the job description; anything else is dropped (an injection can't add requirements).
 4. The job description SHALL be treated as untrusted: it is wrapped as data in the prompt, and the validator (2a) is the final guard regardless.
 
@@ -158,6 +162,6 @@ For each missing requirement: "Do you have real experience with X?"
 - **AT-X.6 [U]** Validator tests run with no network (no AI is called).
 
 ## Out of scope for Phase 2
-- Fetching job descriptions from a link (D2).
-- Nightly evals (D4: run on demand from the admin page).
+- Reading LinkedIn and JobStreet links (D2).
+- Nightly or scheduled evals (D4: run on demand from the admin page before each release).
 - Cover letters (Phase 4), job tracker (Phase 3), the full feedback hub (Phase 5).
