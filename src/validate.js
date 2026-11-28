@@ -177,7 +177,7 @@ export function validateTailor(output, bank, opts = {}) {
     job: safeText(out.job, 120),
     identity: {
       name: bank.profile ? bank.profile.name : "",
-      contact: bank.profile ? bank.profile.contact : "",
+      contact: bank.profile ? (bank.profile.header ?? bank.profile.contact) : "",
       education: arr(bank.education).map((e) => ({ text: e.text, dates: e.dates })),
     },
     summary,

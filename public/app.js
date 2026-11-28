@@ -4,7 +4,7 @@
 // textContent via h(). This file never assigns innerHTML.
 
 import { numberSpans, unsourcedNumbers } from "./shared/numbers.js";
-import { readResumeFile, fileKind, FileReadError, tidyResumeText } from "./files.js";
+import { readResumeFile, readTextUpload, fileKind, FileReadError, tidyResumeText } from "./files.js";
 import {
   integrityLine, formatScore, createNudge, parseSkills, resumeToText,
   parseCsv, isTemplateCsv, templateCsvToReview, csvToText,
@@ -251,16 +251,6 @@ async function EmailLogin() {
 
 // ---------------------------------------------------------------- onboarding
 
-/** Read a text file as UTF-8, falling back to Windows-1252 (Excel's "CSV (Comma delimited)"). */
-async function readTextFile(file) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-  } catch {
-    return new TextDecoder("windows-1252").decode(bytes);
-  }
-}
-
 async function Onboarding() {
   if (state.review) return reviewScreen();
   const st = status();
@@ -299,8 +289,7 @@ async function Onboarding() {
     st.busy(`Reading ${file.name}…`);
     try {
       if (kind === "csv" || kind === "txt") {
-        if (file.size > 1_000_000) return st.set("error", "That file is too big (max 1 MB).");
-        const content = await readTextFile(file);
+        const content = await readTextUpload(file);
         if (kind === "txt") {
           setText(content);
           return st.set("ok", `Loaded ${file.name}. Check the text, then click Extract.`);
@@ -540,19 +529,41 @@ async function Bank() {
       addFactButton(kind));
   };
 
-  // ---- profile
+  // ---- profile (resume header)
+  const P = bank.profile;
+  const usesLegacy = !P.email && !P.phone && !P.location && !P.linkedin_url && !P.portfolio_url && P.contact;
   const profile = editableItem(
     (edit) => h("div", { class: "profile-view" },
       h("div", {},
-        h("div", { class: "profile-name" }, bank.profile.name || "Add your name"),
-        h("div", { class: "muted" }, bank.profile.contact || "Add a contact line (email · phone · city · LinkedIn)")),
+        h("div", { class: "profile-name" }, P.name || "Add your name"),
+        h("div", { class: "muted" }, P.header || "Add your email, phone, location and LinkedIn — they go at the top of every resume.")),
       editBtn(edit)),
     (done) => {
-      const n = h("input", { type: "text", value: bank.profile.name, placeholder: "Full name", "aria-label": "Name", autocomplete: "name" });
-      const c = h("input", { type: "text", value: bank.profile.contact, placeholder: "Email · phone · city · LinkedIn", "aria-label": "Contact line" });
+      const field = (key, label, attrs = {}) => {
+        const input = h("input", { type: "text", value: P[key] || "", "aria-label": label, ...attrs });
+        return { input, el: h("label", { class: "field" }, h("span", { class: "label" }, label), input) };
+      };
+      const f = {
+        name: field("name", "Full name", { autocomplete: "name", placeholder: "e.g. Alex Tan" }),
+        email: field("email", "Email on your resume", { type: "email", autocomplete: "email", placeholder: state.me ? state.me.email : "you@example.com" }),
+        phone: field("phone", "Phone", { type: "tel", autocomplete: "tel", placeholder: "e.g. +65 9123 4567" }),
+        location: field("location", "Location", { placeholder: "e.g. Singapore" }),
+        linkedin_url: field("linkedin_url", "LinkedIn", { placeholder: "linkedin.com/in/yourname" }),
+        portfolio_url: field("portfolio_url", "Portfolio or website (optional)", { placeholder: "e.g. yourname.dev" }),
+      };
       return editorShell({
-        fields: [h("div", { class: "grid2" }, n, c)],
-        onSave: async () => { await api("PUT", "/api/profile", { name: n.value, contact: c.value }); await reload("Profile saved"); },
+        fields: [
+          usesLegacy && h("p", { class: "muted small" }, "Your resume header currently reads: ", h("strong", {}, P.contact), ". Fill in the fields below to replace it."),
+          f.name.el,
+          h("div", { class: "grid2" }, f.email.el, f.phone.el, f.location.el, f.linkedin_url.el),
+          f.portfolio_url.el,
+          h("p", { class: "muted small" }, "Singapore resumes don't need a photo, date of birth, NRIC or marital status — leave them out."),
+        ],
+        onSave: async () => {
+          const body = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.input.value]));
+          await api("PUT", "/api/profile", body);
+          await reload("Profile saved");
+        },
         onCancel: done,
       });
     });
@@ -1142,6 +1153,44 @@ async function Admin() {
         : h("p", { class: "muted" }, "No feedback yet.")));
 }
 
+// ---------------------------------------------------------------- feedback (every page)
+function setupFeedback() {
+  const st = status();
+  const type = h("select", { "aria-label": "Feedback type", required: true },
+    h("option", { value: "" }, "Choose one…"),
+    h("option", { value: "bug" }, "Something's broken"),
+    h("option", { value: "wrong_content" }, "Wrong or made-up content"),
+    h("option", { value: "feature_request" }, "Idea or feature request"),
+    h("option", { value: "other" }, "Other"));
+  const message = h("textarea", { rows: 5, maxlength: 2000, required: true, "aria-label": "Your message", placeholder: "What happened, or what would help?" });
+  // Honeypot: hidden from people; bots fill every field.
+  const trap = h("input", { type: "text", name: "website", tabindex: "-1", autocomplete: "off", class: "hp", "aria-hidden": "true" });
+  const send = h("button", { class: "btn btn-primary", type: "submit" }, "Send feedback");
+  const form = h("form", { class: "stack", onsubmit: async (e) => {
+    e.preventDefault();
+    if (!type.value) return st.set("error", "Choose what kind of feedback this is.");
+    if (!message.value.trim()) return st.set("error", "Write a short message.");
+    send.disabled = true;
+    st.busy("Sending…");
+    try {
+      await api("POST", "/api/feedback", { type: type.value, message: message.value, website: trap.value, page_url: location.pathname + location.hash });
+      dialog.close();
+      type.value = ""; message.value = ""; st.clear();
+      toast("Thanks — your feedback was sent.");
+    } catch (err) { st.set("error", err.message); } finally { send.disabled = false; }
+  } },
+  h("label", { class: "field" }, h("span", { class: "label" }, "What kind of feedback?"), type),
+  h("label", { class: "field" }, h("span", { class: "label" }, "Message"), message),
+  trap, st,
+  h("div", { class: "row" }, send, h("button", { class: "btn btn-ghost", type: "button", onclick: () => dialog.close() }, "Cancel")));
+  const dialog = h("dialog", { class: "feedback-dialog", "aria-label": "Send feedback" },
+    h("h2", {}, "Send feedback"),
+    h("p", { class: "muted small" }, "Bugs, wrong content, ideas — it all goes straight to the team."),
+    form);
+  const btn = h("button", { class: "feedback-fab", type: "button", "aria-haspopup": "dialog", onclick: () => { st.clear(); dialog.showModal(); type.focus(); } }, "Feedback");
+  document.body.append(btn, dialog);
+}
+
 // ---------------------------------------------------------------- boot
 routes.account = Account;
 routes.admin = Admin;
@@ -1149,5 +1198,6 @@ $("#logout").addEventListener("click", async () => {
   await api("POST", "/api/auth/logout", {}).catch(() => {});
   signedOut();
 });
+setupFeedback();
 window.addEventListener("hashchange", render);
 refreshMe().then(render);

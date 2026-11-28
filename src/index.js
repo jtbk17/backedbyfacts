@@ -19,6 +19,7 @@ import { aiGate } from "./gate.js";
 import { getConfig } from "./config.js";
 import { logEvent } from "./events.js";
 import * as admin from "./admin.js";
+import { submitFeedback } from "./feedback.js";
 
 const MAX_RESUME = 30000;
 const MAX_JOB = 15000;
@@ -112,6 +113,9 @@ route("POST", "/api/account/delete", async ({ env, user, body }) => {
   await db.deleteUserData(env.DB, user.id);
   return json({ ok: true }, 200, { "set-cookie": clearSessionCookie() });
 });
+
+// --- feedback (signed in or out)
+route("POST", "/api/feedback", (c) => submitFeedback(c), { auth: false });
 
 // --- admin (403 for non-admins)
 route("GET", "/api/admin/summary", (c) => admin.summary(c));

@@ -428,3 +428,30 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
   .setting { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; align-items: start; column-gap: 1rem; }
 }
 .mono { font-family: var(--mono); font-size: 0.85rem; }
+
+/* ---------- feedback button + dialog ---------- */
+.feedback-fab {
+  position: fixed; right: 16px; bottom: 16px; z-index: 14;
+  min-height: 40px; padding: 0.45rem 0.9rem;
+  font: inherit; font-size: 0.85rem; font-weight: 600;
+  color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+.feedback-fab:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 639px) {
+  body:has(.nav:not([hidden])) .feedback-fab { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+.feedback-dialog {
+  width: min(480px, calc(100vw - 32px));
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); color: var(--ink);
+  padding: 20px;
+}
+.feedback-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.feedback-dialog h2 { margin-top: 0; }
+.feedback-dialog select { width: 100%; }
+/* honeypot: present for bots, invisible to people and screen readers */
+.hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; opacity: 0; }
+@media print { .feedback-fab { display: none; } }

@@ -8,7 +8,8 @@
 //
 // No DOM APIs here (only DecompressionStream + TextDecoder), so it's testable in Node.
 
-export const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
+export const MAX_FILE_BYTES = 5 * 1024 * 1024;  // PDF / Word (plan AT-0.8)
+export const MAX_TEXT_BYTES = 1024 * 1024;      // .txt / .csv
 
 export class FileReadError extends Error {}
 
@@ -189,24 +190,64 @@ export function tidyResumeText(text) {
  * Read a resume file and return { kind, text, pages? }.
  * Throws FileReadError with a user-friendly message.
  */
-export async function readResumeFile(file) {
-  if (file.size > MAX_FILE_BYTES) throw new FileReadError("That file is over 10 MB. Try a smaller export, or paste the text instead.");
-  const kind = fileKind(file.name, file.type);
-  if (kind === "doc") throw new FileReadError("Old Word files (.doc) can't be read. In Word, use File → Save As → Word Document (.docx) or PDF, then upload that.");
-  if (kind === "other-doc") throw new FileReadError("That file type can't be read. Please export it as PDF or Word (.docx).");
-  if (kind === "unknown") throw new FileReadError("Please upload a PDF, a Word file (.docx), or a text file.");
+/**
+ * What a file really is, from its first bytes (never trust the extension).
+ *   pdf  — "%PDF-" in the first 1 KB (the PDF spec allows a short preamble)
+ *   zip  — "PK\x03\x04" (a .docx is a zip; checked for word/document.xml later)
+ *   ole  — old Office binary (.doc / .xls)
+ *   image, exe — common things people pick by mistake
+ *   text — no NUL bytes in the first 8 KB
+ */
+export function sniffBytes(bytes) {
+  const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  const starts = (...sig) => sig.every((x, i) => b[i] === x);
+  const head = new TextDecoder("latin1").decode(b.subarray(0, 1024));
+  if (head.includes("%PDF-")) return "pdf";
+  if (starts(0x50, 0x4b, 0x03, 0x04)) return "zip";
+  if (starts(0xd0, 0xcf, 0x11, 0xe0)) return "ole";
+  if (starts(0x4d, 0x5a)) return "exe";
+  if (starts(0x89, 0x50, 0x4e, 0x47) || starts(0xff, 0xd8, 0xff) || starts(0x47, 0x49, 0x46) || (starts(0x52, 0x49, 0x46, 0x46) && b[8] === 0x57)) return "image";
+  for (let i = 0; i < Math.min(b.length, 8192); i++) if (b[i] === 0) return "binary";
+  return "text";
+}
+
+/** Read a .txt / .csv safely: ≤ 1 MB, must really be text; UTF-8, falling back to Windows-1252 (Excel). */
+export async function readTextUpload(file) {
+  if (file.size > MAX_TEXT_BYTES) throw new FileReadError("That text file is over 1 MB. Please upload a smaller file.");
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (sniffBytes(bytes) !== "text") throw new FileReadError("That doesn't look like a text file. Please upload a PDF, a Word file (.docx), or a .txt/.csv.");
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { return new TextDecoder("windows-1252").decode(bytes); }
+}
+
+/**
+ * Read a resume file and return { kind, text, pages? }.
+ * The file's contents decide how it's read; the extension only picks the
+ * error message. Throws FileReadError with a user-friendly message.
+ * `opts.pdfjs` lets tests supply a PDF.js stand-in.
+ */
+export async function readResumeFile(file, opts = {}) {
+  if (file.size > MAX_FILE_BYTES) throw new FileReadError("That file is over 5 MB. Try a smaller export, or paste the text instead.");
+  const named = fileKind(file.name, file.type);
   const buffer = await file.arrayBuffer();
-  if (kind === "pdf") {
-    const { text, pages } = await pdfToText(buffer);
+  const real = sniffBytes(buffer);
+
+  if (real === "pdf") {
+    const { text, pages } = await pdfToText(buffer, opts.pdfjs || null);
     if (text.replace(/\s/g, "").length < 40) {
       throw new FileReadError("This PDF has no readable text — it's probably a scanned image or photo. Export your resume from Word/Google Docs as PDF, or paste the text instead.");
     }
-    return { kind, text: tidyResumeText(text), pages };
+    return { kind: "pdf", text: tidyResumeText(text), pages };
   }
-  if (kind === "docx") {
-    const text = await docxToText(buffer);
+  if (real === "zip") {
+    const text = await docxToText(buffer); // throws a clear error if it isn't a Word document
     if (!text.trim()) throw new FileReadError("That Word file looks empty. If your resume uses text boxes, save it as PDF and upload that instead.");
-    return { kind, text: tidyResumeText(text) };
+    return { kind: "docx", text: tidyResumeText(text) };
   }
-  return { kind, text: null, buffer }; // txt / csv: handled by the caller
+  if (real === "ole") throw new FileReadError("Old Word files (.doc) can't be read. In Word, use File → Save As → Word Document (.docx) or PDF, then upload that.");
+  if (real === "image") throw new FileReadError("That's an image. Please upload your resume as a PDF or Word file (.docx), or paste the text.");
+  if (named === "doc") throw new FileReadError("Old Word files (.doc) can't be read. In Word, use File → Save As → Word Document (.docx) or PDF, then upload that.");
+  if (named === "pdf") throw new FileReadError("That file isn't a real PDF. Please export your resume as PDF again, or upload a Word file.");
+  if (named === "docx") throw new FileReadError("That doesn't look like a valid Word (.docx) file. Try saving it again as .docx, or as PDF.");
+  if (named === "other-doc") throw new FileReadError("That file type can't be read. Please export it as PDF or Word (.docx).");
+  throw new FileReadError("Please upload a PDF, a Word file (.docx), or a text file.");
 }

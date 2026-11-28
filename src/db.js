@@ -12,14 +12,14 @@ export const MAX_SKILLS = 100;
 
 export async function loadBank(db, userId) {
   const [profile, roles, education, facts, skills] = await Promise.all([
-    db.prepare("SELECT name, contact FROM profiles WHERE user_id = ?").bind(userId).first(),
+    db.prepare("SELECT name, contact, contact_email, phone, location, linkedin_url, portfolio_url FROM profiles WHERE user_id = ?").bind(userId).first(),
     db.prepare("SELECT id, title, dates FROM roles WHERE user_id = ? ORDER BY seq").bind(userId).all(),
     db.prepare("SELECT id, text, dates FROM education WHERE user_id = ? ORDER BY seq").bind(userId).all(),
     db.prepare("SELECT id, kind, text FROM facts WHERE user_id = ? ORDER BY seq").bind(userId).all(),
     db.prepare("SELECT skill FROM skills WHERE user_id = ? ORDER BY seq").bind(userId).all(),
   ]);
   return {
-    profile: profile ? { name: profile.name, contact: profile.contact } : { name: "", contact: "" },
+    profile: profileView(profile),
     roles: roles.results,
     education: education.results,
     facts: facts.results,
@@ -72,13 +72,75 @@ async function roleIds(db, userId) {
 const mustChange = (res, what) => { if (!res.meta || res.meta.changes === 0) throw notFound(what); };
 
 // ---------------------------------------------------------------- profile
+//
+// Resume header: full name plus optional email (for the resume; may differ
+// from the sign-in email), phone, location, LinkedIn and portfolio. Older
+// accounts have a single free-text `contact` line, which is still used until
+// any structured field is filled in.
+
+
+/** Shape returned to the app (and used for the resume header). */
+export function profileView(row) {
+  const p = {
+    name: row?.name || "",
+    contact: row?.contact || "",
+    email: row?.contact_email || "",
+    phone: row?.phone || "",
+    location: row?.location || "",
+    linkedin_url: row?.linkedin_url || "",
+    portfolio_url: row?.portfolio_url || "",
+  };
+  p.header = headerLine(p);
+  return p;
+}
+
+const showUrl = (u) => u.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+
+/** "Singapore · +65 9123 4567 · jane@x.com · linkedin.com/in/jane · jane.dev" (or the legacy line). */
+export function headerLine(p) {
+  const parts = [p.location, p.phone, p.email, p.linkedin_url && showUrl(p.linkedin_url), p.portfolio_url && showUrl(p.portfolio_url)].filter(Boolean);
+  return parts.length ? parts.join(" · ") : (p.contact || "");
+}
+
+function optional(value, field, label, max) {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== "string") throw bad(`${label} must be text`, field);
+  const v = value.trim();
+  if (!v) return null;
+  if (v.length > max) throw bad(`${label} must be ${max} characters or fewer`, field);
+  return v;
+}
+
+/** Accept "https://…", "http://…" or a bare "linkedin.com/in/…" style address. */
+function optionalUrl(value, field, label) {
+  const v = optional(value, field, label, 200);
+  if (!v) return null;
+  const withScheme = /^https?:\/\//i.test(v) ? v : `https://${v}`;
+  let u;
+  try { u = new URL(withScheme); } catch { throw bad(`${label} must be a web address`, field); }
+  if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".")) throw bad(`${label} must be a web address`, field);
+  return withScheme;
+}
 
 export async function saveProfile(db, userId, body) {
-  const name = text(body && body.name, "name", "Name", LIMITS.name);
-  const contact = text(body && body.contact, "contact", "Contact line", LIMITS.contact);
+  const b = body && typeof body === "object" ? body : {};
+  const name = text(b.name, "name", "Name", LIMITS.name);
+  const email = optional(b.email, "email", "Email", 254);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw bad("Enter a valid email address", "email");
+  const phone = optional(b.phone, "phone", "Phone", 40);
+  const location = optional(b.location, "location", "Location", 80);
+  const linkedin = optionalUrl(b.linkedin_url, "linkedin_url", "LinkedIn");
+  const portfolio = optionalUrl(b.portfolio_url, "portfolio_url", "Portfolio");
+  // The legacy contact line is only changed when it's sent.
+  const contact = b.contact === undefined ? undefined : (optional(b.contact, "contact", "Contact line", LIMITS.contact) || "");
   await db.prepare(
-    "INSERT INTO profiles (user_id, name, contact) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET name = excluded.name, contact = excluded.contact",
-  ).bind(userId, name, contact).run();
+    `INSERT INTO profiles (user_id, name, contact, contact_email, phone, location, linkedin_url, portfolio_url)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(user_id) DO UPDATE SET name = excluded.name,
+       contact = CASE WHEN ? THEN excluded.contact ELSE profiles.contact END,
+       contact_email = excluded.contact_email, phone = excluded.phone, location = excluded.location,
+       linkedin_url = excluded.linkedin_url, portfolio_url = excluded.portfolio_url`,
+  ).bind(userId, name, contact ?? "", email, phone, location, linkedin, portfolio, contact === undefined ? 0 : 1).run();
 }
 
 // ---------------------------------------------------------------- roles
@@ -252,6 +314,7 @@ export async function exportUserData(db, userId) {
     db.prepare("SELECT day, kind, count FROM usage WHERE user_id = ? ORDER BY day").bind(userId).all(),
     db.prepare("SELECT expires_at FROM sessions WHERE user_id = ? ORDER BY expires_at").bind(userId).all(),
   ]);
+  const feedback = await db.prepare("SELECT type, message, page_url, status, created_at FROM feedback WHERE user_id = ? ORDER BY created_at").bind(userId).all();
   return {
     exportedAt: new Date().toISOString(),
     note: "This is everything Backed by Facts stores about you. Tailored resumes, job descriptions and pasted resume text are never stored.",
@@ -267,5 +330,6 @@ export async function exportUserData(db, userId) {
     skills: bank.skills,
     aiUsage: usage.results,
     activeLogins: sessions.results.map((s) => ({ expiresAt: s.expires_at })),
+    feedback: feedback.results,
   };
 }
