@@ -33,5 +33,5 @@ Test files: `test/phase0.test.js` (25 tests), `test/phase0b.test.js` (20 tests).
   - _Requirements: 10 · AT-0.8_
 - [x] 12. Export includes profile fields + the user's feedback; delete anonymises feedback (already done in task 2)
   - _Requirements: 7.4, 8.4, 9.5_
-- [ ] 13. E2E harness: Playwright (installed Chrome) + `AI_PROVIDER=mock` (localhost only) for AT-0.5 and AT-0.9. **Deferred:** headless Chrome wouldn't start in the 2026-11-28 session; AT-0.5/0.9 are covered by API-level tests meanwhile.
+- [x] 13. E2E harness: `npm run test:e2e`. The real Worker on a local Node server (in-memory D1, built `dist/`, fake AI; no mock mode in production code), driven through the UI in the installed headless Chrome or Edge via `playwright-core`, at 360px width. `test/e2e/phase0.e2e.js` (5 tests): AT-0.5 kill switch end to end (pause in admin → maintenance message, no AI call, other pages fine → resume works) and AT-0.9 feedback (signed out, signed in, query strings stripped, honeypot, button on every page). Mutation checks: disabling the kill switch or the honeypot fails the matching test. Note: Playwright `waitForFunction` is blocked by our CSP (it uses eval), so use `waitForURL` or `expect.poll`.
 - [ ] 14. **Production rollout of 0b (owner):** `npx wrangler d1 migrations apply resume-tailor --remote` (0005), then `npm run deploy`.

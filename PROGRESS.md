@@ -40,7 +40,7 @@
 | `Fact` (type, context_org/role, dates, metrics, skills, source, confidence, version, deleted_at) | Large change (Phase 1). Today org/role/dates live on `roles` ("Title, Company" in one string). Plan: migrate each role-linked fact to `context_org`/`context_role`/dates from its role, keeping `roles` as the grouping. |
 | `AppConfig` (admin-editable, no deploy) | New `app_config` D1 table. Today, limits are `wrangler.toml` vars, which need a deploy to change (conflicts with AT-5.2). |
 | `Event` | New `events` table + `logEvent()` helper (Phase 0). |
-| Provider adapter (§9) | Already exists: `src/ai.js` `generateJson()` is the only `env.AI` caller. Phase 0 adds usage logging, the quota guard, the kill switch, a mock provider for E2E, and model/provider from config. |
+| Provider adapter (§9) | Already exists: `src/ai.js` `generateJson()` is the only `env.AI` caller. Phase 0 adds usage logging, the quota guard, the kill switch, a fake AI in the E2E test server (`test/e2e/server.mjs`, not a production mock mode), and model/provider from config. Claude Haiku 5.5 is the first-choice provider (task 7). |
 | Validator (Phase 2) | Extend `src/validate.js`; don't rewrite it. Add per-line `validation_status` + `flag_reason`, number-format equivalence ("1k", "twenty", "per cent"), unsupported-term checks with `SkillAlias`, date and mixed-context checks. |
 | PDF export, tracker, cover letters, feedback hub | New (Phases 2–5). |
 
