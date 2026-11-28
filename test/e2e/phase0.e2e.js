@@ -44,7 +44,8 @@ async function signIn(email) {
   const form = page.locator("form", { has: page.getByRole("button", { name: "Dev sign in" }) });
   await form.locator("input").fill(email);
   await form.getByRole("button", { name: "Dev sign in" }).click();
-  await page.waitForFunction(() => !location.hash.startsWith("#/signin"));
+  // Not waitForFunction: its polling uses eval, which the app's CSP (rightly) blocks.
+  await page.waitForURL((u) => !u.hash.startsWith("#/signin"));
 }
 
 async function askForQuestions(note) {
