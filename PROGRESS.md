@@ -2,6 +2,12 @@
 
 ## Status (2026-11-28)
 
+- **Phase 1 (Fact Bank import and quality) — built locally, not yet live.** Spec approved ("yes to all"). Import adds facts for review, import validator, LinkedIn PDFs, review page (confirm / edit / merge / split / delete / confirm all), nudges, strength meter, versioning + soft delete, confirmed-only tailoring, admin "Run import check". 241 unit/API tests + 8 browser tests pass; mutation-checked. See `.kiro/specs/phase-1-fact-bank/tasks.md`.
+  - **Waiting on the owner:** migration 0006 + deploy, then "Run import check" for the real-AI eval (AT-1.1/1.2/1.4).
+  - **Eval flag rate:** not measured yet (needs the import check on the live site).
+  - Known limit: number words ("twenty") aren't matched to digits until Phase 2; such lines are left out, not let through.
+- **Phase 0 — complete** (0a + 0b live; Claude Haiku provider with US$5/month budget live; E2E harness built).
+
 - **Deployed 2026-11-28:** UX redesign (Backed by Facts branding, grouped "My facts", phone tab bar, results with gap → "Add a fact") + Cloudflare `API_LIMITER` binding (120 req/60 s per user/IP).
   - Limiter check: locally it blocks exactly (120 × 200, then 429). **In production, 550 requests in ~1 minute from one IP were never blocked.** The binding is documented as approximate, per Cloudflare location and eventually consistent. Kept on (harmless), but **not relied on**: Phase 0 adds exact D1-counted per-minute limits on AI endpoints.
 - **Git:** local repository created (branch `main`), nothing pushed anywhere.
