@@ -22,5 +22,8 @@
     "esbuild@0.28.2": true,
     "workerd@1.20261123.1": true
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
 }

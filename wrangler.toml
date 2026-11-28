@@ -39,6 +39,9 @@ migrations_dir = "migrations"
 # in with: npx wrangler secret put GOOGLE_CLIENT_SECRET
 GOOGLE_CLIENT_ID = "117407233988-7jovspnmbhb8mur4s55ig034so5q2qdc.apps.googleusercontent.com"
 AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+# First-choice AI: "anthropic" (Claude, needs the ANTHROPIC_API_KEY secret; capped by
+# monthly_budget_usd on the admin page) or "workers-ai" (free only). Admin page can override.
+AI_PROVIDER = "anthropic"
 
 # Email sign-in links are sent from this address via Resend (free). The Resend
 # API key goes in with: npx wrangler secret put RESEND_API_KEY

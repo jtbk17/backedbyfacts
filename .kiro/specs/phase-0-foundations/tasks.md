@@ -16,8 +16,9 @@ Split per plan §8 step 5: **0a Guardrails** and **0b Profile, feedback, uploads
   - _Requirements: 6 · AT-0.6, AT-9.4_
 - [x] 6. Admin: `is_admin` from the `ADMIN_EMAILS` secret at sign-in; `/api/admin/summary|config|feedback` (403 for non-admins); `#/admin` page with usage meter, kill switch, settings editor, feedback list
   - _Requirements: 1 · AT-0.7_
-- [ ] 7. **Claude Haiku 5.5 provider** in `src/ai.js` (`AI_PROVIDER=anthropic`, official `@anthropic-ai/sdk`, structured JSON output), with Workers AI as fallback. **Blocked on the owner:** Anthropic account + `ANTHROPIC_API_KEY` secret; data-use terms verified and recorded in tech.md; privacy policy updated (Anthropic becomes a processor).
+- [x] 7. **Claude Haiku 5.5 provider** in `src/ai.js` (official `@anthropic-ai/sdk`, structured JSON output via `SCHEMAS` in `src/prompts.js`), Workers AI as automatic fallback (Claude error, refusal, no key, or budget used up). **Monthly Claude budget** `monthly_budget_usd` = US$5 (UTC month) with 80% and 100% emails, plus a daily "Claude needs attention" email on key/billing errors. Admin "Claude this month" meter. Data-use terms recorded in tech.md; privacy policy lists Anthropic. Tests: `test/claude.test.js` (23).
   - _Requirements: 4 (usd rates per model) · AT-9.2_
+- [ ] 7b. **Production rollout of 7 (owner):** set a monthly spend limit in the Anthropic console (Settings → Limits, US$5); `npm run deploy`; check `/#/admin` shows "Claude this month".
 - [x] 8. **Production rollout (owner, done 2026-11-28):** `npx wrangler secret put ADMIN_EMAILS`; `npx wrangler d1 migrations apply resume-tailor --remote` (0004); `npm run deploy`; sign out and in again to get admin; check `/#/admin`.
 
 Test files: `test/phase0.test.js` (25 tests), `test/phase0b.test.js` (20 tests). A mutation check (disabling the verified-email gate, disabling the kill switch, or an off-by-one in the rate limit) fails the matching test each time.

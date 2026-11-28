@@ -3,7 +3,8 @@
 
 import { ApiError, json } from "./http.js";
 import { getConfig, setConfig, editableKeys } from "./config.js";
-import { logEvent, aiUsageToday, utcDayStart } from "./events.js";
+import { logEvent, aiUsageToday, utcDayStart, anthropicSpendThisMonth } from "./events.js";
+import { chooseProvider } from "./ai.js";
 
 async function requireAdmin(c) {
   const row = await c.env.DB.prepare("SELECT is_admin FROM users WHERE id = ?").bind(c.user.id).first();
@@ -16,6 +17,7 @@ export async function summary(c) {
   const config = await getConfig(env);
   const today = await aiUsageToday(env);
   const since = utcDayStart();
+  const [spend, active] = await Promise.all([anthropicSpendThisMonth(env), chooseProvider(env, config)]);
   const [byEndpoint, limits, users, feedbackNew] = await Promise.all([
     env.DB.prepare(
       `SELECT json_extract(properties, '$.endpoint') AS endpoint, COUNT(*) AS calls,
@@ -27,7 +29,7 @@ export async function summary(c) {
     ).bind(since).all(),
     env.DB.prepare(
       `SELECT name, json_extract(properties, '$.scope') AS scope, COUNT(*) AS n
-       FROM events WHERE name IN ('rate_limited', 'provider_quota_hit', 'kill_switch_blocked') AND created_at >= ?
+       FROM events WHERE name IN ('rate_limited', 'provider_quota_hit', 'kill_switch_blocked', 'provider_fallback') AND created_at >= ?
        GROUP BY name, scope`,
     ).bind(since).all(),
     env.DB.prepare("SELECT COUNT(*) AS total, SUM(CASE WHEN last_seen_at >= ? THEN 1 ELSE 0 END) AS active_today FROM users").bind(since).first(),
@@ -40,6 +42,15 @@ export async function summary(c) {
       quota_neurons: config.ai_daily_quota_neurons,
       pct_of_quota: config.ai_daily_quota_neurons ? Math.round((1000 * today.neurons) / config.ai_daily_quota_neurons) / 10 : null,
       by_endpoint: byEndpoint.results,
+    },
+    claude: {
+      preferred: config.ai_provider,
+      active: active.provider,          // who answers right now
+      skipped_because: active.reason || null, // "budget" | "no_key" | null
+      model: config.anthropic_model,
+      month_spend_usd: Math.round(spend.usd * 10000) / 10000,
+      month_calls: spend.calls,
+      monthly_budget_usd: config.monthly_budget_usd,
     },
     guards: limits.results,
     generation_enabled: config.generation_enabled,

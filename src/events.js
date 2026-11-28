@@ -5,7 +5,7 @@
 export const ALLOWED_PROPS = new Set([
   // AI usage
   "endpoint", "model", "provider", "input_tokens", "output_tokens", "tokens_estimated",
-  "neurons", "est_cost_sgd", "billed_cost_sgd", "attempt", "outcome",
+  "neurons", "est_cost_sgd", "billed_cost_sgd", "cost_usd", "attempt", "outcome", "reason",
   // limits and guards
   "scope", "limit", "kind", "pct",
   // admin
@@ -55,4 +55,16 @@ export async function aiUsageToday(env, now = Date.now()) {
      FROM events WHERE name = 'llm_call' AND created_at >= ?`,
   ).bind(utcDayStart(now)).first();
   return row;
+}
+
+export const utcMonth = (t = Date.now()) => new Date(t).toISOString().slice(0, 7);
+export const utcMonthStart = (t = Date.now()) => `${utcMonth(t)}-01T00:00:00.000Z`;
+
+/** This UTC month's Claude (Anthropic) spend in USD, from llm_call events. */
+export async function anthropicSpendThisMonth(env, now = Date.now()) {
+  const row = await env.DB.prepare(
+    `SELECT COALESCE(SUM(json_extract(properties, '$.cost_usd')), 0) AS usd, COUNT(*) AS calls
+     FROM events WHERE name = 'llm_call' AND json_extract(properties, '$.provider') = 'anthropic' AND created_at >= ?`,
+  ).bind(utcMonthStart(now)).first();
+  return { usd: Number(row.usd) || 0, calls: row.calls };
 }

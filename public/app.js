@@ -1066,6 +1066,8 @@ async function Admin() {
   // Plain-English help for each setting; the common ones are listed first.
   const SETTING_HELP = {
     generation_enabled: ["Kill switch", "false pauses every AI feature (import, interview, tailor). Users see a maintenance message; everything else keeps working."],
+    ai_provider: ["Which AI answers", "anthropic = Claude (better, paid, capped by the monthly budget). workers-ai = the free Cloudflare AI only. Claude automatically falls back to the free AI if it's down or the budget is used up."],
+    monthly_budget_usd: ["Claude monthly budget (USD)", "When Claude spending this month reaches this, the site switches to the free AI until the 1st (UTC). Emails at the usage-alert % and at 100%. Keep the Anthropic console spend limit at or above this."],
     plan_limits: ["Daily caps per person", "tailor_per_day = resumes tailored; ai_per_day = imports and interview steps. Over the cap, users see \"try again tomorrow\"."],
     ai_daily_quota_neurons: ["Daily AI allowance (whole site)", "When used up, AI features say \"try again tomorrow\" instead of erroring. Free plan = 10000 (about 25 tailors). Resets 08:00 Singapore."],
     quota_alert_pct: ["Usage alert", "At this % of the daily allowance, one email is sent to hello@backedbyfacts.com that day."],
@@ -1075,9 +1077,10 @@ async function Admin() {
     daily_cost_alert_sgd: ["Spend alert (SGD)", "Daily spend that triggers one alert email. Only used when the plan is paid."],
     usd_to_sgd: ["Exchange rate", "Used for the SGD cost estimates only. Doesn't affect billing."],
     usd_per_1000_neurons: ["Price per 1,000 Neurons (USD)", "Cloudflare's price, used for estimates. Change only if Cloudflare changes it."],
-    model_rates: ["AI model rates (advanced)", "Neurons used per million tokens in/out. Leave as is unless the AI model changes."],
+    model_rates: ["AI model rates (advanced)", "Cloudflare models: Neurons per million tokens in/out. Claude models: USD per million tokens in/out. Leave as is unless prices change."],
+    anthropic_model: ["Claude model", "Which Claude model to use. Leave as claude-haiku-5-5 (cheapest) unless you know you need another; add its price to model_rates first."],
   };
-  const ADVANCED = ["provider_plan", "daily_cost_alert_sgd", "usd_to_sgd", "usd_per_1000_neurons", "model_rates"];
+  const ADVANCED = ["provider_plan", "daily_cost_alert_sgd", "usd_to_sgd", "usd_per_1000_neurons", "model_rates", "anthropic_model"];
 
   // Settings: numbers/booleans/strings as inputs; objects as JSON text.
   const settingRow = (key, value) => {
@@ -1111,6 +1114,22 @@ async function Admin() {
         sum.generation_enabled ? "Pause AI (kill switch)" : "Resume AI")),
     st,
     !sum.generation_enabled && alertBox("warn", "AI features are paused. Users see a maintenance message; everything else works."),
+
+    (() => {
+      const cl = sum.claude;
+      if (!cl || cl.preferred !== "anthropic") return null;
+      const used = cl.monthly_budget_usd ? Math.round((1000 * cl.month_spend_usd) / cl.monthly_budget_usd) / 10 : 100;
+      const fill = h("div", { class: `meter-fill ${used >= 80 ? "hot" : ""}` });
+      fill.style.width = `${Math.min(100, used)}%`;
+      const why = cl.skipped_because === "budget" ? "Budget used up — the free Cloudflare AI is answering until the 1st (UTC)."
+        : cl.skipped_because === "no_key" ? "No ANTHROPIC_API_KEY secret is set — the free Cloudflare AI is answering."
+        : `Claude (${cl.model}) is answering.`;
+      return h("section", { class: "card" },
+        h("h2", { class: "section-label" }, "Claude this month (UTC)"),
+        h("div", { class: "meter", role: "img", "aria-label": `${used}% of monthly Claude budget used` }, fill),
+        h("p", { class: "strong" }, `US$${fmt(cl.month_spend_usd, 2)} of US$${fmt(cl.monthly_budget_usd, 2)} (${used}%) · ${fmt(cl.month_calls)} calls`),
+        cl.active === "anthropic" ? h("p", { class: "muted small" }, why) : alertBox("warn", why));
+    })(),
 
     h("section", { class: "card" },
       h("h2", { class: "section-label" }, "AI usage today"),

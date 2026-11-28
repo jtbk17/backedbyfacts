@@ -41,7 +41,8 @@
     <section class="card">
       <h2>How the AI uses your data</h2>
       <ul>
-        <li>AI runs on <strong>Cloudflare Workers AI</strong>. Cloudflare states it does not use this data to train AI models.</li>
+        <li>AI runs on <strong>Claude</strong> by <strong>Anthropic</strong>. If Claude is unavailable or our monthly AI budget is used up, <strong>Cloudflare Workers AI</strong> is used instead.</li>
+        <li>Neither provider uses this data to train AI models. Anthropic deletes what it receives within 30 days, except where it must keep data longer by law or to look into misuse of its service. Cloudflare doesn't keep it.</li>
         <li><strong>Import:</strong> before your resume is sent to the AI, email addresses, phone numbers and web links are replaced with placeholders, so the AI never sees them. They're put back afterwards on our server.</li>
         <li><strong>Tailoring:</strong> the AI receives your roles, facts and skills plus the job description. It does <em>not</em> receive your name or contact line. These are added from your saved profile afterwards.</li>
         <li><strong>Mini interview:</strong> the AI receives your note and answers.</li>
@@ -51,7 +52,8 @@
     <section class="card">
       <h2>Who processes your data</h2>
       <ul>
-        <li><strong>Cloudflare</strong>: hosting, database and AI.</li>
+        <li><strong>Cloudflare</strong>: hosting, database and backup AI.</li>
+        <li><strong>Anthropic</strong>: AI (Claude). It receives only what's described under "How the AI uses your data", and may process it outside Singapore.</li>
         <li><strong>Google</strong>: sign-in only, if you choose "Sign in with Google".</li>
         <li><strong>Resend</strong>: sends sign-in link emails, if you choose "Email me a sign-in link". It receives your email address and the link.</li>
       </ul>
