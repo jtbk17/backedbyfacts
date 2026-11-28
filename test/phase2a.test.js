@@ -99,3 +99,18 @@ describe("AT-2.20 match score", () => {
     expect(r.score).toBe(Math.round(50 * (2 / 3) + 30 * (1 / 2) + 20 * 0)); // 48
   });
 });
+
+describe("skill requirements that are phrases (owner feedback 2026-11-29)", () => {
+  const roles = [{ id: "R1", job_title: "SEO Specialist", org: "WK Consults", start_date: "2022", end_date: null }];
+  const ctx = makeContext({ roles, facts: [{ id: "F1", kind: "R1", text: "Wrote landing page copy", version: 1, confidence: "confirmed", metrics: [], skills: [] }] });
+  const m = (must) => matchScore({ must_have_skills: must }, ctx, {}).categories.must;
+  it("a known skill inside a phrase counts when it's in the facts (here: the job title)", () => {
+    expect(m(["SEO fundamentals"]).matched).toEqual(["SEO fundamentals"]);
+  });
+  it("every known skill in the phrase must be there", () => {
+    expect(m(["Google SEM / SEO"]).missing.map((x) => x.need)).toEqual(["Google SEM / SEO"]);
+  });
+  it("a phrase with no known skill still needs the phrase itself", () => {
+    expect(m(["stakeholder management"]).missing.map((x) => x.need)).toEqual(["stakeholder management"]);
+  });
+});

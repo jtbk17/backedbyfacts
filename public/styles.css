@@ -536,3 +536,8 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 
 .score-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
 .score-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.fact-picker { margin: 0.4rem 0 0.6rem; padding: 0.6rem 0.7rem; border: 1px dashed var(--line); border-radius: 8px; }
+.pick-list { list-style: none; margin: 0.3rem 0; padding: 0; }
+.pick-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.pick-list li span { flex: 1 1 200px; min-width: 0; }
+.fact-picker select { flex: 1 1 200px; min-width: 0; max-width: 100%; }

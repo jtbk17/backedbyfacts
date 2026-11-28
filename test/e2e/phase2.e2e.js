@@ -244,7 +244,7 @@ describe("AT-2.21 gap finder", () => {
     await tailor();
     const ga = page.locator(".req", { hasText: "Google Analytics" });
     await visible(ga.getByText("Do you have real experience with Google Analytics?"));
-    await ga.getByRole("button", { name: "Yes, add it" }).click();
+    await ga.getByRole("button", { name: "Yes, I have" }).click();
     expect(await ga.getByRole("textbox", { name: "Skills used" }).inputValue()).toBe("Google Analytics");
     await ga.getByRole("textbox", { name: "New fact" }).fill("Set up Google Analytics tracking for the store website");
     await ga.getByRole("button", { name: "Add fact" }).click();
@@ -299,4 +299,23 @@ describe("AT-2.24 activation + AT-X.5 keyboard only", () => {
     expect(elapsed).toBeLessThan(5 * 60_000);
     console.log(`sign-up to exported resume took ${(elapsed / 1000).toFixed(1)}s`);
   }, 120_000);
+});
+
+describe("gap finder: use a fact you already have (owner feedback 2026-11-29)", () => {
+  it("suggests likely facts; 'This shows it' tags the fact, the requirement turns matched, lines stay clean", async () => {
+    await signIn("jane@example.com");
+    await seedJane();
+    srv.ai.reply = fakeAi({ parsed: { title: "Analyst", company: "", seniority: "junior", must_have_skills: ["SQL", "store analytics", "SEO fundamentals"], nice_to_have_skills: [], responsibilities: [], keywords: [] } });
+    await tailor(`${JD}
+Also needed: store analytics and SEO fundamentals.`); // the parse check drops skills the ad doesn't mention
+    const need = page.locator(".req", { hasText: "store analytics" });
+    await need.getByRole("button", { name: "Yes, I have" }).click();
+    await visible(need.getByText("Already have a fact that shows store analytics?"));
+    await need.getByRole("button", { name: /^This shows store analytics: Built 6 dashboards/ }).click();
+    await visible(page.locator(".req-match", { hasText: "store analytics" }));
+    expect(JSON.parse(rows("SELECT skills FROM facts WHERE id = 'F1'")[0].skills)).toEqual(["Tableau", "store analytics"]);
+    await expect.poll(() => exportBar().getByRole("button", { name: "Download PDF" }).isEnabled()).toBe(true); // re-checked, not stale
+    await visible(page.locator(".req", { hasText: "SEO fundamentals" }).getByText("Missing")); // no SEO fact
+    await noSideScroll();
+  }, 60_000);
 });

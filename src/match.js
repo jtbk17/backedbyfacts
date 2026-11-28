@@ -12,6 +12,7 @@
 
 import { canon, mentionsSkill, phraseRe } from "../public/shared/aliases.js";
 import { evidenceOf } from "./provenance.js";
+import { findTerms } from "../public/shared/terms.js";
 
 export const WEIGHTS = { must: 50, responsibilities: 30, nice: 20 };
 
@@ -28,12 +29,19 @@ export function scoreFromCoverage(coverage) {
   return { score: Math.round(raw + 1e-9), weights };
 }
 
-/** Is skill requirement `req` backed by the user's confirmed facts or skills list? */
+/**
+ * Is skill requirement `req` backed by the user's confirmed facts or skills list?
+ * Exact name (alias-aware) first; otherwise, when the requirement names known
+ * skills inside a longer phrase ("SEO fundamentals", "Google SEM / SEO"), it is
+ * covered when EVERY known skill in it is in the facts.
+ */
 export function skillCovered(req, ctx, skills) {
   const text = [...[...ctx.facts.values()].map((f) => evidenceOf(f, ctx)), arr(skills).join(", ")].join("\n");
   const c = canon(req, ctx.aliases);
   if (c && mentionsSkill(text, c, ctx.aliases)) return true;
-  return phraseRe(req).test(text);
+  if (phraseRe(req).test(text)) return true;
+  const inside = findTerms(req, { aliases: ctx.aliases }).filter((t) => t.type === "skill");
+  return inside.length > 0 && inside.every((t) => mentionsSkill(text, t.canon, ctx.aliases));
 }
 
 /**

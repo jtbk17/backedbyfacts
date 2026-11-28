@@ -1218,24 +1218,54 @@ async function ResumePage(id) {
       skillsEditor());
   }
 
+  /** "Already have a fact that shows X?": likely facts first, any confirmed fact on request. */
+  function existingFactPicker(need) {
+    const words = (t) => new Set((String(t).toLowerCase().match(/[a-z0-9+#]+/g) || []).filter((w) => w.length > 2));
+    const needWords = words(need);
+    const roleTitle = new Map(bank.roles.map((r) => [r.id, `${r.job_title || ""} ${r.org || ""} ${r.title || ""}`]));
+    const score = (f) => [...words(`${f.text} ${(f.skills || []).join(" ")} ${roleTitle.get(f.kind) || ""}`)].filter((w) => needWords.has(w)).length;
+    const likely = confirmed.map((f) => ({ f, s: score(f) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 5).map((x) => x.f);
+    const tag = (f) => act(async () => {
+      const skills = [...new Set([...(f.skills || []), need])];
+      await api("PUT", `/api/facts/${f.id}`, { skills });
+      f.skills = skills;
+      gapForm = null;
+      return api("POST", url("/recheck"), {}); // the tagged fact's version changed: re-check lines that use it
+    }, `Tagged. That fact now shows ${need}.`);
+    const row = (f) => h("li", {}, h("span", {}, f.text),
+      h("button", { class: "btn btn-sm", type: "button", "aria-label": `This shows ${need}: ${f.text.slice(0, 60)}`, onclick: () => tag(f) }, "This shows it"));
+    const others = confirmed.filter((f) => !likely.includes(f));
+    const sel = h("select", { "aria-label": `Another fact that shows ${need}` }, others.map((f) => h("option", { value: f.id }, f.text.slice(0, 90))));
+    return h("div", { class: "fact-picker" },
+      h("p", { class: "small" }, h("strong", {}, `Already have a fact that shows ${need}?`)),
+      likely.length > 0 && h("ul", { class: "pick-list" }, likely.map(row)),
+      others.length > 0 && h("details", {}, h("summary", { class: "small" }, likely.length ? "Pick a different fact" : "Pick one of your facts"),
+        h("div", { class: "row" }, sel, h("button", { class: "btn btn-sm", type: "button", onclick: () => tag(others.find((f) => f.id === sel.value)) }, "This shows it"))));
+  }
+
   function matchPanel() {
     const det = v.resume.match_detail || {};
     const cats = det.categories;
     if (!cats) return null;
     const names = { must: "Must-have skills", responsibilities: "Responsibilities", nice: "Nice to have" };
     const known = new Set((v.posting.known_gaps || []).map((g) => g.toLowerCase()));
-    const missingItem = (m) => {
+    const missingItem = (m, category) => {
       const isKnown = m.known_gap || known.has(m.need.toLowerCase());
       if (isKnown) return h("li", { class: "req req-gap" }, h("span", { class: "status s-gap" }, "Known gap"), h("div", { class: "req-body" }, m.need));
       const body = h("div", { class: "req-body" }, h("div", { class: "req-need" }, m.need));
       if (gapForm === m.need) {
-        body.append(h("p", { class: "muted small" }, `Describe one real time you used ${m.need}. Numbers help.`),
+        // Skills: first offer facts the user already has. They decide whether a fact shows the skill;
+        // choosing one adds the skill as a tag on that fact (their own statement, like adding a fact).
+        if (category !== "responsibilities" && confirmed.length) body.append(existingFactPicker(m.need));
+        body.append(h("p", { class: "muted small" }, confirmed.length && category !== "responsibilities"
+          ? `Or describe a new time you used ${m.need}. Numbers help.`
+          : `Describe one real time you used ${m.need}. Numbers help.`),
           factForm({ roles: bank.roles, kind: bank.roles[0] ? bank.roles[0].id : "G", preset: { skills: [m.need], source: "gap_prompt" },
             onSaved: async () => { gapForm = null; factsAdded++; const b = await api("GET", "/api/bank"); for (const f of b.facts) if (f.confidence === "confirmed" && !factById.has(f.id)) { confirmed.push(f); factById.set(f.id, f); } draw(); toast("Fact added. Regenerate to use it."); },
             onCancel: () => { gapForm = null; draw(); } }));
       } else {
         body.append(h("div", { class: "gap-ask" }, h("span", { class: "small" }, `Do you have real experience with ${m.need}?`),
-          h("button", { class: "btn btn-sm", type: "button", onclick: () => { gapForm = m.need; draw(); } }, "Yes, add it"),
+          h("button", { class: "btn btn-sm", type: "button", onclick: () => { gapForm = m.need; draw(); } }, "Yes, I have"),
           h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => act(async () => {
             const r = await api("POST", `/api/postings/${v.posting.id}/gaps`, { term: m.need });
             v.posting.known_gaps = r.known_gaps;
@@ -1253,7 +1283,7 @@ async function ResumePage(id) {
         return [h("h3", { class: "section-label" }, `${label} (${c.matched.length} of ${c.matched.length + c.missing.length})`),
           h("ul", { class: "req-list" },
             c.matched.map((m) => h("li", { class: "req req-match" }, h("span", { class: "status s-match" }, "Matched"), h("div", { class: "req-body" }, m))),
-            c.missing.map(missingItem))];
+            c.missing.map((m) => missingItem(m, k)))];
       }),
       factsAdded > 0 && h("div", { class: "row mt" }, h("button", { class: "btn btn-primary", type: "button", onclick: regenerate }, "Regenerate with my new facts")));
   }
