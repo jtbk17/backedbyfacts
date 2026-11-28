@@ -6,8 +6,8 @@ Requirements and design approved by the owner 2026-11-28 (D1 save resumes: yes �
 
 - [x] 1. Shared test setup that fails on any real network call — _AT-X.6_
 - [x] 2. `numbers.js`: number words, "per cent", approximation words — _AT-2.4, AT-2.5_
-- [ ] 3. `aliases.js` + `terms.js` (skill aliases, term finder, ordinary words) — _AT-2.6, 2.7, 2.8_
-- [ ] 4. `provenance.js`: source, boilerplate, mixed context, numbers, dates, terms, unexpected content — _AT-2.1–2.3, 2.9–2.11_
+- [x] 3. `aliases.js` + `terms.js` (skill aliases, term finder, ordinary words) — _AT-2.6, 2.7, 2.8_
+- [x] 4. `provenance.js`: source, boilerplate, mixed context, numbers, dates, terms, unexpected content — _AT-2.1–2.3, 2.9–2.11_
 - [ ] 5. `sourcedPct`, `markStale`, `match.js` — _AT-2.12, AT-2.18 [U], AT-2.20_
 
 ## 2b — Saved, checked generation
