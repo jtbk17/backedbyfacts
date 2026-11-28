@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Phase 2: tailoring you can trust (built 2026-11-29, not yet live)
+## 2026-11-29 — Phase 2: tailoring you can trust (live)
 
 - New resume page: tap any line to see the facts behind it ("Backed by"), edit it, link a fact, use your original wording, move it, remove it, or report it.
 - Lines the checker can't back are highlighted with the reason in plain words; you fix them or tap "Keep it anyway". Downloads wait until every flagged line is handled.

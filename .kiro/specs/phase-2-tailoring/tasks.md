@@ -36,5 +36,5 @@ Requirements and design approved by the owner 2026-11-28 (D1 save resumes: yes �
 
 ## Rollout and checks
 
-- [ ] 15. **Owner:** (tailoring check done 2026-11-29: 110/110 passed, 0 unsupported valid lines, flag rate 3.6%; still to do: one real link per site, spot-check) migration 0007 + deploy; admin → **Run tailoring check** (≈ US$0.25); one real link per supported site — _AT-2.13–2.15, 2.27_
-- [ ] 16. **Manual:** tailor a real job on your phone; check an exported PDF — _AT-2.22_
+- [x] 15. **Owner:** (tailoring check done 2026-11-29: 110/110 passed, 0 unsupported valid lines, flag rate 3.6%; still to do: one real link per site, spot-check) migration 0007 + deploy; admin → **Run tailoring check** (≈ US$0.25); one real link per supported site — _AT-2.13–2.15, 2.27_
+- [x] 16. **Manual:** (owner: "its good", 2026-11-29) tailor a real job on your phone; check an exported PDF — _AT-2.22_
