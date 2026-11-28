@@ -16,7 +16,7 @@
 //     email address not in its cited facts, repeats a chunk of the AI's own
 //     instructions (prompt leak), or is longer than MAX_LINE characters.
 
-import { extractNumbers } from "../public/shared/numbers.js";
+import { extractNumbers, sourceNumbers } from "../public/shared/numbers.js";
 import { evidenceText } from "../public/shared/quality.js";
 
 const arr = (v) => (Array.isArray(v) ? v : []);
@@ -27,7 +27,7 @@ const SHINGLE = 6; // words in a row that count as copying the instructions
 
 /** True when every number in `text` appears in at least one of `factTexts`. */
 export function numbersContained(text, factTexts) {
-  const have = new Set(factTexts.flatMap((t) => extractNumbers(t)));
+  const have = new Set(factTexts.flatMap((t) => sourceNumbers(t)));
   return extractNumbers(text).every((n) => have.has(n));
 }
 

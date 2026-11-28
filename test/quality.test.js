@@ -19,8 +19,8 @@ describe("AT-1.7 'Add a number' nudge", () => {
   it("doesn't nag facts without a vague verb, or with a metric already", () => {
     expect(isVague({ text: "Built a licence checker for client sites" })).toBe(false);
     expect(isVague({ text: "Improved website traffic", metrics: [{ value: "35", unit: "%", label: "traffic" }] })).toBe(false);
-    // Number words ("twenty") aren't recognised as numbers until Phase 2, so this still nudges.
-    expect(isVague({ text: "Improved traffic by twenty per cent" })).toBe(true);
+    // Number words count as numbers since Phase 2a, so this has a number and isn't vague.
+    expect(isVague({ text: "Improved traffic by twenty per cent" })).toBe(false);
     expect(isVague({ text: "Scutter" })).toBe(false); // whole words only
   });
 });

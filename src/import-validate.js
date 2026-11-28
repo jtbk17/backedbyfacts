@@ -14,7 +14,7 @@
 // Number words ("twenty") and suffixes ("1k") are not recognised yet: that is
 // Phase 2 number normalisation. A reformatted number is left out, never invented.
 
-import { extractNumbers } from "../public/shared/numbers.js";
+import { extractNumbers, sourceNumbers } from "../public/shared/numbers.js";
 import { FACT_TYPES, splitTitle } from "../public/shared/quality.js";
 
 /** Lowercase letters/digits only, single spaces: "Acme Pte. Ltd." → "acme pte ltd". */
@@ -24,7 +24,7 @@ const TYPE_BY_KIND = { P: "project", C: "certification", G: "other" };
 
 export function validateImport(ex, sourceText) {
   const src = String(sourceText || "");
-  const srcNums = new Set(extractNumbers(src));
+  const srcNums = new Set(sourceNumbers(src));
   const srcLoose = loose(src);
   const inSource = (s) => { const l = loose(s); return l.trim() !== "" && srcLoose.includes(l); };
   const numbersOk = (s) => extractNumbers(s).every((n) => srcNums.has(n));
