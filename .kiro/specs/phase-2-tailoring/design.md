@@ -1,8 +1,14 @@
 # Design: Phase 2 — Provenance-verified tailoring, match score, gap finder
 
-**Status:** draft for owner review (2026-11-28). Requirements: `requirements.md`. Decisions for the owner: §9.
+**Status:** draft for owner review (2026-11-28). Requirements: `requirements.md`. Decisions for the owner: see "Decisions for the owner" at the end.
 
-## 1. Data model — migration `0007_tailoring.sql` (additive)
+## Overview
+
+Two AI calls (parse the job, write the resume) feed a deterministic checker that gives every line a status and its source facts. Job postings, resumes and lines are saved per user so lines can go stale when facts change, be fixed or overridden, be re-checked on export, and be reported. The match score and gap finder are computed in code from the parse and the user's confirmed facts. Export is built in the browser from what the server returns after a final re-check.
+
+## Data Models
+
+Migration `0007_tailoring.sql` (additive).
 
 ```sql
 CREATE TABLE job_postings (
@@ -54,7 +60,9 @@ ALTER TABLE feedback ADD COLUMN fact_ids TEXT;  -- JSON, for wrong_content repor
 - Ids are random (`crypto.randomUUID()`), unlike fact ids (F1, F2…), because they appear in URLs (`#/resume/<id>`).
 - `ON DELETE CASCADE` covers account deletion; `db.deleteAccount` also deletes explicitly (D1 doesn't enforce foreign keys unless `PRAGMA foreign_keys` is on — the existing delete already handles each table, and the new ones are added to it).
 
-## 2. Modules
+## Components and Interfaces
+
+### Modules
 
 | File | Change |
 |---|---|
@@ -67,12 +75,12 @@ ALTER TABLE feedback ADD COLUMN fact_ids TEXT;  -- JSON, for wrong_content repor
 | `src/prompts.js` | `parseJobPrompt` + `checkParsedJob`; `tailorPrompt` v2 (lines with kind + fact_ids; responsibilities coverage; known gaps never listed as targets). |
 | `src/tailoring.js` (new) | Orchestration: parse → select → generate → check → score → save. Re-check, line actions, override. |
 | `src/db.js` | Postings / resumes / lines CRUD, all `WHERE user_id = ?`; export and account delete include the new tables. |
-| `src/index.js` | New routes (§3); old `POST /api/tailor` becomes a thin wrapper over the new flow until the frontend is switched, then is removed. |
+| `src/index.js` | New routes (see API below); old `POST /api/tailor` becomes a thin wrapper over the new flow until the frontend is switched, then is removed. |
 | `public/app.js` | Tailor page (progress states), Resume page (`#/resume/:id`), My resumes list, provenance panel, gap finder, export. |
 | `public/export.js` (new) | PDF (vendored pdf-lib) and .docx (existing docx library) from the same resume model; 2 templates. |
 | `src/eval-fixtures.js` | + 10 Fact Banks × 10 job descriptions, `jd_prompt_injection`, answer keys; `scoreTailor`. |
 
-## 3. API (all need a session; all scoped to the user; other users' ids → 404)
+### API (all need a session; all scoped to the user; other users' ids → 404)
 
 | Route | What |
 |---|---|
@@ -88,9 +96,11 @@ ALTER TABLE feedback ADD COLUMN fact_ids TEXT;  -- JSON, for wrong_content repor
 | `POST /api/postings/:id/gaps` | `{term, answer: "no"}` → adds a known gap. ("Yes" uses the normal add-fact route with `source: "gap_prompt"`.) |
 | `POST /api/resumes/:id/regenerate` | New resume for the same posting, reusing the parse (one AI call, counts 1 tailor use). |
 | `POST /api/feedback` | Accepts `resume_line_id`; the server looks the line up (must be the user's) and stores its `fact_ids` itself — the browser can't make them up. |
-| `POST /api/admin/tailor-check` | `{bank, job}` index → runs one eval pair with the real AI, returns the score. The admin page loops over all 100 pairs with a progress bar (D4). |
+| `POST /api/admin/tailor-check` | `{bank, job}` index → runs one eval pair with the real AI, returns the score. The admin page loops over all 100 pairs with a progress bar (decision D4). |
 
-## 4. Generation pipeline (`tailoring.js`)
+## Architecture
+
+Generation pipeline (`tailoring.js`):
 
 1. **Parse** (AI call 1, small): `parseJobPrompt(jd)` → `checkParsedJob` keeps only skills / responsibilities whose words appear in the JD (loose match, same helper as import). Title/company from the user's input win over the parse.
 2. **Select** facts (code, R13).
@@ -120,7 +130,7 @@ Order matters only for which reason is shown; a line gets the first reason found
 
 **Name-like terms (R4.2c)** are the part most likely to over-flag ("Led the Finance team" — "Finance" is capitalised). Mitigation: a word is only reported when it isn't in the evidence **and** isn't in `ORDINARY_WORDS` (~300 common business words that are often capitalised: Finance, Marketing, Sales, Operations, Team, Manager, Singapore, months…). The 2b eval measures the real over-flag rate; if it's above the 5% target, the word list is tuned first (never the rule itself).
 
-## 5. Frontend
+### Frontend
 
 - **Tailor page**: paste box, optional title/company, template choice, Generate. Progress states (R16 / AT-2.16) are driven by the server's single response plus timed steps; no streaming needed.
 - **Resume page** `#/resume/:id`:
@@ -132,21 +142,40 @@ Order matters only for which reason is shown; a line gets the first reason found
 - **My resumes** `#/resumes`: list with score, sourced %, date, delete. Nav link "Resumes".
 - **Interview tie-in**: "Yes" on a gap opens the existing fact form with the skill tag pre-filled and a hint "Describe one time you used Google Analytics — numbers help".
 
-## 6. Export (`public/export.js`)
+### Export (`public/export.js`)
 
 - **PDF**: pdf-lib (MIT), vendored into `public/vendor/` (the CSP allows only our own scripts). Standard Helvetica/Times fonts → real, selectable text in reading order, single column, ~25 KB files. Known limit: standard PDF fonts only cover Western European characters; others (e.g. Chinese characters in a name) are kept in the Word export but replaced with "?" in the PDF, and the user is told before download. Embedding a CJK font (~5 MB) is left for later if anyone needs it.
 - **Word**: the existing in-browser docx builder, updated to the new model and templates.
 - **Templates**: Classic and Compact (font sizes, spacing, heading style). Both: name, contact line, summary, experience (title · company · dates, bullets), projects, education, certifications, skills.
 - The server's export route re-checks first; the browser builds the file only from what the server returns.
 
-## 7. Testing
+## Correctness Properties
+
+- **P1 — No unchecked claim is shown or exported.** Every claim returned by any route has a status set by `checkLine` against the user's current facts; export re-checks first and refuses if any line is flagged or stale.
+- **P2 — `valid` implies supported.** For a valid claim, every number, year, org, title, tool, skill and link in it is in the evidence of its cited facts, which are all the user's own, confirmed and live.
+- **P3 — The job description is never evidence.** No check reads the job text; adding any text to it cannot turn a flagged line valid (property test: random injected strings).
+- **P4 — Staleness is monotonic.** A line checked against fact versions V stays valid only while every cited fact is still at V, confirmed and live.
+- **P5 — Score is computed, not generated.** The match score depends only on the parsed requirements, the user's facts and skills, the known gaps and the lines' statuses; the AI's own claims of coverage count only through cited, confirmed facts used by valid lines.
+- **P6 — Isolation.** Every query on postings, resumes and lines filters by `user_id`; another user's id behaves exactly like a missing id.
+
+## Error Handling
+
+- **AI fails, refuses or returns unusable JSON** (either call): existing `generateJson` behaviour — Claude falls back to Workers AI; if both fail, "Tailoring failed — please try again", nothing saved, the tailor use not counted (as today). The pasted job text stays in the box.
+- **Parse returns nothing usable**: generation still runs with no requirements; the score shows "—" and the gap finder is hidden.
+- **Generated line references an unknown role id**: the line is saved as flagged "no source" (shown, not dropped), so the user sees what happened.
+- **Export while lines need attention**: 409 with the list; the page scrolls to the first one.
+- **Fact deleted while the resume is open**: the next action re-loads the resume; affected lines turn stale.
+- **PDF can't draw a character**: replaced with "?" and the user is warned before download, with Word offered instead.
+- **Budget or daily limit reached**: existing Phase 0 messages; Re-check, line edits and export never use AI and always work.
+
+## Testing Strategy
 
 - **2a unit tests** (`test/provenance.test.js`, `test/numbers.test.js`, `test/terms.test.js`): AT-2.1 to 2.12, 2.18 [U], 2.20; hand-written bad AI outputs; every check mutation-tested. No network (AT-X.6): a new shared test setup file replaces `fetch` with one that fails the test on any real network call (today only some test files stub it).
 - **2b API tests** (`test/phase2b.test.js`, fake AI): save/load, AT-X.1 for every new route, injection fixture with a canned "bad" AI answer → lines flagged, export/delete include new tables.
 - **2b real-AI eval** (admin "Run tailoring check", D4): 10 × 10 matrix; per run: flag rate, valid lines re-checked by a stricter offline check (`strictCheck`: every non-stop word of a valid line must be in its evidence or a small connector-word list), AT-2.14 and 2.15 checks. Results shown on the admin page and copied to PROGRESS.md.
 - **E2E** (`test/e2e/phase2.e2e.js`, recorded AI): AT-2.16, 2.17, 2.18, 2.19, 2.21, 2.23, 2.24, X.4, X.5; PDF text extracted with the vendored pdf.js (already used for imports) for AT-2.22's reading-order check.
 
-## 8. Tasks (to be confirmed after review)
+## Tasks (to be confirmed after review)
 
 **2a — The checker**
 1. Number words, "per cent", approximations in `numbers.js` (AT-2.4, 2.5); import checks still pass.
@@ -169,7 +198,7 @@ Order matters only for which reason is shown; a line gets the first reason found
 
 Rollout: one migration (0007) + deploy at the end of 2b (the old tailor screen keeps working on the new API), then a deploy after 2d. Owner runs the tailoring check after 2b.
 
-## 9. Decisions for the owner
+## Decisions for the owner
 
 - **D1. Save job descriptions and tailored resumes on the server? (recommended: yes)** Needed for stale detection across visits, re-checking on export, "Report this line", and Phase 3's job tracker. They're private to the user, listed under My resumes with delete, in Download my data, erased with the account. The privacy policy changes from "never stored" to "stored until you delete them". *Alternative:* keep them in the browser only — then stale lines are only caught while the page is open, reports can't point at a line, and Phase 3 would need this change anyway.
 - **D2. Job description from a link? (recommended: not now — paste only)** LinkedIn, MyCareersFuture and JobStreet block automated fetches or need JavaScript to show the job, so it would mostly fail, and fetching links for users is a security risk that needs careful guarding. Can be added later.
