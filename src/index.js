@@ -24,6 +24,7 @@ import { validateImport } from "./import-validate.js";
 import * as fb from "./factbank.js";
 import * as tl from "./tailoring.js";
 import * as store from "./resumes.js";
+import { readJobLink } from "./joblink.js";
 import { splitTitle } from "../public/shared/quality.js";
 
 const MAX_RESUME = 30000;
@@ -265,6 +266,24 @@ route("POST", "/api/tailor", async (c) => {
     verified: result.integrity.verified, reverted: result.integrity.reverted, dropped: result.integrity.dropped,
   });
   return json(result); // returned, not stored yet (Phase 2 stores it)
+});
+
+// --- Phase 2: read a job from a link (no AI; 10 links an hour per user)
+const JOB_LINKS_PER_HOUR = 10;
+route("POST", "/api/job-link", async ({ env, user, body, ctx }) => {
+  const since = new Date(Date.now() - 3600_000).toISOString();
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE user_id = ? AND name = 'job_link_read' AND created_at > ?").bind(user.id, since).first();
+  if (n && n.n >= JOB_LINKS_PER_HOUR) throw new ApiError(429, "rate_limited", "You've read a lot of links this hour. Paste the job text instead, or try again later.");
+  // Logged before the fetch (awaited), so every attempt counts toward the limit.
+  await logEvent(env, null, user.id, "job_link_read", {});
+  try {
+    const job = await readJobLink(body && body.url, env.JOB_FETCH || fetch);
+    logEvent(env, ctx, user.id, "job_link_result", { site: job.site, outcome: "ok" });
+    return json(job);
+  } catch (e) {
+    logEvent(env, ctx, user.id, "job_link_result", { outcome: "failed", reason: e && e.extra && e.extra.reason ? e.extra.reason : "error" });
+    throw e;
+  }
 });
 
 // --- Phase 2: saved, checked resumes
