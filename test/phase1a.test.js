@@ -257,23 +257,25 @@ describe("AT-1.6 only confirmed facts are used for tailoring", () => {
       profile: { name: "Jane" }, roles: [{ id: "R1", title: "Analyst, Acme", dates: "2022" }],
       facts: [{ kind: "R1", text: "Built dashboards for 30 store managers" }, { kind: "R1", text: "Secret pending fact about 99 widgets", confidence: "needs_review" }],
     });
-    aiReplies.push({ job: "Analyst", requirements: [{ need: "Dashboards", status: "match", facts: ["F2"], note: "" }],
-      summary: [{ text: "Secret pending fact about 99 widgets", facts: ["F2"] }],
-      roles: [{ role: "R1", bullets: [{ text: "Built dashboards for 30 store managers", facts: ["F1"] }, { text: "99 widgets", facts: ["F2"] }] }],
-      projects: [], certifications: [], skills: [] });
-    const r = await call(c, "POST", "/api/tailor", { jobDescription: "Analyst job" });
+    aiReplies.push({ title: "", company: "", seniority: "unknown", must_have_skills: [], nice_to_have_skills: [], responsibilities: [], keywords: [] }, {
+      summary: [{ text: "Built 99 widgets", kind: "claim", facts: ["F2"] }],
+      roles: [{ role: "R1", bullets: [{ text: "Built dashboards for 30 store managers", kind: "claim", facts: ["F1"] }, { text: "Made widgets", kind: "claim", facts: ["F2"] }] }],
+      projects: [], certifications: [], skills: [], coverage: [] });
+    const r = await call(c, "POST", "/api/resumes", { jobDescription: "Analyst job" });
     expect(r.status).toBe(200);
-    const sent = JSON.stringify(aiCalls[0]);
+    const sent = JSON.stringify(aiCalls[1]);
     expect(sent).toContain("Built dashboards");
     expect(sent).not.toContain("Secret pending fact");
-    expect(JSON.stringify(r.body)).not.toContain("99 widgets");
-    expect(r.body.requirements[0].status).toBe("gap"); // F2 isn't valid evidence
+    // A line citing the pending fact isn't backed by anything, and the fact's text is never revealed.
+    expect(r.body.lines.map((l) => [l.status, l.flag_reason, l.fact_ids])).toEqual([["flagged", "no source", []], ["valid", null, ["F1"]], ["flagged", "no source", []]]);
+    expect(Object.keys(r.body.facts)).toEqual(["F1"]);
+    expect(JSON.stringify(r.body)).not.toContain("Secret pending fact");
   });
 
   it("with only unreviewed facts, tailoring asks you to confirm some first", async () => {
     const c = await login("jane@x.com");
     await seedBank(env.DB, "jane@x.com", { facts: [{ kind: "G", text: "Pending", confidence: "needs_review" }] });
-    const r = await call(c, "POST", "/api/tailor", { jobDescription: "job" });
+    const r = await call(c, "POST", "/api/resumes", { jobDescription: "job" });
     expect(r.status).toBe(400);
     expect(r.body.error.message).toMatch(/Confirm some facts/);
     expect(aiCalls).toHaveLength(0);
@@ -284,12 +286,13 @@ describe("AT-1.6 only confirmed facts are used for tailoring", () => {
     await seedBank(env.DB, "jane@x.com", { roles: [{ id: "R1", title: "Analyst, Acme", dates: "2022" }],
       facts: [{ kind: "R1", text: "Improved website traffic", metrics: [{ value: "35", unit: "%", label: "traffic" }] }] });
     expect(evidenceText({ text: "Improved website traffic", metrics: [{ value: "35", unit: "%", label: "traffic" }] })).toBe("Improved website traffic [metrics: 35 % traffic]");
-    aiReplies.push({ job: "x", requirements: [], summary: [], roles: [{ role: "R1", bullets: [{ text: "Improved website traffic by 35%", facts: ["F1"] }, { text: "Improved website traffic by 50%", facts: ["F1"] }] }], projects: [], certifications: [], skills: [] });
-    const r = await call(c, "POST", "/api/tailor", { jobDescription: "job" });
-    expect(JSON.stringify(aiCalls[0])).toContain("[metrics: 35 % traffic]");
-    const bullets = r.body.roles[0].bullets;
-    expect(bullets[0]).toMatchObject({ text: "Improved website traffic by 35%", reverted: false });
-    expect(bullets[1]).toMatchObject({ text: "Improved website traffic", reverted: true }); // 50% is not in the fact or its metrics
+    aiReplies.push({ title: "", company: "", seniority: "unknown", must_have_skills: [], nice_to_have_skills: [], responsibilities: [], keywords: [] }, { summary: [], roles: [{ role: "R1", bullets: [{ text: "Improved website traffic by 35%", kind: "claim", facts: ["F1"] }, { text: "Improved website traffic by 50%", kind: "claim", facts: ["F1"] }] }], projects: [], certifications: [], skills: [], coverage: [] });
+    const r = await call(c, "POST", "/api/resumes", { jobDescription: "job" });
+    expect(JSON.stringify(aiCalls[1])).toContain("[metrics: 35 % traffic]");
+    expect(r.body.lines.map((l) => [l.text, l.status])).toEqual([
+      ["Improved website traffic by 35%", "valid"],
+      ["Improved website traffic by 50%", "flagged"], // 50% is not in the fact or its metrics
+    ]);
   });
 });
 

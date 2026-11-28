@@ -136,7 +136,7 @@ Code checks every line afterwards. A line that breaks a rule is shown to the per
 - Name only the tools, skills, employers and job titles that appear in the facts you cite.
 - One employer per line: never combine facts from two different employers or organisations in one line.
 - If the job asks for something no fact supports, leave it out. Do not write "familiar with", "exposure to" or similar for it.
-- "boilerplate" is only for a short summary line with no facts, numbers, tools, skills or names (e.g. "Keen to bring a careful, data-driven approach"). At most one.
+- "boilerplate" is only for a short summary line about the person's motivation or working style, written in your own words, with no facts, numbers, tools, skills or names in it. At most one.
 - summary: 2 to 3 lines. Each claim line uses facts from one employer only.
 - Up to 5 bullets per role, most relevant first. Rephrase and reorder to match the job's language, but keep every detail true.
 - skills: items copied exactly from the person's skills list, most relevant first.

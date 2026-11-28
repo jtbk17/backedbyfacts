@@ -19,14 +19,20 @@ Requirements and design approved by the owner 2026-11-28 (D1 save resumes: yes �
 
 ## 2c — The resume screen
 
-- [ ] 10. Resume page: flags + actions, override, stale + Re-check, export bar, My resumes; edit any line, reorder, add a line from a fact, edit skills (API done: AT-2.28) — _AT-2.16, 2.17, 2.18 [E2E]_
-- [ ] 11. Provenance panel + "Report this line" — _AT-2.19, 2.23_
+- [x] 10. Resume page: flags + actions, override, stale + Re-check, export bar, My resumes; edit any line, reorder, add a line from a fact, edit skills (API done: AT-2.28) — _AT-2.16, 2.17, 2.18 [E2E]_
+- [x] 11. Provenance panel + "Report this line" — _AT-2.19, 2.23_
 
 ## 2d — Score, gaps, export
 
-- [ ] 12. Match panel + gap finder — _AT-2.21_
-- [ ] 13. `export.js`: PDF (pdf-lib) + Word, Classic and Compact — _AT-2.22_
-- [ ] 14. Activation, keyboard-only, 375 px browser tests — _AT-2.24, X.4, X.5_
+- [x] 12. Match panel + gap finder — _AT-2.21_
+- [x] 13. `export.js`: PDF (pdf-lib) + Word, Classic and Compact — _AT-2.22_
+- [x] 14. Activation, keyboard-only, 375 px browser tests — _AT-2.24, X.4, X.5_
+
+## Found while building 2c/2d
+
+- **Fixed:** the AI's instructions quoted an example plain line ("Keen to bring a careful, data-driven approach"); the checker flags lines that copy the instructions, so an AI that reused the example would have been flagged. The prompt now describes the kind of line instead of quoting one. Caught by the browser tests.
+- **Known limit (documented, measured by the real-AI check):** an unknown name that *starts* a sentence isn't treated as a name. The property test (1,000 random lines per run) confirms names mid-sentence are always caught.
+- Saved resumes are listed on the Tailor page (no 6th tab on phones).
 
 ## Rollout and checks
 

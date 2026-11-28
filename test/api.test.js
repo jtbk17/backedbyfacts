@@ -68,7 +68,7 @@ async function seed(cookie) {
 // ---------------------------------------------------------------- auth
 describe("sessions", () => {
   it("every data route needs a session", async () => {
-    for (const [m, p] of [["GET", "/api/bank"], ["GET", "/api/me"], ["POST", "/api/tailor"], ["PUT", "/api/skills"], ["DELETE", "/api/facts/F1"]]) {
+    for (const [m, p] of [["GET", "/api/bank"], ["GET", "/api/me"], ["POST", "/api/resumes"], ["PUT", "/api/skills"], ["DELETE", "/api/facts/F1"]]) {
       expect((await call(null, m, p, m === "GET" || m === "DELETE" ? undefined : {})).status).toBe(401);
     }
   });
@@ -308,40 +308,42 @@ describe("mini interview", () => {
   });
 });
 
+// The AI is called twice per tailored resume: read the job, then write.
+const PARSED = { title: "Backend Engineer", company: "", seniority: "unknown", must_have_skills: [], nice_to_have_skills: [], responsibilities: [], keywords: [] };
+const tailorReplies = (out) => aiReplies.push(PARSED, { summary: [], roles: [], projects: [], certifications: [], skills: [], coverage: [], ...out });
+
 describe("tailor", () => {
-  it("validates the AI output, uses stored identity, and stores nothing", async () => {
+  it("checks every line, uses stored identity, flags instead of rewriting, and saves the result", async () => {
     const c = await login("a@x.com");
     await seed(c);
-    aiReplies.push({
-      job: "Backend Engineer",
-      requirements: [
-        { need: "Caching", status: "match", facts: ["F1"], note: "Redis" },
-        { need: "Kubernetes", status: "match", facts: ["F42"], note: "" },
-      ],
-      summary: [{ text: "Engineer who cut latency 40% with Redis", facts: ["F1"] }],
-      roles: [{ role: "R1", title: "CTO", bullets: [
-        { text: "Cut checkout latency by 75% using Redis and Kubernetes", facts: ["F1"] },
-        { text: "Managed 12 engineers", facts: [] },
+    tailorReplies({
+      summary: [{ text: "Engineer who cut latency 40% with Redis", kind: "claim", facts: ["F1"] }],
+      roles: [{ role: "R1", bullets: [
+        { text: "Cut checkout latency by 75% using Redis and Kubernetes", kind: "claim", facts: ["F1"] },
+        { text: "Managed 12 engineers", kind: "claim", facts: [] },
       ] }],
-      projects: [{ text: "CLI with 300 stars", facts: ["F2"] }],
-      certifications: [{ text: "CKA certified", facts: ["F1"] }],
+      projects: [{ text: "CLI with 300 stars", kind: "claim", facts: ["F2"] }],
+      certifications: [{ text: "CKA certified", kind: "claim", facts: ["F1"] }],
       skills: [{ group: "Backend", items: ["Go", "Kubernetes", "Redis"] }],
     });
-    const r = await call(c, "POST", "/api/tailor", { jobDescription: "Backend role needing caching and Kubernetes" });
+    const r = await call(c, "POST", "/api/resumes", { jobDescription: "Backend role needing caching and Kubernetes" });
     expect(r.status).toBe(200);
     const b = r.body;
-    expect(b.identity.name).toBe("Jane Doe");
+    expect(b.header.name).toBe("Jane Doe");
     expect(b.roles[0]).toMatchObject({ id: "R1", title: "Engineer, Acme", dates: "2021 – Present" });
-    expect(b.roles[0].bullets).toEqual([{ text: "Cut checkout latency by 40% using Redis", facts: ["F1"], reverted: true }]);
-    expect(b.certifications).toEqual([]);
-    expect(b.skills).toEqual([{ group: "Backend", items: ["Go", "Redis"] }]);
-    expect(b.requirements.map((q) => q.status)).toEqual(["match", "gap"]);
-    expect(b.fitScore).toBe(50);
-    expect(b.integrity).toEqual({ verified: 2, reverted: 1, dropped: 2, removedSkills: ["Kubernetes"] });
+    expect(b.lines.map((l) => [l.section, l.status, l.flag_reason])).toEqual([
+      ["summary", "valid", null],
+      ["role:R1", "flagged", "number not in source"], // 75% isn't in the fact: shown, not rewritten
+      ["role:R1", "flagged", "no source"],
+      ["projects", "valid", null],
+      ["certifications", "flagged", "mixed context"],  // a job fact under certifications
+    ]);
+    expect(b.lines[1].text).toBe("Cut checkout latency by 75% using Redis and Kubernetes");
+    expect(b.resume.skills).toEqual([{ group: "Backend", items: ["Go", "Redis"] }]);
+    expect(b.resume.match_detail.removed_skills).toEqual(["Kubernetes"]);
     // the AI saw the user's facts as data
-    expect(aiCalls[0].messages[1].content).toContain("F1 [R1]: Cut checkout latency by 40% using Redis");
-    const tables = env.DB.raw.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map((t) => t.name);
-    expect(tables).not.toContain("tailor_results");
+    expect(aiCalls[1].messages[1].content).toContain("F1 [R1 · Engineer at Acme · 2021 – Present]: Cut checkout latency by 40% using Redis");
+    expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM resume_lines").get().n).toBe(5);
   });
 
   it("enforces the per-user daily tailor limit", async () => {
@@ -349,25 +351,25 @@ describe("tailor", () => {
     const c = await login("a@x.com");
     await seed(c);
     for (let i = 0; i < 2; i++) {
-      aiReplies.push({ requirements: [], summary: [], roles: [] });
-      expect((await call(c, "POST", "/api/tailor", { jobDescription: "jd" })).status).toBe(200);
+      tailorReplies({});
+      expect((await call(c, "POST", "/api/resumes", { jobDescription: "jd" })).status).toBe(200);
     }
-    const third = await call(c, "POST", "/api/tailor", { jobDescription: "jd" });
+    const third = await call(c, "POST", "/api/resumes", { jobDescription: "jd" });
     expect(third.status).toBe(429);
     expect(third.body.error.code).toBe("daily_limit");
-    expect(aiCalls).toHaveLength(2);
+    expect(aiCalls).toHaveLength(4);
     // another user is unaffected
     const d = await login("d@x.com");
     await seed(d);
-    aiReplies.push({ requirements: [], summary: [], roles: [] });
-    expect((await call(d, "POST", "/api/tailor", { jobDescription: "jd" })).status).toBe(200);
+    tailorReplies({});
+    expect((await call(d, "POST", "/api/resumes", { jobDescription: "jd" })).status).toBe(200);
   });
 
   it("reports the shared free AI allowance running out", async () => {
     const c = await login("a@x.com");
     await seed(c);
     aiReplies.push(new Error("AiError: 4006: you have used up your daily free allocation of 10,000 neurons"));
-    const r = await call(c, "POST", "/api/tailor", { jobDescription: "jd" });
+    const r = await call(c, "POST", "/api/resumes", { jobDescription: "jd" });
     expect(r.status).toBe(429);
     expect(r.body.error.code).toBe("ai_busy_today");
     // a failed AI call doesn't use up the user's daily tailors
@@ -377,13 +379,18 @@ describe("tailor", () => {
   it("refunds the daily count when the AI returns unusable output", async () => {
     const c = await login("a@x.com");
     await seed(c);
-    aiReplies.push("junk", "junk", "junk");
-    expect((await call(c, "POST", "/api/tailor", { jobDescription: "jd" })).status).toBe(502);
+    aiReplies.push(PARSED, "junk", "junk", "junk");
+    expect((await call(c, "POST", "/api/resumes", { jobDescription: "jd" })).status).toBe(502);
     expect((await call(c, "GET", "/api/me")).body.usage.tailor.used).toBe(0);
   });
 
   it("needs facts before tailoring", async () => {
     const c = await login("a@x.com");
-    expect((await call(c, "POST", "/api/tailor", { jobDescription: "jd" })).status).toBe(400);
+    expect((await call(c, "POST", "/api/resumes", { jobDescription: "jd" })).status).toBe(400);
+  });
+
+  it("the old /api/tailor route is gone", async () => {
+    const c = await login("a@x.com");
+    expect((await call(c, "POST", "/api/tailor", { jobDescription: "jd" })).status).toBe(404);
   });
 });

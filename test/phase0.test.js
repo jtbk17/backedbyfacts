@@ -68,7 +68,7 @@ describe("AT-0.1 verified email required for AI", () => {
       ["/api/import", { text: "My resume" }],
       ["/api/interview/questions", { note: "a note" }],
       ["/api/interview/fact", { note: "a note", answers: [] }],
-      ["/api/tailor", { jobDescription: "a job" }],
+      ["/api/resumes", { jobDescription: "a job" }],
     ]) {
       const r = await call(c, "POST", path, body);
       expect(r.status).toBe(403);
@@ -173,7 +173,7 @@ describe("AT-0.5 kill switch", () => {
       ["/api/import", { text: "My resume" }],
       ["/api/interview/questions", { note: "a note" }],
       ["/api/interview/fact", { note: "a note", answers: [] }],
-      ["/api/tailor", { jobDescription: "a job" }],
+      ["/api/resumes", { jobDescription: "a job" }],
     ]) {
       const r = await call(c, "POST", path, body);
       expect(r.status).toBe(503);
@@ -337,7 +337,7 @@ describe("event log privacy", () => {
     await seedBank(c);
     await askQuestions(c);
     aiImpl = async () => ({ response: JSON.stringify({ requirements: [], summary: [{ text: "Shipped 3 apps", facts: ["F1"] }], roles: [] }) });
-    await call(c, "POST", "/api/tailor", { jobDescription: "Senior role at SecretCorp" });
+    await call(c, "POST", "/api/resumes", { jobDescription: "Senior role at SecretCorp" });
     const rows = env.DB.raw.prepare("SELECT name, properties FROM events").all();
     expect(rows.map((r) => r.name)).toEqual(expect.arrayContaining(["signed_in", "llm_call", "tailor_completed"]));
     for (const r of rows) {

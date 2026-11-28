@@ -79,9 +79,9 @@ describe("contact details are hidden from the AI during import", () => {
   it("tailoring never sends the name or contact line to the AI", async () => {
     const c = await login("a@x.com");
     await seed(c);
-    aiReplies.push({ requirements: [], summary: [], roles: [] });
-    await call(c, "POST", "/api/tailor", { jobDescription: "jd" });
-    const sent = JSON.stringify(aiCalls[0]);
+    aiReplies.push({ title: "", company: "", seniority: "unknown", must_have_skills: [], nice_to_have_skills: [], responsibilities: [], keywords: [] }, { summary: [], roles: [] });
+    expect((await call(c, "POST", "/api/resumes", { jobDescription: "jd" })).status).toBe(200);
+    const sent = JSON.stringify(aiCalls); // both calls: reading the job and writing
     expect(sent).not.toContain("jane@x.com");
     expect(sent).not.toContain("Jane");
   });

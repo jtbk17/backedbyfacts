@@ -61,9 +61,9 @@ describe("profile header fields", () => {
     const c = await login("a@x.com");
     await seedBank(env.DB, "a@x.com", { profile: { name: "Alex", contact: "old line" }, facts: [{ kind: "G", text: "Did 3 things" }] });
     await call(c, "PUT", "/api/profile", { name: "Alex Tan", location: "Singapore", phone: "8123 4567" });
-    aiReplies.push({ requirements: [], summary: [{ text: "Did 3 things", facts: ["F1"] }], roles: [], contact: "AI-made contact" });
-    const r = await call(c, "POST", "/api/tailor", { jobDescription: "a job" });
-    expect(r.body.identity).toMatchObject({ name: "Alex Tan", contact: "Singapore · 8123 4567" });
+    aiReplies.push({ title: "", company: "", seniority: "unknown", must_have_skills: [], nice_to_have_skills: [], responsibilities: [], keywords: [] }, { summary: [{ text: "Did 3 things", kind: "claim", facts: ["F1"] }], roles: [], contact: "AI-made contact" });
+    const r = await call(c, "POST", "/api/resumes", { jobDescription: "a job" });
+    expect(r.body.header).toEqual({ name: "Alex Tan", contact: "Singapore · 8123 4567" });
   });
 
   it("existing accounts keep their old contact line until they fill in a field", async () => {

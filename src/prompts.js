@@ -39,15 +39,6 @@ export const SCHEMAS = {
   }),
   questions: obj({ questions: list(obj({ q: str, format: str })) }),
   fact: obj({ fact: str }),
-  tailor: obj({
-    job: str,
-    requirements: list(obj({ need: str, status: { type: "string", enum: ["match", "partial", "gap"] }, facts: ids, note: str })),
-    summary: list(cited),
-    roles: list(obj({ role: str, bullets: list(cited) })),
-    projects: list(cited),
-    certifications: list(cited),
-    skills: list(obj({ group: str, items: list(str) })),
-  }),
 };
 
 // ------------------------------------------------------------- extraction
@@ -172,58 +163,4 @@ export function checkFact(p) {
   const fact = s(p && (typeof p.fact === "string" ? p.fact : p.fact && p.fact.text));
   if (!fact) fail("no fact");
   return fact;
-}
-
-// ------------------------------------------------------------- tailor
-
-export function tailorPrompt(bank, jobDescription) {
-  const roles = bank.roles.map((r) => `${r.id}: ${r.title} (${r.dates})`).join("\n") || "(none)";
-  // Numbers the user added as metrics (Phase 1 nudges) are shown with the fact.
-  const facts = bank.facts.map((f) => `${f.id} [${f.kind}]: ${evidenceText(f)}`).join("\n") || "(none)";
-  return {
-    system: `You tailor a resume to a job description using ONLY the person's stored facts. ${DATA_NOTE}
-
-Fact kinds: a role id (R1, R2...) = done in that job; P = project; C = certification; G = background.
-
-Return ONLY a JSON object:
-{
-  "job": "job title from the posting",
-  "requirements": [ { "need": string, "status": "match" | "partial" | "gap", "facts": ["F1"], "note": string } ],
-  "summary": [ { "text": string, "facts": ["F1", "F3"] } ],
-  "roles": [ { "role": "R1", "bullets": [ { "text": string, "facts": ["F2"] } ] } ],
-  "projects": [ { "text": string, "facts": ["F5"] } ],
-  "certifications": [ { "text": string, "facts": ["F7"] } ],
-  "skills": [ { "group": string, "items": [string] } ]
-}
-
-Hard rules (lines that break them are automatically removed or reverted):
-- Every line cites the fact ids that support it in "facts".
-- Bullets under role R1 cite only facts tagged [R1]. Projects cite only [P]. Certifications cite only [C]. Summary may cite any.
-- Every number in a line must appear in its cited facts. Never add, round or combine numbers.
-- Never mention a tool, employer, metric or achievement that is not in the cited facts.
-- Skill items must be copied exactly from the skills list.
-- Do NOT write names, job titles, dates, contact details or education — those come from the database.
-- requirements: 5–12 key needs from the posting. "match" = clearly evidenced, "partial" = related evidence, "gap" = no evidence (empty facts).
-- Rephrase and reorder facts to emphasize what the job needs, but keep them true.`,
-    user: `<facts>
-Roles:
-${roles}
-
-Facts:
-${facts}
-
-Skills: ${bank.skills.join(", ") || "(none)"}
-</facts>
-
-<job>
-${jobDescription}
-</job>`,
-    schema: SCHEMAS.tailor,
-  };
-}
-
-export function checkTailor(p) {
-  if (!p || typeof p !== "object" || Array.isArray(p)) fail("not an object");
-  if (!Array.isArray(p.requirements) && !Array.isArray(p.roles) && !Array.isArray(p.summary)) fail("no content");
-  return p; // validate.js handles everything else defensively
 }

@@ -314,7 +314,7 @@ export async function addFact(db, userId, body) {
   const f = await factFields(db, userId, body);
   if (f.text === undefined) factText(undefined); // throws "Fact text is required"
   if (f.kind === undefined) factKind(undefined, []); // throws the kind message
-  const source = body && body.source === "interview" ? "interview" : "manual";
+  const source = body && (body.source === "interview" || body.source === "gap_prompt") ? body.source : "manual";
   const seq = await nextSeq(db, "facts", userId);
   await insertFactStmt(db, userId, seq, { ...f, source, confidence: "confirmed" }).run();
   return `F${seq}`;

@@ -9,9 +9,8 @@ import { authOptions, getUser, logout, logoutAll, googleStart, googleCallback, d
 import { generateJson } from "./ai.js";
 import {
   extractionPrompt, checkExtraction, isLinkedInExport, questionsPrompt, checkQuestions,
-  factPrompt, checkFact, tailorPrompt, checkTailor,
+  factPrompt, checkFact,
 } from "./prompts.js";
-import { validateTailor } from "./validate.js";
 import { unsourcedNumbers } from "../public/shared/numbers.js";
 import { redactContacts, restoreContacts } from "./redact.js";
 import { runCleanup } from "./cleanup.js";
@@ -28,7 +27,6 @@ import { readJobLink } from "./joblink.js";
 import { splitTitle } from "../public/shared/quality.js";
 
 const MAX_RESUME = 30000;
-const MAX_JOB = 15000;
 const MAX_NOTE = 2000;
 const MAX_ANSWER = 500;
 
@@ -146,7 +144,7 @@ route("PUT", "/api/education/:id", async ({ env, user, body, params }) => { awai
 route("DELETE", "/api/education/:id", async ({ env, user, params }) => { await db.deleteEducation(env.DB, user.id, params.id); return json({ ok: true }); });
 route("POST", "/api/facts", async ({ env, user, body, ctx }) => {
   const id = await db.addFact(env.DB, user.id, body);
-  logEvent(env, ctx, user.id, "fact_added", { source: body && body.source === "interview" ? "interview" : "manual" });
+  logEvent(env, ctx, user.id, "fact_added", { source: body && ["interview", "gap_prompt"].includes(body.source) ? body.source : "manual" });
   return json({ id });
 });
 route("PUT", "/api/facts/:id", async ({ env, user, body, params }) => json({ ok: true, version: await db.updateFact(env.DB, user.id, params.id, body) }));
@@ -249,26 +247,6 @@ route("POST", "/api/interview/fact", async (c) => {
   return json({ fact, flags: unsourcedNumbers(fact, [note, ...qa.map((x) => x.a)]) });
 });
 
-// --- tailor
-route("POST", "/api/tailor", async (c) => {
-  const { env, user, body } = c;
-  const job = text(body && body.jobDescription, "jobDescription", "Job description", MAX_JOB);
-  // Only confirmed facts are used (facts waiting for review never reach the AI or the validator).
-  const bank = await db.loadBank(env.DB, user.id, { forTailoring: true });
-  if (bank.facts.length === 0) throw bad("Confirm some facts in your fact bank first.", "jobDescription");
-  const output = await aiGate(c, "tailor", "tailor", (config) => generateJson(env, tailorPrompt(bank, job), checkTailor, {
-    maxTokens: 4096,
-    failMessage: "Tailoring failed — the AI's answer couldn't be used. Please try again.",
-    endpoint: "tailor", userId: user.id, ctx: c.ctx, config,
-  }));
-  const guardText = tailorPrompt(bank, "").system;
-  const result = validateTailor(output, bank, { guardText });
-  logEvent(env, c.ctx, user.id, "tailor_completed", {
-    requirements: result.requirements.length, fit_score: result.fitScore ?? -1,
-    verified: result.integrity.verified, reverted: result.integrity.reverted, dropped: result.integrity.dropped,
-  });
-  return json(result); // returned, not stored yet (Phase 2 stores it)
-});
 
 // --- Phase 2: read a job from a link (no AI; 10 links an hour per user)
 const JOB_LINKS_PER_HOUR = 10;

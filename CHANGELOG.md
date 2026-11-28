@@ -1,9 +1,16 @@
 # Changelog
 
-## Unreleased — Phase 2a/2b: checked tailoring, behind the scenes (built 2026-11-29, not yet live)
+## Unreleased — Phase 2: tailoring you can trust (built 2026-11-29, not yet live)
+
+- New resume page: tap any line to see the facts behind it ("Backed by"), edit it, link a fact, use your original wording, move it, remove it, or report it.
+- Lines the checker can't back are highlighted with the reason in plain words; you fix them or tap "Keep it anyway". Downloads wait until every flagged line is handled.
+- "100% sourced" badge when every line is backed by your facts.
+- Match score (must-have skills 50%, duties 30%, nice-to-haves 20%) and a gap finder: "Do you have real experience with X?" Yes adds a fact; No marks it as a gap that is never added.
+- Add a line from a fact the AI left out; reorder bullets; remove or reorder skills.
+- Your tailored resumes are saved and listed on the Tailor page; facts you change mark affected lines for a re-check.
+- Download PDF or Word, in Classic or Compact layout.
 
 - New line checker: every resume line must be backed by the facts it cites: numbers ("twenty" = 20, "1k" = 1,000, "about 20 per cent" = "~20%"), employers, job titles, tools and skills ("JS" = "JavaScript"), years within the job's dates, and one employer per line.
-- Job descriptions and tailored resumes can now be saved line by line, with each line's sources and status; lines go "stale" when a fact they use changes. (The new resume screen comes in 2c.)
 - Read a job from a link: MyCareersFuture, Greenhouse, Lever and plain career pages. LinkedIn and JobStreet aren't read (paste the text instead).
 - Admin: "Run tailoring check" tests the real AI on 110 made-up resume/job pairs.
 - Privacy policy: job descriptions and tailored resumes are stored until you delete them; how job links are fetched.

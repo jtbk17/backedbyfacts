@@ -7,12 +7,12 @@ import { numberSpans, unsourcedNumbers, hasNumber } from "./shared/numbers.js";
 import { isVague, strength } from "./shared/quality.js";
 import { readResumeFile, readTextUpload, fileKind, FileReadError, tidyResumeText } from "./files.js";
 import {
-  integrityLine, formatScore, createNudge, parseSkills, resumeToText,
+  formatScore, createNudge, parseSkills,
   parseCsv, isTemplateCsv, templateCsvToReview, csvToText,
 } from "./lib.js";
 
 const MAX_RESUME = 30000;
-const MAX_JOB = 15000;
+const MAX_JOB = 20000;
 const FACT_MAX = 500;
 
 // ---------------------------------------------------------------- DOM helper
@@ -131,27 +131,28 @@ async function api(method, path, body) {
 
 // ---------------------------------------------------------------- state + router
 
-const state = { me: null, result: null, job: "", importResult: null, interview: null };
+const state = { me: null, job: "", importResult: null, interview: null };
 
 function go(name) { if (location.hash !== `#/${name}`) location.hash = `#/${name}`; else render(); }
 
-const routes = { signin: SignIn, onboarding: Onboarding, review: Review, bank: Bank, interview: Interview, tailor: Tailor, result: Result };
+const routes = { signin: SignIn, onboarding: Onboarding, review: Review, bank: Bank, interview: Interview, tailor: Tailor, resume: ResumePage };
 /** Where a signed-in user lands: tailor if they have facts, review if facts are waiting, else import. */
 const home = () => (state.me.factCount ? "tailor" : state.me.reviewCount ? "review" : "onboarding");
 
 async function render() {
-  const name = (location.hash.replace(/^#\/?/, "").split("?")[0]) || "";
+  const [name = "", ...rest] = location.hash.replace(/^#\/?/, "").split("?")[0].split("/");
+  const param = rest.map(decodeURIComponent).join("/");
   // The email-login page must run even when signed in (e.g. switching accounts).
   if (name === "email-login") return showView(EmailLogin);
   if (!state.me && name !== "signin") return go("signin");
   if (state.me && (!routes[name] || name === "signin")) return go(home());
-  return showView(routes[name], name);
+  return showView(() => routes[name](param), name);
 }
 
 async function showView(viewFn, name = "") {
   $("#nav").hidden = !state.me;
   document.querySelectorAll("#nav [data-route]").forEach((a) =>
-    a.classList.toggle("active", a.dataset.route === name || (name === "result" && a.dataset.route === "tailor") || (name === "review" && a.dataset.route === "bank")));
+    a.classList.toggle("active", a.dataset.route === name || (name === "resume" && a.dataset.route === "tailor") || (name === "review" && a.dataset.route === "bank")));
   updateNavBadge();
 
   const view = $("#view");
@@ -422,8 +423,9 @@ function strengthCard(facts, reviewCount) {
 }
 
 /** Add or edit a fact: text, where it belongs, and optional details (R8). */
-function factForm({ roles, fact = null, kind = "G", onSaved, onCancel, onDelete }) {
-  const f = fact || { text: "", kind, type: "", context_org: "", metrics: [], skills: [] };
+function factForm({ roles, fact = null, kind = "G", onSaved, onCancel, onDelete, preset = {} }) {
+  // preset (new facts only): { skills, source } e.g. from the gap finder ({ source: "gap_prompt" }).
+  const f = fact || { text: "", kind, type: "", context_org: "", metrics: [], skills: preset.skills || [] };
   const isRole = (x) => roles.some((r) => r.id === x);
   let k = f.kind;
   const ta = h("textarea", { rows: 3, value: f.text, "aria-label": fact ? "Fact" : "New fact", placeholder: "One concrete thing you did — with real numbers if you have them" });
@@ -452,7 +454,7 @@ function factForm({ roles, fact = null, kind = "G", onSaved, onCancel, onDelete 
   };
   const skills = h("input", { type: "text", value: (f.skills || []).join(", "), "aria-label": "Skills used", placeholder: "e.g. SQL, Tableau" });
 
-  const more = h("details", { class: "more-details", open: !!(fact && (fact.metrics.length || fact.skills.length || fact.context_org)) },
+  const more = h("details", { class: "more-details", open: !!(fact ? (fact.metrics.length || fact.skills.length || fact.context_org) : (preset.skills && preset.skills.length)) },
     h("summary", {}, "More details (optional)"),
     h("label", { class: "field" }, h("span", { class: "label" }, "Type"), typeSel),
     orgField,
@@ -466,7 +468,7 @@ function factForm({ roles, fact = null, kind = "G", onSaved, onCancel, onDelete 
     saveLabel: fact ? "Save" : "Add fact",
     onSave: async (st) => {
       if (!takeMetric()) return st.set("error", "That number isn't valid — enter one number, e.g. 35.");
-      const body = { text: ta.value, kind: k, type: typeSel.value, context_org: isRole(k) ? "" : org.value, metrics, skills: parseSkills(skills.value) };
+      const body = { text: ta.value, kind: k, type: typeSel.value, context_org: isRole(k) ? "" : org.value, metrics, skills: parseSkills(skills.value), ...(!fact && preset.source ? { source: preset.source } : {}) };
       if (fact) await api("PUT", `/api/facts/${fact.id}`, body);
       else await api("POST", "/api/facts", body);
       await onSaved(fact ? "Fact saved" : "Fact added");
@@ -1005,170 +1007,328 @@ async function Tailor() {
   const left = Math.max(0, u.limit - u.used);
   const facts = state.me.factCount;
   const st = status();
-  const ta = h("textarea", { rows: 12, class: "resume-text", value: state.job, placeholder: "Paste the full job ad here — title, responsibilities and requirements…", "aria-label": "Job description", oninput: (e) => { state.job = e.target.value; } });
+  const linkSt = status();
+  const ta = h("textarea", { rows: 12, class: "resume-text", value: state.job, placeholder: "Paste the full job ad here: title, responsibilities and requirements…", "aria-label": "Job description", oninput: (e) => { state.job = e.target.value; } });
+  const title = h("input", { type: "text", "aria-label": "Job title (optional)", placeholder: "Job title (optional)", maxlength: 120 });
+  const company = h("input", { type: "text", "aria-label": "Company (optional)", placeholder: "Company (optional)", maxlength: 120 });
+  const link = h("input", { type: "url", inputmode: "url", "aria-label": "Job ad link", placeholder: "https://www.mycareersfuture.gov.sg/job/…" });
+  let fromUrl = "";
+  const readBtn = h("button", { class: "btn", type: "button", onclick: async () => {
+    if (!link.value.trim()) return linkSt.set("error", "Paste a link first.");
+    readBtn.disabled = true;
+    linkSt.busy("Reading the job ad…");
+    try {
+      const r = await api("POST", "/api/job-link", { url: link.value.trim() });
+      ta.value = r.text; state.job = r.text; fromUrl = link.value.trim();
+      if (r.title && !title.value) title.value = r.title;
+      if (r.company && !company.value) company.value = r.company;
+      linkSt.set("ok", "Got it. Check the text below, then tailor.");
+    } catch (err) { linkSt.set("error", err.message); } finally { readBtn.disabled = false; }
+  } }, "Read job");
 
-  // Rotating progress messages so the wait (up to a minute) feels alive.
-  const stages = ["Reading the job ad…", "Finding the key requirements…", "Matching them to your facts…", "Writing tailored lines…", "Checking every line against your facts…"];
+  const stages = ["Reading the job ad…", "Choosing your facts…", "Writing tailored lines…", "Checking every line against your facts…"];
   const btn = h("button", { class: "btn btn-primary btn-lg", disabled: left === 0 || !facts, onclick: async () => {
     if (!ta.value.trim()) return st.set("error", "Paste a job description first.");
     if (ta.value.length > MAX_JOB) return st.set("error", `Job description is too long (max ${MAX_JOB.toLocaleString()} characters).`);
     btn.disabled = true;
     let n = 0;
     st.busy(stages[0]);
-    const timer = setInterval(() => { n = Math.min(n + 1, stages.length - 1); st.busy(stages[n]); }, 5000);
+    const timer = setInterval(() => { n = Math.min(n + 1, stages.length - 1); st.busy(stages[n]); }, 4000);
     try {
-      state.result = await api("POST", "/api/tailor", { jobDescription: ta.value });
-      go("result");
+      const v = await api("POST", "/api/resumes", { jobDescription: ta.value, title: title.value, company: company.value, url: fromUrl || undefined });
+      state.job = "";
+      go(`resume/${v.resume.id}`);
     } catch (err) { btn.disabled = false; st.set("error", err.message); } finally { clearInterval(timer); }
   } }, "Tailor my resume");
+
+  const saved = await api("GET", "/api/resumes").catch(() => ({ resumes: [] }));
+  const list = h("ul", { class: "saved-list" }, saved.resumes.map((r) => {
+    const li = h("li", {},
+      h("a", { href: `#/resume/${r.id}` }, h("strong", {}, r.title || "Untitled job"), r.company ? ` at ${r.company}` : ""),
+      h("span", { class: "muted small" }, [r.match_score !== null ? `Match ${r.match_score}` : "", r.sourced_pct !== null ? `${r.sourced_pct}% sourced` : "", new Date(r.created_at).toLocaleDateString()].filter(Boolean).join(" · ")),
+      h("button", { class: "btn btn-ghost btn-sm", type: "button", "aria-label": `Delete resume for ${r.title || "this job"}`, onclick: async () => {
+        if (!confirm("Delete this tailored resume?")) return;
+        try { await api("DELETE", `/api/resumes/${r.id}`); li.remove(); toast("Deleted"); } catch (err) { toast(err.message); }
+      } }, "Delete"));
+    return li;
+  }));
 
   return h("div", {},
     h("section", { class: "card" },
       h("h1", {}, "Tailor to a job"),
       h("ol", { class: "how-steps" },
-        h("li", {}, h("strong", {}, "Paste a job ad")),
+        h("li", {}, h("strong", {}, "Paste a job ad or its link")),
         h("li", {}, h("strong", {}, "AI matches it to your facts")),
-        h("li", {}, h("strong", {}, "Every line is checked"), h("span", { class: "muted small" }, " — nothing invented gets through"))),
+        h("li", {}, h("strong", {}, "Every line is checked"), h("span", { class: "muted small" }, ": anything not backed by your facts is flagged for you to fix or approve"))),
       !facts
         ? (state.me.reviewCount
-          ? alertBox("warn", "Confirm your imported facts first — only confirmed facts are used. ", h("a", { href: "#/review" }, "Review them"))
-          : alertBox("warn", "You don't have any facts yet. ", h("a", { href: "#/onboarding" }, "Import your resume"), " first — it takes a minute."))
+          ? alertBox("warn", "Confirm your imported facts first; only confirmed facts are used. ", h("a", { href: "#/review" }, "Review them"))
+          : alertBox("warn", "You don't have any facts yet. ", h("a", { href: "#/onboarding" }, "Import your resume"), " first. It takes a minute."))
         : h("p", { class: "muted small" }, `Using your ${facts} confirmed fact${facts === 1 ? "" : "s"}. `, h("a", { href: "#/bank" }, "See them")),
-      state.me.reviewCount > 0 && alertBox("warn", `${state.me.reviewCount} fact${state.me.reviewCount === 1 ? " still needs" : "s still need"} review — ${state.me.reviewCount === 1 ? "it won't" : "they won't"} be used until you confirm them. `, h("a", { href: "#/review" }, "Review now")),
+      state.me.reviewCount > 0 && alertBox("warn", `${state.me.reviewCount} fact${state.me.reviewCount === 1 ? " still needs" : "s still need"} review and won't be used until you confirm ${state.me.reviewCount === 1 ? "it" : "them"}. `, h("a", { href: "#/review" }, "Review now")),
+      h("div", { class: "field" },
+        h("span", { class: "label" }, "Have a link? We can read MyCareersFuture and most company career pages."),
+        h("div", { class: "row link-row" }, link, readBtn), linkSt),
       h("label", { class: "field" }, ta, counter(ta, MAX_JOB)),
+      h("div", { class: "row two-inputs" }, title, company),
       h("div", { class: "row" }, btn,
         h("span", { class: `muted small ${left === 0 ? "text-bad" : ""}` },
-          left === 0 ? `You've used all ${u.limit} tailors for today — they reset at midnight UTC.` : `${left} of ${u.limit} tailors left today`)),
-      st));
+          left === 0 ? `You've used all ${u.limit} tailors for today. They reset at midnight UTC.` : `${left} of ${u.limit} tailors left today`)),
+      st),
+    saved.resumes.length > 0 && h("section", { class: "card" }, h("h2", { class: "section-label" }, "Your tailored resumes"), list));
 }
 
-// ---------------------------------------------------------------- result
-async function Result() {
-  const r = state.result;
-  if (!r) {
-    return h("section", { class: "card empty-state" },
-      h("h1", {}, "No tailored resume yet"),
-      h("p", { class: "muted" }, "Results aren't saved, so they disappear when you reload the page."),
-      h("a", { class: "btn btn-primary", href: "#/tailor" }, "Tailor a resume"));
-  }
-  // Fact texts, so "Show sources" can show what each line is based on.
-  const bank = await api("GET", "/api/bank").catch(() => ({ facts: [] }));
-  const factText = new Map(bank.facts.map((f) => [f.id, f.text]));
+// ---------------------------------------------------------------- resume (Phase 2c/2d)
 
-  const st = status();
-  const resume = h("article", { class: "resume hide-sources", "aria-label": "Tailored resume" });
-  const sources = (l) => h("span", { class: "sources" },
-    l.facts.map((f) => h("span", { class: "source" }, "Source: ", factText.get(f) || f)));
-  const line = (l) => [
-    l.text,
-    l.reverted && h("span", { class: "tag tag-warn", title: "The AI changed a number, so your original wording is used instead" }, "original wording"),
-    sources(l),
-  ];
-  const id = r.identity;
-  append(resume, [
-    h("header", {}, h("h2", { class: "r-name" }, id.name || "Your name"), h("p", { class: "r-contact" }, id.contact)),
-    r.summary.length > 0 && [h("h3", {}, "Summary"), r.summary.map((l) => h("p", {}, line(l)))],
-    r.roles.length > 0 && [h("h3", {}, "Experience"), r.roles.map((role) => h("div", { class: "r-role" },
-      h("div", { class: "r-head" }, h("strong", {}, role.title), h("span", {}, role.dates)),
-      role.bullets.length ? h("ul", {}, role.bullets.map((b) => h("li", {}, line(b)))) : null))],
-    r.projects.length > 0 && [h("h3", {}, "Projects"), h("ul", {}, r.projects.map((l) => h("li", {}, line(l))))],
-    r.certifications.length > 0 && [h("h3", {}, "Certifications"), h("ul", {}, r.certifications.map((l) => h("li", {}, line(l))))],
-    id.education.length > 0 && [h("h3", {}, "Education"), id.education.map((e) => h("div", { class: "r-head" }, h("span", {}, e.text), h("span", {}, e.dates)))],
-    r.skills.length > 0 && [h("h3", {}, "Skills"), r.skills.map((g) => h("p", {}, g.group && h("strong", {}, `${g.group}: `), g.items.join(", ")))],
-  ]);
+const LINE_REASON = {
+  "no source": () => "This line isn't backed by any of your facts.",
+  "mixed context": (d) => (d === "wrong section" ? "This fact is from a different job or section." : "This line mixes facts from two different employers."),
+  "number not in source": (d) => `The number “${d}” isn't in the fact this line uses.`,
+  "date mismatch": (d) => `The year ${d} is outside the dates of the job this line is about.`,
+  "unsupported term": (d) => `“${d}” isn't in the facts this line uses.`,
+  "unexpected content": () => "This line has something unexpected in it (a link, copied instructions, or it's too long).",
+};
+const lineProblem = (l) => (l.status === "stale"
+  ? "A fact this line uses has changed since it was checked. Press Re-check."
+  : l.status === "user_override" ? "You chose to keep this line as written. It doesn't count as sourced."
+    : l.status === "flagged" ? (LINE_REASON[l.flag_reason] || (() => "This line needs attention."))(l.flag_detail) : "");
 
-  const addFactFor = (need) => {
-    state.interview = null;
-    state.interviewSeed = `${need}: `;
-    go("interview");
+const SECTION_FACT = (section, f) => (section.startsWith("role:") ? f.kind === section.slice(5) : section === "projects" ? f.kind === "P" : section === "certifications" ? f.kind === "C" : true);
+
+async function ResumePage(id) {
+  if (!id) { go("tailor"); return h("div", {}); }
+  let v = await api("GET", `/api/resumes/${encodeURIComponent(id)}`);
+  const bank = await api("GET", "/api/bank");
+  const confirmed = bank.facts.filter((f) => f.confidence === "confirmed");
+  const factById = new Map(confirmed.map((f) => [f.id, f]));
+  const root = h("div", {});
+  let open = null;      // line whose panel is open
+  let mode = null;      // "edit" | "link" | "report" for the open line
+  let gapForm = null;   // requirement whose add-fact form is open
+  let template = v.resume.template;
+  let factsAdded = 0;
+  const url = (p = "") => `/api/resumes/${encodeURIComponent(v.resume.id)}${p}`;
+
+  const act = async (fn, msg) => {
+    try { const next = await fn(); if (next) v = next; draw(); if (msg) toast(msg); } catch (err) { toast(err.message); }
   };
-  const STATUS_TEXT = { match: "Match", partial: "Partial", gap: "Gap" };
-  const i = r.integrity;
-  const gaps = r.requirements.filter((q) => q.status === "gap").length;
 
-  return h("div", {},
-    h("div", { class: "row back-row" },
-      h("a", { class: "btn btn-ghost btn-sm", href: "#/tailor" }, "← Tailor another job")),
+  function linePanel(l, sectionLines) {
+    const st = status();
+    const backed = l.fact_ids.map((fid) => v.facts[fid]).filter(Boolean);
+    const i = sectionLines.indexOf(l);
+    const move = (d) => act(async () => {
+      const ids = sectionLines.map((x) => x.id);
+      [ids[i], ids[i + d]] = [ids[i + d], ids[i]];
+      return api("PUT", url("/order"), { section: l.section, line_ids: ids });
+    });
+    const body = [
+      h("div", { class: "backed" }, h("strong", {}, "Backed by:"),
+        backed.length
+          ? h("ul", {}, backed.map((f) => h("li", {}, f.text, " ", h("a", { href: "#/bank", class: "small" }, "Edit fact"))))
+          : h("p", { class: "muted small" }, "No fact yet. Link one, edit the line, or remove it.")),
+    ];
+    if (mode === "edit") {
+      const ta = h("textarea", { rows: 3, value: l.text, "aria-label": "Edit line" });
+      body.push(h("div", { class: "field" }, ta, counter(ta, 400)), h("div", { class: "row" },
+        h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: () => { mode = null; act(() => api("PUT", url(`/lines/${l.id}`), { text: ta.value }), "Saved and checked"); } }, "Save"),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { mode = null; draw(); } }, "Cancel")));
+    } else if (mode === "link") {
+      const options = confirmed.filter((f) => SECTION_FACT(l.section, f));
+      const sel = h("select", { "aria-label": "Fact to link" }, options.map((f) => h("option", { value: f.id }, f.text.slice(0, 90))));
+      body.push(options.length
+        ? h("div", { class: "row" }, sel, h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: () => { mode = null; act(() => api("PUT", url(`/lines/${l.id}`), { fact_ids: [sel.value] }), "Linked and checked"); } }, "Link"),
+          h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { mode = null; draw(); } }, "Cancel"))
+        : h("p", { class: "muted small" }, "You have no confirmed facts that fit here. ", h("a", { href: "#/interview" }, "Add one")));
+    } else if (mode === "report") {
+      const ta = h("textarea", { rows: 2, "aria-label": "What's wrong with this line?", placeholder: "What's wrong? (optional)" });
+      body.push(ta, h("div", { class: "row" },
+        h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: async () => {
+          try {
+            await api("POST", "/api/feedback", { type: "wrong_content", message: ta.value.trim() || "Reported from the resume page", resume_line_id: l.id, page_url: location.href });
+            mode = null; draw(); toast("Thanks, we'll look into it.");
+          } catch (err) { st.set("error", err.message); }
+        } }, "Send report"),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { mode = null; draw(); } }, "Cancel")), st);
+    } else {
+      body.push(h("div", { class: "line-actions" },
+        h("button", { class: "btn btn-sm", type: "button", onclick: () => { mode = "edit"; draw(); } }, "Edit"),
+        h("button", { class: "btn btn-sm", type: "button", onclick: () => { mode = "link"; draw(); } }, "Link a fact"),
+        l.fact_ids.length > 0 && h("button", { class: "btn btn-sm", type: "button", onclick: () => act(() => api("PUT", url(`/lines/${l.id}`), { use_original: true }), "Using your wording") }, "Use my original wording"),
+        (l.status === "flagged" || l.status === "stale") && h("button", { class: "btn btn-sm", type: "button", onclick: () => act(() => api("POST", url(`/lines/${l.id}/override`), {}), "Kept as written") }, "Keep it anyway"),
+        i > 0 && h("button", { class: "btn btn-ghost btn-sm", type: "button", "aria-label": "Move line up", onclick: () => move(-1) }, "↑ Up"),
+        i < sectionLines.length - 1 && h("button", { class: "btn btn-ghost btn-sm", type: "button", "aria-label": "Move line down", onclick: () => move(1) }, "↓ Down"),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { open = null; act(() => api("DELETE", url(`/lines/${l.id}`)), "Line removed"); } }, "Remove"),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { mode = "report"; draw(); } }, "Report this line")));
+    }
+    return h("div", { class: "line-panel", id: `panel-${l.id}` }, body);
+  }
 
-    h("section", { class: "card score-card" },
-      h("div", { class: `score ${r.fitScore === null ? "na" : ""}`, role: "img", "aria-label": `Fit score ${formatScore(r.fitScore)}` }, formatScore(r.fitScore)),
-      h("div", {},
-        h("h1", {}, r.job ? `Your fit for ${r.job}` : "Your fit"),
-        h("p", { class: "muted small" }, r.fitScore === null
-          ? "No requirements were detected in this job description."
-          : `${r.requirements.filter((q) => q.status === "match").length} matched, ${r.requirements.filter((q) => q.status === "partial").length} partly matched, ${gaps} not covered by your facts.`),
-        h("ul", { class: "integrity-legend" },
-          h("li", {}, h("span", { class: "dot ok" }), h("strong", {}, `${i.verified} verified`), " — backed by your facts"),
-          h("li", {}, h("span", { class: "dot warn" }), h("strong", {}, `${i.reverted} kept in your original wording`), " — the AI changed a number"),
-          h("li", {}, h("span", { class: "dot bad" }), h("strong", {}, `${i.dropped} removed`), " — not backed by any fact")),
-        i.removedSkills.length > 0 && h("p", { class: "muted small" }, `Skills removed because they're not in your list: ${i.removedSkills.join(", ")}`))),
+  function lineEl(l, sectionLines, tag = "li") {
+    const isOpen = open === l.id;
+    const problem = lineProblem(l);
+    return h(tag, { class: `line line-${l.status}${l.kind === "boilerplate" ? " line-plain" : ""}` },
+      h("button", { class: "line-btn", type: "button", "aria-expanded": String(isOpen), "aria-controls": `panel-${l.id}`,
+        onclick: () => { open = isOpen ? null : l.id; mode = null; draw(); } },
+        h("span", { class: "line-text" }, l.text),
+        problem && h("span", { class: `line-note ${l.status === "user_override" ? "muted" : ""}` }, problem)),
+      isOpen && linePanel(l, sectionLines));
+  }
 
-    h("section", { class: "card" },
+  function addLineControl(section) {
+    const used = new Set(v.lines.flatMap((l) => l.fact_ids));
+    const options = confirmed.filter((f) => SECTION_FACT(section, f) && !used.has(f.id));
+    if (!options.length) return null;
+    const sel = h("select", { "aria-label": "Fact to add" }, options.map((f) => h("option", { value: f.id }, f.text.slice(0, 90))));
+    return h("details", { class: "add-line" }, h("summary", {}, "+ Add a line from your facts"),
+      h("div", { class: "row" }, sel, h("button", { class: "btn btn-sm", type: "button", onclick: () => act(() => api("POST", url("/lines"), { section, fact_id: sel.value }), "Line added") }, "Add")));
+  }
+
+  function skillsEditor() {
+    const groups = v.resume.skills.map((g) => ({ group: g.group, items: [...g.items] }));
+    const save = () => act(() => api("PUT", url("/skills"), { groups: groups.filter((g) => g.items.length) }));
+    if (!groups.length) return null;
+    return [h("h3", {}, "Skills"), groups.map((g, gi) => h("p", { class: "skills-line" },
+      g.group && g.group !== "Skills" && h("strong", {}, `${g.group}: `),
+      g.items.map((s, si) => h("span", { class: "skill-chip" }, s,
+        si > 0 && h("button", { type: "button", "aria-label": `Move ${s} earlier`, onclick: () => { [g.items[si - 1], g.items[si]] = [g.items[si], g.items[si - 1]]; save(); } }, "←"),
+        h("button", { type: "button", "aria-label": `Remove ${s}`, onclick: () => { g.items.splice(si, 1); save(); } }, "×"))),
+      gi === 0 && null))];
+  }
+
+  function resumeArticle() {
+    const sec = (s) => v.lines.filter((l) => l.section === s);
+    const summary = sec("summary");
+    return h("article", { class: `resume tpl-${template}`, "aria-label": "Tailored resume" },
+      h("header", {}, h("h2", { class: "r-name" }, v.header.name || "Your name"), h("p", { class: "r-contact" }, v.header.contact)),
+      [h("h3", {}, "Summary"), h("ul", { class: "plain" }, summary.map((l) => lineEl(l, summary))), addLineControl("summary")],
+      v.roles.length > 0 && [h("h3", {}, "Experience"), v.roles.map((r) => {
+        const ls = sec(`role:${r.id}`);
+        return h("div", { class: "r-role" },
+          h("div", { class: "r-head" }, h("strong", {}, [r.job_title, r.org].filter(Boolean).join(", ") || r.title), h("span", {}, r.dates)),
+          h("ul", {}, ls.map((l) => lineEl(l, ls))), addLineControl(`role:${r.id}`));
+      })],
+      ["projects", "certifications"].map((s) => {
+        const ls = sec(s);
+        const add = addLineControl(s);
+        if (!ls.length && !add) return null;
+        return [h("h3", {}, s === "projects" ? "Projects" : "Certifications"), h("ul", {}, ls.map((l) => lineEl(l, ls))), add];
+      }),
+      v.education.length > 0 && [h("h3", {}, "Education"), v.education.map((e) => h("div", { class: "r-head" }, h("span", {}, e.text), h("span", {}, e.dates)))],
+      skillsEditor());
+  }
+
+  function matchPanel() {
+    const det = v.resume.match_detail || {};
+    const cats = det.categories;
+    if (!cats) return null;
+    const names = { must: "Must-have skills", responsibilities: "Responsibilities", nice: "Nice to have" };
+    const known = new Set((v.posting.known_gaps || []).map((g) => g.toLowerCase()));
+    const missingItem = (m) => {
+      const isKnown = m.known_gap || known.has(m.need.toLowerCase());
+      if (isKnown) return h("li", { class: "req req-gap" }, h("span", { class: "status s-gap" }, "Known gap"), h("div", { class: "req-body" }, m.need));
+      const body = h("div", { class: "req-body" }, h("div", { class: "req-need" }, m.need));
+      if (gapForm === m.need) {
+        body.append(h("p", { class: "muted small" }, `Describe one real time you used ${m.need}. Numbers help.`),
+          factForm({ roles: bank.roles, kind: bank.roles[0] ? bank.roles[0].id : "G", preset: { skills: [m.need], source: "gap_prompt" },
+            onSaved: async () => { gapForm = null; factsAdded++; const b = await api("GET", "/api/bank"); for (const f of b.facts) if (f.confidence === "confirmed" && !factById.has(f.id)) { confirmed.push(f); factById.set(f.id, f); } draw(); toast("Fact added. Regenerate to use it."); },
+            onCancel: () => { gapForm = null; draw(); } }));
+      } else {
+        body.append(h("div", { class: "gap-ask" }, h("span", { class: "small" }, `Do you have real experience with ${m.need}?`),
+          h("button", { class: "btn btn-sm", type: "button", onclick: () => { gapForm = m.need; draw(); } }, "Yes, add it"),
+          h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => act(async () => {
+            const r = await api("POST", `/api/postings/${v.posting.id}/gaps`, { term: m.need });
+            v.posting.known_gaps = r.known_gaps;
+            return null;
+          }, "Marked as a gap. It won't be added.") }, "No")));
+      }
+      return h("li", { class: "req req-gap" }, h("span", { class: "status s-gap" }, "Missing"), body);
+    };
+    return h("section", { class: "card" },
       h("h2", {}, "What the job asks for"),
-      gaps > 0 && h("p", { class: "muted small" }, "Gaps aren't a dead end: if you have relevant experience that isn't in your facts yet, add it and tailor again."),
-      r.requirements.length
-        ? h("ul", { class: "req-list" }, r.requirements.map((q) => h("li", { class: `req req-${q.status}` },
-            h("span", { class: `status s-${q.status}` }, STATUS_TEXT[q.status] || q.status),
-            h("div", { class: "req-body" },
-              h("div", { class: "req-need" }, q.need),
-              q.note && h("div", { class: "muted small" }, q.note),
-              q.facts.length > 0 && h("div", { class: "req-evidence small" }, "Based on: ", q.facts.map((f) => factText.get(f) || f).join(" · "))),
-            q.status !== "match" && h("button", { class: "btn btn-sm", type: "button", onclick: () => addFactFor(q.need) }, "+ Add a fact"))))
-        : h("p", { class: "muted" }, "No requirements detected.")),
+      h("p", { class: "muted small" }, "Matched means your confirmed facts show it. We never add a keyword you don't have a fact for."),
+      Object.entries(names).map(([k, label]) => {
+        const c = cats[k];
+        if (!c || (!c.matched.length && !c.missing.length)) return null;
+        return [h("h3", { class: "section-label" }, `${label} (${c.matched.length} of ${c.matched.length + c.missing.length})`),
+          h("ul", { class: "req-list" },
+            c.matched.map((m) => h("li", { class: "req req-match" }, h("span", { class: "status s-match" }, "Matched"), h("div", { class: "req-body" }, m))),
+            c.missing.map(missingItem))];
+      }),
+      factsAdded > 0 && h("div", { class: "row mt" }, h("button", { class: "btn btn-primary", type: "button", onclick: regenerate }, "Regenerate with my new facts")));
+  }
 
-    h("section", { class: "card" },
-      h("div", { class: "toolbar sticky-toolbar" },
-        h("label", { class: "toggle" }, h("input", { type: "checkbox", onchange: (e) => resume.classList.toggle("hide-sources", !e.target.checked) }), " Show sources"),
-        h("span", { class: "grow" }),
-        h("button", { class: "btn", onclick: async () => {
-          try {
-            await navigator.clipboard.writeText(resumeToText(r, !resume.classList.contains("hide-sources")));
-            toast("Copied to clipboard");
-          } catch { st.set("error", "Your browser blocked copying. Select the resume text and copy it manually."); }
-        } }, "Copy text"),
-        h("button", { class: "btn btn-primary", onclick: async () => {
-          try {
-            downloadBlob(await buildDocx(r), `${(id.name || "resume").replace(/[^\w-]+/g, "_")}_tailored.docx`);
-            toast("Downloaded your .docx");
-          } catch { st.set("error", "Couldn't create the .docx file. Try Copy text instead."); }
-        } }, "Download .docx")),
-      st,
-      resume,
-      h("p", { class: "muted small mt" }, `Integrity: ${integrityLine(i)}. This result isn't saved — copy or download it before you leave.`)));
+  async function regenerate() {
+    if (!confirm("Write a new version of this resume? This uses one of today's tailors.")) return;
+    toast("Writing a new version…");
+    try { const nv = await api("POST", url("/regenerate"), {}); go(`resume/${nv.resume.id}`); } catch (err) { toast(err.message); }
+  }
+
+  async function download(format) {
+    try {
+      const ex = await api("POST", url("/export"), { format, template });
+      const mod = await import("./export.js");
+      if (format === "pdf") {
+        const r = await mod.buildPdf(ex, template);
+        if (r.replaced > 0 && !confirm(`${r.replaced} character(s) can't be shown in the PDF and will appear as "?". The Word download keeps them. Download the PDF anyway?`)) return;
+        downloadBlob(r.blob, r.name);
+      } else {
+        const r = await mod.buildDocx(ex, template);
+        downloadBlob(r.blob, r.name);
+      }
+      toast("Downloaded");
+    } catch (err) {
+      if (err.status === 409) { const fresh = await api("GET", url()).catch(() => null); if (fresh) { v = fresh; draw(); } }
+      toast(err.message);
+    }
+  }
+
+  function draw() {
+    const stale = v.lines.some((l) => l.status === "stale");
+    const blocked = v.attention > 0;
+    const tplSel = h("select", { "aria-label": "Layout", onchange: (e) => { template = e.target.value; draw(); } },
+      [["classic", "Classic"], ["compact", "Compact"]].map(([val, label]) => h("option", { value: val, selected: template === val }, label)));
+    root.replaceChildren(
+      h("div", { class: "row back-row" }, h("a", { class: "btn btn-ghost btn-sm", href: "#/tailor" }, "← Tailor another job")),
+      h("section", { class: "card score-card" },
+        h("div", { class: `score ${v.resume.match_score === null ? "na" : ""}`, role: "img", "aria-label": `Match score ${formatScore(v.resume.match_score)}` }, formatScore(v.resume.match_score)),
+        h("div", {},
+          h("h1", {}, v.posting.title ? `${v.posting.title}${v.posting.company ? ` at ${v.posting.company}` : ""}` : "Your tailored resume"),
+          h("p", { class: "small" },
+            v.badge ? h("span", { class: "badge-sourced" }, "✓ 100% sourced") : h("span", { class: "muted" }, `${v.resume.sourced_pct ?? 0}% of lines backed by your facts`),
+            v.badge ? h("span", { class: "muted" }, " Every line is backed by your facts.") : null),
+          h("p", { class: "muted small" }, "Tap any line to see the facts behind it, edit it, or move it."))),
+      blocked && alertBox("warn", h("strong", {}, `${v.attention} line${v.attention === 1 ? " needs" : "s need"} attention.`),
+        " Fix, link a fact, remove, or keep each one before downloading.",
+        stale && h("button", { class: "btn btn-sm", type: "button", onclick: () => act(() => api("POST", url("/recheck"), {}), "Re-checked") }, "Re-check")),
+      h("section", { class: "card" }, resumeArticle()),
+      matchPanel(),
+      h("section", { class: "card" },
+        h("div", { class: "row" },
+          h("button", { class: "btn", type: "button", onclick: regenerate }, "Regenerate"),
+          h("button", { class: "btn btn-ghost", type: "button", onclick: async () => {
+            if (!confirm("Delete this tailored resume?")) return;
+            try { await api("DELETE", url()); toast("Deleted"); go("tailor"); } catch (err) { toast(err.message); }
+          } }, "Delete this resume"))),
+      h("div", { class: "export-bar", role: "region", "aria-label": "Download" },
+        h("label", { class: "field-inline" }, h("span", {}, "Layout"), tplSel),
+        blocked
+          ? h("span", { class: "export-blocked" }, `${v.attention} line${v.attention === 1 ? " needs" : "s need"} attention`)
+          : null,
+        h("button", { class: "btn btn-primary", type: "button", disabled: blocked, onclick: () => download("pdf") }, "Download PDF"),
+        h("button", { class: "btn", type: "button", disabled: blocked, onclick: () => download("docx") }, "Download Word")));
+  }
+  draw();
+  return root;
 }
 
 function downloadBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const a = h("a", { href: url, download: name });
+  const href = URL.createObjectURL(blob);
+  const a = h("a", { href, download: name });
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
-
-/** .docx built entirely in the browser with the vendored docx library. */
-function buildDocx(r) {
-  const d = window.docx;
-  if (!d) throw new Error("docx library missing");
-  const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, TabStopType } = d;
-  const id = r.identity;
-  const kids = [
-    new Paragraph({ heading: HeadingLevel.TITLE, alignment: AlignmentType.CENTER, children: [new TextRun(id.name || "")] }),
-    new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun(id.contact || "")] }),
-  ];
-  const head = (t) => kids.push(new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: 240 }, children: [new TextRun(t)] }));
-  const bullet = (t) => kids.push(new Paragraph({ bullet: { level: 0 }, children: [new TextRun(t)] }));
-  const two = (a, b, bold) => kids.push(new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: 9000 }], children: [new TextRun({ text: a, bold }), new TextRun(`\t${b}`)] }));
-  if (r.summary.length) { head("Summary"); kids.push(new Paragraph({ children: [new TextRun(r.summary.map((l) => l.text).join(" "))] })); }
-  if (r.roles.length) { head("Experience"); r.roles.forEach((x) => { two(x.title, x.dates, true); x.bullets.forEach((b) => bullet(b.text)); }); }
-  if (r.projects.length) { head("Projects"); r.projects.forEach((l) => bullet(l.text)); }
-  if (r.certifications.length) { head("Certifications"); r.certifications.forEach((l) => bullet(l.text)); }
-  if (id.education.length) { head("Education"); id.education.forEach((e) => two(e.text, e.dates, false)); }
-  if (r.skills.length) {
-    head("Skills");
-    r.skills.forEach((g) => kids.push(new Paragraph({ children: [...(g.group ? [new TextRun({ text: `${g.group}: `, bold: true })] : []), new TextRun(g.items.join(", "))] })));
-  }
-  return Packer.toBlob(new Document({ sections: [{ children: kids }] }));
+  setTimeout(() => URL.revokeObjectURL(href), 2000);
 }
 
 // ---------------------------------------------------------------- account & privacy
