@@ -13,6 +13,9 @@ export const ALLOWED_PROPS = new Set([
   // product
   "type", "count", "facts", "roles", "skills", "requirements", "fit_score", "verified", "reverted", "dropped",
   "duration_ms", "method", "status", "source", "skipped",
+  // tailoring (Phase 2): counts and enums only, never line text or flag details
+  "lines", "valid", "flagged", "stale", "overrides", "score", "sourced_pct", "template", "format", "site",
+  "no_source", "mixed_context", "number", "date", "term", "unexpected",
 ]);
 
 /** Keep only allow-listed keys with simple values (string ≤ 120 chars, number, boolean). */

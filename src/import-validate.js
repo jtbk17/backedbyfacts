@@ -10,9 +10,8 @@
 //  - Metrics are kept only if their value is a number in the fact's text.
 //  - Skill tags are kept only if they appear in the source text.
 //  - The profile name is kept only if it appears in the source.
-// Numbers use the same digit matching as tailoring ("20%" = "20 per cent", "1,000" = "1000").
-// Number words ("twenty") and suffixes ("1k") are not recognised yet: that is
-// Phase 2 number normalisation. A reformatted number is left out, never invented.
+// Numbers use the same matching as tailoring ("20%" = "20 per cent", "1,000" =
+// "1k" = "one thousand", "twenty" = "20"; see public/shared/numbers.js).
 
 import { extractNumbers, sourceNumbers } from "../public/shared/numbers.js";
 import { FACT_TYPES, splitTitle } from "../public/shared/quality.js";

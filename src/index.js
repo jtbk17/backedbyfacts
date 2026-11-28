@@ -22,6 +22,8 @@ import * as admin from "./admin.js";
 import { submitFeedback } from "./feedback.js";
 import { validateImport } from "./import-validate.js";
 import * as fb from "./factbank.js";
+import * as tl from "./tailoring.js";
+import * as store from "./resumes.js";
 import { splitTitle } from "../public/shared/quality.js";
 
 const MAX_RESUME = 30000;
@@ -264,6 +266,32 @@ route("POST", "/api/tailor", async (c) => {
   });
   return json(result); // returned, not stored yet (Phase 2 stores it)
 });
+
+// --- Phase 2: saved, checked resumes
+route("POST", "/api/resumes", async (c) => {
+  const id = await tl.createTailored(c, c.body);
+  return json(await tl.getView(c.env, c.user.id, id));
+});
+route("GET", "/api/resumes", async ({ env, user }) => json({ resumes: await store.listResumes(env.DB, user.id) }));
+route("GET", "/api/resumes/:id", async ({ env, user, params }) => json(await tl.getView(env, user.id, params.id)));
+route("DELETE", "/api/resumes/:id", async ({ env, user, params }) => {
+  if (!(await store.deleteResume(env.DB, user.id, params.id))) throw new ApiError(404, "not_found", "Resume not found");
+  return json({ ok: true });
+});
+route("DELETE", "/api/postings/:id", async ({ env, user, params }) => {
+  if (!(await store.deletePosting(env.DB, user.id, params.id))) throw new ApiError(404, "not_found", "Job not found");
+  return json({ ok: true });
+});
+route("POST", "/api/resumes/:id/regenerate", async (c) => {
+  const id = await tl.regenerate(c, c.params.id);
+  return json(await tl.getView(c.env, c.user.id, id));
+});
+route("POST", "/api/resumes/:id/recheck", async ({ env, user, params }) => json(await tl.recheck(env, user.id, params.id)));
+route("POST", "/api/resumes/:id/export", (c) => tl.exportCheck(c, c.params.id, c.body).then(json));
+route("PUT", "/api/resumes/:id/lines/:lineId", async ({ env, user, params, body }) => json(await tl.updateLine(env, user.id, params.id, params.lineId, body)));
+route("POST", "/api/resumes/:id/lines/:lineId/override", (c) => tl.overrideLine(c, c.params.id, c.params.lineId).then(json));
+route("DELETE", "/api/resumes/:id/lines/:lineId", async ({ env, user, params }) => json(await tl.removeLine(env, user.id, params.id, params.lineId)));
+route("POST", "/api/postings/:id/gaps", (c) => tl.addKnownGap(c, c.params.id, c.body && c.body.term).then(json));
 
 // ---------------------------------------------------------------- entry
 

@@ -12,8 +12,8 @@ Requirements and design approved by the owner 2026-11-28 (D1 save resumes: yes �
 
 ## 2b — Saved, checked generation
 
-- [ ] 6. Migration 0007 + db CRUD for postings / resumes / lines; export + account delete — _AT-X.1, X.2, X.3_
-- [ ] 7. Job parse prompt + check, `select.js`, tailor prompt v2, `tailoring.js`, new routes
+- [x] 6. Migration 0007 + db CRUD for postings / resumes / lines; export + account delete — _AT-X.1, X.2, X.3_
+- [x] 7. Job parse prompt + check, `select.js`, tailor prompt v2, `tailoring.js`, new routes
 - [ ] 8. `joblink.js` + `POST /api/job-link` + link box — _AT-2.25, 2.26_
 - [ ] 9. Eval fixtures (10 banks × 10 JDs, injection JD) + admin "Run tailoring check"; privacy policy — _AT-2.13–2.15 (real run: owner)_
 

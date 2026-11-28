@@ -59,7 +59,7 @@ ALTER TABLE feedback ADD COLUMN fact_ids TEXT;  -- JSON, for wrong_content repor
 
 - Heading and contact lines are **not stored**: they're rebuilt from the profile, roles and education every time (one source of truth, so a name change shows up everywhere).
 - Ids are random (`crypto.randomUUID()`), unlike fact ids (F1, F2…), because they appear in URLs (`#/resume/<id>`).
-- `ON DELETE CASCADE` covers account deletion; `db.deleteAccount` also deletes explicitly (D1 doesn't enforce foreign keys unless `PRAGMA foreign_keys` is on — the existing delete already handles each table, and the new ones are added to it).
+- No foreign keys (like the other tables): account delete, posting delete and resume delete remove lines, resumes and postings explicitly, each `WHERE user_id = ?`.
 
 ## Components and Interfaces
 
@@ -74,8 +74,9 @@ ALTER TABLE feedback ADD COLUMN fact_ids TEXT;  -- JSON, for wrong_content repor
 | `src/joblink.js` (new) | `checkJobUrl(url)` (refuses non-http(s), non-default ports, IP-address hosts, local/internal names, LinkedIn/JobStreet), `fetchJob(url, fetcher)` (manual redirects re-checked, 5 s, 2 MB), site readers: MyCareersFuture feed (`api.mycareersfuture.gov.sg/v2/jobs/<32-hex id>`), Greenhouse (`boards-api.greenhouse.io/v1/boards/<board>/jobs/<id>`), Lever (`api.lever.co/v0/postings/<co>/<id>`), else `JobPosting` JSON-LD, else page text (HTML → text). |
 | `src/match.js` (new) | `matchScore(parsed, bank, lines, aiCoverage, knownGaps)` → `{score, matched, missing}` with the formula comment (R20). |
 | `src/select.js` (new) | `selectFacts(bank, parsed, limit=60)` (R13). |
-| `src/prompts.js` | `parseJobPrompt` + `checkParsedJob`; `tailorPrompt` v2 (lines with kind + fact_ids; responsibilities coverage; known gaps never listed as targets). |
 | `src/tailoring.js` (new) | Orchestration: parse → select → generate → check → score → save. Re-check, line actions, override. |
+| `src/tailor-prompts.js` (new) | `parseJobPrompt` + `checkParsedJob`, `tailorPrompt` (v2), schemas. |
+| `src/resumes.js` (new) | Postings / resumes / lines storage, export. |
 | `src/db.js` | Postings / resumes / lines CRUD, all `WHERE user_id = ?`; export and account delete include the new tables. |
 | `src/index.js` | New routes (see API below); old `POST /api/tailor` becomes a thin wrapper over the new flow until the frontend is switched, then is removed. |
 | `public/app.js` | Tailor page (progress states), Resume page (`#/resume/:id`), My resumes list, provenance panel, gap finder, export. |
@@ -87,7 +88,7 @@ ALTER TABLE feedback ADD COLUMN fact_ids TEXT;  -- JSON, for wrong_content repor
 | Route | What |
 |---|---|
 | `POST /api/job-link` | `{url}` → `{text, title, company, source}` or 422 "copy and paste" (`src/joblink.js`, R12.2). No AI; rate-limited 10/hour/user. |
-| `POST /api/tailor` | `{jobDescription, title?, company?, template?}` → parses, generates, checks, saves; returns the resume view. Counts 1 tailor use. |
+| `POST /api/resumes` | `{jobDescription, title?, company?, url?, template?}` → parses, generates, checks, saves; returns the resume view. Counts 1 tailor use (refunded if the AI fails). The old `POST /api/tailor` stays for the current Tailor screen until 2c switches it over, then is removed. |
 | `GET /api/resumes` | My resumes: id, job title, company, score, sourced %, created. |
 | `GET /api/resumes/:id` | Resume view. **Marks stale lines first** (R11), so every view is honest. |
 | `DELETE /api/postings/:id` | Deletes the posting and its resumes. `DELETE /api/resumes/:id` deletes one resume. |

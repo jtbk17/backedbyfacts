@@ -1,5 +1,7 @@
 // Shared test helpers.
 
+import { parseDates } from "../public/shared/quality.js";
+
 /**
  * Replace a user's bank with `body` (profile, roles, education, facts, skills),
  * the way the old onboarding save did. Test-only: the app itself only ever
@@ -19,7 +21,9 @@ export async function seedBank(db, email, body) {
   const idMap = new Map();
   (b.roles || []).forEach((r, i) => {
     idMap.set(r.id || `R${i + 1}`, `R${i + 1}`);
-    stmts.push(db.prepare("INSERT INTO roles (user_id, id, seq, title, org, dates) VALUES (?, ?, ?, ?, ?, ?)").bind(uid, `R${i + 1}`, i + 1, r.title, r.org ?? null, r.dates || ""));
+    const d = parseDates(r.dates || ""); // like the app's own addRole
+    stmts.push(db.prepare("INSERT INTO roles (user_id, id, seq, title, org, dates, start_date, end_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(uid, `R${i + 1}`, i + 1, r.title, r.org ?? null, r.dates || "", d.start, d.end));
   });
   (b.education || []).forEach((e, i) => stmts.push(db.prepare("INSERT INTO education (user_id, id, seq, text, dates) VALUES (?, ?, ?, ?, ?)").bind(uid, `E${i + 1}`, i + 1, e.text, e.dates || "")));
   (b.facts || []).forEach((f, i) => stmts.push(db.prepare(

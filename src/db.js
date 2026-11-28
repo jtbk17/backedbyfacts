@@ -2,6 +2,7 @@
 // read or write their own rows; another user's id simply matches nothing
 // and surfaces as 404.
 
+import { exportResumes } from "./resumes.js";
 import { ApiError, bad, notFound, text } from "./http.js";
 import { splitTitle, roleLabel, parseDates, FACT_TYPES } from "../public/shared/quality.js";
 import { extractNumbers } from "../public/shared/numbers.js";
@@ -398,7 +399,7 @@ export async function usageToday(db, userId) {
 
 // ---------------------------------------------------------------- privacy: delete + export
 
-const USER_TABLES = ["profiles", "roles", "education", "facts", "skills", "usage", "sessions"];
+const USER_TABLES = ["resume_lines", "tailored_resumes", "job_postings", "profiles", "roles", "education", "facts", "skills", "usage", "sessions"];
 
 /** Statements that permanently remove every row belonging to a user. */
 export function deleteUserStatements(db, userId) {
@@ -429,9 +430,10 @@ export async function exportUserData(db, userId) {
   const feedback = await db.prepare("SELECT type, message, page_url, status, created_at FROM feedback WHERE user_id = ? ORDER BY created_at").bind(userId).all();
   // Soft-deleted facts are still stored (erased 90 days after deletion), so they are exported too.
   const deleted = await db.prepare(`SELECT ${FACT_COLS}, deleted_at FROM facts WHERE user_id = ? AND deleted_at IS NOT NULL ORDER BY seq`).bind(userId).all();
+  const saved = await exportResumes(db, userId);
   return {
     exportedAt: new Date().toISOString(),
-    note: "This is everything Backed by Facts stores about you. Deleted facts are kept for 90 days, then erased. Tailored resumes, job descriptions and resume text are never stored.",
+    note: "This is everything Backed by Facts stores about you. Deleted facts are kept for 90 days, then erased. Job descriptions and tailored resumes are kept until you delete them. Your resume files are never stored.",
     account: {
       email: account ? account.email : null,
       createdAt: account ? account.created_at : null,
@@ -445,6 +447,8 @@ export async function exportUserData(db, userId) {
     skills: bank.skills,
     aiUsage: usage.results,
     activeLogins: sessions.results.map((s) => ({ expiresAt: s.expires_at })),
+    jobPostings: saved.jobPostings,
+    tailoredResumes: saved.tailoredResumes,
     feedback: feedback.results,
   };
 }
