@@ -1291,12 +1291,17 @@ async function ResumePage(id) {
     root.replaceChildren(
       h("div", { class: "row back-row" }, h("a", { class: "btn btn-ghost btn-sm", href: "#/tailor" }, "← Tailor another job")),
       h("section", { class: "card score-card" },
-        h("div", { class: `score ${v.resume.match_score === null ? "na" : ""}`, role: "img", "aria-label": `Match score ${formatScore(v.resume.match_score)}` }, formatScore(v.resume.match_score)),
+        h("div", { class: "score-wrap" },
+          h("div", { class: `score ${v.resume.match_score === null ? "na" : ""}`, role: "img", "aria-label": `Job match ${formatScore(v.resume.match_score)}` }, formatScore(v.resume.match_score)),
+          h("span", { class: "score-label" }, "job match")),
         h("div", {},
           h("h1", {}, v.posting.title ? `${v.posting.title}${v.posting.company ? ` at ${v.posting.company}` : ""}` : "Your tailored resume"),
           h("p", { class: "small" },
             v.badge ? h("span", { class: "badge-sourced" }, "✓ 100% sourced") : h("span", { class: "muted" }, `${v.resume.sourced_pct ?? 0}% of lines backed by your facts`),
             v.badge ? h("span", { class: "muted" }, " Every line is backed by your facts.") : null),
+          h("p", { class: "muted small" }, v.resume.match_score === null
+            ? "No requirements were found in this job ad, so there's no match score."
+            : `Job match: how much of what this job asks for your confirmed facts cover (must-have skills count most). See "What the job asks for" below to add facts for what's missing.`),
           h("p", { class: "muted small" }, "Tap any line to see the facts behind it, edit it, or move it."))),
       blocked && alertBox("warn", h("strong", {}, `${v.attention} line${v.attention === 1 ? " needs" : "s need"} attention.`),
         " Fix, link a fact, remove, or keep each one before downloading.",
