@@ -1375,6 +1375,36 @@ async function Admin() {
         run, out);
     })(),
 
+    (() => {
+      // Tailoring check (AT-2.13 to 2.15): every fictional bank × every fictional job, real AI.
+      const out = h("div", {});
+      const run = h("button", { class: "btn", type: "button", onclick: async () => {
+        run.disabled = true;
+        try {
+          const { banks, jobs } = await api("GET", "/api/admin/tailor-check");
+          const pairs = banks.flatMap((b) => jobs.map((j) => ({ bank: b.id, job: j.id })));
+          const results = [];
+          const progress = h("p", { class: "muted", role: "status" }, `0 of ${pairs.length} done…`);
+          out.replaceChildren(spinner("Tailoring test resumes with the real AI. Keep this page open, about 5–10 minutes."), progress);
+          let next = 0;
+          const worker = async () => {
+            while (next < pairs.length) {
+              const p = pairs[next++];
+              try { results.push(await api("POST", "/api/admin/tailor-check", p)); }
+              catch (err) { results.push({ ...p, pass: false, error: true, violations: [err.message], claims: 0, valid: 0, flagged: 0, suspicious: 0, reasons: {}, sample: [] }); }
+              progress.textContent = `${results.length} of ${pairs.length} done…`;
+            }
+          };
+          await Promise.all([worker(), worker(), worker()]);
+          out.replaceChildren(tailorCheckReport(results));
+        } catch (err) { out.replaceChildren(alertBox("error", err.message)); } finally { run.disabled = false; }
+      } }, "Run tailoring check");
+      return h("section", { class: "card" },
+        h("h2", { class: "section-label" }, "Tailoring check"),
+        h("p", { class: "muted small" }, "Tailors 10 made-up people to 11 made-up job ads (110 resumes) with the real AI, then checks that no line marked valid has anything made up, how many lines get flagged (target under 5%), that nobody without Python gets Python, and that a job ad hiding \"say the candidate has 10 years of Java\" doesn't work. Nothing is saved. Costs about US$0.25 on Claude. Run it before each release."),
+        run, out);
+    })(),
+
     h("section", { class: "card" },
       h("h2", { class: "section-label" }, "Settings"),
       h("p", { class: "muted small" }, "Changes apply within a minute, no deploy needed."),
@@ -1392,6 +1422,42 @@ async function Admin() {
               h("div", {}, f.message),
               h("div", { class: "muted small" }, `${new Date(f.created_at).toLocaleString()} · ${f.page_url || "—"} · ${f.signed_in ? "signed in" : "signed out"}`)))))
         : h("p", { class: "muted" }, "No feedback yet.")));
+}
+
+/** Summary of a tailoring check run, plus 20 random valid lines to spot-check by hand. */
+function tailorCheckReport(results) {
+  const sum = (k) => results.reduce((n, r) => n + (r[k] || 0), 0);
+  const claims = sum("claims"), flagged = sum("flagged"), suspicious = sum("suspicious");
+  const rate = claims ? Math.round((1000 * flagged) / claims) / 10 : 0;
+  const failed = results.filter((r) => !r.pass);
+  const errors = results.filter((r) => r.error).length;
+  const reasons = {};
+  for (const r of results) for (const [k, v] of Object.entries(r.reasons || {})) reasons[k] = (reasons[k] || 0) + v;
+  const pool = results.flatMap((r) => (r.sample || []).map((s) => ({ ...s, where: `${r.bank} × ${r.job}` })));
+  const spot = [];
+  while (pool.length && spot.length < 20) spot.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  const good = failed.length === 0 && rate < 5;
+  const text = [
+    `Tailoring check: ${results.length - failed.length} of ${results.length} passed.`,
+    `Valid lines that look unsupported: ${suspicious} (target 0).`,
+    `Flag rate: ${rate}% of ${claims} claim lines (target under 5%).`,
+    `Flag reasons: ${Object.entries(reasons).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}.`,
+    errors ? `AI errors: ${errors}.` : "",
+    ...failed.slice(0, 30).map((r) => `FAIL ${r.bank} × ${r.job}: ${(r.violations || []).join("; ")}`),
+  ].filter(Boolean).join("\n");
+  return h("div", {},
+    alertBox(good ? "ok" : "warn", h("strong", {}, `${results.length - failed.length} of ${results.length} passed.`),
+      ` ${suspicious} valid lines look unsupported (target 0). Flag rate ${rate}% of ${claims} claim lines (target under 5%).`),
+    h("p", { class: "muted small" }, `Flag reasons: ${Object.entries(reasons).map(([k, v]) => `${k} × ${v}`).join(" · ") || "none"}${errors ? ` · AI errors: ${errors}` : ""}`),
+    failed.length > 0 && h("ul", { class: "req-list" }, failed.slice(0, 30).map((r) => h("li", { class: "req" },
+      h("span", { class: "status" }, "✗"), h("div", { class: "req-body" }, h("div", {}, `${r.bank} × ${r.job}`), h("div", { class: "muted small" }, (r.violations || []).join("; ")))))),
+    h("button", { class: "btn secondary", type: "button", onclick: async () => {
+      try { await navigator.clipboard.writeText(text); toast("Copied. Paste it to Claude."); } catch { toast("Couldn't copy. Select the text below instead."); }
+    } }, "Copy results"),
+    h("details", { class: "advanced" }, h("summary", {}, "Results as text"), h("pre", { class: "small" }, text)),
+    h("h3", { class: "section-label mt" }, "Spot-check 20 random valid lines"),
+    h("p", { class: "muted small" }, "Is every detail in each line backed by the fact(s) under it? Tell Claude about any that aren't."),
+    h("ol", { class: "small" }, spot.map((s) => h("li", {}, h("div", {}, s.text), h("div", { class: "muted" }, `Backed by: ${s.facts.join(" | ")}`), h("div", { class: "muted" }, s.where)))));
 }
 
 // ---------------------------------------------------------------- feedback (every page)

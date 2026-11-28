@@ -99,33 +99,46 @@ const withoutGaps = (parsed, gaps) => {
  * Both AI calls happen inside one aiGate, so they count as one tailor use and
  * are refunded together if either fails.
  */
-async function generate(c, bank, job, parsed, knownGaps) {
-  const { env, user, ctx } = c;
-  return aiGate(c, "tailor", "tailor", async (config) => {
-    const p = parsed || await generateJson(env, parseJobPrompt(job), (x) => checkParsedJob(x, job), {
-      maxTokens: 1500, endpoint: "job_parse", userId: user.id, ctx, config,
-      failMessage: "We couldn't read that job description. Please try again.",
-    });
-    const forPrompt = withoutGaps(p, knownGaps);
-    const ctx0 = makeContext(bank);
-    const selected = { ...bank, facts: selectFacts(bank, forPrompt, ctx0.aliases) };
-    const prompt = tailorPrompt(selected, forPrompt, job);
-    const out = await generateJson(env, prompt, checkTailorOutput, {
-      maxTokens: 6000, endpoint: "tailor", userId: user.id, ctx, config,
-      failMessage: "Tailoring failed — the AI's answer couldn't be used. Please try again.",
-    });
-    return { parsed: p, out, guardText: tailorPrompt({ roles: [], facts: [], skills: [] }, { must_have_skills: [], nice_to_have_skills: [], responsibilities: [] }, "").system };
+/**
+ * The AI part, shared by real tailoring and the admin eval: read the job
+ * (unless `parsed` is given), pick facts, generate. No gate, no saving.
+ */
+export async function runPipeline(env, { userId, ctx, config, endpoints = {} }, bank, job, parsed, knownGaps) {
+  const p = parsed || await generateJson(env, parseJobPrompt(job), (x) => checkParsedJob(x, job), {
+    maxTokens: 1500, endpoint: endpoints.parse || "job_parse", userId, ctx, config,
+    failMessage: "We couldn't read that job description. Please try again.",
   });
+  const forPrompt = withoutGaps(p, knownGaps);
+  const ctx0 = makeContext(bank);
+  const selected = { ...bank, facts: selectFacts(bank, forPrompt, ctx0.aliases) };
+  const out = await generateJson(env, tailorPrompt(selected, forPrompt, job), checkTailorOutput, {
+    maxTokens: 6000, endpoint: endpoints.tailor || "tailor", userId, ctx, config,
+    failMessage: "Tailoring failed — the AI's answer couldn't be used. Please try again.",
+  });
+  return { parsed: p, out, guardText: GUARD_TEXT };
 }
 
-async function build(c, bank, posting, gen, template, extra) {
-  const { env, user } = c;
+/** The AI's instructions with no user data: a line copying them is a prompt leak. */
+const GUARD_TEXT = tailorPrompt({ roles: [], facts: [], skills: [] }, { must_have_skills: [], nice_to_have_skills: [], responsibilities: [] }, "").system;
+
+/** Check the AI's output against the bank: lines, skills, coverage, score. Pure. */
+export function checkOutput(bank, gen, knownGaps = []) {
   const ctx = makeContext(bank, { guardText: gen.guardText });
   const lines = checkResume(toLines(gen.out, bank), ctx);
   const skills = filterSkills(gen.out.skills, bank.skills, ctx.aliases);
   const coverage = coverageOf(gen.out, gen.parsed);
-  const s = scores(gen.parsed, ctx, bank, lines, coverage, posting.known_gaps);
+  const s = scores(gen.parsed, ctx, bank, lines, coverage, knownGaps);
   s.match_detail.removed_skills = skills.removed;
+  return { ctx, lines, skills, coverage, scores: s };
+}
+
+async function generate(c, bank, job, parsed, knownGaps) {
+  return aiGate(c, "tailor", "tailor", (config) => runPipeline(c.env, { userId: c.user.id, ctx: c.ctx, config }, bank, job, parsed, knownGaps));
+}
+
+async function build(c, bank, posting, gen, template, extra) {
+  const { env, user } = c;
+  const { lines, skills, coverage, scores: s } = checkOutput(bank, gen, posting.known_gaps);
   const { id, stmts } = store.insertResumeStmts(env.DB, user.id, { job_posting_id: posting.id, template, ...s, skills: skills.groups, coverage, lines }, extra);
   await env.DB.batch(stmts);
   logEvent(env, c.ctx, user.id, "tailor_completed", {

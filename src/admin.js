@@ -9,6 +9,8 @@ import { extractionPrompt, checkExtraction, isLinkedInExport } from "./prompts.j
 import { validateImport } from "./import-validate.js";
 import { redactContacts, restoreContacts } from "./redact.js";
 import { FIXTURES, scoreImport } from "./eval-fixtures.js";
+import { BANKS, JOBS, bankView, scoreTailor } from "./tailor-fixtures.js";
+import { runPipeline, checkOutput } from "./tailoring.js";
 
 async function requireAdmin(c) {
   const row = await c.env.DB.prepare("SELECT is_admin FROM users WHERE id = ?").bind(c.user.id).first();
@@ -115,4 +117,36 @@ export async function importCheck(c) {
   }));
   logEvent(env, c.ctx, c.user.id, "import_check_run", { count: results.length, verified: results.filter((r) => r.pass).length, duration_ms: Date.now() - started });
   return json({ passed: results.filter((r) => r.pass).length, total: results.length, results });
+}
+
+// ---------------------------------------------------------------- tailoring check (AT-2.13 to 2.15)
+
+/** GET: the eval matrix, so the admin page can run it pair by pair with a progress bar. */
+export async function tailorCheckList(c) {
+  await requireAdmin(c);
+  return json({
+    banks: Object.entries(BANKS).map(([id, b]) => ({ id, title: b.title })),
+    jobs: Object.entries(JOBS).map(([id, j]) => ({ id, title: j.title })),
+  });
+}
+
+/** POST {bank, job}: one fixture bank × one fixture job through the real AI. Nothing is saved. */
+export async function tailorCheck(c) {
+  await requireAdmin(c);
+  const { env, body } = c;
+  const bankId = String(body && body.bank || "");
+  const jobId = String(body && body.job || "");
+  if (!BANKS[bankId] || !JOBS[jobId]) throw new ApiError(400, "invalid_input", "Unknown bank or job");
+  const config = await getConfig(env);
+  if (!config.generation_enabled) throw new ApiError(503, "ai_paused", "AI features are paused (kill switch), so the check can't run.");
+  const t0 = Date.now();
+  const bank = bankView(BANKS[bankId]);
+  try {
+    const gen = await runPipeline(env, { userId: c.user.id, ctx: c.ctx, config, endpoints: { parse: "tailor_check_parse", tailor: "tailor_check" } }, bank, JOBS[jobId].text, null, []);
+    const checked = checkOutput(bank, gen);
+    const match = { score: checked.scores.match_score, categories: checked.scores.match_detail.categories };
+    return json({ bank: bankId, job: jobId, ms: Date.now() - t0, ...scoreTailor(BANKS[bankId], jobId, checked.lines, match, checked.ctx) });
+  } catch (err) {
+    return json({ bank: bankId, job: jobId, ms: Date.now() - t0, pass: false, error: true, violations: [err.message || "failed"], claims: 0, valid: 0, flagged: 0, suspicious: 0, reasons: {}, sample: [] });
+  }
 }

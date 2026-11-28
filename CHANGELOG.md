@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Phase 2a/2b: checked tailoring, behind the scenes (built 2026-11-29, not yet live)
+
+- New line checker: every resume line must be backed by the facts it cites: numbers ("twenty" = 20, "1k" = 1,000, "about 20 per cent" = "~20%"), employers, job titles, tools and skills ("JS" = "JavaScript"), years within the job's dates, and one employer per line.
+- Job descriptions and tailored resumes can now be saved line by line, with each line's sources and status; lines go "stale" when a fact they use changes. (The new resume screen comes in 2c.)
+- Read a job from a link: MyCareersFuture, Greenhouse, Lever and plain career pages. LinkedIn and JobStreet aren't read (paste the text instead).
+- Admin: "Run tailoring check" tests the real AI on 110 made-up resume/job pairs.
+- Privacy policy: job descriptions and tailored resumes are stored until you delete them; how job links are fetched.
+
 ## 2026-11-28 — Phase 1: Fact Bank import and quality (live)
 
 - Imports **add** facts to your bank as "needs review" instead of replacing it; duplicates are skipped. Works for PDF, Word, pasted text, LinkedIn "Save to PDF" exports and the CSV template.

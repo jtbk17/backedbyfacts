@@ -15,7 +15,7 @@
          against the privacy law where you and your users are. -->
     <section class="card">
       <h1>Privacy policy</h1>
-      <p class="muted small">Last updated: 26 November 2026</p>
+      <p class="muted small">Last updated: 29 November 2026</p>
       <p>Backed by Facts (backedbyfacts.com) is run by BackedByFacts ("we"). This page explains what we store, why, who helps us process it, and how you can see or delete it. Questions: <strong>hello@backedbyfacts.com</strong>.</p>
     </section>
 
@@ -25,14 +25,13 @@
         <li><strong>Your account:</strong> your email address, when you joined, and when you were last active. Whether you sign in with Google or an email link, the same email address leads to the same account.</li>
         <li><strong>Email sign-in links:</strong> if you ask for one, we keep a scrambled (hashed) copy of the link, your email address, and a scrambled version of your IP address (used only to stop abuse). Deleted within a day.</li>
         <li><strong>Your fact bank:</strong> the resume header (name and contact details), jobs, education, facts and skills you save or import, including each fact's numbers, skills, whether you've reviewed it, and how many times it was edited.</li>
+        <li><strong>Jobs and tailored resumes:</strong> each job description you paste (or the text we read from a job link you give us), what it asks for, and the tailored resumes you make for it, line by line, with the facts each line is based on and whether it passed our checks. Kept so you can come back to them, see when a fact you changed affects a resume, and download them.</li>
         <li><strong>Usage counts:</strong> how many AI requests you made each day, so we can apply daily limits. Kept for 30 days.</li>
         <li><strong>Login sessions:</strong> a scrambled (hashed) version of your login token, valid for 7 days.</li>
       </ul>
       <h2>What we never store</h2>
       <ul>
         <li>Your resume file. PDF and Word files are read inside your browser; the file itself is never sent to us, only its text. That text is processed once for import and discarded.</li>
-        <li>Job descriptions you paste.</li>
-        <li>Tailored resumes. They exist only in your browser until you copy or download them.</li>
         <li>Passwords. We don't use them. You sign in with Google or a one-time email link.</li>
         <li>Your Google password, profile photo, or contacts. We only ask Google for your email address.</li>
       </ul>
@@ -44,7 +43,8 @@
         <li>AI runs on <strong>Claude</strong> by <strong>Anthropic</strong>. If Claude is unavailable or our monthly AI budget is used up, <strong>Cloudflare Workers AI</strong> is used instead.</li>
         <li>Neither provider uses this data to train AI models. Anthropic deletes what it receives within 30 days, except where it must keep data longer by law or to look into misuse of its service. Cloudflare doesn't keep it.</li>
         <li><strong>Import:</strong> before your resume is sent to the AI, email addresses, phone numbers and web links are replaced with placeholders, so the AI never sees them. They're put back afterwards on our server.</li>
-        <li><strong>Tailoring:</strong> the AI receives your roles, facts and skills plus the job description. It does <em>not</em> receive your name or contact line. These are added from your saved profile afterwards.</li>
+        <li><strong>Tailoring:</strong> the AI receives the job description, then your roles, the confirmed facts that best fit the job, and your skills. It does <em>not</em> receive your name or contact line. These are added from your saved profile afterwards. Every line it writes is then checked by our own code against your facts.</li>
+        <li><strong>Job links:</strong> if you give us a link instead of pasting the text, our server fetches that one page from the job site. The site sees a request from our server, not from you, and we send it nothing about you. We never fetch LinkedIn or JobStreet pages.</li>
         <li><strong>Mini interview:</strong> the AI receives your note and answers.</li>
       </ul>
     </section>
@@ -69,6 +69,7 @@
       <h2>How long we keep it</h2>
       <ul>
         <li>Your account and fact bank: until you delete them.</li>
+        <li>Jobs and tailored resumes: until you delete them (each one can be deleted on its own).</li>
         <li>A fact you delete is hidden straight away and erased for good 90 days later. It stays in "Download my data" until then. Deleting your account erases everything immediately.</li>
         <li>Accounts with no activity for 12 months are <strong>deleted automatically</strong>, with all their data.</li>
         <li>Usage counts: 30 days. Expired logins: removed daily. Sign-in links: removed within a day.</li>

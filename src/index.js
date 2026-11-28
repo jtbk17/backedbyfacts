@@ -132,6 +132,8 @@ route("GET", "/api/admin/config", (c) => admin.getSettings(c));
 route("PUT", "/api/admin/config", (c) => admin.putSetting(c));
 route("GET", "/api/admin/feedback", (c) => admin.listFeedback(c));
 route("POST", "/api/admin/import-check", (c) => admin.importCheck(c));
+route("GET", "/api/admin/tailor-check", (c) => admin.tailorCheckList(c));
+route("POST", "/api/admin/tailor-check", (c) => admin.tailorCheck(c));
 
 // --- fact bank
 route("GET", "/api/bank", async ({ env, user }) => json(await db.loadBank(env.DB, user.id)));
