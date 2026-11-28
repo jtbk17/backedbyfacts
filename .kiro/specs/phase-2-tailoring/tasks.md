@@ -19,7 +19,7 @@ Requirements and design approved by the owner 2026-11-28 (D1 save resumes: yes �
 
 ## 2c — The resume screen
 
-- [ ] 10. Resume page: flags + actions, override, stale + Re-check, export bar, My resumes — _AT-2.16, 2.17, 2.18 [E2E]_
+- [ ] 10. Resume page: flags + actions, override, stale + Re-check, export bar, My resumes; edit any line, reorder, add a line from a fact, edit skills (API done: AT-2.28) — _AT-2.16, 2.17, 2.18 [E2E]_
 - [ ] 11. Provenance panel + "Report this line" — _AT-2.19, 2.23_
 
 ## 2d — Score, gaps, export

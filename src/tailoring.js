@@ -334,3 +334,57 @@ export async function addKnownGap(c, postingId, term) {
   logEvent(env, c.ctx, user.id, "known_gap_added", {});
   return { known_gaps: gaps };
 }
+
+// ---------------------------------------------------------------- owner request 2026-11-29: reorder, add, skills
+
+const SECTION_RE = /^(summary|projects|certifications|role:R\d+)$/;
+
+/** Reorder the lines of one section. `line_ids` must be exactly that section's lines. */
+export async function reorderSection(env, userId, resumeId, body) {
+  const section = str(body && body.section);
+  const order = arr(body && body.line_ids).map(String);
+  const d = await loadFresh(env, userId, resumeId);
+  const current = d.lines.filter((l) => l.section === section);
+  if (!SECTION_RE.test(section) || current.length === 0) throw bad("Unknown section.", "section");
+  if (order.length !== current.length || new Set(order).size !== order.length || !order.every((id) => current.some((l) => l.id === id))) {
+    throw bad("Send every line of the section exactly once.", "line_ids");
+  }
+  const seqs = current.map((l) => l.seq).sort((a, b) => a - b);
+  await store.setSeqs(env.DB, userId, resumeId, order.map((id, i) => [id, seqs[i]]));
+  return getView(env, userId, resumeId);
+}
+
+/**
+ * Add a line from one of the user's confirmed facts. Its text is the fact's
+ * own wording, so it's backed from the start; it's checked like any line
+ * (a fact from another job can't go under this job).
+ */
+export async function addLineFromFact(env, userId, resumeId, body) {
+  const section = str(body && body.section);
+  if (!SECTION_RE.test(section)) throw bad("Unknown section.", "section");
+  const d = await loadFresh(env, userId, resumeId);
+  if (section.startsWith("role:") && !d.bank.roles.some((r) => `role:${r.id}` === section)) throw bad("Unknown section.", "section");
+  const f = d.ctx.facts.get(str(body && body.fact_id));
+  if (!f) throw notFound("Fact");
+  const line = { id: crypto.randomUUID(), section, kind: "claim", text: f.text, original_text: f.text, fact_ids: [f.id] };
+  const checked = { ...line, ...checkLine(line, d.ctx) };
+  await store.insertLine(env.DB, userId, resumeId, checked);
+  return recomputeAndView(env, userId, resumeId);
+}
+
+/** Edit the Skills section: remove or reorder items. Only the user's stored skills are allowed. */
+export async function updateSkills(env, userId, resumeId, body) {
+  const d = await loadFresh(env, userId, resumeId);
+  const { groups, removed } = filterSkills(body && body.groups, d.bank.skills, d.ctx.aliases);
+  if (removed.length) throw bad(`Only skills from your skills list can go here: ${removed.slice(0, 3).join(", ")}. Add them to your fact bank first.`, "groups");
+  await store.setSkills(env.DB, userId, resumeId, groups);
+  return getView(env, userId, resumeId);
+}
+
+async function recomputeAndView(env, userId, resumeId) {
+  const d = await loadFresh(env, userId, resumeId);
+  d.scores = scores(d.posting.parsed, d.ctx, d.bank, d.lines, d.resume.coverage, d.posting.known_gaps);
+  d.scores.match_detail.removed_skills = arr(d.resume.match_detail.removed_skills);
+  await store.saveChecked(env.DB, userId, resumeId, [], d.scores);
+  return viewOf(d);
+}

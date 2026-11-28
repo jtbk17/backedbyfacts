@@ -353,3 +353,48 @@ describe("dates through the API", () => {
     expect(v.lines.filter((l) => l.section === "role:R1").map((l) => [l.status, l.flag_detail])).toEqual([["flagged", "2021"], ["valid", null]]);
   });
 });
+
+describe("owner request 2026-11-29: reorder bullets, add a line from a fact, edit skills", () => {
+  it("reorders one job's bullets; needs exactly that section's lines", async () => {
+    const jane = await login("jane@example.com");
+    await seedJane(jane);
+    const v = await makeResume(jane);
+    const r1 = v.lines.filter((l) => l.section === "role:R1").map((l) => l.id);
+    const order = [r1[2], r1[0], r1[1]];
+    const r = (await call(jane, "PUT", `/api/resumes/${v.resume.id}/order`, { section: "role:R1", line_ids: order })).body;
+    expect(r.lines.filter((l) => l.section === "role:R1").map((l) => l.id)).toEqual(order);
+    expect(r.lines.filter((l) => l.section === "summary").map((l) => l.id)).toEqual(v.lines.filter((l) => l.section === "summary").map((l) => l.id));
+    expect((await call(jane, "PUT", `/api/resumes/${v.resume.id}/order`, { section: "role:R1", line_ids: order.slice(1) })).status).toBe(400);
+    expect((await call(jane, "PUT", `/api/resumes/${v.resume.id}/order`, { section: "role:R1", line_ids: [order[0], order[0], order[1]] })).status).toBe(400);
+    expect((await call(jane, "PUT", `/api/resumes/${v.resume.id}/order`, { section: "role:R1", line_ids: [...order.slice(0, 2), v.lines[0].id] })).status).toBe(400);
+  });
+
+  it("adds a line in the fact's own words, already backed; a fact from another job is flagged; pending facts can't be added", async () => {
+    const jane = await login("jane@example.com");
+    await seedJane(jane);
+    const out = structuredClone(OUTPUT);
+    out.roles[1].bullets = [];
+    const v = await makeResume(jane, out);
+    let r = (await call(jane, "POST", `/api/resumes/${v.resume.id}/lines`, { section: "role:R2", fact_id: "F4" })).body;
+    expect(r.lines.at(-1)).toMatchObject({ section: "role:R2", text: "Wrote JS to automate client invoices", status: "valid", fact_ids: ["F4"] });
+    r = (await call(jane, "POST", `/api/resumes/${v.resume.id}/lines`, { section: "role:R2", fact_id: "F1" })).body;
+    expect(r.lines.at(-1)).toMatchObject({ status: "flagged", flag_reason: "mixed context", flag_detail: "wrong section" });
+    expect((await call(jane, "POST", `/api/resumes/${v.resume.id}/lines`, { section: "role:R2", fact_id: "F5" })).status).toBe(404); // needs_review
+    expect((await call(jane, "POST", `/api/resumes/${v.resume.id}/lines`, { section: "role:R9", fact_id: "F4" })).status).toBe(400);
+    const bob = await login("bob@example.com");
+    expect((await call(bob, "POST", `/api/resumes/${v.resume.id}/lines`, { section: "role:R2", fact_id: "F4" })).status).toBe(404);
+  });
+
+  it("edits the skills section: remove and reorder; only stored skills (alias-aware)", async () => {
+    const jane = await login("jane@example.com");
+    await seedJane(jane);
+    const v = await makeResume(jane);
+    const r = (await call(jane, "PUT", `/api/resumes/${v.resume.id}/skills`, { groups: [{ group: "Tools", items: ["GA4", "SEO"] }] })).body;
+    expect(r.resume.skills).toEqual([{ group: "Tools", items: ["Google Analytics", "SEO"] }]);
+    const bad = await call(jane, "PUT", `/api/resumes/${v.resume.id}/skills`, { groups: [{ group: "Tools", items: ["SEO", "Java"] }] });
+    expect(bad.status).toBe(400);
+    expect(bad.body.error.message).toMatch(/Java/);
+    const bob = await login("bob@example.com");
+    expect((await call(bob, "PUT", `/api/resumes/${v.resume.id}/skills`, { groups: [] })).status).toBe(404);
+  });
+});

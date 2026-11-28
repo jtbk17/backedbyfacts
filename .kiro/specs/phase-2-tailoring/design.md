@@ -97,6 +97,9 @@ ALTER TABLE feedback ADD COLUMN fact_ids TEXT;  -- JSON, for wrong_content repor
 | `POST /api/resumes/:id/lines/:lineId/override` | → `user_override`, logs `line_override`. |
 | `DELETE /api/resumes/:id/lines/:lineId` | Removes a line. |
 | `POST /api/resumes/:id/export` | `{format, template}` → re-checks everything; 409 with the line list if anything is flagged/stale; else returns the export model and logs `resume_exported`. The file itself is built in the browser. |
+| `PUT /api/resumes/:id/order` | `{section, line_ids}` → reorder one section (R17b). |
+| `POST /api/resumes/:id/lines` | `{section, fact_id}` → add a line in the fact's wording, checked (R17b). |
+| `PUT /api/resumes/:id/skills` | `{groups}` → remove/reorder skills; stored skills only (R17b). |
 | `POST /api/postings/:id/gaps` | `{term, answer: "no"}` → adds a known gap. ("Yes" uses the normal add-fact route with `source: "gap_prompt"`.) |
 | `POST /api/resumes/:id/regenerate` | New resume for the same posting, reusing the parse (one AI call, counts 1 tailor use). |
 | `POST /api/feedback` | Accepts `resume_line_id`; the server looks the line up (must be the user's) and stores its `fact_ids` itself — the browser can't make them up. |

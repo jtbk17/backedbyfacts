@@ -312,6 +312,9 @@ route("POST", "/api/resumes/:id/export", (c) => tl.exportCheck(c, c.params.id, c
 route("PUT", "/api/resumes/:id/lines/:lineId", async ({ env, user, params, body }) => json(await tl.updateLine(env, user.id, params.id, params.lineId, body)));
 route("POST", "/api/resumes/:id/lines/:lineId/override", (c) => tl.overrideLine(c, c.params.id, c.params.lineId).then(json));
 route("DELETE", "/api/resumes/:id/lines/:lineId", async ({ env, user, params }) => json(await tl.removeLine(env, user.id, params.id, params.lineId)));
+route("PUT", "/api/resumes/:id/order", async ({ env, user, params, body }) => json(await tl.reorderSection(env, user.id, params.id, body)));
+route("POST", "/api/resumes/:id/lines", async ({ env, user, params, body }) => json(await tl.addLineFromFact(env, user.id, params.id, body)));
+route("PUT", "/api/resumes/:id/skills", async ({ env, user, params, body }) => json(await tl.updateSkills(env, user.id, params.id, body)));
 route("POST", "/api/postings/:id/gaps", (c) => tl.addKnownGap(c, c.params.id, c.body && c.body.term).then(json));
 
 // ---------------------------------------------------------------- entry

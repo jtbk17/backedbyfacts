@@ -147,3 +147,18 @@ export async function exportResumes(db, userId) {
     tailoredResumes: resumes.results.map((r) => ({ ...resumeView(r), lines: byResume.get(r.id) || [] })),
   };
 }
+
+/** Add one line at the end of the resume (it's shown in its section, ordered by seq). */
+export async function insertLine(db, userId, resumeId, line) {
+  const r = await db.prepare("SELECT COALESCE(MAX(seq), 0) AS m FROM resume_lines WHERE resume_id = ? AND user_id = ?").bind(resumeId, userId).first();
+  await lineStmt(db, userId, resumeId, line, (r ? r.m : 0) + 1).run();
+}
+
+/** New order for some lines: each gets the matching seq. */
+export async function setSeqs(db, userId, resumeId, pairs) {
+  await db.batch(pairs.map(([id, seq]) => db.prepare("UPDATE resume_lines SET seq = ? WHERE id = ? AND resume_id = ? AND user_id = ?").bind(seq, id, resumeId, userId)));
+}
+
+export async function setSkills(db, userId, resumeId, groups) {
+  await db.prepare("UPDATE tailored_resumes SET skills = ? WHERE id = ? AND user_id = ?").bind(JSON.stringify(arr(groups)), resumeId, userId).run();
+}

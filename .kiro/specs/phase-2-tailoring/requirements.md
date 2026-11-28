@@ -122,6 +122,14 @@ Only **confirmed, non-deleted** facts SHALL be passed to the generator. When the
 - **AT-2.17 [E2E]** A resume with 1 flagged line: export disabled with "1 line needs attention". After fix, link, or override, export is enabled. Override logs `line_override`.
 - **AT-2.18 [E2E]** Editing a cited fact → the resume shows the affected lines as stale, export is blocked, "Re-check" clears it.
 
+### R17b. Editing the resume (owner request 2026-11-29)
+1. Any line (not only flagged ones) MAY be edited; every edit is re-checked.
+2. The user MAY reorder the bullets within a job (and lines within summary, projects, certifications).
+3. The user MAY add a line from one of their confirmed facts the AI left out; it starts in the fact's own wording and is checked like any line (a fact from another job is flagged "mixed context").
+4. The user MAY remove or reorder Skills items; only skills from their skills list are allowed (alias-aware).
+5. Name, contact details, job titles, companies, dates and education are edited in the fact bank, not on the resume.
+- **AT-2.28 [U]** Reorder needs exactly the section's lines; an added line from F4 under its own job is valid, under another job flagged, a pending fact can't be added; a skill not in the skills list is refused.
+
 ### R18. Provenance — AT-2.19
 Tapping (phone) or hovering/focusing (desktop, keyboard) a claim SHALL show "Backed by:" with each source fact's text and an "Edit fact" link. The "100% sourced" badge SHALL show only at 100%.
 - **AT-2.19 [E2E]** Tapping a valid claim shows "Backed by:" with the source fact text and an edit link.
