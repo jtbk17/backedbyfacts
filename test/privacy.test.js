@@ -138,7 +138,7 @@ describe("daily cleanup", () => {
     env.DB.raw.prepare("INSERT INTO usage (user_id, day, kind, count) VALUES (?, ?, 'tailor', 1)").run(freshId, new Date(now).toISOString().slice(0, 10));
 
     const r = await runCleanup(env, now);
-    expect(r).toEqual({ deletedAccounts: 1, expiredSessions: 1, oldUsageRows: 1, oldLoginLinks: 0 });
+    expect(r).toMatchObject({ deletedAccounts: 1, expiredSessions: 1, oldUsageRows: 1, oldLoginLinks: 0 });
     expect(rows("SELECT * FROM facts WHERE user_id = ?", oldId)).toEqual([]);
     expect(rows("SELECT * FROM users WHERE id = ?", oldId)).toEqual([]);
     expect((await call(fresh, "GET", "/api/bank")).body.facts).toHaveLength(1);

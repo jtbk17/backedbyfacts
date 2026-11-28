@@ -23,11 +23,15 @@ export async function runCleanup(env, now = Date.now()) {
   const sessions = await env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?").bind(new Date(now).toISOString()).run();
   const usage = await env.DB.prepare("DELETE FROM usage WHERE day < ?").bind(new Date(now - 30 * DAY).toISOString().slice(0, 10)).run();
   const links = await env.DB.prepare("DELETE FROM login_links WHERE created_at < ?").bind(new Date(now - DAY).toISOString()).run();
+  const events = await env.DB.prepare("DELETE FROM events WHERE created_at < ?").bind(new Date(now - 396 * DAY).toISOString()).run(); // ~13 months
+  const rate = await env.DB.prepare("DELETE FROM ai_requests WHERE at < ?").bind(now - 3600e3).run();
 
   return {
     deletedAccounts: stale.length,
     expiredSessions: sessions.meta.changes,
     oldUsageRows: usage.meta.changes,
     oldLoginLinks: links.meta.changes,
+    oldEvents: events.meta.changes,
+    oldRateRows: rate.meta.changes,
   };
 }

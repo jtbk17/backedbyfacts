@@ -369,7 +369,7 @@ describe("tailor", () => {
     aiReplies.push(new Error("AiError: 4006: you have used up your daily free allocation of 10,000 neurons"));
     const r = await call(c, "POST", "/api/tailor", { jobDescription: "jd" });
     expect(r.status).toBe(429);
-    expect(r.body.error.code).toBe("ai_quota");
+    expect(r.body.error.code).toBe("ai_busy_today");
     // a failed AI call doesn't use up the user's daily tailors
     expect((await call(c, "GET", "/api/me")).body.usage.tailor.used).toBe(0);
   });

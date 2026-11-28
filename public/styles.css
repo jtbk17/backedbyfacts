@@ -411,3 +411,16 @@ textarea.resume-text {
 .resume .sources { display: block; margin: 0.2rem 0 0.35rem; }
 .resume .source { display: block; font-size: 0.8rem; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 0.5rem; margin-top: 0.15rem; }
 .resume.hide-sources .sources { display: none; }
+
+/* ---------- admin ---------- */
+.meter { height: 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin: 0.25rem 0 0.5rem; }
+.meter-fill { height: 100%; width: 0; background: var(--ok); }
+.meter-fill.hot { background: var(--warn); }
+.setting { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.setting:first-of-type { border-top: 0; }
+.setting-key { font: 600 0.85rem/1.4 var(--mono); }
+.setting .btn { justify-self: start; }
+@media (min-width: 640px) {
+  .setting { grid-template-columns: 15rem minmax(0, 1fr) auto; align-items: start; }
+}
+.mono { font-family: var(--mono); font-size: 0.85rem; }

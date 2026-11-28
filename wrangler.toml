@@ -44,6 +44,11 @@ AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 # API key goes in with: npx wrangler secret put RESEND_API_KEY
 MAIL_FROM = "Backed by Facts <noreply@backedbyfacts.com>"
 
+# Daily AI usage / spend alerts go here (forwards to the owner's Gmail).
+# Admins are listed in the ADMIN_EMAILS secret (comma-separated), kept out of
+# this file: npx wrangler secret put ADMIN_EMAILS
+ADMIN_ALERT_EMAIL = "hello@backedbyfacts.com"
+
 # --- Keeping within the free AI allowance -----------------------------------
 # Cloudflare's free tier is ~10,000 AI "neurons"/day for the WHOLE account —
 # roughly 20–30 tailors in total. Rule of thumb:

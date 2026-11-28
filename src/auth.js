@@ -16,6 +16,7 @@
 
 import { ApiError, bad, json } from "./http.js";
 import { sendEmail, emailConfigured } from "./email.js";
+import { logEvent } from "./events.js";
 
 const SESSION_COOKIE = "rt_session";
 const STATE_COOKIE = "rt_oauth_state";
@@ -97,19 +98,26 @@ async function admit(env, email) {
 
 // ---------------------------------------------------------------- sessions
 
+const isAdminEmail = (env, email) =>
+  String(env.ADMIN_EMAILS || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).includes(email);
+
 /** Sign in by verified email: find or create the account, start a session, return the cookie. */
-async function signIn(env, rawEmail) {
+async function signIn(env, rawEmail, method = "unknown") {
   const email = normalizeEmail(rawEmail);
   await admit(env, email);
   const now = new Date().toISOString();
   let userId = await findUserId(env, email);
+  // Both sign-in methods prove ownership of the email, so it is verified.
+  // Admin status follows ADMIN_EMAILS on every sign-in.
+  const admin = isAdminEmail(env, email) ? 1 : 0;
   if (userId) {
-    await env.DB.prepare("UPDATE users SET last_seen_at = ? WHERE id = ?").bind(now, userId).run();
+    await env.DB.prepare("UPDATE users SET last_seen_at = ?, email_verified = 1, is_admin = ? WHERE id = ?").bind(now, admin, userId).run();
   } else {
     userId = `u_${randomToken().slice(0, 24)}`;
-    await env.DB.prepare("INSERT INTO users (id, email, created_at, last_seen_at) VALUES (?, ?, ?, ?)")
-      .bind(userId, email, now, now).run();
+    await env.DB.prepare("INSERT INTO users (id, email, created_at, last_seen_at, email_verified, is_admin) VALUES (?, ?, ?, ?, 1, ?)")
+      .bind(userId, email, now, now, admin).run();
   }
+  await logEvent(env, null, userId, "signed_in", { method });
   // Housekeeping: drop this user's expired sessions.
   await env.DB.prepare("DELETE FROM sessions WHERE user_id = ? AND expires_at < ?").bind(userId, now).run();
   const token = randomToken();
@@ -219,7 +227,7 @@ export async function verifyEmailLink(env, body) {
     .bind(hash, new Date().toISOString()).run();
   if (!res.meta || res.meta.changes !== 1) throw invalid();
   const row = await env.DB.prepare("SELECT email FROM login_links WHERE token_hash = ?").bind(hash).first();
-  return json({ ok: true }, 200, { "set-cookie": await signIn(env, row.email) });
+  return json({ ok: true }, 200, { "set-cookie": await signIn(env, row.email, "email_link") });
 }
 
 // ---------------------------------------------------------------- Google
@@ -280,7 +288,7 @@ export async function googleCallback(env, request, url, fetchImpl = fetch) {
 
   let sessionCookie;
   try {
-    sessionCookie = await signIn(env, claims.email);
+    sessionCookie = await signIn(env, claims.email, "google");
   } catch (err) {
     if (err instanceof ApiError) return fail(err.message); // not invited / app full
     throw err;
@@ -297,5 +305,5 @@ export async function devLogin(env, url, body) {
   if (!authOptions(env, url).dev) throw new ApiError(404, "not_found", "Not found");
   const email = normalizeEmail(body?.email);
   if (!EMAIL_RE.test(email)) throw bad("Enter an email address", "email");
-  return json({ ok: true }, 200, { "set-cookie": await signIn(env, email) });
+  return json({ ok: true }, 200, { "set-cookie": await signIn(env, email, "dev") });
 }

@@ -231,6 +231,9 @@ export function deleteUserStatements(db, userId) {
   return [
     // sign-in links are keyed by email, so remove them before the users row goes
     db.prepare("DELETE FROM login_links WHERE email = (SELECT email FROM users WHERE id = ?)").bind(userId),
+    // events and feedback are kept for aggregate stats, but anonymised (plan §5)
+    db.prepare("UPDATE events SET user_id = NULL WHERE user_id = ?").bind(userId),
+    db.prepare("UPDATE feedback SET user_id = NULL WHERE user_id = ?").bind(userId),
     ...USER_TABLES.map((t) => db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId)),
     db.prepare("DELETE FROM users WHERE id = ?").bind(userId),
   ];

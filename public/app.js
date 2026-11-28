@@ -988,6 +988,7 @@ async function Account() {
   return h("div", {},
     h("section", { class: "card" },
       h("h1", {}, "Account & privacy"),
+      me.isAdmin && h("p", {}, h("a", { class: "btn btn-sm", href: "#/admin" }, "Open admin")),
       h("dl", { class: "facts-list" },
         h("dt", {}, "Signed in as"), h("dd", {}, me.email),
         h("dt", {}, "Member since"), h("dd", {}, date(me.memberSince)),
@@ -1036,8 +1037,91 @@ function signedOut() {
   go("signin");
 }
 
+// ---------------------------------------------------------------- admin (is_admin only)
+async function Admin() {
+  if (!state.me || !state.me.isAdmin) {
+    return h("section", { class: "card empty-state" }, h("h1", {}, "Not allowed"), h("p", { class: "muted" }, "This page is for admins only."));
+  }
+  const [sum, cfg, fb] = await Promise.all([api("GET", "/api/admin/summary"), api("GET", "/api/admin/config"), api("GET", "/api/admin/feedback")]);
+  const st = status();
+  const ai = sum.ai;
+  const pct = ai.pct_of_quota ?? 0;
+  const fmt = (n, d = 0) => Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: d });
+  const reload = async (msg) => { const fresh = await Admin(); $("#view").replaceChildren(fresh); if (msg) toast(msg); };
+  const save = async (key, value) => {
+    try { await api("PUT", "/api/admin/config", { key, value }); await reload(`${key} saved`); } catch (err) { st.set("error", err.message); }
+  };
+
+  // Settings: numbers/booleans/strings as inputs; objects as JSON text.
+  const settingRow = (key, value) => {
+    const isObj = value && typeof value === "object";
+    const input = typeof value === "boolean"
+      ? h("select", { "aria-label": key }, h("option", { value: "true", selected: value }, "true"), h("option", { value: "false", selected: !value }, "false"))
+      : isObj ? h("textarea", { rows: 3, value: JSON.stringify(value), "aria-label": key, class: "mono" })
+      : h("input", { type: "text", value: String(value), "aria-label": key });
+    const parse = () => {
+      const raw = input.value.trim();
+      if (typeof value === "boolean") return raw === "true";
+      if (typeof value === "number") return Number(raw);
+      if (isObj) return JSON.parse(raw);
+      return raw;
+    };
+    return h("div", { class: "setting" },
+      h("label", { class: "setting-key" }, key, cfg.invalid.includes(key) ? h("span", { class: "tag tag-warn" }, "invalid stored value") : null),
+      input,
+      h("button", { class: "btn btn-sm", type: "button", onclick: () => { try { save(key, parse()); } catch { st.set("error", `${key}: not valid JSON`); } } }, "Save"));
+  };
+
+  return h("div", {},
+    h("section", { class: "card page-head" },
+      h("div", {}, h("h1", {}, "Admin"), h("p", { class: "muted" }, `Today (UTC ${sum.day}) · resets 08:00 Singapore time`)),
+      h("button", { class: `btn ${sum.generation_enabled ? "btn-danger-solid" : "btn-primary"}`, type: "button",
+        onclick: () => confirm(sum.generation_enabled ? "Pause ALL AI features now?" : "Turn AI features back on?") && save("generation_enabled", !sum.generation_enabled) },
+        sum.generation_enabled ? "Pause AI (kill switch)" : "Resume AI")),
+    st,
+    !sum.generation_enabled && alertBox("warn", "AI features are paused. Users see a maintenance message; everything else works."),
+
+    h("section", { class: "card" },
+      h("h2", { class: "section-label" }, "AI usage today"),
+      (() => {
+        // Width via CSSOM: the CSP blocks inline style="" attributes, not el.style.
+        const fill = h("div", { class: `meter-fill ${pct >= 80 ? "hot" : ""}` });
+        fill.style.width = `${Math.min(100, pct)}%`;
+        return h("div", { class: "meter", role: "img", "aria-label": `${pct}% of daily allowance used` }, fill);
+      })(),
+      h("p", { class: "strong" }, `${fmt(ai.neurons)} of ${fmt(ai.quota_neurons)} Neurons (${pct}%)`),
+      h("dl", { class: "facts-list" },
+        h("dt", {}, "AI calls"), h("dd", {}, fmt(ai.calls)),
+        h("dt", {}, "Tokens in / out"), h("dd", {}, `${fmt(ai.input_tokens)} / ${fmt(ai.output_tokens)}`),
+        h("dt", {}, "Est. list-price cost"), h("dd", {}, `SGD ${fmt(ai.est_cost_sgd, 4)}`),
+        h("dt", {}, "Billed today"), h("dd", {}, `SGD ${fmt(ai.billed_cost_sgd, 4)}`),
+        h("dt", {}, "Users"), h("dd", {}, `${sum.users.total}${sum.users.max ? ` of ${sum.users.max}` : ""} · ${sum.users.active_today} active today`)),
+      ai.by_endpoint.length > 0 && h("table", { class: "reqs" },
+        h("thead", {}, h("tr", {}, ["Feature", "Calls", "Failed", "Neurons"].map((x) => h("th", {}, x)))),
+        h("tbody", {}, ai.by_endpoint.map((r) => h("tr", {},
+          h("td", { "data-label": "Feature" }, r.endpoint), h("td", { "data-label": "Calls" }, fmt(r.calls)),
+          h("td", { "data-label": "Failed" }, fmt(r.failed)), h("td", { "data-label": "Neurons" }, fmt(r.neurons, 1)))))),
+      sum.guards.length > 0 && h("p", { class: "muted small" }, "Blocked today: ", sum.guards.map((g) => `${g.name}${g.scope ? ` (${g.scope})` : ""} × ${g.n}`).join(" · "))),
+
+    h("section", { class: "card" },
+      h("h2", { class: "section-label" }, "Settings"),
+      h("p", { class: "muted small" }, "Changes apply within a minute, no deploy needed."),
+      Object.entries(cfg.settings).map(([k, v]) => settingRow(k, v))),
+
+    h("section", { class: "card" },
+      h("h2", { class: "section-label" }, `Feedback (${sum.feedback_new} new)`),
+      fb.feedback.length
+        ? h("ul", { class: "req-list" }, fb.feedback.map((f) => h("li", { class: "req" },
+            h("span", { class: "status" }, f.type.replace("_", " ")),
+            h("div", { class: "req-body" },
+              h("div", {}, f.message),
+              h("div", { class: "muted small" }, `${new Date(f.created_at).toLocaleString()} · ${f.page_url || "—"} · ${f.signed_in ? "signed in" : "signed out"}`)))))
+        : h("p", { class: "muted" }, "No feedback yet.")));
+}
+
 // ---------------------------------------------------------------- boot
 routes.account = Account;
+routes.admin = Admin;
 $("#logout").addEventListener("click", async () => {
   await api("POST", "/api/auth/logout", {}).catch(() => {});
   signedOut();

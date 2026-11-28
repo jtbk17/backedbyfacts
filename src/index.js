@@ -15,6 +15,10 @@ import { validateTailor } from "./validate.js";
 import { unsourcedNumbers } from "../public/shared/numbers.js";
 import { redactContacts, restoreContacts } from "./redact.js";
 import { runCleanup } from "./cleanup.js";
+import { aiGate } from "./gate.js";
+import { getConfig } from "./config.js";
+import { logEvent } from "./events.js";
+import * as admin from "./admin.js";
 
 const MAX_RESUME = 30000;
 const MAX_JOB = 15000;
@@ -48,18 +52,6 @@ function withSecurityHeaders(res, url, csp) {
   return out;
 }
 
-// Count one AI call against the user's daily limit; refund it if the AI fails.
-async function withQuota(env, user, kind, fn) {
-  const max = kind === "tailor" ? limit(env, "TAILOR_DAILY_LIMIT", 30) : limit(env, "AI_DAILY_LIMIT", 60);
-  await db.consumeQuota(env.DB, user.id, kind, max);
-  try {
-    return await fn();
-  } catch (err) {
-    await db.refundQuota(env.DB, user.id, kind);
-    throw err;
-  }
-}
-
 // ---------------------------------------------------------------- routes
 
 const routes = [];
@@ -91,15 +83,20 @@ route("POST", "/api/auth/logout", ({ env, request }) => logout(env, request), { 
 route("GET", "/api/me", async ({ env, user }) => {
   const usage = await db.usageToday(env.DB, user.id);
   const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM facts WHERE user_id = ?").bind(user.id).first();
-  const acct = await env.DB.prepare("SELECT created_at FROM users WHERE id = ?").bind(user.id).first();
+  const acct = await env.DB.prepare("SELECT created_at, is_admin, email_verified, plan FROM users WHERE id = ?").bind(user.id).first();
+  const config = await getConfig(env);
+  const limits = config.plan_limits[acct?.plan] || config.plan_limits.free;
   return json({
     email: user.email,
     memberSince: acct ? acct.created_at : null,
+    isAdmin: Boolean(acct && acct.is_admin),
+    emailVerified: Boolean(acct && acct.email_verified),
+    aiEnabled: config.generation_enabled,
     inactiveDays: limit(env, "INACTIVE_DAYS", 365),
     factCount: n,
     usage: {
-      tailor: { used: usage.tailor || 0, limit: limit(env, "TAILOR_DAILY_LIMIT", 30) },
-      ai: { used: usage.ai || 0, limit: limit(env, "AI_DAILY_LIMIT", 60) },
+      tailor: { used: usage.tailor || 0, limit: limits.tailor_per_day },
+      ai: { used: usage.ai || 0, limit: limits.ai_per_day },
     },
   });
 });
@@ -116,6 +113,12 @@ route("POST", "/api/account/delete", async ({ env, user, body }) => {
   return json({ ok: true }, 200, { "set-cookie": clearSessionCookie() });
 });
 
+// --- admin (403 for non-admins)
+route("GET", "/api/admin/summary", (c) => admin.summary(c));
+route("GET", "/api/admin/config", (c) => admin.getSettings(c));
+route("PUT", "/api/admin/config", (c) => admin.putSetting(c));
+route("GET", "/api/admin/feedback", (c) => admin.listFeedback(c));
+
 // --- fact bank
 route("GET", "/api/bank", async ({ env, user }) => json(await db.loadBank(env.DB, user.id)));
 route("PUT", "/api/profile", async ({ env, user, body }) => { await db.saveProfile(env.DB, user.id, body); return json({ ok: true }); });
@@ -131,15 +134,18 @@ route("DELETE", "/api/facts/:id", async ({ env, user, params }) => { await db.de
 route("PUT", "/api/skills", async ({ env, user, body }) => json({ count: await db.replaceSkills(env.DB, user.id, body && body.skills) }));
 
 // --- onboarding
-route("POST", "/api/onboarding/extract", async ({ env, user, body }) => {
+route("POST", "/api/onboarding/extract", async (c) => {
+  const { env, user, body } = c;
   const resume = text(body && body.resumeText, "resumeText", "Resume text", MAX_RESUME);
   // Privacy: the AI sees placeholders instead of emails, phone numbers and links.
   const hidden = redactContacts(resume);
-  const raw = await withQuota(env, user, "ai", () => generateJson(env, extractionPrompt(hidden.text), checkExtraction, {
+  const raw = await aiGate(c, "ai", "extract", (config) => generateJson(env, extractionPrompt(hidden.text), checkExtraction, {
     maxTokens: 4096,
     failMessage: "Couldn't read that resume. Try again, or skip and enter your details by hand.",
+    endpoint: "extract", userId: user.id, ctx: c.ctx, config,
   }));
   const ex = restoreContacts(raw, hidden.values);
+  logEvent(env, c.ctx, user.id, "import_completed", { facts: ex.facts.length, roles: ex.roles.length, skills: ex.skills.length });
   // Ids are assigned here, not by the model. Flags: numbers not in the pasted text.
   return json({
     profile: ex.profile,
@@ -152,37 +158,50 @@ route("POST", "/api/onboarding/extract", async ({ env, user, body }) => {
 route("POST", "/api/onboarding/save", async ({ env, user, body }) => { await db.saveOnboarding(env.DB, user.id, body); return json({ ok: true }); });
 
 // --- mini interview
-route("POST", "/api/interview/questions", async ({ env, user, body }) => {
+route("POST", "/api/interview/questions", async (c) => {
+  const { env, user, body } = c;
   const note = text(body && body.note, "note", "Note", MAX_NOTE);
-  return json({ questions: await withQuota(env, user, "ai", () => generateJson(env, questionsPrompt(note), checkQuestions)) });
+  return json({ questions: await aiGate(c, "ai", "interview_questions", (config) => generateJson(env, questionsPrompt(note), checkQuestions, {
+    endpoint: "interview_questions", userId: user.id, ctx: c.ctx, config,
+  })) });
 });
-route("POST", "/api/interview/fact", async ({ env, user, body }) => {
+route("POST", "/api/interview/fact", async (c) => {
+  const { env, user, body } = c;
   const note = text(body && body.note, "note", "Note", MAX_NOTE);
   const qa = (Array.isArray(body && body.answers) ? body.answers : []).slice(0, 4).map((x, i) => ({
     q: typeof x?.q === "string" ? x.q.slice(0, 500) : "",
     a: x?.a == null ? "" : typeof x.a === "string" ? x.a.trim().slice(0, MAX_ANSWER) : (() => { throw bad("Answers must be text", `answers[${i}]`); })(),
   }));
-  const fact = await withQuota(env, user, "ai", () => generateJson(env, factPrompt(note, qa), checkFact));
+  const fact = await aiGate(c, "ai", "interview_fact", (config) => generateJson(env, factPrompt(note, qa), checkFact, {
+    endpoint: "interview_fact", userId: user.id, ctx: c.ctx, config,
+  }));
   // Flag numbers the user never typed (questions don't count as a source).
   return json({ fact, flags: unsourcedNumbers(fact, [note, ...qa.map((x) => x.a)]) });
 });
 
 // --- tailor
-route("POST", "/api/tailor", async ({ env, user, body }) => {
+route("POST", "/api/tailor", async (c) => {
+  const { env, user, body } = c;
   const job = text(body && body.jobDescription, "jobDescription", "Job description", MAX_JOB);
   const bank = await db.loadBank(env.DB, user.id);
   if (bank.facts.length === 0) throw bad("Add some facts to your fact bank first.", "jobDescription");
-  const output = await withQuota(env, user, "tailor", () => generateJson(env, tailorPrompt(bank, job), checkTailor, {
+  const output = await aiGate(c, "tailor", "tailor", (config) => generateJson(env, tailorPrompt(bank, job), checkTailor, {
     maxTokens: 4096,
     failMessage: "Tailoring failed — the AI's answer couldn't be used. Please try again.",
+    endpoint: "tailor", userId: user.id, ctx: c.ctx, config,
   }));
   const guardText = tailorPrompt(bank, "").system;
-  return json(validateTailor(output, bank, { guardText })); // returned, never stored
+  const result = validateTailor(output, bank, { guardText });
+  logEvent(env, c.ctx, user.id, "tailor_completed", {
+    requirements: result.requirements.length, fit_score: result.fitScore ?? -1,
+    verified: result.integrity.verified, reverted: result.integrity.reverted, dropped: result.integrity.dropped,
+  });
+  return json(result); // returned, not stored yet (Phase 2 stores it)
 });
 
 // ---------------------------------------------------------------- entry
 
-async function handleApi(request, env, url) {
+async function handleApi(request, env, url, ctx) {
   const found = match(request.method, url.pathname);
   if (!found) throw new ApiError(404, "not_found", "Unknown API route");
 
@@ -218,7 +237,7 @@ async function handleApi(request, env, url) {
     if (raw.length > 100_000) throw bad("Request too large");
     try { body = raw ? JSON.parse(raw) : {}; } catch { throw bad("Request body must be JSON"); }
   }
-  return found.r.handler({ env, request, url, user, body, params: found.params });
+  return found.r.handler({ env, request, url, user, body, params: found.params, ctx });
 }
 
 export default {
@@ -228,7 +247,7 @@ export default {
     ctx.waitUntil(runCleanup(env).then((r) => console.log("[cleanup]", JSON.stringify(r))));
   },
 
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // One official address: www.<domain> → <domain> (keeps sign-in cookies and Google redirects consistent).
     if (url.hostname.startsWith("www.")) {
@@ -238,7 +257,7 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       let res;
       try {
-        res = await handleApi(request, env, url);
+        res = await handleApi(request, env, url, ctx);
       } catch (err) {
         res = errorResponse(err);
       }

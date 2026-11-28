@@ -48,12 +48,12 @@ CREATE TABLE events (
 CREATE INDEX idx_events_name_time ON events(name, created_at);
 CREATE INDEX idx_events_user ON events(user_id);
 
-CREATE TABLE rate_hits (        -- rolling per-minute counters
+CREATE TABLE ai_requests (      -- exact rolling 60-second window: one row per AI request
   key TEXT NOT NULL,            -- "u:<userId>" or "ip:<sha256(salt+ip)>"
-  minute TEXT NOT NULL,         -- YYYY-MM-DDTHH:MM (UTC)
-  count INTEGER NOT NULL,
-  PRIMARY KEY (key, minute)
+  at INTEGER NOT NULL           -- epoch ms
 );
+-- (Changed during build from per-minute buckets: buckets let 11 requests
+--  through if they straddle a minute boundary, failing AT-0.2.)
 
 CREATE TABLE alerts_sent (kind TEXT NOT NULL, day TEXT NOT NULL, sent_at TEXT NOT NULL, PRIMARY KEY (kind, day));
 
@@ -68,7 +68,7 @@ CREATE TABLE feedback (
 );
 ```
 
-`rate_hits` rows older than 10 minutes, and `events` older than 13 months, are removed by the existing daily cron.
+`ai_requests` rows older than 1 hour, and `events` older than 13 months, are removed by the existing daily cron.
 
 ### AppConfig keys and defaults
 
@@ -94,7 +94,7 @@ CREATE TABLE feedback (
 |---|---|
 | `src/config.js` (new) | Defaults, `getConfig`, `setConfig` (admin, with validation + `admin_config_changed` event). |
 | `src/events.js` (new) | `logEvent(env, ctx, userId, name, props)`: allow-listed property keys (no free text); `ctx.waitUntil` so it never blocks. |
-| `src/gate.js` (new) | `aiGate(env, request, user, kind)`: the 5 checks in order; returns a ready-made error Response or `null`. Rate counting uses `INSERT … ON CONFLICT DO UPDATE SET count = count + 1 RETURNING count` on `rate_hits`. |
+| `src/gate.js` (new) | `aiGate(env, request, user, kind)`: the 5 checks in order; returns a ready-made error Response or `null`. Rate counting: `COUNT(*)` of `ai_requests` rows in the last 60 s per key; blocked requests aren't recorded. |
 | `src/ai.js` (changed) | Per attempt: read `usage` (or estimate), compute Neurons and costs from config, `logEvent("llm_call")`, then `maybeSendQuotaAlert`. Provider/model from config/env. New `AI_PROVIDER=mock` for E2E: only honoured when the request host is localhost, and returns fixture JSON from `test/fixtures/ai/`. |
 | `src/alerts.js` (new) | Sums today's Neurons from `events` (indexed by name + time); on crossing a threshold, `INSERT OR IGNORE INTO alerts_sent` and send via Resend only if a row was inserted (exactly once per day, race-safe). |
 | `src/admin.js` (new) | `/api/admin/summary`, `/api/admin/config` (GET/PUT), `/api/admin/feedback`. `requireAdmin` → 403. |

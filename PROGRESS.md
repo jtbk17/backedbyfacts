@@ -5,6 +5,9 @@
 - **Deployed 2026-11-28:** UX redesign (Backed by Facts branding, grouped "My facts", phone tab bar, results with gap → "Add a fact") + Cloudflare `API_LIMITER` binding (120 req/60 s per user/IP).
   - Limiter check: locally it blocks exactly (120 × 200, then 429). **In production, 550 requests in ~1 minute from one IP were never blocked.** The binding is documented as approximate, per Cloudflare location and eventually consistent. Kept on (harmless), but **not relied on**: Phase 0 adds exact D1-counted per-minute limits on AI endpoints.
 - **Git:** local repository created (branch `main`), nothing pushed anywhere.
+- **Phase 0a (guardrails) built locally, not yet live** (2026-11-28): verified-email gate, kill switch, exact per-user (10/min) and per-IP (20/min) AI rate limits, site-wide daily Neuron guard, per-attempt AI usage/cost logging, once-a-day quota/spend alerts to hello@backedbyfacts.com, admin role + `#/admin` page, event log. 147 tests pass. Checked in a real browser (admin vs non-admin, kill switch from the UI → users see the maintenance message).
+  - **Waiting on the owner:** the production steps were blocked for the assistant (correctly; they change the live site). See `.kiro/specs/phase-0-foundations/tasks.md` task 8.
+  - Known local issue: a few headless Chrome test processes from scripted browser checks couldn't be terminated from the sandbox (they hold port 9333). Harmless; they go away on restart.
 
 - **Tests:** 122 unit/API tests passing (`npm test`).
 - **Plan:** "Build Prompt for Kiro" (Phases 0–5). Steering files written. Phase 0 requirements and design **approved 2026-11-28**.
