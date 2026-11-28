@@ -1052,6 +1052,22 @@ async function Admin() {
     try { await api("PUT", "/api/admin/config", { key, value }); await reload(`${key} saved`); } catch (err) { st.set("error", err.message); }
   };
 
+  // Plain-English help for each setting; the common ones are listed first.
+  const SETTING_HELP = {
+    generation_enabled: ["Kill switch", "false pauses every AI feature (import, interview, tailor). Users see a maintenance message; everything else keeps working."],
+    plan_limits: ["Daily caps per person", "tailor_per_day = resumes tailored; ai_per_day = imports and interview steps. Over the cap, users see \"try again tomorrow\"."],
+    ai_daily_quota_neurons: ["Daily AI allowance (whole site)", "When used up, AI features say \"try again tomorrow\" instead of erroring. Free plan = 10000 (about 25 tailors). Resets 08:00 Singapore."],
+    quota_alert_pct: ["Usage alert", "At this % of the daily allowance, one email is sent to hello@backedbyfacts.com that day."],
+    rate_limit_user_per_min: ["Per-person speed limit", "Most AI requests one person can make per minute. Stops accidental or scripted spamming."],
+    rate_limit_ip_per_min: ["Per-network speed limit", "Most AI requests from one network per minute, across all accounts."],
+    provider_plan: ["Cloudflare plan", "free = never billed (Billed today stays 0). Set to paid only after upgrading."],
+    daily_cost_alert_sgd: ["Spend alert (SGD)", "Daily spend that triggers one alert email. Only used when the plan is paid."],
+    usd_to_sgd: ["Exchange rate", "Used for the SGD cost estimates only. Doesn't affect billing."],
+    usd_per_1000_neurons: ["Price per 1,000 Neurons (USD)", "Cloudflare's price, used for estimates. Change only if Cloudflare changes it."],
+    model_rates: ["AI model rates (advanced)", "Neurons used per million tokens in/out. Leave as is unless the AI model changes."],
+  };
+  const ADVANCED = ["provider_plan", "daily_cost_alert_sgd", "usd_to_sgd", "usd_per_1000_neurons", "model_rates"];
+
   // Settings: numbers/booleans/strings as inputs; objects as JSON text.
   const settingRow = (key, value) => {
     const isObj = value && typeof value === "object";
@@ -1066,8 +1082,12 @@ async function Admin() {
       if (isObj) return JSON.parse(raw);
       return raw;
     };
+    const [title, help] = SETTING_HELP[key] || [key, ""];
     return h("div", { class: "setting" },
-      h("label", { class: "setting-key" }, key, cfg.invalid.includes(key) ? h("span", { class: "tag tag-warn" }, "invalid stored value") : null),
+      h("div", {},
+        h("div", { class: "setting-title" }, title, cfg.invalid.includes(key) ? h("span", { class: "tag tag-warn" }, "invalid stored value") : null),
+        h("div", { class: "setting-key" }, key),
+        help && h("p", { class: "setting-help" }, help)),
       input,
       h("button", { class: "btn btn-sm", type: "button", onclick: () => { try { save(key, parse()); } catch { st.set("error", `${key}: not valid JSON`); } } }, "Save"));
   };
@@ -1106,7 +1126,10 @@ async function Admin() {
     h("section", { class: "card" },
       h("h2", { class: "section-label" }, "Settings"),
       h("p", { class: "muted small" }, "Changes apply within a minute, no deploy needed."),
-      Object.entries(cfg.settings).map(([k, v]) => settingRow(k, v))),
+      Object.keys(SETTING_HELP).filter((k) => k in cfg.settings && !ADVANCED.includes(k)).map((k) => settingRow(k, cfg.settings[k])),
+      h("details", { class: "advanced" },
+        h("summary", {}, "Advanced — cost estimates and billing (usually leave alone)"),
+        Object.keys(cfg.settings).filter((k) => ADVANCED.includes(k) || !(k in SETTING_HELP)).map((k) => settingRow(k, cfg.settings[k])))),
 
     h("section", { class: "card" },
       h("h2", { class: "section-label" }, `Feedback (${sum.feedback_new} new)`),
