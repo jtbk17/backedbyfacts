@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development (git-ignored). Never commit secrets.
+
+# Local-only sign-in without Google (only works on localhost).
+DEV_LOGIN=1
+
+# For real Google sign-in locally, also set:
+# GOOGLE_CLIENT_SECRET=your-google-client-secret

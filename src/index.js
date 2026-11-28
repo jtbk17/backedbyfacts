@@ -1,0 +1,249 @@
+// Resume Tailor — Cloudflare Worker entry.
+//
+// Non-/api paths → static files from public/ (with security headers).
+// /api/*        → JSON API. Everything except /api/auth/* needs a session.
+
+import { ApiError, bad, json, errorResponse, text } from "./http.js";
+import * as db from "./db.js";
+import { authOptions, getUser, logout, logoutAll, googleStart, googleCallback, devLogin, clearSessionCookie, requestEmailLink, verifyEmailLink } from "./auth.js";
+import { generateJson } from "./ai.js";
+import {
+  extractionPrompt, checkExtraction, questionsPrompt, checkQuestions,
+  factPrompt, checkFact, tailorPrompt, checkTailor,
+} from "./prompts.js";
+import { validateTailor } from "./validate.js";
+import { unsourcedNumbers } from "../public/shared/numbers.js";
+import { redactContacts, restoreContacts } from "./redact.js";
+import { runCleanup } from "./cleanup.js";
+
+const MAX_RESUME = 30000;
+const MAX_JOB = 15000;
+const MAX_NOTE = 2000;
+const MAX_ANSWER = 500;
+
+const limit = (env, key, fallback) => {
+  const n = parseInt(env[key], 10);
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+};
+
+// Content-Security-Policy: scripts/styles only from this origin, so even a
+// rendering bug can't execute injected model text.
+const COMMON_HEADERS = {
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+  "cross-origin-opener-policy": "same-origin",
+  "cross-origin-resource-policy": "same-origin",
+};
+const PAGE_CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
+const API_CSP = "default-src 'none'; frame-ancestors 'none'";
+
+function withSecurityHeaders(res, url, csp) {
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(COMMON_HEADERS)) out.headers.set(k, v);
+  out.headers.set("content-security-policy", csp);
+  if (url.protocol === "https:") out.headers.set("strict-transport-security", "max-age=31536000; includeSubDomains");
+  return out;
+}
+
+// Count one AI call against the user's daily limit; refund it if the AI fails.
+async function withQuota(env, user, kind, fn) {
+  const max = kind === "tailor" ? limit(env, "TAILOR_DAILY_LIMIT", 30) : limit(env, "AI_DAILY_LIMIT", 60);
+  await db.consumeQuota(env.DB, user.id, kind, max);
+  try {
+    return await fn();
+  } catch (err) {
+    await db.refundQuota(env.DB, user.id, kind);
+    throw err;
+  }
+}
+
+// ---------------------------------------------------------------- routes
+
+const routes = [];
+const route = (method, path, handler, { auth = true } = {}) =>
+  routes.push({ method, parts: path.split("/").filter(Boolean), handler, auth });
+
+function match(method, pathname) {
+  const parts = pathname.split("/").filter(Boolean);
+  for (const r of routes) {
+    if (r.method !== method || r.parts.length !== parts.length) continue;
+    const params = {};
+    if (r.parts.every((p, i) => (p.startsWith(":") ? ((params[p.slice(1)] = decodeURIComponent(parts[i])), true) : p === parts[i]))) {
+      return { r, params };
+    }
+  }
+  return null;
+}
+
+// --- auth (public)
+route("GET", "/api/auth/options", ({ env, url }) => json(authOptions(env, url)), { auth: false });
+route("GET", "/api/auth/google", ({ env, url }) => googleStart(env, url), { auth: false });
+route("GET", "/api/auth/callback", ({ env, request, url }) => googleCallback(env, request, url), { auth: false });
+route("POST", "/api/auth/dev", ({ env, url, body }) => devLogin(env, url, body), { auth: false });
+route("POST", "/api/auth/email", ({ env, request, url, body }) => requestEmailLink(env, request, url, body), { auth: false });
+route("POST", "/api/auth/email/verify", ({ env, body }) => verifyEmailLink(env, body), { auth: false });
+route("POST", "/api/auth/logout", ({ env, request }) => logout(env, request), { auth: false });
+
+// --- account
+route("GET", "/api/me", async ({ env, user }) => {
+  const usage = await db.usageToday(env.DB, user.id);
+  const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM facts WHERE user_id = ?").bind(user.id).first();
+  const acct = await env.DB.prepare("SELECT created_at FROM users WHERE id = ?").bind(user.id).first();
+  return json({
+    email: user.email,
+    memberSince: acct ? acct.created_at : null,
+    inactiveDays: limit(env, "INACTIVE_DAYS", 365),
+    factCount: n,
+    usage: {
+      tailor: { used: usage.tailor || 0, limit: limit(env, "TAILOR_DAILY_LIMIT", 30) },
+      ai: { used: usage.ai || 0, limit: limit(env, "AI_DAILY_LIMIT", 60) },
+    },
+  });
+});
+
+// --- privacy: export, sign out everywhere, delete account
+route("GET", "/api/account/export", async ({ env, user }) => {
+  const data = await db.exportUserData(env.DB, user.id);
+  return json(data, 200, { "content-disposition": 'attachment; filename="resume-tailor-my-data.json"' });
+});
+route("POST", "/api/account/logout-all", async ({ env, user }) => logoutAll(env, user.id));
+route("POST", "/api/account/delete", async ({ env, user, body }) => {
+  if (!body || body.confirm !== "DELETE") throw bad('Type DELETE to confirm', "confirm");
+  await db.deleteUserData(env.DB, user.id);
+  return json({ ok: true }, 200, { "set-cookie": clearSessionCookie() });
+});
+
+// --- fact bank
+route("GET", "/api/bank", async ({ env, user }) => json(await db.loadBank(env.DB, user.id)));
+route("PUT", "/api/profile", async ({ env, user, body }) => { await db.saveProfile(env.DB, user.id, body); return json({ ok: true }); });
+route("POST", "/api/roles", async ({ env, user, body }) => json({ id: await db.addRole(env.DB, user.id, body) }));
+route("PUT", "/api/roles/:id", async ({ env, user, body, params }) => { await db.updateRole(env.DB, user.id, params.id, body); return json({ ok: true }); });
+route("DELETE", "/api/roles/:id", async ({ env, user, params }) => { await db.deleteRole(env.DB, user.id, params.id); return json({ ok: true }); });
+route("POST", "/api/education", async ({ env, user, body }) => json({ id: await db.addEducation(env.DB, user.id, body) }));
+route("PUT", "/api/education/:id", async ({ env, user, body, params }) => { await db.updateEducation(env.DB, user.id, params.id, body); return json({ ok: true }); });
+route("DELETE", "/api/education/:id", async ({ env, user, params }) => { await db.deleteEducation(env.DB, user.id, params.id); return json({ ok: true }); });
+route("POST", "/api/facts", async ({ env, user, body }) => json({ id: await db.addFact(env.DB, user.id, body) }));
+route("PUT", "/api/facts/:id", async ({ env, user, body, params }) => { await db.updateFact(env.DB, user.id, params.id, body); return json({ ok: true }); });
+route("DELETE", "/api/facts/:id", async ({ env, user, params }) => { await db.deleteFact(env.DB, user.id, params.id); return json({ ok: true }); });
+route("PUT", "/api/skills", async ({ env, user, body }) => json({ count: await db.replaceSkills(env.DB, user.id, body && body.skills) }));
+
+// --- onboarding
+route("POST", "/api/onboarding/extract", async ({ env, user, body }) => {
+  const resume = text(body && body.resumeText, "resumeText", "Resume text", MAX_RESUME);
+  // Privacy: the AI sees placeholders instead of emails, phone numbers and links.
+  const hidden = redactContacts(resume);
+  const raw = await withQuota(env, user, "ai", () => generateJson(env, extractionPrompt(hidden.text), checkExtraction, {
+    maxTokens: 4096,
+    failMessage: "Couldn't read that resume. Try again, or skip and enter your details by hand.",
+  }));
+  const ex = restoreContacts(raw, hidden.values);
+  // Ids are assigned here, not by the model. Flags: numbers not in the pasted text.
+  return json({
+    profile: ex.profile,
+    roles: ex.roles.map((r, i) => ({ id: `R${i + 1}`, ...r })),
+    education: ex.education,
+    facts: ex.facts.map((f, i) => ({ id: `F${i + 1}`, ...f, flags: unsourcedNumbers(f.text, [resume]) })),
+    skills: ex.skills.filter((v, i, a) => a.indexOf(v) === i).slice(0, db.MAX_SKILLS),
+  });
+});
+route("POST", "/api/onboarding/save", async ({ env, user, body }) => { await db.saveOnboarding(env.DB, user.id, body); return json({ ok: true }); });
+
+// --- mini interview
+route("POST", "/api/interview/questions", async ({ env, user, body }) => {
+  const note = text(body && body.note, "note", "Note", MAX_NOTE);
+  return json({ questions: await withQuota(env, user, "ai", () => generateJson(env, questionsPrompt(note), checkQuestions)) });
+});
+route("POST", "/api/interview/fact", async ({ env, user, body }) => {
+  const note = text(body && body.note, "note", "Note", MAX_NOTE);
+  const qa = (Array.isArray(body && body.answers) ? body.answers : []).slice(0, 4).map((x, i) => ({
+    q: typeof x?.q === "string" ? x.q.slice(0, 500) : "",
+    a: x?.a == null ? "" : typeof x.a === "string" ? x.a.trim().slice(0, MAX_ANSWER) : (() => { throw bad("Answers must be text", `answers[${i}]`); })(),
+  }));
+  const fact = await withQuota(env, user, "ai", () => generateJson(env, factPrompt(note, qa), checkFact));
+  // Flag numbers the user never typed (questions don't count as a source).
+  return json({ fact, flags: unsourcedNumbers(fact, [note, ...qa.map((x) => x.a)]) });
+});
+
+// --- tailor
+route("POST", "/api/tailor", async ({ env, user, body }) => {
+  const job = text(body && body.jobDescription, "jobDescription", "Job description", MAX_JOB);
+  const bank = await db.loadBank(env.DB, user.id);
+  if (bank.facts.length === 0) throw bad("Add some facts to your fact bank first.", "jobDescription");
+  const output = await withQuota(env, user, "tailor", () => generateJson(env, tailorPrompt(bank, job), checkTailor, {
+    maxTokens: 4096,
+    failMessage: "Tailoring failed — the AI's answer couldn't be used. Please try again.",
+  }));
+  const guardText = tailorPrompt(bank, "").system;
+  return json(validateTailor(output, bank, { guardText })); // returned, never stored
+});
+
+// ---------------------------------------------------------------- entry
+
+async function handleApi(request, env, url) {
+  const found = match(request.method, url.pathname);
+  if (!found) throw new ApiError(404, "not_found", "Unknown API route");
+
+  // CSRF: state-changing requests must provably come from our own pages.
+  // Browsers always send Origin (or Sec-Fetch-Site) on these; missing both = refuse.
+  if (request.method !== "GET") {
+    const origin = request.headers.get("origin");
+    const site = request.headers.get("sec-fetch-site");
+    const sameOrigin = origin ? origin === url.origin : site === "same-origin";
+    if (!sameOrigin) throw new ApiError(403, "bad_origin", "Cross-site request blocked");
+  }
+
+  let user = null;
+  if (found.r.auth) {
+    user = await getUser(env, request);
+    if (!user) {
+      return json({ error: { code: "unauthorized", message: "Please sign in." } }, 401, { "set-cookie": clearSessionCookie() });
+    }
+  }
+
+  // Optional burst limit (see API_LIMITER in wrangler.toml): per signed-in
+  // user, or per IP for sign-in routes.
+  if (env.API_LIMITER) {
+    const key = user ? `u:${user.id}` : `ip:${request.headers.get("cf-connecting-ip") || "unknown"}`;
+    const { success } = await env.API_LIMITER.limit({ key });
+    if (!success) throw new ApiError(429, "too_many_requests", "Too many requests — slow down and try again in a minute.");
+  }
+
+  let body;
+  if (["POST", "PUT"].includes(request.method)) {
+    if (Number(request.headers.get("content-length") || 0) > 100_000) throw bad("Request too large");
+    const raw = await request.text();
+    if (raw.length > 100_000) throw bad("Request too large");
+    try { body = raw ? JSON.parse(raw) : {}; } catch { throw bad("Request body must be JSON"); }
+  }
+  return found.r.handler({ env, request, url, user, body, params: found.params });
+}
+
+export default {
+  // Daily privacy cleanup (cron in wrangler.toml): inactive accounts,
+  // expired logins, old usage counters.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runCleanup(env).then((r) => console.log("[cleanup]", JSON.stringify(r))));
+  },
+
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    // One official address: www.<domain> → <domain> (keeps sign-in cookies and Google redirects consistent).
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname.startsWith("/api/")) {
+      let res;
+      try {
+        res = await handleApi(request, env, url);
+      } catch (err) {
+        res = errorResponse(err);
+      }
+      return withSecurityHeaders(res, url, API_CSP);
+    }
+    return withSecurityHeaders(await env.ASSETS.fetch(request), url, PAGE_CSP);
+  },
+};

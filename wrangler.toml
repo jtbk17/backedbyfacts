@@ -1,0 +1,83 @@
+name = "resume-tailor"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# Public address: https://backedbyfacts.com (www redirects there).
+# The workers.dev address and preview links are off, so there's exactly one
+# official address — Google sign-in needs that.
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "backedbyfacts.com", custom_domain = true },
+  { pattern = "www.backedbyfacts.com", custom_domain = true },
+]
+
+# The website is built from public/ into dist/ (bundled + minified) by
+# scripts/build.mjs, automatically before every `wrangler dev` / `deploy`.
+[build]
+command = "node scripts/build.mjs"
+watch_dir = "public"
+
+# The Worker runs first so it can add security headers and keep /api/* behind sessions.
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+
+# Free Cloudflare Workers AI (no API key; shared free daily allowance).
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "resume-tailor"
+database_id = "14c5bc2d-184e-41d0-a102-18746bf58582"
+migrations_dir = "migrations"
+
+[vars]
+# Paste your Google OAuth Client ID here (not secret). The client SECRET goes
+# in with: npx wrangler secret put GOOGLE_CLIENT_SECRET
+GOOGLE_CLIENT_ID = "117407233988-7jovspnmbhb8mur4s55ig034so5q2qdc.apps.googleusercontent.com"
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+
+# Email sign-in links are sent from this address via Resend (free). The Resend
+# API key goes in with: npx wrangler secret put RESEND_API_KEY
+MAIL_FROM = "Backed by Facts <noreply@backedbyfacts.com>"
+
+# --- Keeping within the free AI allowance -----------------------------------
+# Cloudflare's free tier is ~10,000 AI "neurons"/day for the WHOLE account —
+# roughly 20–30 tailors in total. Rule of thumb:
+#   MAX_USERS × TAILOR_DAILY_LIMIT should stay near that, since most people
+#   won't use their full limit every day.
+
+# Who can sign in. Leave empty for anyone; otherwise a comma-separated list of
+# emails and/or whole domains, e.g. "me@gmail.com, friend@gmail.com, @mycompany.com"
+ALLOWED_EMAILS = ""
+
+# Maximum number of accounts. New sign-ups are refused once reached; existing
+# users keep access. Empty = no cap.
+MAX_USERS = "10"
+
+TAILOR_DAILY_LIMIT = "5"    # tailors per user per day
+AI_DAILY_LIMIT = "20"       # other AI calls (import, mini interview) per user per day
+
+# --- Privacy -------------------------------------------------------------------
+# Accounts with no activity for this many days are deleted automatically,
+# with all their data (checked daily by the cron trigger below).
+INACTIVE_DAYS = "365"
+
+# Daily privacy cleanup at 03:00 UTC: inactive accounts, expired logins,
+# usage counters older than 30 days. Cron triggers are free.
+[triggers]
+crons = ["0 3 * * *"]
+
+# --- Optional: per-user burst rate limit (anti-abuse) ------------------------
+# Limits each signed-in user (or each IP on sign-in routes) to 120 API requests
+# per minute. Uncomment to enable; if `npm run deploy` then errors, your
+# Cloudflare plan doesn't include it — just comment it out again.
+# [[ratelimits]]
+# name = "API_LIMITER"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 120
+#   period = 60

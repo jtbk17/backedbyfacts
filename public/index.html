@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Tailor your resume to any job — every line checked against what you actually did.">
+  <title>Backed by Facts — honest resume tailoring</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/docx.iife.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/"><img src="/favicon.svg" alt="" width="26" height="26">Backed by Facts</a>
+    <!-- One nav: top links on desktop, bottom tab bar on phones (see styles.css). -->
+    <nav id="nav" class="nav" aria-label="Main" hidden>
+      <a href="#/tailor" data-route="tailor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.1 4.9L19 10l-4.9 2.1L12 17l-2.1-4.9L5 10l4.9-2.1z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+        <span>Tailor</span></a>
+      <a href="#/bank" data-route="bank">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span>My facts</span></a>
+      <a href="#/interview" data-route="interview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <span>Add fact</span></a>
+      <a href="#/onboarding" data-route="onboarding">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+        <span>Import</span></a>
+      <a href="#/account" data-route="account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span>Account</span></a>
+      <button id="logout" class="btn btn-ghost btn-sm nav-signout" type="button">Sign out</button>
+    </nav>
+  </header>
+  <main id="view" class="view" tabindex="-1"></main>
+  <footer class="footer"><a href="/privacy">Privacy policy</a> · <a href="mailto:hello@backedbyfacts.com">hello@backedbyfacts.com</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="view">Backed by Facts needs JavaScript.</p></noscript>
+</body>
+</html>

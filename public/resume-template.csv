@@ -1,0 +1,13 @@
+﻿type,ref,text,dates
+name,,Jane Doe,
+contact,,jane@example.com · +65 9123 4567 · Singapore · linkedin.com/in/janedoe,
+role,acme,"Senior Software Engineer, Acme Payments",Mar 2021 – Present
+role,beta,"Software Engineer, Beta Logistics",Jun 2018 – Feb 2021
+fact,acme,Cut checkout latency by 40% by adding Redis caching to the payments API,
+fact,acme,Led a team of 5 engineers through a migration to Go microservices,
+fact,beta,"Built a billing service processing 1,200 invoices a day",
+project,,Open-source CLI for log analysis with 300 GitHub stars,
+certification,,AWS Certified Solutions Architect – Associate,
+background,,Fluent in English and Mandarin,
+education,,"BSc Computer Science, National University of Singapore",2014 – 2018
+skill,,Go; TypeScript; Redis; PostgreSQL; AWS; Docker,
