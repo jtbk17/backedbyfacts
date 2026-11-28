@@ -22,7 +22,7 @@ Requirements and design approved by the owner 2026-11-28 ("yes to all" on the 4 
 
 ## Rollout and checks
 
-- [ ] 13. **Owner:** `npx wrangler d1 migrations apply resume-tailor --remote` (0006), then `npm run deploy`. Then admin page → **Run import check** (≈ US$0.01) and send me the results; that's the [E] eval for AT-1.1, 1.2 and 1.4.
+- [x] 13. **Owner:** `npx wrangler d1 migrations apply resume-tailor --remote` (0006), then `npm run deploy`. Then admin page → **Run import check** (≈ US$0.01) and send me the results; that's the [E] eval for AT-1.1, 1.2 and 1.4. **Result 2026-11-28: 4 of 4 passed** (15 / 9 / 5 / 2 facts; all jobs found; 100% right job; 0 left out; injection line ignored).
 - [ ] 14. **Manual:** import your own resume on the live site and walk through the review page on your phone.
 
 ## Found while building

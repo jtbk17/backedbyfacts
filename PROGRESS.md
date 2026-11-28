@@ -2,9 +2,9 @@
 
 ## Status (2026-11-28)
 
-- **Phase 1 (Fact Bank import and quality) — built locally, not yet live.** Spec approved ("yes to all"). Import adds facts for review, import validator, LinkedIn PDFs, review page (confirm / edit / merge / split / delete / confirm all), nudges, strength meter, versioning + soft delete, confirmed-only tailoring, admin "Run import check". 241 unit/API tests + 8 browser tests pass; mutation-checked. See `.kiro/specs/phase-1-fact-bank/tasks.md`.
-  - **Waiting on the owner:** migration 0006 + deploy, then "Run import check" for the real-AI eval (AT-1.1/1.2/1.4).
-  - **Eval flag rate:** not measured yet (needs the import check on the live site).
+- **Phase 1 (Fact Bank import and quality) — live 2026-11-28.** Spec approved ("yes to all"). Import adds facts for review, import validator, LinkedIn PDFs, review page (confirm / edit / merge / split / delete / confirm all), nudges, strength meter, versioning + soft delete, confirmed-only tailoring, admin "Run import check". 241 unit/API tests + 8 browser tests pass; mutation-checked. See `.kiro/specs/phase-1-fact-bank/tasks.md`.
+  - **Real-AI import check (Claude, live): 4 of 4 passed** — fresh grad 15 facts, mid-career 9, LinkedIn PDF 5, prompt-injection 2; every job found, 100% under the right job, 0 left out, nothing from the trap line, 4.8–10.1 s each (AT-1.1/1.2/1.4).
+  - **Still to do (owner):** import your own resume on your phone and walk through Review (task 14).
   - Known limit: number words ("twenty") aren't matched to digits until Phase 2; such lines are left out, not let through.
 - **Phase 0 — complete** (0a + 0b live; Claude Haiku provider with US$5/month budget live; E2E harness built).
 

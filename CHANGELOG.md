@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Phase 1: Fact Bank import and quality (built 2026-11-28, not yet live)
+## 2026-11-28 — Phase 1: Fact Bank import and quality (live)
 
 - Imports **add** facts to your bank as "needs review" instead of replacing it; duplicates are skipped. Works for PDF, Word, pasted text, LinkedIn "Save to PDF" exports and the CSV template.
 - Lines where the AI wrote a number or company that isn't in your file are **left out** and listed, never saved.
