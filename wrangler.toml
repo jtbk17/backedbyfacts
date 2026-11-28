@@ -71,13 +71,14 @@ INACTIVE_DAYS = "365"
 [triggers]
 crons = ["0 3 * * *"]
 
-# --- Optional: per-user burst rate limit (anti-abuse) ------------------------
-# Limits each signed-in user (or each IP on sign-in routes) to 120 API requests
-# per minute. Uncomment to enable; if `npm run deploy` then errors, your
-# Cloudflare plan doesn't include it — just comment it out again.
-# [[ratelimits]]
-# name = "API_LIMITER"
-# namespace_id = "1001"
-#   [ratelimits.simple]
-#   limit = 120
-#   period = 60
+# --- Burst rate limit (anti-abuse) ------------------------------------------
+# Every API request counts: per signed-in user, or per IP on sign-in routes.
+# 120 requests per 60 seconds. Approximate and per Cloudflare location (see
+# Cloudflare's rate-limit docs); the stricter per-minute limits on AI calls
+# come in Phase 0.
+[[ratelimits]]
+name = "API_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 120
+  period = 60

@@ -2,10 +2,12 @@
 
 ## Status (2026-11-28)
 
-- **Live:** https://backedbyfacts.com is running the pre-redesign version.
-- **Built and tested locally, not deployed:** the UX redesign (rename to Backed by Facts, grouped "My facts", phone tab bar, results with gap → "Add a fact"). It's waiting on `npx wrangler login`, because the Cloudflare login expired.
+- **Deployed 2026-11-28:** UX redesign (Backed by Facts branding, grouped "My facts", phone tab bar, results with gap → "Add a fact") + Cloudflare `API_LIMITER` binding (120 req/60 s per user/IP).
+  - Limiter check: locally it blocks exactly (120 × 200, then 429). **In production, 550 requests in ~1 minute from one IP were never blocked.** The binding is documented as approximate, per Cloudflare location and eventually consistent. Kept on (harmless), but **not relied on**: Phase 0 adds exact D1-counted per-minute limits on AI endpoints.
+- **Git:** local repository created (branch `main`), nothing pushed anywhere.
+
 - **Tests:** 122 unit/API tests passing (`npm test`).
-- **Plan:** "Build Prompt for Kiro" (Phases 0–5). Steering files written. Phase 0 requirements and design written, **awaiting review**. No Phase 0 code yet.
+- **Plan:** "Build Prompt for Kiro" (Phases 0–5). Steering files written. Phase 0 requirements and design **approved 2026-11-28**.
 
 ## What already exists (codebase summary)
 
@@ -48,7 +50,7 @@
 5. **AT-0.8 file storage.** Files are never uploaded; they're parsed in the browser. "Deleted after parsing" is satisfied by design. The 5 MB / signature checks run in the browser. The server only ever accepts text (capped at 30,000 characters).
 6. **"PDF/DOCX only" vs existing .txt/.csv import.** The CSV template (no-AI import) and .txt were added at your request. *Proposal:* keep them as text formats; apply the signature check to binary uploads only.
 7. **Admin 403 vs our 404 convention.** Cross-user record access returns 404 (doesn't reveal existence). The plan wants 403 for admin routes. *Proposal:* admin routes return 403, per the plan.
-8. **No version control.** The project isn't a git repository, and it has been fully deleted once already. *Recommendation:* `git init` locally (private, nothing pushed) before Phase 0 code.
+8. **Version control. DONE 2026-11-28:** local git repository.
 9. **Name.** The codebase calls itself "Resume Tailor"; the brand is "Backed by Facts". The UI rename is in the undeployed redesign.
 
 ## Next
