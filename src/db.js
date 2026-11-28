@@ -3,6 +3,8 @@
 // and surfaces as 404.
 
 import { ApiError, bad, notFound, text } from "./http.js";
+import { splitTitle, roleLabel, parseDates, FACT_TYPES } from "../public/shared/quality.js";
+import { extractNumbers } from "../public/shared/numbers.js";
 
 export const FACT_MAX = 500;
 const LIMITS = { name: 120, contact: 300, title: 200, dates: 100, edu: 300, skill: 80 };
@@ -10,29 +12,62 @@ export const MAX_SKILLS = 100;
 
 // ---------------------------------------------------------------- reads
 
-export async function loadBank(db, userId) {
+const FACT_COLS = "id, kind, text, type, context_org, metrics, skills, evidence_url, source, confidence, version, nudge_dismissed, created_at, updated_at";
+const jsonList = (s) => { try { const v = JSON.parse(s || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+
+/** A role as the app sees it. `title` stays the resume label ("Title, Org"). */
+export function roleView(row) {
+  // Legacy rows (org NULL) hold "Title, Company" in title: split for display only.
+  const parts = row.org === null || row.org === undefined ? splitTitle(row.title) : { title: row.title, org: row.org };
+  return {
+    id: row.id,
+    title: row.org === null || row.org === undefined ? row.title : roleLabel(row.title, row.org),
+    job_title: parts.title,
+    org: parts.org,
+    dates: row.dates,
+    start_date: row.start_date ?? null,
+    end_date: row.end_date ?? null,
+    org_unverified: !!row.org_unverified,
+  };
+}
+
+export function factView(row) {
+  return {
+    id: row.id, kind: row.kind, text: row.text, type: row.type,
+    context_org: row.context_org || "",
+    metrics: jsonList(row.metrics), skills: jsonList(row.skills),
+    evidence_url: row.evidence_url || "",
+    source: row.source, confidence: row.confidence, version: row.version,
+    nudge_dismissed: !!row.nudge_dismissed,
+    created_at: row.created_at, updated_at: row.updated_at,
+  };
+}
+
+/**
+ * The user's bank. Soft-deleted facts are never included.
+ * forTailoring: only CONFIRMED facts (Phase 1 R6 / AT-1.6), so facts waiting
+ * for review are never sent to the AI or accepted by the validator.
+ */
+export async function loadBank(db, userId, { forTailoring = false } = {}) {
+  const factWhere = forTailoring ? "AND confidence = 'confirmed'" : "";
   const [profile, roles, education, facts, skills] = await Promise.all([
     db.prepare("SELECT name, contact, contact_email, phone, location, linkedin_url, portfolio_url FROM profiles WHERE user_id = ?").bind(userId).first(),
-    db.prepare("SELECT id, title, dates FROM roles WHERE user_id = ? ORDER BY seq").bind(userId).all(),
+    db.prepare("SELECT id, title, org, dates, start_date, end_date, org_unverified FROM roles WHERE user_id = ? ORDER BY seq").bind(userId).all(),
     db.prepare("SELECT id, text, dates FROM education WHERE user_id = ? ORDER BY seq").bind(userId).all(),
-    db.prepare("SELECT id, kind, text FROM facts WHERE user_id = ? ORDER BY seq").bind(userId).all(),
+    db.prepare(`SELECT ${FACT_COLS} FROM facts WHERE user_id = ? AND deleted_at IS NULL ${factWhere} ORDER BY seq`).bind(userId).all(),
     db.prepare("SELECT skill FROM skills WHERE user_id = ? ORDER BY seq").bind(userId).all(),
   ]);
   return {
     profile: profileView(profile),
-    roles: roles.results,
+    roles: roles.results.map(roleView),
     education: education.results,
-    facts: facts.results,
+    facts: facts.results.map(factView),
     skills: skills.results.map((r) => r.skill),
   };
 }
 
 // ---------------------------------------------------------------- validation helpers
 
-const role = (r, f = "role") => ({
-  title: text(r && r.title, `${f}.title`, "Role title", LIMITS.title),
-  dates: text(r && r.dates, `${f}.dates`, "Role dates", LIMITS.dates),
-});
 const edu = (e, f = "education") => ({
   text: text(e && e.text, `${f}.text`, "Education", LIMITS.edu),
   dates: text(e && e.dates, `${f}.dates`, "Education dates", LIMITS.dates),
@@ -144,22 +179,41 @@ export async function saveProfile(db, userId, body) {
 }
 
 // ---------------------------------------------------------------- roles
+//
+// New clients send { job_title, org, dates }; older ones { title, dates }
+// with "Title, Company" in one string (stored as-is, org NULL).
+
+function roleInput(body, f = "role") {
+  const b = body && typeof body === "object" ? body : {};
+  const dates = text(b.dates, `${f}.dates`, "Role dates", LIMITS.dates);
+  const { start, end } = parseDates(dates);
+  if (b.job_title !== undefined || b.org !== undefined) {
+    return {
+      title: text(b.job_title, `${f}.job_title`, "Job title", LIMITS.title),
+      org: optional(b.org, `${f}.org`, "Company", LIMITS.title) || "",
+      dates, start, end,
+    };
+  }
+  return { title: text(b.title, `${f}.title`, "Role title", LIMITS.title), org: null, dates, start, end };
+}
 
 export async function addRole(db, userId, body) {
-  const r = role(body);
+  const r = roleInput(body);
   const seq = await nextSeq(db, "roles", userId);
   const id = `R${seq}`;
-  await db.prepare("INSERT INTO roles (user_id, id, seq, title, dates) VALUES (?, ?, ?, ?, ?)").bind(userId, id, seq, r.title, r.dates).run();
+  await db.prepare("INSERT INTO roles (user_id, id, seq, title, org, dates, start_date, end_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(userId, id, seq, r.title, r.org, r.dates, r.start, r.end).run();
   return id;
 }
 
 export async function updateRole(db, userId, id, body) {
-  const r = role(body);
-  mustChange(await db.prepare("UPDATE roles SET title = ?, dates = ? WHERE user_id = ? AND id = ?").bind(r.title, r.dates, userId, id).run(), "Role");
+  const r = roleInput(body);
+  mustChange(await db.prepare("UPDATE roles SET title = ?, org = ?, dates = ?, start_date = ?, end_date = ?, org_unverified = 0 WHERE user_id = ? AND id = ?")
+    .bind(r.title, r.org, r.dates, r.start, r.end, userId, id).run(), "Role");
 }
 
 export async function deleteRole(db, userId, id) {
-  const { n } = await db.prepare("SELECT COUNT(*) AS n FROM facts WHERE user_id = ? AND kind = ?").bind(userId, id).first();
+  const { n } = await db.prepare("SELECT COUNT(*) AS n FROM facts WHERE user_id = ? AND kind = ? AND deleted_at IS NULL").bind(userId, id).first();
   if (n > 0) {
     throw new ApiError(409, "role_has_facts",
       `Can't delete ${id}: ${n} fact${n === 1 ? "" : "s"} still belong${n === 1 ? "s" : ""} to it. Delete or move them first.`,
@@ -188,24 +242,116 @@ export async function deleteEducation(db, userId, id) {
 }
 
 // ---------------------------------------------------------------- facts
+//
+// Versioning (R2): any content change bumps `version`; confirming doesn't.
+// Delete is a soft delete (deleted_at); ids are never reused because nextSeq
+// counts deleted rows too. Erased for good 90 days later (cleanup.js).
 
-export async function addFact(db, userId, body) {
-  const t = factText(body && body.text);
-  const k = factKind(body && body.kind, await roleIds(db, userId));
-  const seq = await nextSeq(db, "facts", userId);
-  const id = `F${seq}`;
-  await db.prepare("INSERT INTO facts (user_id, id, seq, kind, text) VALUES (?, ?, ?, ?, ?)").bind(userId, id, seq, k, t).run();
-  return id;
+export const MAX_METRICS = 10;
+export const MAX_FACT_SKILLS = 20;
+const TYPE_BY_KIND = { P: "project", C: "certification", G: "other" };
+
+/** Metrics typed by the user: each value must contain exactly one number. */
+export function cleanMetrics(list, field = "metrics") {
+  if (list === undefined) return undefined;
+  if (!Array.isArray(list)) throw bad("Metrics must be a list", field);
+  if (list.length > MAX_METRICS) throw bad(`At most ${MAX_METRICS} numbers per fact`, field);
+  return list.map((m, i) => {
+    const value = text(m && String(m.value ?? ""), `${field}[${i}].value`, "Number", 30);
+    if (extractNumbers(value).length !== 1) throw bad("Enter one number, e.g. 35 or 1,200", `${field}[${i}].value`);
+    return {
+      value,
+      unit: optional(m.unit, `${field}[${i}].unit`, "Unit", 20) || "",
+      label: optional(m.label, `${field}[${i}].label`, "What it measures", 60) || "",
+    };
+  });
 }
 
+function cleanFactSkills(list, field = "skills") {
+  if (list === undefined) return undefined;
+  if (!Array.isArray(list)) throw bad("Skills must be a list", field);
+  const out = [...new Set(list.filter((s) => typeof s === "string").map((s) => s.trim()).filter(Boolean))];
+  if (out.length > MAX_FACT_SKILLS) throw bad(`At most ${MAX_FACT_SKILLS} skills per fact`, field);
+  if (out.some((s) => s.length > LIMITS.skill)) throw bad("A skill is too long", field);
+  return out;
+}
+
+/** Validate the editable fields present in `body` (undefined = not sent). */
+async function factFields(db, userId, body) {
+  const b = body && typeof body === "object" ? body : {};
+  const out = {};
+  if (b.text !== undefined) out.text = factText(b.text);
+  if (b.kind !== undefined) out.kind = factKind(b.kind, await roleIds(db, userId));
+  if (b.type !== undefined) {
+    if (!FACT_TYPES.includes(b.type)) throw bad(`Type must be one of: ${FACT_TYPES.join(", ")}`, "type");
+    out.type = b.type;
+  }
+  if (b.context_org !== undefined) out.context_org = optional(b.context_org, "context_org", "Organisation", LIMITS.title) || "";
+  if (b.evidence_url !== undefined) out.evidence_url = optionalUrl(b.evidence_url, "evidence_url", "Evidence link") || "";
+  const metrics = cleanMetrics(b.metrics);
+  if (metrics !== undefined) out.metrics = metrics;
+  const skills = cleanFactSkills(b.skills);
+  if (skills !== undefined) out.skills = skills;
+  return out;
+}
+
+const nowIso = () => new Date().toISOString();
+
+/** Insert statement for a new fact (used by add, import, merge, split). */
+export function insertFactStmt(db, userId, seq, f) {
+  const at = nowIso();
+  return db.prepare(
+    `INSERT INTO facts (user_id, id, seq, kind, text, type, context_org, metrics, skills, evidence_url, source, confidence, version, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`,
+  ).bind(userId, `F${seq}`, seq, f.kind, f.text, f.type || TYPE_BY_KIND[f.kind] || "achievement",
+    /^R\d+$/.test(f.kind) ? null : (f.context_org || null),
+    JSON.stringify(f.metrics || []), JSON.stringify(f.skills || []), f.evidence_url || null,
+    f.source || "manual", f.confidence || "confirmed", at, at);
+}
+
+export async function addFact(db, userId, body) {
+  const f = await factFields(db, userId, body);
+  if (f.text === undefined) factText(undefined); // throws "Fact text is required"
+  if (f.kind === undefined) factKind(undefined, []); // throws the kind message
+  const source = body && body.source === "interview" ? "interview" : "manual";
+  const seq = await nextSeq(db, "facts", userId);
+  await insertFactStmt(db, userId, seq, { ...f, source, confidence: "confirmed" }).run();
+  return `F${seq}`;
+}
+
+/** Load one live fact of this user, or 404. */
+export async function getFact(db, userId, id) {
+  const row = await db.prepare(`SELECT ${FACT_COLS} FROM facts WHERE user_id = ? AND id = ? AND deleted_at IS NULL`).bind(userId, id).first();
+  if (!row) throw notFound("Fact");
+  return factView(row);
+}
+
+const CONTENT = ["text", "kind", "type", "context_org", "evidence_url", "metrics", "skills"];
+const same = (a, b) => JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
+
+/** Partial update; bumps the version only if something actually changed. Returns the new version. */
 export async function updateFact(db, userId, id, body) {
-  const t = factText(body && body.text);
-  const k = factKind(body && body.kind, await roleIds(db, userId));
-  mustChange(await db.prepare("UPDATE facts SET kind = ?, text = ? WHERE user_id = ? AND id = ?").bind(k, t, userId, id).run(), "Fact");
+  const cur = await getFact(db, userId, id);
+  const f = await factFields(db, userId, body);
+  const next = { ...cur, ...f };
+  if (/^R\d+$/.test(next.kind)) next.context_org = "";
+  const changed = CONTENT.some((k) => !same(cur[k], next[k]));
+  if (!changed) return cur.version;
+  await db.prepare(
+    `UPDATE facts SET text = ?, kind = ?, type = ?, context_org = ?, evidence_url = ?, metrics = ?, skills = ?,
+       version = version + 1, updated_at = ?
+     WHERE user_id = ? AND id = ? AND deleted_at IS NULL`,
+  ).bind(next.text, next.kind, next.type, next.context_org || null, next.evidence_url || null,
+    JSON.stringify(next.metrics), JSON.stringify(next.skills), nowIso(), userId, id).run();
+  return cur.version + 1;
+}
+
+export function softDeleteStmt(db, userId, id, at = nowIso()) {
+  return db.prepare("UPDATE facts SET deleted_at = ? WHERE user_id = ? AND id = ? AND deleted_at IS NULL").bind(at, userId, id);
 }
 
 export async function deleteFact(db, userId, id) {
-  mustChange(await db.prepare("DELETE FROM facts WHERE user_id = ? AND id = ?").bind(userId, id).run(), "Fact");
+  mustChange(await softDeleteStmt(db, userId, id).run(), "Fact");
 }
 
 // ---------------------------------------------------------------- skills
@@ -217,40 +363,6 @@ export async function replaceSkills(db, userId, list) {
     ...skills.map((s, i) => db.prepare("INSERT INTO skills (user_id, seq, skill) VALUES (?, ?, ?)").bind(userId, i + 1, s)),
   ]);
   return skills.length;
-}
-
-// ---------------------------------------------------------------- onboarding save
-
-/**
- * Replace the user's whole bank with reviewed onboarding data, atomically.
- * Facts reference roles by their review ids (R1, R2... in the order given);
- * everything is validated before anything is written.
- */
-export async function saveOnboarding(db, userId, body) {
-  const b = body && typeof body === "object" ? body : {};
-  const name = text(b.profile && b.profile.name, "profile.name", "Name", LIMITS.name);
-  const contact = text(b.profile && b.profile.contact, "profile.contact", "Contact line", LIMITS.contact);
-  const roles = (Array.isArray(b.roles) ? b.roles : []).map((r, i) => ({ reviewId: r && r.id, ...role(r, `roles[${i}]`) }));
-  const education = (Array.isArray(b.education) ? b.education : []).map((e, i) => edu(e, `education[${i}]`));
-  const skills = cleanSkills(Array.isArray(b.skills) ? b.skills : []);
-
-  // review id → new sequential id
-  const idMap = new Map(roles.map((r, i) => [typeof r.reviewId === "string" ? r.reviewId : `R${i + 1}`, `R${i + 1}`]));
-  const facts = (Array.isArray(b.facts) ? b.facts : []).map((f, i) => {
-    const t = factText(f && f.text, `facts[${i}].text`);
-    const raw = f && typeof f.kind === "string" ? f.kind.trim() : "";
-    const kind = idMap.has(raw) ? idMap.get(raw) : factKind(raw, [], `facts[${i}].kind`);
-    return { text: t, kind };
-  });
-
-  const stmts = ["profiles", "roles", "education", "facts", "skills"].map((t) =>
-    db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId));
-  stmts.push(db.prepare("INSERT INTO profiles (user_id, name, contact) VALUES (?, ?, ?)").bind(userId, name, contact));
-  roles.forEach((r, i) => stmts.push(db.prepare("INSERT INTO roles (user_id, id, seq, title, dates) VALUES (?, ?, ?, ?, ?)").bind(userId, `R${i + 1}`, i + 1, r.title, r.dates)));
-  education.forEach((e, i) => stmts.push(db.prepare("INSERT INTO education (user_id, id, seq, text, dates) VALUES (?, ?, ?, ?, ?)").bind(userId, `E${i + 1}`, i + 1, e.text, e.dates)));
-  facts.forEach((f, i) => stmts.push(db.prepare("INSERT INTO facts (user_id, id, seq, kind, text) VALUES (?, ?, ?, ?, ?)").bind(userId, `F${i + 1}`, i + 1, f.kind, f.text)));
-  skills.forEach((s, i) => stmts.push(db.prepare("INSERT INTO skills (user_id, seq, skill) VALUES (?, ?, ?)").bind(userId, i + 1, s)));
-  await db.batch(stmts); // one transaction: all or nothing
 }
 
 // ---------------------------------------------------------------- daily usage limits
@@ -315,9 +427,11 @@ export async function exportUserData(db, userId) {
     db.prepare("SELECT expires_at FROM sessions WHERE user_id = ? ORDER BY expires_at").bind(userId).all(),
   ]);
   const feedback = await db.prepare("SELECT type, message, page_url, status, created_at FROM feedback WHERE user_id = ? ORDER BY created_at").bind(userId).all();
+  // Soft-deleted facts are still stored (erased 90 days after deletion), so they are exported too.
+  const deleted = await db.prepare(`SELECT ${FACT_COLS}, deleted_at FROM facts WHERE user_id = ? AND deleted_at IS NOT NULL ORDER BY seq`).bind(userId).all();
   return {
     exportedAt: new Date().toISOString(),
-    note: "This is everything Backed by Facts stores about you. Tailored resumes, job descriptions and pasted resume text are never stored.",
+    note: "This is everything Backed by Facts stores about you. Deleted facts are kept for 90 days, then erased. Tailored resumes, job descriptions and resume text are never stored.",
     account: {
       email: account ? account.email : null,
       createdAt: account ? account.created_at : null,
@@ -327,6 +441,7 @@ export async function exportUserData(db, userId) {
     roles: bank.roles,
     education: bank.education,
     facts: bank.facts,
+    deletedFacts: deleted.results.map((r) => ({ ...factView(r), deleted_at: r.deleted_at })),
     skills: bank.skills,
     aiUsage: usage.results,
     activeLogins: sessions.results.map((s) => ({ expiresAt: s.expires_at })),

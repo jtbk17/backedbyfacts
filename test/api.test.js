@@ -5,6 +5,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import worker from "../src/index.js";
 import { createD1 } from "./d1-shim.js";
+import { seedBank } from "./helpers.js";
 
 const ORIGIN = "http://localhost:8787";
 let env, aiReplies, aiCalls;
@@ -42,14 +43,17 @@ async function call(cookie, method, path, body, headers = {}) {
   return { status: res.status, body: data, headers: res.headers };
 }
 
+const emailOf = new Map(); // cookie → email, for seedBank
 async function login(email) {
   const r = await call(null, "POST", "/api/auth/dev", { email });
   expect(r.status).toBe(200);
-  return r.headers.get("set-cookie").split(";")[0];
+  const cookie = r.headers.get("set-cookie").split(";")[0];
+  emailOf.set(cookie, email);
+  return cookie;
 }
 
 async function seed(cookie) {
-  await call(cookie, "POST", "/api/onboarding/save", {
+  await seedBank(env.DB, emailOf.get(cookie), {
     profile: { name: "Jane Doe", contact: "jane@example.com" },
     roles: [{ id: "R1", title: "Engineer, Acme", dates: "2021 – Present" }],
     education: [{ text: "BSc CS", dates: "2014 – 2018" }],
@@ -231,21 +235,18 @@ describe("fact bank", () => {
     expect((await call(c, "POST", "/api/facts", { text: "Mentored 3 interns", kind: "R1" })).body.id).toBe("F3");
   });
 
-  it("onboarding save is all-or-nothing", async () => {
+  it("the old replace-everything onboarding endpoints are gone", async () => {
     const c = await login("a@x.com");
     await seed(c);
-    const r = await call(c, "POST", "/api/onboarding/save", {
-      profile: { name: "New", contact: "n@x" }, roles: [], education: [],
-      facts: [{ kind: "R1", text: "refers to a role that isn't in this save" }], skills: [],
-    });
-    expect(r.status).toBe(400);
+    expect((await call(c, "POST", "/api/onboarding/save", { profile: { name: "New" }, roles: [], education: [], facts: [], skills: [] })).status).toBe(404);
+    expect((await call(c, "POST", "/api/onboarding/extract", { resumeText: "x" })).status).toBe(404);
     expect((await call(c, "GET", "/api/bank")).body.profile.name).toBe("Jane Doe");
   });
 });
 
 // ---------------------------------------------------------------- AI features
-describe("onboarding extraction", () => {
-  it("assigns ids and flags numbers not in the pasted resume", async () => {
+describe("resume import", () => {
+  it("saves facts for review and leaves out numbers not in the resume", async () => {
     const c = await login("a@x.com");
     aiReplies.push("Here you go:\n```json\n" + JSON.stringify({
       profile: { name: "Jane", contact: "jane@x.com" },
@@ -257,21 +258,20 @@ describe("onboarding extraction", () => {
       ],
       skills: ["Go", "Go", "Redis"],
     }) + "\n```");
-    const r = await call(c, "POST", "/api/onboarding/extract", { resumeText: "Engineer at Acme 2021. Cut latency by 40%. Built a CLI." });
+    const r = await call(c, "POST", "/api/import", { text: "Jane. Engineer at Acme 2021 – Present. Cut latency by 40%. Built a CLI. BSc 2018. Go, Redis." });
     expect(r.status).toBe(200);
-    expect(r.body.roles).toEqual([{ id: "R1", title: "Engineer, Acme", dates: "2021 – Present" }]);
-    expect(r.body.facts).toEqual([
-      { id: "F1", kind: "R1", text: "Cut latency by 40%", flags: [] },
-      { id: "F2", kind: "P", text: "CLI used by 5,000 developers", flags: ["5000"] },
-    ]);
-    expect(r.body.skills).toEqual(["Go", "Redis"]);
-    expect((await call(c, "GET", "/api/bank")).body.facts).toEqual([]); // nothing saved yet
+    expect(r.body).toMatchObject({ source: "resume_import", added: 1, skipped: 0, reviewCount: 1 });
+    expect(r.body.leftOut).toEqual([{ what: "fact", text: "CLI used by 5,000 developers", reason: "number_not_in_source" }]);
+    const bank = (await call(c, "GET", "/api/bank")).body;
+    expect(bank.facts).toEqual([expect.objectContaining({ id: "F1", kind: "R1", text: "Cut latency by 40%", confidence: "needs_review", source: "resume_import", version: 1 })]);
+    expect(bank.roles).toEqual([expect.objectContaining({ id: "R1", title: "Engineer, Acme", job_title: "Engineer", org: "Acme", dates: "2021 – Present", start_date: "2021", end_date: null })]);
+    expect(bank.skills).toEqual(["Go", "Redis"]);
   });
 
   it("retries bad JSON, then fails cleanly after 3 attempts", async () => {
     const c = await login("a@x.com");
     aiReplies.push("not json", "{\"oops\": true}", "still not json");
-    const r = await call(c, "POST", "/api/onboarding/extract", { resumeText: "resume" });
+    const r = await call(c, "POST", "/api/import", { text: "resume" });
     expect(r.status).toBe(502);
     expect(aiCalls).toHaveLength(3);
     expect(Object.keys(r.body)).toEqual(["error"]);
@@ -279,7 +279,7 @@ describe("onboarding extraction", () => {
 
   it("rejects an over-long resume without calling the AI", async () => {
     const c = await login("a@x.com");
-    expect((await call(c, "POST", "/api/onboarding/extract", { resumeText: "x".repeat(30001) })).status).toBe(400);
+    expect((await call(c, "POST", "/api/import", { text: "x".repeat(30001) })).status).toBe(400);
     expect(aiCalls).toHaveLength(0);
   });
 });

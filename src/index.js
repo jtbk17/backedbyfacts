@@ -8,7 +8,7 @@ import * as db from "./db.js";
 import { authOptions, getUser, logout, logoutAll, googleStart, googleCallback, devLogin, clearSessionCookie, requestEmailLink, verifyEmailLink } from "./auth.js";
 import { generateJson } from "./ai.js";
 import {
-  extractionPrompt, checkExtraction, questionsPrompt, checkQuestions,
+  extractionPrompt, checkExtraction, isLinkedInExport, questionsPrompt, checkQuestions,
   factPrompt, checkFact, tailorPrompt, checkTailor,
 } from "./prompts.js";
 import { validateTailor } from "./validate.js";
@@ -20,6 +20,8 @@ import { getConfig } from "./config.js";
 import { logEvent } from "./events.js";
 import * as admin from "./admin.js";
 import { submitFeedback } from "./feedback.js";
+import { validateImport } from "./import-validate.js";
+import * as fb from "./factbank.js";
 
 const MAX_RESUME = 30000;
 const MAX_JOB = 15000;
@@ -83,7 +85,9 @@ route("POST", "/api/auth/logout", ({ env, request }) => logout(env, request), { 
 // --- account
 route("GET", "/api/me", async ({ env, user }) => {
   const usage = await db.usageToday(env.DB, user.id);
-  const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM facts WHERE user_id = ?").bind(user.id).first();
+  const { n, review } = await env.DB.prepare(
+    "SELECT SUM(confidence = 'confirmed') AS n, SUM(confidence = 'needs_review') AS review FROM facts WHERE user_id = ? AND deleted_at IS NULL",
+  ).bind(user.id).first();
   const acct = await env.DB.prepare("SELECT created_at, is_admin, email_verified, plan FROM users WHERE id = ?").bind(user.id).first();
   const config = await getConfig(env);
   const limits = config.plan_limits[acct?.plan] || config.plan_limits.free;
@@ -94,7 +98,8 @@ route("GET", "/api/me", async ({ env, user }) => {
     emailVerified: Boolean(acct && acct.email_verified),
     aiEnabled: config.generation_enabled,
     inactiveDays: limit(env, "INACTIVE_DAYS", 365),
-    factCount: n,
+    factCount: n || 0,
+    reviewCount: review || 0,
     usage: {
       tailor: { used: usage.tailor || 0, limit: limits.tailor_per_day },
       ai: { used: usage.ai || 0, limit: limits.ai_per_day },
@@ -132,34 +137,83 @@ route("DELETE", "/api/roles/:id", async ({ env, user, params }) => { await db.de
 route("POST", "/api/education", async ({ env, user, body }) => json({ id: await db.addEducation(env.DB, user.id, body) }));
 route("PUT", "/api/education/:id", async ({ env, user, body, params }) => { await db.updateEducation(env.DB, user.id, params.id, body); return json({ ok: true }); });
 route("DELETE", "/api/education/:id", async ({ env, user, params }) => { await db.deleteEducation(env.DB, user.id, params.id); return json({ ok: true }); });
-route("POST", "/api/facts", async ({ env, user, body }) => json({ id: await db.addFact(env.DB, user.id, body) }));
-route("PUT", "/api/facts/:id", async ({ env, user, body, params }) => { await db.updateFact(env.DB, user.id, params.id, body); return json({ ok: true }); });
+route("POST", "/api/facts", async ({ env, user, body, ctx }) => {
+  const id = await db.addFact(env.DB, user.id, body);
+  logEvent(env, ctx, user.id, "fact_added", { source: body && body.source === "interview" ? "interview" : "manual" });
+  return json({ id });
+});
+route("PUT", "/api/facts/:id", async ({ env, user, body, params }) => json({ ok: true, version: await db.updateFact(env.DB, user.id, params.id, body) }));
 route("DELETE", "/api/facts/:id", async ({ env, user, params }) => { await db.deleteFact(env.DB, user.id, params.id); return json({ ok: true }); });
 route("PUT", "/api/skills", async ({ env, user, body }) => json({ count: await db.replaceSkills(env.DB, user.id, body && body.skills) }));
 
-// --- onboarding
-route("POST", "/api/onboarding/extract", async (c) => {
+// --- import (Phase 1): AI extract → import validator → added to the bank for review
+route("POST", "/api/import", async (c) => {
   const { env, user, body } = c;
-  const resume = text(body && body.resumeText, "resumeText", "Resume text", MAX_RESUME);
+  const started = Date.now();
+  const resume = text(body && body.text, "text", "Resume text", MAX_RESUME);
+  const linkedin = isLinkedInExport(resume);
+  const source = linkedin ? "linkedin_import" : "resume_import";
+  logEvent(env, c.ctx, user.id, "import_started", { source });
   // Privacy: the AI sees placeholders instead of emails, phone numbers and links.
   const hidden = redactContacts(resume);
-  const raw = await aiGate(c, "ai", "extract", (config) => generateJson(env, extractionPrompt(hidden.text), checkExtraction, {
-    maxTokens: 4096,
-    failMessage: "Couldn't read that resume. Try again, or skip and enter your details by hand.",
+  const raw = await aiGate(c, "ai", "extract", (config) => generateJson(env, extractionPrompt(hidden.text, { linkedin }), checkExtraction, {
+    maxTokens: 8192,
+    failMessage: "Couldn't read that resume. Try again, or add your facts by hand.",
     endpoint: "extract", userId: user.id, ctx: c.ctx, config,
   }));
-  const ex = restoreContacts(raw, hidden.values);
-  logEvent(env, c.ctx, user.id, "import_completed", { facts: ex.facts.length, roles: ex.roles.length, skills: ex.skills.length });
-  // Ids are assigned here, not by the model. Flags: numbers not in the pasted text.
-  return json({
-    profile: ex.profile,
-    roles: ex.roles.map((r, i) => ({ id: `R${i + 1}`, ...r })),
-    education: ex.education,
-    facts: ex.facts.map((f, i) => ({ id: `F${i + 1}`, ...f, flags: unsourcedNumbers(f.text, [resume]) })),
-    skills: ex.skills.filter((v, i, a) => a.indexOf(v) === i).slice(0, db.MAX_SKILLS),
+  const checked = validateImport(restoreContacts(raw, hidden.values), resume);
+  const saved = await fb.importIntoBank(env.DB, user.id, checked, { source, header: fb.headerFromContacts(hidden.values) });
+  const leftOut = [...checked.leftOut, ...saved.tooLong];
+  logEvent(env, c.ctx, user.id, "import_completed", {
+    source, facts: saved.added, skipped: saved.skipped, dropped: leftOut.length, roles: saved.rolesAdded, duration_ms: Date.now() - started,
   });
+  return json({ source, added: saved.added, skipped: saved.skipped, leftOut, reviewCount: saved.reviewCount });
 });
-route("POST", "/api/onboarding/save", async ({ env, user, body }) => { await db.saveOnboarding(env.DB, user.id, body); return json({ ok: true }); });
+
+/** Our CSV template (typed by the user, no AI): added for review the same way. */
+route("POST", "/api/import/csv", async (c) => {
+  const { env, user, body } = c;
+  const b = body && typeof body === "object" ? body : {};
+  const str = (v) => (typeof v === "string" ? v : "");
+  const v = {
+    profile: { name: str(b.profile && b.profile.name), contact: str(b.profile && b.profile.contact) },
+    roles: (Array.isArray(b.roles) ? b.roles : []).map((r) => ({ title: str(r && r.title), org: str(r && r.org), dates: str(r && r.dates) })),
+    education: (Array.isArray(b.education) ? b.education : []).map((e) => ({ text: str(e && e.text), dates: str(e && e.dates) })),
+    facts: (Array.isArray(b.facts) ? b.facts : []).map((f) => ({ kind: str(f && f.kind) || "G", text: str(f && f.text) })),
+    skills: (Array.isArray(b.skills) ? b.skills : []).filter((x) => typeof x === "string"),
+  };
+  const saved = await fb.importIntoBank(env.DB, user.id, v, { source: "csv_import" });
+  logEvent(env, c.ctx, user.id, "import_completed", { source: "csv_import", facts: saved.added, skipped: saved.skipped, dropped: saved.tooLong.length, roles: saved.rolesAdded });
+  return json({ source: "csv_import", added: saved.added, skipped: saved.skipped, leftOut: saved.tooLong, reviewCount: saved.reviewCount });
+});
+
+// --- review (Phase 1b)
+route("GET", "/api/review", async ({ env, user }) => json(await fb.reviewList(env.DB, user.id)));
+route("POST", "/api/facts/confirm", async ({ env, user, body, ctx }) => {
+  const count = await fb.confirmFacts(env.DB, user.id, body && body.ids);
+  logEvent(env, ctx, user.id, "fact_confirmed", { count });
+  return json({ ok: true, count });
+});
+route("POST", "/api/facts/merge", async ({ env, user, body, ctx }) => {
+  const id = await fb.mergeFacts(env.DB, user.id, body);
+  logEvent(env, ctx, user.id, "fact_merged", { count: body.ids.length });
+  return json({ id });
+});
+route("POST", "/api/facts/:id/split", async ({ env, user, body, params, ctx }) => {
+  const ids = await fb.splitFact(env.DB, user.id, params.id, body);
+  logEvent(env, ctx, user.id, "fact_split", { count: ids.length });
+  return json({ ids });
+});
+route("POST", "/api/facts/:id/metrics", async ({ env, user, body, params, ctx }) => {
+  const metric = await fb.addMetric(env.DB, user.id, params.id, body);
+  logEvent(env, ctx, user.id, "metric_added_via_nudge", {});
+  return json({ metric });
+});
+route("POST", "/api/facts/:id/dismiss-nudge", async ({ env, user, params, ctx }) => {
+  await fb.dismissNudge(env.DB, user.id, params.id);
+  logEvent(env, ctx, user.id, "nudge_dismissed", {});
+  return json({ ok: true });
+});
 
 // --- mini interview
 route("POST", "/api/interview/questions", async (c) => {
@@ -187,8 +241,9 @@ route("POST", "/api/interview/fact", async (c) => {
 route("POST", "/api/tailor", async (c) => {
   const { env, user, body } = c;
   const job = text(body && body.jobDescription, "jobDescription", "Job description", MAX_JOB);
-  const bank = await db.loadBank(env.DB, user.id);
-  if (bank.facts.length === 0) throw bad("Add some facts to your fact bank first.", "jobDescription");
+  // Only confirmed facts are used (facts waiting for review never reach the AI or the validator).
+  const bank = await db.loadBank(env.DB, user.id, { forTailoring: true });
+  if (bank.facts.length === 0) throw bad("Confirm some facts in your fact bank first.", "jobDescription");
   const output = await aiGate(c, "tailor", "tailor", (config) => generateJson(env, tailorPrompt(bank, job), checkTailor, {
     maxTokens: 4096,
     failMessage: "Tailoring failed — the AI's answer couldn't be used. Please try again.",

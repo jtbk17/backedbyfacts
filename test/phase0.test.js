@@ -8,6 +8,7 @@ import { createD1 } from "./d1-shim.js";
 import { getConfig, clearConfigCache, CACHE_MS } from "../src/config.js";
 import { ALLOWED_PROPS } from "../src/events.js";
 import { maybeSendAlerts } from "../src/alerts.js";
+import { seedBank as seedBankFor } from "./helpers.js";
 
 const ORIGIN = "http://localhost:8787";
 let env, aiCalls, aiImpl, emails;
@@ -51,7 +52,8 @@ const login = async (email, ip) => {
 const events = (name) => env.DB.raw.prepare("SELECT user_id, properties FROM events WHERE name = ? ORDER BY id").all(name)
   .map((r) => ({ user_id: r.user_id, ...JSON.parse(r.properties) }));
 const askQuestions = (c, ip) => call(c, "POST", "/api/interview/questions", { note: "made reports faster" }, { ip });
-const seedBank = (c) => call(c, "POST", "/api/onboarding/save", {
+// Seeds the bank of the most recently signed-in user.
+const seedBank = () => seedBankFor(env.DB, env.DB.raw.prepare("SELECT email FROM users ORDER BY rowid DESC LIMIT 1").get().email, {
   profile: { name: "Jane", contact: "jane@x.com" }, roles: [{ id: "R1", title: "Dev, Acme", dates: "2020" }],
   education: [], facts: [{ kind: "R1", text: "Shipped 3 apps" }], skills: ["Go"],
 });
@@ -63,7 +65,7 @@ describe("AT-0.1 verified email required for AI", () => {
     await seedBank(c);
     env.DB.raw.prepare("UPDATE users SET email_verified = 0").run();
     for (const [path, body] of [
-      ["/api/onboarding/extract", { resumeText: "My resume" }],
+      ["/api/import", { text: "My resume" }],
       ["/api/interview/questions", { note: "a note" }],
       ["/api/interview/fact", { note: "a note", answers: [] }],
       ["/api/tailor", { jobDescription: "a job" }],
@@ -168,7 +170,7 @@ describe("AT-0.5 kill switch", () => {
     await seedBank(c);
     expect((await call(admin, "PUT", "/api/admin/config", { key: "generation_enabled", value: false })).status).toBe(200);
     for (const [path, body] of [
-      ["/api/onboarding/extract", { resumeText: "My resume" }],
+      ["/api/import", { text: "My resume" }],
       ["/api/interview/questions", { note: "a note" }],
       ["/api/interview/fact", { note: "a note", answers: [] }],
       ["/api/tailor", { jobDescription: "a job" }],

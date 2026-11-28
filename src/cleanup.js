@@ -5,6 +5,7 @@
 //  - Expired logins are removed.
 //  - Daily AI usage counters older than 30 days are removed.
 //  - Email sign-in links older than a day are removed.
+//  - Deleted facts are erased for good 90 days after deletion.
 
 import { deleteUserStatements } from "./db.js";
 
@@ -25,6 +26,7 @@ export async function runCleanup(env, now = Date.now()) {
   const links = await env.DB.prepare("DELETE FROM login_links WHERE created_at < ?").bind(new Date(now - DAY).toISOString()).run();
   const events = await env.DB.prepare("DELETE FROM events WHERE created_at < ?").bind(new Date(now - 396 * DAY).toISOString()).run(); // ~13 months
   const rate = await env.DB.prepare("DELETE FROM ai_requests WHERE at < ?").bind(now - 3600e3).run();
+  const deletedFacts = await env.DB.prepare("DELETE FROM facts WHERE deleted_at IS NOT NULL AND deleted_at < ?").bind(new Date(now - 90 * DAY).toISOString()).run();
 
   return {
     deletedAccounts: stale.length,
@@ -33,5 +35,6 @@ export async function runCleanup(env, now = Date.now()) {
     oldLoginLinks: links.meta.changes,
     oldEvents: events.meta.changes,
     oldRateRows: rate.meta.changes,
+    erasedFacts: deletedFacts.meta.changes,
   };
 }

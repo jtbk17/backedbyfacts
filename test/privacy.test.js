@@ -6,6 +6,7 @@ import worker from "../src/index.js";
 import { createD1 } from "./d1-shim.js";
 import { redactContacts, restoreContacts } from "../src/redact.js";
 import { runCleanup } from "../src/cleanup.js";
+import { seedBank } from "./helpers.js";
 
 const ORIGIN = "http://localhost:8787";
 let env, aiCalls, aiReplies;
@@ -31,8 +32,9 @@ async function call(cookie, method, path, body) {
 const login = async (email) => (await call(null, "POST", "/api/auth/dev", { email })).headers.get("set-cookie").split(";")[0];
 const rows = (sql, ...a) => env.DB.raw.prepare(sql).all(...a);
 const idOf = (email) => env.DB.raw.prepare("SELECT id FROM users WHERE email = ?").get(email).id;
-async function seed(c) {
-  await call(c, "POST", "/api/onboarding/save", {
+async function seed() {
+  const email = env.DB.raw.prepare("SELECT email FROM users ORDER BY rowid DESC LIMIT 1").get().email;
+  await seedBank(env.DB, email, {
     profile: { name: "Jane", contact: "jane@x.com" }, roles: [{ id: "R1", title: "Dev", dates: "2020" }],
     education: [{ text: "BSc", dates: "2018" }], facts: [{ kind: "R1", text: "Shipped 3 apps" }], skills: ["Go"],
   });
@@ -62,12 +64,16 @@ describe("contact details are hidden from the AI during import", () => {
       roles: [{ title: "Senior Engineer, Acme", dates: "2014 – 2018" }],
       facts: [{ role: 1, kind: null, text: "Cut latency by 40% for 1,200,000 users" }], skills: [],
     });
-    const r = await call(c, "POST", "/api/onboarding/extract", { resumeText: resume });
+    const r = await call(c, "POST", "/api/import", { text: resume });
     const sent = JSON.stringify(aiCalls[0]);
     expect(sent).not.toMatch(/jane\.doe@gmail\.com|9123 4567|linkedin\.com\/in\/janedoe/);
     expect(sent).toContain("[EMAIL_1]");
-    expect(r.body.profile.contact).toBe("jane.doe@gmail.com | +65 9123 4567 | linkedin.com/in/janedoe");
-    expect(r.body.facts[0].flags).toEqual([]); // restored text still matches the resume
+    expect(r.body).toMatchObject({ added: 1, leftOut: [] }); // restored text still matches the resume
+    // The header fields are filled from the hidden values, which the AI never saw.
+    expect((await call(c, "GET", "/api/bank")).body.profile).toMatchObject({
+      name: "Jane Doe", email: "jane.doe@gmail.com", phone: "+65 9123 4567",
+      linkedin_url: "https://linkedin.com/in/janedoe", portfolio_url: "https://jane.dev",
+    });
   });
 
   it("tailoring never sends the name or contact line to the AI", async () => {
@@ -89,8 +95,14 @@ describe("account controls", () => {
     const r = await call(c, "GET", "/api/account/export");
     expect(r.headers.get("content-disposition")).toMatch(/attachment/);
     expect(r.body.account.email).toBe("a@x.com");
-    expect(r.body.facts).toEqual([{ id: "F1", kind: "R1", text: "Shipped 3 apps" }]);
+    expect(r.body.facts).toEqual([expect.objectContaining({ id: "F1", kind: "R1", text: "Shipped 3 apps", type: "achievement", metrics: [], skills: [], source: "manual", confidence: "confirmed", version: 1 })]);
+    expect(r.body.deletedFacts).toEqual([]);
     expect(r.body.profile.contact).toBe("jane@x.com");
+    // A deleted fact is still stored for 90 days, so it's in the export (marked deleted).
+    await call(c, "DELETE", "/api/facts/F1");
+    const again = (await call(c, "GET", "/api/account/export")).body;
+    expect(again.facts).toEqual([]);
+    expect(again.deletedFacts).toEqual([expect.objectContaining({ id: "F1", text: "Shipped 3 apps", deleted_at: expect.any(String) })]);
     expect(r.body.activeLogins).toHaveLength(1);
     expect(JSON.stringify(r.body)).not.toMatch(/token_hash|[0-9a-f]{64}/); // no secrets
   });

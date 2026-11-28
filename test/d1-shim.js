@@ -13,14 +13,19 @@ class Stmt {
   runSync() { return this.db.prepare(this.sql).run(...this.args); }
 }
 
-export function createD1() {
+/**
+ * @param opts.before  apply only migrations whose file name sorts before this
+ *                     prefix (e.g. "0006"); call .migrate() later for the rest.
+ */
+export function createD1({ before } = {}) {
   const db = new DatabaseSync(":memory:");
   const dir = new URL("../migrations/", import.meta.url);
-  for (const f of readdirSync(dir).filter((n) => n.endsWith(".sql")).sort()) {
-    db.exec(readFileSync(new URL(f, dir), "utf8"));
-  }
+  const files = readdirSync(dir).filter((n) => n.endsWith(".sql")).sort();
+  const apply = (list) => { for (const f of list) db.exec(readFileSync(new URL(f, dir), "utf8")); };
+  apply(before ? files.filter((f) => f < before) : files);
   return {
     raw: db,
+    migrate: () => apply(before ? files.filter((f) => f >= before) : []),
     prepare: (sql) => new Stmt(db, sql),
     async batch(stmts) {
       db.exec("BEGIN");

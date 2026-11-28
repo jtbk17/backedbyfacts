@@ -17,6 +17,7 @@
 //     instructions (prompt leak), or is longer than MAX_LINE characters.
 
 import { extractNumbers } from "../public/shared/numbers.js";
+import { evidenceText } from "../public/shared/quality.js";
 
 const arr = (v) => (Array.isArray(v) ? v : []);
 const str = (v) => (typeof v === "string" ? v.trim() : "");
@@ -127,8 +128,10 @@ export function validateTailor(output, bank, opts = {}) {
       return null;
     }
     const factTexts = valid.map((id) => facts.get(id).text);
+    // Numbers the user added as metrics (Phase 1 nudges) count as evidence too.
+    const evidence = valid.map((id) => evidenceText(facts.get(id)));
     const ok = text.length <= MAX_LINE
-      && numbersContained(text, factTexts)
+      && numbersContained(text, evidence)
       && linksContained(text, factTexts)
       && !leaks(text);
     if (ok) {

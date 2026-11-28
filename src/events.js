@@ -12,7 +12,7 @@ export const ALLOWED_PROPS = new Set([
   "key", "old", "new",
   // product
   "type", "count", "facts", "roles", "skills", "requirements", "fit_score", "verified", "reverted", "dropped",
-  "duration_ms", "method", "status",
+  "duration_ms", "method", "status", "source", "skipped",
 ]);
 
 /** Keep only allow-listed keys with simple values (string ≤ 120 chars, number, boolean). */

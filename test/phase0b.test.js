@@ -4,6 +4,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { Document, Packer, Paragraph } from "docx";
 import worker from "../src/index.js";
 import { createD1 } from "./d1-shim.js";
+import { seedBank } from "./helpers.js";
 import { clearConfigCache } from "../src/config.js";
 import { cleanPageUrl } from "../src/feedback.js";
 import { readResumeFile, readTextUpload, sniffBytes, FileReadError } from "../public/files.js";
@@ -58,7 +59,7 @@ describe("profile header fields", () => {
 
   it("the tailored resume header uses the structured fields, never the AI", async () => {
     const c = await login("a@x.com");
-    await call(c, "POST", "/api/onboarding/save", { profile: { name: "Alex", contact: "old line" }, roles: [], education: [], facts: [{ kind: "G", text: "Did 3 things" }], skills: [] });
+    await seedBank(env.DB, "a@x.com", { profile: { name: "Alex", contact: "old line" }, facts: [{ kind: "G", text: "Did 3 things" }] });
     await call(c, "PUT", "/api/profile", { name: "Alex Tan", location: "Singapore", phone: "8123 4567" });
     aiReplies.push({ requirements: [], summary: [{ text: "Did 3 things", facts: ["F1"] }], roles: [], contact: "AI-made contact" });
     const r = await call(c, "POST", "/api/tailor", { jobDescription: "a job" });
@@ -67,7 +68,7 @@ describe("profile header fields", () => {
 
   it("existing accounts keep their old contact line until they fill in a field", async () => {
     const c = await login("a@x.com");
-    await call(c, "POST", "/api/onboarding/save", { profile: { name: "Alex", contact: "alex@x.com | Singapore" }, roles: [], education: [], facts: [], skills: [] });
+    await seedBank(env.DB, "a@x.com", { profile: { name: "Alex", contact: "alex@x.com | Singapore" } });
     expect((await call(c, "GET", "/api/bank")).body.profile.header).toBe("alex@x.com | Singapore");
     await call(c, "PUT", "/api/profile", { name: "Alex" }); // contact not sent → kept
     const p = (await call(c, "GET", "/api/bank")).body.profile;
