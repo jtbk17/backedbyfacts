@@ -3,7 +3,8 @@
 // SAFETY: every piece of text (especially AI output) is rendered with
 // textContent via h(). This file never assigns innerHTML.
 
-import { numberSpans, unsourcedNumbers } from "./shared/numbers.js";
+import { numberSpans, unsourcedNumbers, hasNumber } from "./shared/numbers.js";
+import { isVague, strength } from "./shared/quality.js";
 import { readResumeFile, readTextUpload, fileKind, FileReadError, tidyResumeText } from "./files.js";
 import {
   integrityLine, formatScore, createNudge, parseSkills, resumeToText,
@@ -130,25 +131,28 @@ async function api(method, path, body) {
 
 // ---------------------------------------------------------------- state + router
 
-const state = { me: null, result: null, job: "", review: null, interview: null };
+const state = { me: null, result: null, job: "", importResult: null, interview: null };
 
 function go(name) { if (location.hash !== `#/${name}`) location.hash = `#/${name}`; else render(); }
 
-const routes = { signin: SignIn, onboarding: Onboarding, bank: Bank, interview: Interview, tailor: Tailor, result: Result };
+const routes = { signin: SignIn, onboarding: Onboarding, review: Review, bank: Bank, interview: Interview, tailor: Tailor, result: Result };
+/** Where a signed-in user lands: tailor if they have facts, review if facts are waiting, else import. */
+const home = () => (state.me.factCount ? "tailor" : state.me.reviewCount ? "review" : "onboarding");
 
 async function render() {
   const name = (location.hash.replace(/^#\/?/, "").split("?")[0]) || "";
   // The email-login page must run even when signed in (e.g. switching accounts).
   if (name === "email-login") return showView(EmailLogin);
   if (!state.me && name !== "signin") return go("signin");
-  if (state.me && (!routes[name] || name === "signin")) return go(state.me.factCount ? "tailor" : "onboarding");
+  if (state.me && (!routes[name] || name === "signin")) return go(home());
   return showView(routes[name], name);
 }
 
 async function showView(viewFn, name = "") {
   $("#nav").hidden = !state.me;
   document.querySelectorAll("#nav [data-route]").forEach((a) =>
-    a.classList.toggle("active", a.dataset.route === name || (name === "result" && a.dataset.route === "tailor")));
+    a.classList.toggle("active", a.dataset.route === name || (name === "result" && a.dataset.route === "tailor") || (name === "review" && a.dataset.route === "bank")));
+  updateNavBadge();
 
   const view = $("#view");
   view.replaceChildren(spinner("Loading…"));
@@ -239,7 +243,7 @@ async function EmailLogin() {
     await api("POST", "/api/auth/email/verify", { token });
     await refreshMe();
     toast("You're signed in.");
-    setTimeout(() => go(state.me && state.me.factCount ? "tailor" : "onboarding"), 0);
+    setTimeout(() => go(state.me ? home() : "onboarding"), 0);
     return spinner("Signing you in…");
   } catch (err) {
     return h("section", { class: "card narrow" },
@@ -252,8 +256,12 @@ async function EmailLogin() {
 // ---------------------------------------------------------------- onboarding
 
 async function Onboarding() {
-  if (state.review) return reviewScreen();
   const st = status();
+  const finishImport = async (data, notes) => {
+    state.importResult = { ...data, notes: notes || [] };
+    await refreshMe();
+    go("review");
+  };
   const ta = h("textarea", { rows: 14, class: "resume-text", spellcheck: false, placeholder: "Paste the full text of your resume here…", "aria-label": "Resume text" });
   // Text copied out of a PDF viewer has the same broken lines — tidy it on paste.
   ta.addEventListener("paste", (e) => {
@@ -269,14 +277,12 @@ async function Onboarding() {
     btn.disabled = true;
     st.busy("Reading your resume… this can take up to a minute.");
     try {
-      const data = await api("POST", "/api/onboarding/extract", { resumeText: ta.value });
-      state.review = data;
-      render();
+      await finishImport(await api("POST", "/api/import", { text: ta.value }));
     } catch (err) {
       btn.disabled = false;
       st.set("error", err.message);
     }
-  } }, "Extract");
+  } }, "Import");
 
   // ---- File upload. Files are read here in the browser; only their text is used.
   //   PDF / Word (.docx) / .txt → text goes into the box to check, then Extract
@@ -292,18 +298,17 @@ async function Onboarding() {
         const content = await readTextUpload(file);
         if (kind === "txt") {
           setText(content);
-          return st.set("ok", `Loaded ${file.name}. Check the text, then click Extract.`);
+          return st.set("ok", `Loaded ${file.name}. Check the text, then click Import.`);
         }
         const rows = parseCsv(content);
         if (!rows.length) return st.set("error", "That CSV is empty.");
         if (isTemplateCsv(rows)) {
           const { review, warnings } = templateCsvToReview(rows);
-          state.review = review;
-          state.reviewNotice = warnings;
-          return render();
+          st.busy("Adding your rows…");
+          return await finishImport(await api("POST", "/api/import/csv", review), warnings);
         }
         setText(csvToText(rows));
-        return st.set("ok", `Converted ${file.name} (${rows.length - 1} rows) to text. Check it, then click Extract.`);
+        return st.set("ok", `Converted ${file.name} (${rows.length - 1} rows) to text. Check it, then click Import.`);
       }
       const { text, pages } = await readResumeFile(file);
       setText(text);
@@ -311,8 +316,8 @@ async function Onboarding() {
       const where = pages ? `${pages} page${pages > 1 ? "s" : ""} from ${file.name}` : file.name;
       st.set(text.length > MAX_RESUME ? "warn" : "ok",
         text.length > MAX_RESUME
-          ? `Read ${where}, but it's longer than ${MAX_RESUME.toLocaleString()} characters. Trim it below before clicking Extract.`
-          : `Read ${where}. Check the text below (fix anything that came out jumbled), then click Extract.`);
+          ? `Read ${where}, but it's longer than ${MAX_RESUME.toLocaleString()} characters. Trim it below before clicking Import.`
+          : `Read ${where}. Check the text below (fix anything that came out jumbled), then click Import.`);
     } catch (err) {
       st.set("error", err instanceof FileReadError ? err.message : "Couldn't read that file. Try a PDF or Word (.docx) export, or paste the text.");
     }
@@ -336,8 +341,8 @@ async function Onboarding() {
   return h("section", { class: "card" },
     journey(1),
     h("h1", {}, "Import your resume"),
-    h("p", { class: "muted" }, "The AI splits it into roles, facts and skills, copying your wording. You review everything before it's saved."),
-    state.me.factCount > 0 && alertBox("warn", "Saving an import replaces your current fact bank."),
+    h("p", { class: "muted" }, "The AI splits it into jobs, facts and skills, copying your wording. Everything comes in as \"needs review\": nothing is used until you confirm it."),
+    (state.me.factCount > 0 || state.me.reviewCount > 0) && alertBox("ok", "Importing adds to your facts. Anything already in your bank is skipped, so you can import a LinkedIn PDF after your resume."),
     drop,
     h("div", { class: "divider" }, h("span", {}, "or paste the text")),
     h("label", { class: "field" }, ta, counter(ta, MAX_RESUME)),
@@ -348,79 +353,271 @@ async function Onboarding() {
       " and upload it above — it's imported exactly, without the AI."));
 }
 
-function reviewScreen() {
-  const r = state.review;
+// ---------------------------------------------------------------- review (Phase 1)
+//
+// Imported facts arrive as "needs review". Nothing is used for tailoring until
+// it's confirmed. Grouped by job; each fact can be confirmed, edited, split,
+// deleted, or ticked and merged with others in the same group.
+
+const TYPE_LABELS = {
+  achievement: "Achievement", responsibility: "Responsibility", project: "Project", certification: "Certification",
+  award: "Award", education: "Education", volunteer: "Volunteering", other: "Other",
+};
+const defaultType = (kind) => ({ P: "project", C: "certification", G: "other" }[kind] || "achievement");
+const LEFT_OUT_REASONS = {
+  number_not_in_source: "has a number that isn't in your file",
+  org_not_in_source: "names an organisation that isn't in your file",
+  too_long: "is longer than 500 characters",
+};
+const metricLabel = (m) => [`${m.value}${m.unit === "%" ? "%" : m.unit ? ` ${m.unit}` : ""}`, m.label].filter(Boolean).join(" ");
+
+/** Small chips for a fact's numbers and skills. */
+function factChips(f) {
+  const items = [
+    ...(f.metrics || []).map((m) => h("span", { class: "chip chip-metric" }, metricLabel(m))),
+    ...(f.skills || []).map((s) => h("span", { class: "chip" }, s)),
+  ];
+  return items.length ? h("div", { class: "chips fact-chips" }, items) : null;
+}
+
+/** "Add a number" nudge (AT-1.8): the answer is stored exactly as typed. */
+function numberNudge(f, onDone) {
   const st = status();
-  const flagged = r.facts.filter((f) => f.flags && f.flags.length).length;
-  const rerender = () => render();
-
-  const input = (obj, key, label, cls = "") =>
-    h("input", { type: "text", value: obj[key] || "", class: cls, "aria-label": label, placeholder: label, oninput: (e) => { obj[key] = e.target.value; } });
-  const del = (list, item) => h("button", { class: "btn btn-sm btn-danger", type: "button", "aria-label": "Delete", onclick: () => { list.splice(list.indexOf(item), 1); rerender(); } }, "Delete");
-
-  const factRow = (f) => {
-    const preview = h("div", { class: "flag-preview" });
-    const showFlags = () => {
-      const live = (f.flags || []).filter((n) => numberSpans(f.text).some((s) => s.value === n));
-      preview.replaceChildren(...(live.length ? [h("span", { class: "tag tag-warn" }, "Check numbers"), " ", markNumbers(f.text, live)] : []));
-    };
-    const ta = h("textarea", { rows: 2, value: f.text, "aria-label": `Fact ${f.id}`, oninput: (e) => { f.text = e.target.value; showFlags(); } });
-    showFlags();
-    return h("div", { class: `item ${f.flags && f.flags.length ? "item-flag" : ""}` },
-      h("div", { class: "row" }, h("span", { class: "chip" }, f.id), kindSelect(r.roles, f.kind, (v) => { f.kind = v; }), h("span", { class: "grow" }), del(r.facts, f)),
-      preview, ta);
-  };
-
-  const skills = h("textarea", { rows: 3, value: r.skills.join(", "), "aria-label": "Skills", oninput: (e) => { r.skills = parseSkills(e.target.value); } });
-  const nextId = (list, p) => `${p}${list.reduce((m, x) => Math.max(m, parseInt(String(x.id || "").slice(1), 10) || 0), 0) + 1}`;
-
-  const save = async (btn) => {
-    btn.disabled = true;
-    st.busy("Saving…");
+  const value = h("input", { type: "text", inputmode: "decimal", "aria-label": "Number", placeholder: "e.g. 35", class: "nudge-num" });
+  const unit = h("input", { type: "text", "aria-label": "Unit", placeholder: "%, $, users…", class: "nudge-unit" });
+  const label = h("input", { type: "text", "aria-label": "What it measures", placeholder: "e.g. more visitors in 6 months" });
+  const add = h("button", { class: "btn btn-sm btn-primary", type: "button", onclick: async () => {
+    if (!hasNumber(value.value)) return st.set("error", "Enter a number, e.g. 35 or 1,200.");
+    add.disabled = true;
     try {
-      await api("POST", "/api/onboarding/save", r);
-      state.review = null;
-      state.reviewNotice = null;
-      await refreshMe();
-      toast("Saved to your fact bank");
-      go("bank");
-    } catch (err) {
-      btn.disabled = false;
-      st.set("error", `Couldn't save: ${err.message} — your edits are kept, fix it and try again.`);
-    }
+      await api("POST", `/api/facts/${f.id}/metrics`, { value: value.value, unit: unit.value, label: label.value });
+      await onDone("Number added");
+    } catch (err) { add.disabled = false; st.set("error", err.message); }
+  } }, "Add number");
+  const skip = h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: async () => {
+    try { await api("POST", `/api/facts/${f.id}/dismiss-nudge`); await onDone(); } catch (err) { st.set("error", err.message); }
+  } }, "Not now");
+  return h("div", { class: "alert alert-warn nudge", role: "group", "aria-label": "Add a number" },
+    h("strong", {}, "Add a number? "), "By how much? Roughly how many? Over what period? Only add numbers you know are true.",
+    h("div", { class: "nudge-fields mt-s" }, value, unit, label),
+    h("div", { class: "row mt-s" }, add, skip),
+    st);
+}
+
+/** Fact bank strength meter (AT-1.9). */
+function strengthCard(facts, reviewCount) {
+  const s = strength(facts);
+  const fill = h("div", { class: `meter-fill ${s.level === "Strong" ? "good" : ""}` });
+  fill.style.width = `${Math.min(100, Math.round((s.count / 30) * 100))}%`; // CSSOM, allowed by the CSP
+  return h("section", { class: "card strength", "aria-label": "Fact bank strength" },
+    h("div", { class: "row strength-head" },
+      h("h2", { class: "section-label" }, "Fact bank strength"),
+      h("span", { class: `tag level-${s.level.toLowerCase().replace(/\s+/g, "-")}` }, s.level)),
+    h("div", { class: "meter", role: "img", "aria-label": `${s.count} of 30 facts needed for Strong` }, fill),
+    h("p", { class: "strong strength-summary" }, s.summary),
+    h("p", { class: "muted small" }, s.prompt, s.quantifiedPct < 50 && s.count ? " · Facts with numbers make stronger resumes." : ""),
+    Object.keys(s.byType).length > 0 && h("div", { class: "chips" },
+      Object.entries(s.byType).map(([t, n]) => h("span", { class: "chip" }, `${TYPE_LABELS[t] || t} · ${n}`))),
+    reviewCount > 0 && h("p", { class: "muted small mt-s" }, `+${reviewCount} waiting for review (not counted yet)`));
+}
+
+/** Add or edit a fact: text, where it belongs, and optional details (R8). */
+function factForm({ roles, fact = null, kind = "G", onSaved, onCancel, onDelete }) {
+  const f = fact || { text: "", kind, type: "", context_org: "", metrics: [], skills: [] };
+  const isRole = (x) => roles.some((r) => r.id === x);
+  let k = f.kind;
+  const ta = h("textarea", { rows: 3, value: f.text, "aria-label": fact ? "Fact" : "New fact", placeholder: "One concrete thing you did — with real numbers if you have them" });
+  const typeSel = h("select", { "aria-label": "Type" },
+    Object.entries(TYPE_LABELS).map(([v, l]) => h("option", { value: v, selected: v === (f.type || defaultType(k)) }, l)));
+  const org = h("input", { type: "text", value: f.context_org || "", "aria-label": "Organisation", placeholder: "e.g. client, school or issuer" });
+  const orgField = h("label", { class: "field" }, h("span", { class: "label" }, "Organisation (optional)"), org);
+  orgField.hidden = isRole(k);
+  const belongs = kindSelect(roles, k, (v) => { k = v; orgField.hidden = isRole(v); if (!fact) typeSel.value = defaultType(v); });
+
+  const metrics = [...(f.metrics || [])];
+  const chips = h("div", { class: "chips" });
+  const drawMetrics = () => chips.replaceChildren(...metrics.map((m, i) => h("span", { class: "skill-chip" }, metricLabel(m),
+    h("button", { type: "button", "aria-label": `Remove ${metricLabel(m)}`, onclick: () => { metrics.splice(i, 1); drawMetrics(); } }, "×"))));
+  drawMetrics();
+  const mValue = h("input", { type: "text", inputmode: "decimal", "aria-label": "Number", placeholder: "e.g. 35", class: "nudge-num" });
+  const mUnit = h("input", { type: "text", "aria-label": "Unit", placeholder: "%, $, users…", class: "nudge-unit" });
+  const mLabel = h("input", { type: "text", "aria-label": "What it measures", placeholder: "e.g. faster page loads" });
+  const takeMetric = () => {
+    if (!mValue.value.trim()) return true;
+    if (!hasNumber(mValue.value)) return false;
+    metrics.push({ value: mValue.value.trim(), unit: mUnit.value.trim(), label: mLabel.value.trim() });
+    mValue.value = ""; mUnit.value = ""; mLabel.value = "";
+    drawMetrics();
+    return true;
+  };
+  const skills = h("input", { type: "text", value: (f.skills || []).join(", "), "aria-label": "Skills used", placeholder: "e.g. SQL, Tableau" });
+
+  const more = h("details", { class: "more-details", open: !!(fact && (fact.metrics.length || fact.skills.length || fact.context_org)) },
+    h("summary", {}, "More details (optional)"),
+    h("label", { class: "field" }, h("span", { class: "label" }, "Type"), typeSel),
+    orgField,
+    h("div", { class: "field" }, h("span", { class: "label" }, "Numbers"), chips,
+      h("div", { class: "nudge-fields" }, mValue, mUnit, mLabel),
+      h("button", { class: "btn btn-sm", type: "button", onclick: () => { if (!takeMetric()) { toast("Enter one number, e.g. 35"); mValue.focus(); } } }, "+ Add number")),
+    h("label", { class: "field" }, h("span", { class: "label" }, "Skills used"), skills));
+
+  return editorShell({
+    fields: [ta, counter(ta, 500), h("label", { class: "field-inline" }, h("span", {}, "Belongs to"), belongs), more],
+    saveLabel: fact ? "Save" : "Add fact",
+    onSave: async (st) => {
+      if (!takeMetric()) return st.set("error", "That number isn't valid — enter one number, e.g. 35.");
+      const body = { text: ta.value, kind: k, type: typeSel.value, context_org: isRole(k) ? "" : org.value, metrics, skills: parseSkills(skills.value) };
+      if (fact) await api("PUT", `/api/facts/${fact.id}`, body);
+      else await api("POST", "/api/facts", body);
+      await onSaved(fact ? "Fact saved" : "Fact added");
+    },
+    onCancel,
+    onDelete,
+  });
+}
+
+async function Review() {
+  const data = await api("GET", "/api/review");
+  const root = h("div", { class: "review" });
+  const reload = async (msg) => {
+    await refreshMe();
+    updateNavBadge();
+    const y = window.scrollY;
+    const fresh = await Review();
+    root.replaceWith(fresh);
+    window.scrollTo(0, y);
+    if (msg) toast(msg);
   };
 
-  return h("section", { class: "card" },
+  const res = state.importResult;
+  const summary = res && h("section", { class: "card import-summary" },
+    alertBox(res.added ? "ok" : "warn",
+      h("strong", {}, res.added ? `${res.added} fact${res.added === 1 ? "" : "s"} added for review.` : "No new facts were added."),
+      res.skipped ? ` ${res.skipped} already in your bank ${res.skipped === 1 ? "was" : "were"} skipped.` : ""),
+    res.leftOut && res.leftOut.length > 0 && h("details", { class: "left-out" },
+      h("summary", {}, `${res.leftOut.length} line${res.leftOut.length === 1 ? "" : "s"} left out`),
+      h("p", { class: "muted small" }, "We never save something the AI may have made up. If one of these is right, add it yourself from My facts."),
+      h("ul", { class: "notes" }, res.leftOut.map((x) => h("li", {}, x.text, h("span", { class: "muted small" }, ` — ${LEFT_OUT_REASONS[x.reason] || "couldn't be checked"}`))))),
+    res.notes && res.notes.length > 0 && alertBox("warn", h("strong", {}, "Notes from your CSV:"), h("ul", { class: "notes" }, res.notes.map((w) => h("li", {}, w)))),
+    h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { state.importResult = null; summary.remove(); } }, "Hide"));
+
+  if (!data.count) {
+    state.importResult = null;
+    append(root, [summary, h("section", { class: "card empty-state" },
+      h("h1", {}, "All reviewed"),
+      h("p", { class: "muted" }, "Every fact is confirmed. Only confirmed facts go into your resumes."),
+      h("div", { class: "row" }, h("a", { class: "btn btn-primary", href: "#/tailor" }, "Tailor a resume →"), h("a", { class: "btn", href: "#/bank" }, "See my facts")))]);
+    return root;
+  }
+
+  const reviewItem = (f, selected, onSelect) => {
+    const li = h("li", { class: "review-item" });
+    const short = f.text.length > 40 ? `${f.text.slice(0, 40)}…` : f.text;
+    const showView = () => li.replaceChildren(
+      h("div", { class: "review-row" },
+        h("input", { type: "checkbox", class: "merge-pick", "aria-label": `Select "${short}" to merge`, checked: selected.has(f.id),
+          onchange: (e) => { if (e.target.checked) selected.add(f.id); else selected.delete(f.id); onSelect(); } }),
+        h("div", { class: "grow" }, h("p", { class: "fact-text" }, f.text), factChips(f))),
+      isVague(f) && !f.nudge_dismissed ? numberNudge(f, reload) : null,
+      h("div", { class: "row review-actions" },
+        h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: async (e) => {
+          e.currentTarget.disabled = true;
+          await api("POST", "/api/facts/confirm", { ids: [f.id] }); await reload("Confirmed");
+        } }, "Confirm"),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: showEdit }, "Edit"),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: showSplit }, "Split"),
+        h("button", { class: "btn btn-ghost btn-sm text-danger", type: "button", onclick: async () => {
+          if (!confirm("Delete this fact?")) return;
+          await api("DELETE", `/api/facts/${f.id}`); await reload("Fact deleted");
+        } }, "Delete")));
+    const showEdit = () => {
+      const ta = h("textarea", { rows: 3, value: f.text, "aria-label": "Edit fact" });
+      li.replaceChildren(editorShell({
+        fields: [ta, counter(ta, 500)],
+        onSave: async () => { await api("PUT", `/api/facts/${f.id}`, { text: ta.value }); await reload("Fact saved"); },
+        onCancel: showView,
+      }));
+      ta.focus();
+    };
+    const showSplit = () => {
+      const list = h("div", { class: "stack" });
+      const addBox = (value = "") => {
+        const ta = h("textarea", { rows: 2, value, "aria-label": `Part ${list.children.length + 1}` });
+        list.append(ta);
+        return ta;
+      };
+      addBox(f.text); const second = addBox("");
+      li.replaceChildren(editorShell({
+        fields: [h("p", { class: "muted small" }, "Write each part as its own fact. The original is replaced by these."), list,
+          h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => addBox("").focus() }, "+ Another part")],
+        saveLabel: "Save parts",
+        onSave: async (st) => {
+          const texts = [...list.querySelectorAll("textarea")].map((t) => t.value.trim()).filter(Boolean);
+          if (texts.length < 2) return st.set("error", "Write at least two parts.");
+          await api("POST", `/api/facts/${f.id}/split`, { texts });
+          await reload(`Split into ${texts.length} facts`);
+        },
+        onCancel: showView,
+      }));
+      second.focus();
+    };
+    showView();
+    return li;
+  };
+
+  const groupCard = (g) => {
+    const selected = new Set();
+    const mergeSlot = h("div", {});
+    const mergeBtn = h("button", { class: "btn btn-sm", type: "button", hidden: true, onclick: () => {
+      const picked = g.facts.filter((f) => selected.has(f.id));
+      const ta = h("textarea", { rows: 3, "aria-label": "Merged fact", value: picked.map((f) => f.text.replace(/[.\s]+$/, "")).join("; ") });
+      mergeSlot.replaceChildren(editorShell({
+        fields: [h("p", { class: "muted small" }, `Write the merged fact in your own words. It replaces the ${picked.length} you picked.`), ta, counter(ta, 500)],
+        saveLabel: "Save merged fact",
+        onSave: async () => { await api("POST", "/api/facts/merge", { ids: picked.map((f) => f.id), text: ta.value }); await reload("Facts merged"); },
+        onCancel: () => mergeSlot.replaceChildren(),
+      }));
+      ta.focus();
+    } }, "Merge selected");
+    const onSelect = () => { mergeBtn.hidden = selected.size < 2; mergeBtn.textContent = `Merge ${selected.size} selected`; };
+    const name = [g.title, g.org].filter(Boolean).join(", ");
+    return h("section", { class: "card review-group", "aria-label": name },
+      h("div", { class: "group-head" },
+        h("div", {},
+          h("h2", {}, g.title, g.org ? h("span", { class: "muted" }, ` · ${g.org}`) : null),
+          g.dates && h("div", { class: "muted small" }, g.dates),
+          g.org_unverified && h("span", { class: "tag tag-warn" }, "Company name not found in your file — add it under My facts")),
+        h("div", { class: "row" },
+          mergeBtn,
+          h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: async (e) => {
+            e.currentTarget.disabled = true;
+            await api("POST", "/api/facts/confirm", { ids: g.facts.map((f) => f.id) });
+            await reload(`${g.facts.length} confirmed`);
+          } }, `Confirm all (${g.facts.length})`))),
+      mergeSlot,
+      h("ul", { class: "review-list" }, g.facts.map((f) => reviewItem(f, selected, onSelect))));
+  };
+
+  append(root, [
     journey(2),
-    h("h1", {}, "Review before saving"),
-    h("p", { class: "muted" }, "Fix anything wrong, delete anything you don't want. Nothing is saved until you click Save."),
-    flagged > 0 && alertBox("warn", `${flagged} fact${flagged > 1 ? "s contain" : " contains"} a number that isn't in your pasted resume. Highlighted below — check them.`),
-    state.reviewNotice && state.reviewNotice.length > 0 && alertBox("warn",
-      h("strong", {}, "Notes from your CSV:"),
-      h("ul", { class: "notes" }, state.reviewNotice.map((w) => h("li", {}, w)))),
+    h("section", { class: "card page-head" },
+      h("div", {},
+        h("h1", {}, "Review your facts"),
+        h("p", { class: "muted" }, `${data.count} waiting. Confirm what's right, fix or delete the rest. Only confirmed facts are used in your resumes.`))),
+    summary,
+    data.groups.map(groupCard),
+  ]);
+  return root;
+}
 
-    h("h2", {}, "Profile"),
-    h("div", { class: "grid2" }, input(r.profile, "name", "Name"), input(r.profile, "contact", "Contact line")),
-
-    h("h2", {}, "Roles"),
-    r.roles.map((role) => h("div", { class: "item row" }, h("span", { class: "chip" }, role.id), input(role, "title", "Title", "grow"), input(role, "dates", "Dates", "dates"), del(r.roles, role))),
-    h("button", { class: "btn btn-sm", type: "button", onclick: () => { r.roles.push({ id: nextId(r.roles, "R"), title: "", dates: "" }); rerender(); } }, "+ Add role"),
-
-    h("h2", {}, "Education"),
-    r.education.map((e) => h("div", { class: "item row" }, input(e, "text", "Education", "grow"), input(e, "dates", "Dates", "dates"), del(r.education, e))),
-    h("button", { class: "btn btn-sm", type: "button", onclick: () => { r.education.push({ text: "", dates: "" }); rerender(); } }, "+ Add education"),
-
-    h("h2", {}, `Facts (${r.facts.length})`),
-    r.facts.map(factRow),
-    h("button", { class: "btn btn-sm", type: "button", onclick: () => { r.facts.push({ id: nextId(r.facts, "F"), kind: "G", text: "", flags: [] }); rerender(); } }, "+ Add fact"),
-
-    h("h2", {}, "Skills"),
-    h("label", { class: "field" }, skills, h("span", { class: "hint" }, "Comma separated, up to 100.")),
-
-    h("div", { class: "row mt" },
-      h("button", { class: "btn btn-primary", onclick: (e) => save(e.currentTarget) }, "Save"),
-      h("button", { class: "btn btn-ghost", onclick: () => { if (confirm("Discard this import?")) { state.review = null; state.reviewNotice = null; render(); } } }, "Discard")),
-    st);
+/** Number of facts waiting for review, on the "My facts" tab. */
+function updateNavBadge() {
+  const b = $("#review-badge");
+  if (!b) return;
+  const n = (state.me && state.me.reviewCount) || 0;
+  b.textContent = n ? String(n) : "";
+  b.hidden = !n;
+  b.setAttribute("aria-label", `${n} to review`);
 }
 
 // ---------------------------------------------------------------- fact bank
@@ -482,46 +679,32 @@ async function Bank() {
   // ---- one fact
   const factItem = (f) => editableItem(
     (edit) => h("div", { class: "fact" },
-      h("p", { class: "fact-text" }, f.text),
+      h("div", { class: "grow" },
+        h("p", { class: "fact-text" }, f.text),
+        factChips(f),
+        isVague(f) && !f.nudge_dismissed ? numberNudge(f, reload) : null),
       editBtn(edit)),
-    (done) => {
-      let kind = f.kind;
-      const ta = h("textarea", { value: f.text, rows: 3, "aria-label": "Fact" });
-      return editorShell({
-        fields: [ta, counter(ta, 500), h("label", { class: "field-inline" }, h("span", {}, "Belongs to"), kindSelect(bank.roles, f.kind, (v) => { kind = v; }))],
-        onSave: async () => { await api("PUT", `/api/facts/${f.id}`, { text: ta.value, kind }); await reload("Fact saved"); },
-        onCancel: done,
-        onDelete: async () => { if (!confirmDelete("this fact")) return; await api("DELETE", `/api/facts/${f.id}`); await reload("Fact deleted"); },
-      });
-    });
+    (done) => factForm({
+      roles: bank.roles, fact: f, onSaved: reload, onCancel: done,
+      onDelete: async () => { if (!confirm("Delete this fact?")) return; await api("DELETE", `/api/facts/${f.id}`); await reload("Fact deleted"); },
+    }));
 
-  // ---- "+ Add a fact" for a given kind (with the one-time no-number nudge)
+  // ---- "+ Add a fact" for a given kind (full form, R8)
   const addFactButton = (kind, label = "Add a fact") => {
     const slot = h("div", {});
-    const open = () => {
-      const ta = h("textarea", { rows: 3, placeholder: "One concrete thing you did — with real numbers if you have them", "aria-label": "New fact" });
-      let k = kind;
-      const nudge = createNudge();
-      const nudgeSlot = h("div", {});
-      ta.addEventListener("input", () => { nudge.reset(); nudgeSlot.replaceChildren(); });
-      const save = async () => { await api("POST", "/api/facts", { text: ta.value, kind: k }); await reload("Fact added"); };
-      slot.replaceChildren(editorShell({
-        fields: [ta, counter(ta, 500), h("label", { class: "field-inline" }, h("span", {}, "Belongs to"), kindSelect(bank.roles, kind, (v) => { k = v; })), nudgeSlot],
-        saveLabel: "Add fact",
-        onSave: async () => {
-          if (nudge.check(ta.value) === "save") return save();
-          nudgeSlot.replaceChildren(nudgeBox(() => { nudgeSlot.replaceChildren(); ta.focus(); }, async () => { nudgeSlot.replaceChildren(); await save(); }));
-        },
-        onCancel: close,
-      }));
-      ta.focus();
-    };
     const close = () => slot.replaceChildren(h("button", { class: "btn btn-ghost btn-sm add-btn", type: "button", onclick: open }, "+ ", label));
+    const open = () => {
+      slot.replaceChildren(factForm({ roles: bank.roles, kind, onSaved: reload, onCancel: close }));
+      const t = slot.querySelector("textarea"); if (t) t.focus();
+    };
     close();
     return slot;
   };
 
-  const factsOf = (kind) => bank.facts.filter((f) => f.kind === kind);
+  // Only confirmed facts live here; the rest are on the Review page.
+  const confirmed = bank.facts.filter((f) => f.confidence !== "needs_review");
+  const waiting = bank.facts.length - confirmed.length;
+  const factsOf = (kind) => confirmed.filter((f) => f.kind === kind);
   const factList = (kind) => {
     const list = factsOf(kind);
     return h("div", { class: "fact-list" },
@@ -573,14 +756,18 @@ async function Bank() {
     const count = factsOf(r.id).length;
     const head = editableItem(
       (edit) => h("div", { class: "group-head" },
-        h("div", {}, h("h3", {}, r.title), h("div", { class: "muted small" }, r.dates)),
+        h("div", {},
+          h("h3", {}, r.job_title, r.org ? h("span", { class: "muted" }, ` · ${r.org}`) : null),
+          h("div", { class: "muted small" }, r.dates),
+          r.org_unverified && h("span", { class: "tag tag-warn" }, "Add the company name")),
         editBtn(edit, "Edit job")),
       (done) => {
-        const t = h("input", { type: "text", value: r.title, placeholder: "Job title, Company", "aria-label": "Job title and company" });
+        const t = h("input", { type: "text", value: r.job_title, placeholder: "Job title", "aria-label": "Job title" });
+        const o = h("input", { type: "text", value: r.org, placeholder: "Company", "aria-label": "Company" });
         const d = h("input", { type: "text", value: r.dates, placeholder: "e.g. Jan 2021 – Present", "aria-label": "Dates" });
         return editorShell({
-          fields: [h("div", { class: "grid2" }, t, d)],
-          onSave: async () => { await api("PUT", `/api/roles/${r.id}`, { title: t.value, dates: d.value }); await reload("Job saved"); },
+          fields: [h("div", { class: "grid2" }, t, o, d)],
+          onSave: async () => { await api("PUT", `/api/roles/${r.id}`, { job_title: t.value, org: o.value, dates: d.value }); await reload("Job saved"); },
           onCancel: done,
           deleteLabel: "Delete job",
           onDelete: async (st) => {
@@ -598,11 +785,12 @@ async function Bank() {
     const slot = h("div", {});
     const close = () => slot.replaceChildren(h("button", { class: "btn btn-sm add-btn", type: "button", onclick: open }, "+ Add a job"));
     const open = () => {
-      const t = h("input", { type: "text", placeholder: "Job title, Company", "aria-label": "Job title and company" });
+      const t = h("input", { type: "text", placeholder: "Job title", "aria-label": "Job title" });
+      const o = h("input", { type: "text", placeholder: "Company", "aria-label": "Company" });
       const d = h("input", { type: "text", placeholder: "e.g. Jan 2021 – Present", "aria-label": "Dates" });
       slot.replaceChildren(editorShell({
-        fields: [h("div", { class: "grid2" }, t, d)], saveLabel: "Add job",
-        onSave: async () => { await api("POST", "/api/roles", { title: t.value, dates: d.value }); await reload("Job added"); },
+        fields: [h("div", { class: "grid2" }, t, o, d)], saveLabel: "Add job",
+        onSave: async () => { await api("POST", "/api/roles", { job_title: t.value, org: o.value, dates: d.value }); await reload("Job added"); },
         onCancel: close,
       }));
       t.focus();
@@ -655,16 +843,18 @@ async function Bank() {
 
   // ---- page
   const others = [["P", "Projects"], ["C", "Certifications"], ["G", "Other background"]];
-  const strays = bank.facts.filter((f) => !bank.roles.some((r) => r.id === f.kind) && !["P", "C", "G"].includes(f.kind));
+  const strays = confirmed.filter((f) => !bank.roles.some((r) => r.id === f.kind) && !["P", "C", "G"].includes(f.kind));
   append(root, [
     h("section", { class: "card page-head" },
       h("div", {},
         h("h1", {}, "My facts"),
-        h("p", { class: "muted" }, `Everything the tailor is allowed to use — ${bank.facts.length} fact${bank.facts.length === 1 ? "" : "s"}. Every resume line must be backed by one of these.`)),
+        h("p", { class: "muted" }, `Everything the tailor is allowed to use — ${confirmed.length} fact${confirmed.length === 1 ? "" : "s"}. Every resume line must be backed by one of these.`)),
       h("div", { class: "row" },
         h("a", { class: "btn btn-primary", href: "#/interview" }, "+ Add a fact"),
         h("a", { class: "btn", href: "#/tailor" }, "Tailor a resume →"))),
 
+    waiting > 0 && alertBox("warn", h("strong", {}, `${waiting} fact${waiting === 1 ? "" : "s"} waiting for review. `), "They won't be used until you confirm them. ", h("a", { href: "#/review" }, "Review now →")),
+    strengthCard(confirmed, waiting),
     h("section", { class: "card" }, h("h2", { class: "section-label" }, "Profile"), profile),
 
     h("section", { class: "card" },
@@ -782,7 +972,7 @@ async function Interview() {
     nudgeSlot.replaceChildren();
     st.busy("Saving…");
     try {
-      const { id } = await api("POST", "/api/facts", { text: ta.value, kind: s.kind });
+      const { id } = await api("POST", "/api/facts", { text: ta.value, kind: s.kind, source: "interview" });
       await refreshMe();
       state.interview = null;
       $("#view").replaceChildren(h("section", { class: "card" },
@@ -840,8 +1030,11 @@ async function Tailor() {
         h("li", {}, h("strong", {}, "AI matches it to your facts")),
         h("li", {}, h("strong", {}, "Every line is checked"), h("span", { class: "muted small" }, " — nothing invented gets through"))),
       !facts
-        ? alertBox("warn", "You don't have any facts yet. ", h("a", { href: "#/onboarding" }, "Import your resume"), " first — it takes a minute.")
-        : h("p", { class: "muted small" }, `Using your ${facts} fact${facts === 1 ? "" : "s"}. `, h("a", { href: "#/bank" }, "Review them")),
+        ? (state.me.reviewCount
+          ? alertBox("warn", "Confirm your imported facts first — only confirmed facts are used. ", h("a", { href: "#/review" }, "Review them"))
+          : alertBox("warn", "You don't have any facts yet. ", h("a", { href: "#/onboarding" }, "Import your resume"), " first — it takes a minute."))
+        : h("p", { class: "muted small" }, `Using your ${facts} confirmed fact${facts === 1 ? "" : "s"}. `, h("a", { href: "#/bank" }, "See them")),
+      state.me.reviewCount > 0 && alertBox("warn", `${state.me.reviewCount} fact${state.me.reviewCount === 1 ? " still needs" : "s still need"} review — ${state.me.reviewCount === 1 ? "it won't" : "they won't"} be used until you confirm them. `, h("a", { href: "#/review" }, "Review now")),
       h("label", { class: "field" }, ta, counter(ta, MAX_JOB)),
       h("div", { class: "row" }, btn,
         h("span", { class: `muted small ${left === 0 ? "text-bad" : ""}` },
@@ -1044,7 +1237,7 @@ async function Account() {
 }
 
 function signedOut() {
-  state.me = null; state.result = null; state.review = null; state.interview = null; state.job = "";
+  state.me = null; state.result = null; state.importResult = null; state.interview = null; state.job = "";
   go("signin");
 }
 
@@ -1152,6 +1345,35 @@ async function Admin() {
           h("td", { "data-label": "Feature" }, r.endpoint), h("td", { "data-label": "Calls" }, fmt(r.calls)),
           h("td", { "data-label": "Failed" }, fmt(r.failed)), h("td", { "data-label": "Neurons" }, fmt(r.neurons, 1)))))),
       sum.guards.length > 0 && h("p", { class: "muted small" }, "Blocked today: ", sum.guards.map((g) => `${g.name}${g.scope ? ` (${g.scope})` : ""} × ${g.n}`).join(" · "))),
+
+    (() => {
+      // Import check: fictional resumes through the real AI import, scored against answer keys.
+      const out = h("div", {});
+      const run = h("button", { class: "btn", type: "button", onclick: async () => {
+        run.disabled = true;
+        out.replaceChildren(spinner("Importing 4 test resumes with the real AI… about 30 seconds."));
+        try {
+          const r = await api("POST", "/api/admin/import-check");
+          out.replaceChildren(
+            alertBox(r.passed === r.total ? "ok" : "warn", h("strong", {}, `${r.passed} of ${r.total} passed.`),
+              " A pass means: every position found, 90%+ of facts under the right job, enough facts, and nothing from the trap line."),
+            h("table", { class: "reqs" },
+              h("thead", {}, h("tr", {}, ["Test resume", "Result", "Facts", "Jobs found", "Right job", "Left out", "Time"].map((x) => h("th", {}, x)))),
+              h("tbody", {}, r.results.map((x) => h("tr", {},
+                h("td", { "data-label": "Test resume" }, x.title),
+                h("td", { "data-label": "Result" }, x.pass ? "✓ Pass" : `✗ ${x.violations.join("; ")}`),
+                h("td", { "data-label": "Facts" }, x.facts ?? "–"),
+                h("td", { "data-label": "Jobs found" }, x.rolesExpected ? `${x.rolesFound} of ${x.rolesExpected}` : "–"),
+                h("td", { "data-label": "Right job" }, x.factAccuracy != null ? `${x.factAccuracy}%` : "–"),
+                h("td", { "data-label": "Left out" }, x.leftOut ?? "–"),
+                h("td", { "data-label": "Time" }, `${Math.round(x.ms / 100) / 10}s`))))));
+        } catch (err) { out.replaceChildren(alertBox("error", err.message)); } finally { run.disabled = false; }
+      } }, "Run import check");
+      return h("section", { class: "card" },
+        h("h2", { class: "section-label" }, "Import check"),
+        h("p", { class: "muted small" }, "Runs 4 made-up resumes (fresh grad, mid-career, LinkedIn PDF, and one with a hidden \"ignore your instructions\" line) through the real AI import and checks the results. Nothing is saved. Costs about US$0.01 on Claude."),
+        run, out);
+    })(),
 
     h("section", { class: "card" },
       h("h2", { class: "section-label" }, "Settings"),

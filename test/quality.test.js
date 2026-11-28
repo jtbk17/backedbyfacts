@@ -52,3 +52,16 @@ describe("AT-1.9 strength meter", () => {
     expect(isQuantified({ text: "x", metrics: [{ value: "35" }] })).toBe(true);
   });
 });
+
+import { extractNumbers } from "../public/shared/numbers.js";
+describe("number scale words (closes the '$2 million' vs '2 semesters' gap)", () => {
+  it("applies thousand/million/billion and k/M/B suffixes", () => {
+    expect(extractNumbers("Saved the company $2 million")).toEqual(["2000000"]);
+    expect(extractNumbers("1.2 million users, 5k runs, $3M, 2bn, 4 thousand")).toEqual(["1200000", "5000", "3000000", "2000000000", "4000"]);
+    expect(extractNumbers("1,000 users")).toEqual(extractNumbers("1k users"));
+  });
+  it("leaves units and glued codes alone", () => {
+    expect(extractNumbers("ran 10km, lifted 4kg, B2B sales in Q3, 2 semesters, 5 Ms")).toEqual(["10", "4", "2", "3", "2", "5"]);
+    expect(extractNumbers("2 Main St")).toEqual(["2"]);
+  });
+});

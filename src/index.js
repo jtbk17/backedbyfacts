@@ -22,6 +22,7 @@ import * as admin from "./admin.js";
 import { submitFeedback } from "./feedback.js";
 import { validateImport } from "./import-validate.js";
 import * as fb from "./factbank.js";
+import { splitTitle } from "../public/shared/quality.js";
 
 const MAX_RESUME = 30000;
 const MAX_JOB = 15000;
@@ -127,6 +128,7 @@ route("GET", "/api/admin/summary", (c) => admin.summary(c));
 route("GET", "/api/admin/config", (c) => admin.getSettings(c));
 route("PUT", "/api/admin/config", (c) => admin.putSetting(c));
 route("GET", "/api/admin/feedback", (c) => admin.listFeedback(c));
+route("POST", "/api/admin/import-check", (c) => admin.importCheck(c));
 
 // --- fact bank
 route("GET", "/api/bank", async ({ env, user }) => json(await db.loadBank(env.DB, user.id)));
@@ -177,7 +179,12 @@ route("POST", "/api/import/csv", async (c) => {
   const str = (v) => (typeof v === "string" ? v : "");
   const v = {
     profile: { name: str(b.profile && b.profile.name), contact: str(b.profile && b.profile.contact) },
-    roles: (Array.isArray(b.roles) ? b.roles : []).map((r) => ({ title: str(r && r.title), org: str(r && r.org), dates: str(r && r.dates) })),
+    // The template has one "Title, Company" column: split it the same way as legacy roles.
+    roles: (Array.isArray(b.roles) ? b.roles : []).map((r) => {
+      const org = str(r && r.org);
+      const parts = org ? { title: str(r && r.title), org } : splitTitle(str(r && r.title));
+      return { title: parts.title, org: parts.org, dates: str(r && r.dates) };
+    }),
     education: (Array.isArray(b.education) ? b.education : []).map((e) => ({ text: str(e && e.text), dates: str(e && e.dates) })),
     facts: (Array.isArray(b.facts) ? b.facts : []).map((f) => ({ kind: str(f && f.kind) || "G", text: str(f && f.text) })),
     skills: (Array.isArray(b.skills) ? b.skills : []).filter((x) => typeof x === "string"),

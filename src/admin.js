@@ -4,7 +4,11 @@
 import { ApiError, json } from "./http.js";
 import { getConfig, setConfig, editableKeys } from "./config.js";
 import { logEvent, aiUsageToday, utcDayStart, anthropicSpendThisMonth } from "./events.js";
-import { chooseProvider } from "./ai.js";
+import { chooseProvider, generateJson } from "./ai.js";
+import { extractionPrompt, checkExtraction, isLinkedInExport } from "./prompts.js";
+import { validateImport } from "./import-validate.js";
+import { redactContacts, restoreContacts } from "./redact.js";
+import { FIXTURES, scoreImport } from "./eval-fixtures.js";
 
 async function requireAdmin(c) {
   const row = await c.env.DB.prepare("SELECT is_admin FROM users WHERE id = ?").bind(c.user.id).first();
@@ -81,4 +85,34 @@ export async function listFeedback(c) {
     "SELECT id, type, message, page_url, status, created_at, (user_id IS NOT NULL) AS signed_in FROM feedback ORDER BY created_at DESC LIMIT 100",
   ).all();
   return json({ feedback: results });
+}
+
+// ---------------------------------------------------------------- import check (Phase 1 [E] evals)
+//
+// Runs the fictional fixture resumes through the REAL import pipeline (AI →
+// import validator) without saving anything, and scores each against its
+// answer key (AT-1.1, AT-1.2, AT-1.4). Costs about US$0.01 per run on Claude.
+
+export async function importCheck(c) {
+  await requireAdmin(c);
+  const { env } = c;
+  const config = await getConfig(env);
+  if (!config.generation_enabled) throw new ApiError(503, "ai_paused", "AI features are paused (kill switch), so the check can't run.");
+  const started = Date.now();
+  const results = await Promise.all(Object.entries(FIXTURES).map(async ([id, fx]) => {
+    const t0 = Date.now();
+    try {
+      const hidden = redactContacts(fx.text);
+      const raw = await generateJson(env, extractionPrompt(hidden.text, { linkedin: isLinkedInExport(fx.text) }), checkExtraction, {
+        maxTokens: 8192, endpoint: "import_check", userId: c.user.id, ctx: c.ctx, config,
+        failMessage: "The AI's answer couldn't be used.",
+      });
+      const checked = validateImport(restoreContacts(raw, hidden.values), fx.text);
+      return { id, title: fx.title, ms: Date.now() - t0, ...scoreImport(fx, checked) };
+    } catch (err) {
+      return { id, title: fx.title, ms: Date.now() - t0, pass: false, violations: [err.message || "failed"] };
+    }
+  }));
+  logEvent(env, c.ctx, c.user.id, "import_check_run", { count: results.length, verified: results.filter((r) => r.pass).length, duration_ms: Date.now() - started });
+  return json({ passed: results.filter((r) => r.pass).length, total: results.length, results });
 }
