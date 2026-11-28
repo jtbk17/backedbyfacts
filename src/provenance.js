@@ -192,3 +192,48 @@ export function termSupported(t, evidence, ctx) {
 export function checkResume(lines, ctx) {
   return arr(lines).map((l) => ({ ...l, ...checkLine(l, ctx) }));
 }
+
+// ---------------------------------------------------------------- R10, R11
+
+/**
+ * sourced_pct = valid claims ÷ all claims × 100, rounded down (R10).
+ * Overrides and stale lines don't count as sourced. null when there are no claims.
+ */
+export function sourcedPct(lines) {
+  const claims = arr(lines).filter((l) => l.kind === "claim");
+  if (claims.length === 0) return null;
+  return Math.floor((100 * claims.filter((l) => l.status === "valid").length) / claims.length);
+}
+
+/** The "100% sourced" badge shows only at exactly 100. */
+export const showSourcedBadge = (lines) => sourcedPct(lines) === 100;
+
+/** True when any cited fact changed version, was deleted or un-confirmed since the check. */
+export function isStale(line, ctx) {
+  const ids = arr(line.fact_ids);
+  const versions = arr(line.fact_versions);
+  return ids.some((id, i) => {
+    const f = ctx.facts.get(id);
+    return !f || (f.version ?? 1) !== versions[i];
+  });
+}
+
+/**
+ * R11.1: valid and overridden claims whose facts changed become `stale`
+ * (an override was given for the old fact). Returns { lines, changed: [ids] }.
+ */
+export function markStale(lines, ctx) {
+  const changed = [];
+  const out = arr(lines).map((l) => {
+    if (l.kind !== "claim" || (l.status !== "valid" && l.status !== "user_override")) return l;
+    if (!isStale(l, ctx)) return l;
+    changed.push(l.id);
+    return { ...l, status: "stale" };
+  });
+  return { lines: out, changed };
+}
+
+/** R11.2 "Re-check": re-run the checker on stale and flagged lines against current facts. */
+export function recheckLines(lines, ctx) {
+  return arr(lines).map((l) => (l.status === "stale" || l.status === "flagged" ? { ...l, ...checkLine(l, ctx) } : l));
+}

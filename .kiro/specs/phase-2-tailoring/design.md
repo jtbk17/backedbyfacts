@@ -48,7 +48,8 @@ CREATE TABLE resume_lines (
   fact_ids TEXT NOT NULL DEFAULT '[]',
   fact_versions TEXT NOT NULL DEFAULT '[]',
   status TEXT NOT NULL CHECK (status IN ('valid','flagged','user_override','stale')),
-  flag_reason TEXT
+  flag_reason TEXT,                    -- no source | mixed context | number not in source | date mismatch | unsupported term | unexpected content
+  flag_detail TEXT                     -- the term, number or year at fault ("Python", "25", "2021")
 );
 CREATE INDEX idx_lines_resume ON resume_lines(resume_id, section, seq);
 
