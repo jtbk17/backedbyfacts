@@ -78,3 +78,40 @@ export function evidenceText(fact) {
     .filter(Boolean);
   return ms.length ? `${fact.text} [metrics: ${ms.join("; ")}]` : String(fact && fact.text || "");
 }
+
+// ---------------------------------------------------------------- 1b: nudges + strength
+
+// Verbs that usually hide a quantity ("improved", "helped", "managed"...).
+const VAGUE = /\b(?:improv(?:e|ed|es|ing)|increas(?:e|ed|es|ing)|reduc(?:e|ed|es|ing)|decreas(?:e|ed|es|ing)|gr[eo]w(?:s|n|ing)?|boost(?:s|ed|ing)?|enhanc(?:e|ed|es|ing)|optimi[sz](?:e|ed|es|ing)|streamlin(?:e|ed|es|ing)|help(?:s|ed|ing)?|support(?:s|ed|ing)?|manag(?:e|ed|es|ing)|cut(?:s|ting)?|sav(?:e|ed|es|ing)|sp(?:e|ee)d(?:ed)? up|lower(?:s|ed|ing)?|rais(?:e|ed|es|ing)|expand(?:s|ed|ing)?)\b/i;
+
+/** AT-1.7: no number, no metric, and a vague verb → show the "Add a number" nudge. */
+export function isVague(fact) {
+  return !isQuantified(fact) && VAGUE.test(String(fact && fact.text || ""));
+}
+
+export const LEVELS = [
+  { name: "Getting started", min: 0 },
+  { name: "Good", min: 10 },
+  { name: "Strong", min: 30 },
+];
+
+/**
+ * AT-1.9 strength meter over CONFIRMED facts.
+ * → { count, quantified, quantifiedPct, byType, level, next: {name, min, need} | null, summary, prompt }
+ */
+export function strength(facts) {
+  const list = (facts || []).filter((f) => f && f.confidence !== "needs_review");
+  const count = list.length;
+  const quantified = list.filter(isQuantified).length;
+  const quantifiedPct = count ? Math.round((100 * quantified) / count) : 0;
+  const byType = {};
+  for (const f of list) byType[f.type || "other"] = (byType[f.type || "other"] || 0) + 1;
+  const level = [...LEVELS].reverse().find((l) => count >= l.min).name;
+  const up = LEVELS.find((l) => l.min > count);
+  const next = up ? { name: up.name, min: up.min, need: up.min - count } : null;
+  return {
+    count, quantified, quantifiedPct, byType, level, next,
+    summary: `${count} fact${count === 1 ? "" : "s"} · ${quantifiedPct}% quantified`,
+    prompt: next ? `Add ${next.need} more to reach ${next.name} (${next.min}+)` : "Strong fact bank — nice work",
+  };
+}

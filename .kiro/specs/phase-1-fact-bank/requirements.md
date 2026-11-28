@@ -44,7 +44,7 @@ Split into two shippable parts (plan §8.5):
 
 ### R4. Import validator — AT-1.2, AT-1.3
 Pure function, no I/O, runs on every AI extraction before anything is saved.
-1. Every number in a fact's text SHALL appear in the source text (same number-matching rules as the tailoring validator: "20%" = "20 per cent", "1,000" = "1k"). Otherwise the fact SHALL be left out with reason `number_not_in_source`.
+1. Every number in a fact's text SHALL appear in the source text (same digit matching as the tailoring validator: "20%" = "20 per cent", "1,000" = "1000"; number words and "1k" come with Phase 2 number normalisation, so until then a reworded number is left out). Otherwise the fact SHALL be left out with reason `number_not_in_source`.
 2. Every role's org SHALL appear in the source text (case- and space-insensitive). Otherwise the org SHALL be cleared and the role marked "check the company name". A fact's own `context_org` not in the source SHALL leave the fact out (`org_not_in_source`).
 3. A metric SHALL be kept only if its value appears in the fact's text. A skill tag SHALL be kept only if it appears in the fact's text or in the source's skills.
 4. Role dates and education SHALL be kept only if every number in them is in the source.
