@@ -39,12 +39,14 @@ export const FAKE_QUESTIONS = { questions: [{ q: "What changed before and after?
 
 /**
  * Start the server on a free localhost port.
- * Returns { url, env, aiCalls, close }. Tests may change env.AI behaviour or
+ * Returns { url, env, aiCalls, ai, close }; set ai.reply = (model, input) => object. Tests may change env.AI behaviour or
  * read env.DB.raw directly.
  */
 export async function startServer() {
   clearConfigCache();
   const aiCalls = [];
+  // Tests set ai.reply to choose what the fake AI answers (default: interview questions).
+  const ai = { reply: () => FAKE_QUESTIONS };
   const env = {
     DB: createD1(),
     DEV_LOGIN: "1",
@@ -52,7 +54,7 @@ export async function startServer() {
     AI_PROVIDER: "workers-ai",
     ADMIN_EMAILS: "boss@example.com",
     ASSETS: assets,
-    AI: { run: async (model, input) => { aiCalls.push({ model, input }); return { response: JSON.stringify(FAKE_QUESTIONS), usage: { prompt_tokens: 500, completion_tokens: 100 } }; } },
+    AI: { run: async (model, input) => { aiCalls.push({ model, input }); return { response: JSON.stringify(await ai.reply(model, input)), usage: { prompt_tokens: 500, completion_tokens: 100 } }; } },
   };
   const server = http.createServer(async (req, res) => {
     try {
@@ -79,7 +81,7 @@ export async function startServer() {
   const { port } = server.address();
   return {
     url: `http://localhost:${port}`, // "localhost" so dev sign-in is allowed and Secure cookies work
-    env, aiCalls,
+    env, aiCalls, ai,
     close: () => new Promise((r) => { server.closeAllConnections(); server.close(r); }),
   };
 }
