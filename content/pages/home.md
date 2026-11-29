@@ -29,7 +29,7 @@ Need inspiration first? Browse our [resume examples for Singapore jobs](/resume-
 
 ## An AI resume builder that only uses what you've really done
 
-Most AI resume writers will happily add skills you don't have, round your numbers up, or invent achievements. That can cost you the job at the interview, or after you're hired.
+General AI tools can add skills you don't have, round your numbers up or invent achievements, especially when you ask them to match a job ad. Nothing checks what they write. If a claim doesn't hold up in an interview, or after you're hired, it can cost you the job.
 
 Backed by Facts works the other way round:
 
@@ -42,7 +42,7 @@ Backed by Facts works the other way round:
 |---|---|---|
 | Uses only your real experience | Yes, every line cites a fact | Not checked; it can invent details |
 | Numbers, employers, tools and dates checked | Yes, line by line, by code | No |
-| Missing skills | Shown as gaps for you to answer | Often added anyway |
+| Missing skills | Shown as gaps for you to answer | Can be added; nothing checks |
 | Shows where each line came from | Yes, tap any line | No |
 | Job match score | Yes | No |
 | ATS-friendly PDF and Word download | Yes | Copy and paste, then format it yourself |
