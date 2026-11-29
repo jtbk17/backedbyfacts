@@ -170,9 +170,9 @@ export function buildSite({ files, layout, config, today }) {
   }
 
   // ---- blog: index, tag pages, posts. Tags come from "tags: A, B" in each post.
-  // A tag page with fewer than TAG_INDEX_MIN posts is kept out of search (noindex,
-  // not in the sitemap): near-empty list pages count against a site.
-  const TAG_INDEX_MIN = 3;
+  // Tag pages are for browsing only: always noindex (links still followed) and left
+  // out of the sitemap. They're thin lists (owner decision 2026-11-29, ~120-160 words
+  // each); the posts themselves are what should rank.
   const clip160 = (t) => (t.length > 160 ? `${t.slice(0, 157).trimEnd()}...` : t);
   const tagsOf = (g) => String(g.meta.tags || "").split(",").map((t) => t.trim()).filter(Boolean);
   const tagPath = (t) => `/blog/tag/${slugify(t)}`;
@@ -192,14 +192,13 @@ export function buildSite({ files, layout, config, today }) {
       guides.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1));
     for (const t of allTags) {
       const posts = guides.filter((g) => tagsOf(g).includes(t));
-      const indexable = posts.length >= TAG_INDEX_MIN;
       const path = tagPath(t);
       add(path, render({ path, title: `${t}: Resume Tips and Guides | ${config.name}`.slice(0, 60),
         description: clip160(`Articles about ${t.toLowerCase()} for job seekers in Singapore: ${posts.slice(0, 3).map((g) => g.meta.h1 || g.meta.title).join("; ")}.`),
-        robots: indexable ? "index, follow" : "noindex, follow",
+        robots: "noindex, follow",
         ld: [breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [t, path]])],
         body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(t)}</h1><p class="lead">${posts.length} article${posts.length === 1 ? "" : "s"} about ${escapeHtml(t.toLowerCase())} for job seekers in Singapore.</p>${tagNav}</header>\n<section class="card"><ul class="guide-list">${posts.map(card).join("\n")}</ul></section>` }),
-        posts.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1), indexable);
+        posts.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1), false);
     }
     for (const g of guides) {
       const m = g.meta;

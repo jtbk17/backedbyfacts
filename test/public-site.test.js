@@ -71,7 +71,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
   it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
     const site = build();
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/blog/tag/career-change", "/blog/tag/job-applications", "/blog/tag/resume-format", "/blog/tag/resume-writing", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p).sort());
+    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p).sort());
     expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
     expect(site.notFound).toContain('<meta name="robots" content="noindex">');
   });
@@ -117,7 +117,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(page(build(pageFiles()), "/").html).not.toContain('href="/blog"');
   });
 
-  it("blog tags: chips on posts and /blog, a page per tag, tags with under 3 posts kept out of search", () => {
+  it("blog tags: chips on posts and /blog, a page per tag; tag pages are never indexed or in the sitemap", () => {
     const g = (slug, tags) => ({ name: `blog/${slug}.md`, text: `---\ntitle: ${slug} title\ndescription: About ${slug}, a guide for job seekers in Singapore with practical steps.\ndate: 2026-11-01\ntags: ${tags}\n---\n## Hello\n\nText` });
     const site = build([...pageFiles(), g("a-post", "Big Topic, Small Topic"), g("b-post", "Big Topic"), g("c-post", "Big Topic")]);
     const post = page(site, "/blog/a-post").html;
@@ -127,10 +127,10 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(post).toMatch(/<figure class="post-cover"><img src="\/img\/blog\/a-post\.png" alt="" width="1200" height="630"/);
     expect(page(site, "/blog").html).toContain('href="/blog/tag/small-topic">Small Topic <span class="muted">(1)</span>');
     const big = page(site, "/blog/tag/big-topic").html;
-    expect(big).toContain('<meta name="robots" content="index, follow">');
+    expect(big).toContain('<meta name="robots" content="noindex, follow">');
     expect((big.match(/class="post-card"/g) || []).length).toBe(3);
     expect(page(site, "/blog/tag/small-topic").html).toContain('<meta name="robots" content="noindex, follow">');
-    expect(site.sitemap).toContain("/blog/tag/big-topic<");
+    expect(site.sitemap).not.toContain("/blog/tag/");
     expect(site.sitemap).not.toContain("/blog/tag/small-topic");
     // Every real post has a cover image file and at least one tag.
     for (const f of realFiles().filter((x) => x.name.startsWith("blog/") && !x.name.includes("/_"))) {
