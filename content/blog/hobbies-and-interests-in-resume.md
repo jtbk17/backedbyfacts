@@ -66,6 +66,8 @@ Put it at the bottom, after Skills and Education, under a plain heading such as 
 
 **Interests.** Football (vice-captain, hall team); volunteer maths tutor (weekly since 2023); building small apps in Python.
 
+Skills such as software and languages belong in your skills section instead; see [skills to put on a resume](/blog/skills-to-put-on-resume).
+
 For students and fresh graduates, CCAs and leadership roles often deserve their own section, with a bullet or two like a short job. Use the interests line for the rest.
 
 ## Make it true

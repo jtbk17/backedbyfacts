@@ -2,9 +2,10 @@
 // from the post's own front matter (h1 or title; the first tag picks the colour). Used on the post page,
 // as its thumbnail on /blog, and as its link-preview image.
 // Run after adding or renaming a post:  node scripts/make-covers.mjs
+// Only posts without a cover are drawn; add --all to redraw every cover (e.g. after a design change).
 // Nothing here reaches the internet: the page is built in memory and screenshotted.
 import { chromium } from "playwright-core";
-import { mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { frontMatter, escapeHtml } from "./site-build.mjs";
 
 // One colour per main topic (the post's first tag), so the blog page is easy to scan.
@@ -60,6 +61,7 @@ for (const file of readdirSync("content/blog").filter((f) => f.endsWith(".md") &
   const tags = String(meta.tags || "").split(",").map((t) => t.trim()).filter(Boolean);
   const heading = meta.h1 || meta.title;
   const slug = (meta.path || `/blog/${file.replace(/\.md$/, "")}`).split("/").pop();
+  if (!process.argv.includes("--all") && existsSync(`public/img/blog/${slug}.png`)) continue;
   await page.setContent(cover({ heading: heading.charAt(0).toUpperCase() + heading.slice(1), tags }));
   await page.screenshot({ path: `public/img/blog/${slug}.png` });
   console.log(`wrote public/img/blog/${slug}.png`);

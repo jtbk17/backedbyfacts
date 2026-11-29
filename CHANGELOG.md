@@ -1,8 +1,10 @@
 # Changelog
 
-## 2026-11-29 — Content Wave 4: hobbies and interests post
+## 2026-11-29 — Content Wave 4: hobbies and skills posts
 
 - New post: hobbies and interests on a resume (when to include them, which help, what to leave out, vague vs specific examples). Linked from the fresh graduate guide.
+- New post: skills to put on a resume (hard vs soft skills, examples by field, showing soft skills, formatting, what to leave out), based on the owner's Keyword Planner data.
+- Role pages from the Wave 4 backlog skipped (owner decision).
 
 ## 2026-11-29 — Tidier footer, sticky sign-up button, latest posts on the home page
 
