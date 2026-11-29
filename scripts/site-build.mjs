@@ -109,11 +109,12 @@ export function buildSite({ files, layout, config, today }) {
   }
   const guides = docs.filter((d) => d.isGuide).sort((a, b) => String(b.meta.date || "").localeCompare(String(a.meta.date || "")));
 
-  const render = ({ path, title, description, ogTitle, body, ld = [], robots = "index, follow", ogType = "website" }) => {
+  const render = ({ path, title, description, ogTitle, body, ld = [], robots = "index, follow", ogType = "website", ogImage = "/og.png", ogImageAlt = "Backed by Facts: tailor your resume to any job, every line backed by facts" }) => {
     const canonical = origin + (path === "/" ? "/" : path);
     const vars = {
       title: escapeHtml(title), description: escapeHtml(description), canonical: escapeHtml(canonical), robots,
       ogType, siteName: escapeHtml(config.name), ogTitle: escapeHtml(ogTitle || title), origin: escapeHtml(origin),
+      ogImage: escapeHtml(origin + ogImage), ogImageAlt: escapeHtml(ogImageAlt),
       gaId: escapeHtml(config.gaMeasurementId || ""), contact: escapeHtml(config.contactEmail), year,
       jsonld: ld.map(jsonLd).join("\n"), body,
       navHow: path === "/how-it-works" ? ' aria-current="page"' : "",
@@ -157,21 +158,50 @@ export function buildSite({ files, layout, config, today }) {
       body: `${hero}\n<article class="card site-article">${d.html}</article>` }), m.updated || today);
   }
 
+  // ---- blog: index, tag pages, posts. Tags come from "tags: A, B" in each post.
+  // A tag page with fewer than TAG_INDEX_MIN posts is kept out of search (noindex,
+  // not in the sitemap): near-empty list pages count against a site.
+  const TAG_INDEX_MIN = 3;
+  const clip160 = (t) => (t.length > 160 ? `${t.slice(0, 157).trimEnd()}...` : t);
+  const tagsOf = (g) => String(g.meta.tags || "").split(",").map((t) => t.trim()).filter(Boolean);
+  const tagPath = (t) => `/blog/tag/${slugify(t)}`;
+  const tagLinks = (g) => {
+    const ts = tagsOf(g);
+    return ts.length ? `<p class="tags">${ts.map((t) => `<a class="tag-chip" href="${tagPath(t)}">${escapeHtml(t)}</a>`).join(" ")}</p>` : "";
+  };
+  const coverOf = (g) => `/img/blog/${g.path.split("/").pop()}.png`;
+  const card = (g) => `<li class="post-card"><div class="post-thumb"><img src="${coverOf(g)}" alt="" width="240" height="126" loading="lazy" decoding="async"></div><div><a href="${g.path}"><strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong></a><p class="muted small">${escapeHtml(g.meta.description)}</p>${tagLinks(g)}</div></li>`;
   if (guides.length) {
-    const list = guides.map((g) => `<li><a href="${g.path}"><strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong></a><p class="muted small">${escapeHtml(g.meta.description)}</p></li>`).join("\n");
+    const allTags = [...new Set(guides.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b));
+    const countOf = (t) => guides.filter((g) => tagsOf(g).includes(t)).length;
+    const tagNav = allTags.length ? `<nav class="tag-nav" aria-label="Blog topics">${allTags.map((t) => `<a class="tag-chip" href="${tagPath(t)}">${escapeHtml(t)} <span class="muted">(${countOf(t)})</span></a>`).join(" ")}</nav>` : "";
     add("/blog", render({ path: "/blog", title: `Resume and Job Search Tips (Singapore) | ${config.name}`, description: "Practical, honest advice on resumes and job applications in Singapore: formats, fresh graduate resumes, ATS, and tailoring your resume to each job.",
       ld: [breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"]])],
-      body: `<header class="page-head"><h1>Blog</h1><p class="lead">Practical, honest advice on resumes and job hunting in Singapore.</p></header>\n<section class="card"><ul class="guide-list">${list}</ul></section>` }),
+      body: `<header class="page-head"><h1>Blog</h1><p class="lead">Practical, honest advice on resumes and job hunting in Singapore.</p>${tagNav}</header>\n<section class="card"><ul class="guide-list">${guides.map(card).join("\n")}</ul></section>` }),
       guides.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1));
+    for (const t of allTags) {
+      const posts = guides.filter((g) => tagsOf(g).includes(t));
+      const indexable = posts.length >= TAG_INDEX_MIN;
+      const path = tagPath(t);
+      add(path, render({ path, title: `${t}: Resume Tips and Guides | ${config.name}`.slice(0, 60),
+        description: clip160(`Articles about ${t.toLowerCase()} for job seekers in Singapore: ${posts.slice(0, 3).map((g) => g.meta.h1 || g.meta.title).join("; ")}.`),
+        robots: indexable ? "index, follow" : "noindex, follow",
+        ld: [breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [t, path]])],
+        body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(t)}</h1><p class="lead">${posts.length} article${posts.length === 1 ? "" : "s"} about ${escapeHtml(t.toLowerCase())} for job seekers in Singapore.</p>${tagNav}</header>\n<section class="card"><ul class="guide-list">${posts.map(card).join("\n")}</ul></section>` }),
+        posts.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1), indexable);
+    }
     for (const g of guides) {
       const m = g.meta;
       const published = m.date || today, modified = m.updated || published;
+      const cover = coverOf(g);
       const ld = [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: m.h1 || m.title, description: m.description,
         datePublished: published, dateModified: modified, author: { "@type": "Organization", name: m.author || config.name },
         publisher: { "@type": "Organization", name: config.name, logo: { "@type": "ImageObject", url: origin + "/icon-512.png" } },
-        mainEntityOfPage: origin + g.path, image: origin + "/og.png" }, breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [m.h1 || m.title, g.path]])];
+        mainEntityOfPage: origin + g.path, image: origin + cover, ...(tagsOf(g).length ? { keywords: tagsOf(g).join(", ") } : {}) },
+        breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [m.h1 || m.title, g.path]])];
       add(g.path, render({ path: g.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, ogType: "article",
-        body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="muted small">Updated <time datetime="${escapeHtml(modified)}">${escapeHtml(longDate(modified))}</time></p></header>\n<article class="card site-article">${g.html}</article>` }), modified);
+        ogImage: cover, ogImageAlt: m.h1 || m.title,
+        body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="muted small">Updated <time datetime="${escapeHtml(modified)}">${escapeHtml(longDate(modified))}</time></p>${tagLinks(g)}</header>\n<figure class="post-cover"><img src="${cover}" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></figure>\n<article class="card site-article">${g.html}</article>` }), modified);
     }
   }
 

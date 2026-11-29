@@ -18,7 +18,7 @@ const page = (site, path) => site.pages.find((p) => p.path === path);
 describe("AT-P.1 pages, sitemap, robots", () => {
   it("every real page has its own title, description, canonical, OG tags; the template isn't published", () => {
     const site = build();
-    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"]);
+    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/blog/tag/ats", "/blog/tag/career-change", "/blog/tag/fresh-graduates", "/blog/tag/job-applications", "/blog/tag/resume-format", "/blog/tag/resume-writing", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].sort());
     const titles = new Set();
     for (const p of site.pages) {
       const title = /<title>([^<]+)<\/title>/.exec(p.html)[1];
@@ -26,7 +26,9 @@ describe("AT-P.1 pages, sitemap, robots", () => {
       titles.add(title);
       expect(p.html).toMatch(/<meta name="description" content="[^"]{50,}">/);
       expect(p.html).toContain(`<link rel="canonical" href="https://backedbyfacts.com${p.path === "/" ? "/" : p.path}">`);
-      expect(p.html).toContain('<meta property="og:image" content="https://backedbyfacts.com/og.png">');
+      // Blog posts share their own cover image; every other page the site-wide one.
+      const post = /^\/blog\/(?!tag\/)[^/]+$/.exec(p.path);
+      expect(p.html).toContain(`<meta property="og:image" content="https://backedbyfacts.com${post ? `/img/blog/${p.path.split("/").pop()}.png` : "/og.png"}">`);
       expect(p.html).toContain('<meta name="ga-id" content="G-BXJ13QR0EQ">');
       expect(p.html).not.toMatch(/\{\{\w+\}\}/); // no unfilled placeholders
       expect(p.html).not.toMatch(/DRAFT|HOW TO WRITE/); // <!-- notes --> removed
@@ -60,6 +62,8 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     for (const p of build().pages) {
       const t = /<title>([^<]*)<\/title>/.exec(p.html)[1].replace(/&amp;/g, "&");
       if (t.length > 60) tooLong.push(`${p.path} title ${t.length}`);
+      const d = /<meta name="description" content="([^"]*)">/.exec(p.html)[1].replace(/&amp;/g, "&").replace(/&#39;/g, "'");
+      if (d.length > 160 || d.length < 50) tooLong.push(`${p.path} description ${d.length}`);
     }
     expect(tooLong).toEqual([]);
   });
@@ -67,7 +71,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
   it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
     const site = build();
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p));
+    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/blog/tag/career-change", "/blog/tag/job-applications", "/blog/tag/resume-format", "/blog/tag/resume-writing", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p).sort());
     expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
     expect(site.notFound).toContain('<meta name="robots" content="noindex">');
   });
@@ -100,6 +104,40 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     // No posts yet → no Blog link and no empty /blog page.
     expect(build(pageFiles()).pages.some((p) => p.path === "/blog")).toBe(false);
     expect(page(build(pageFiles()), "/").html).not.toContain('href="/blog"');
+  });
+
+  it("blog tags: chips on posts and /blog, a page per tag, tags with under 3 posts kept out of search", () => {
+    const g = (slug, tags) => ({ name: `blog/${slug}.md`, text: `---\ntitle: ${slug} title\ndescription: About ${slug}, a guide for job seekers in Singapore with practical steps.\ndate: 2026-11-01\ntags: ${tags}\n---\n## Hello\n\nText` });
+    const site = build([...pageFiles(), g("a-post", "Big Topic, Small Topic"), g("b-post", "Big Topic"), g("c-post", "Big Topic")]);
+    const post = page(site, "/blog/a-post").html;
+    expect(post).toContain('<a class="tag-chip" href="/blog/tag/big-topic">Big Topic</a>');
+    expect(post).toContain('"keywords":"Big Topic, Small Topic"');
+    expect(post).toContain('"image":"https://backedbyfacts.com/img/blog/a-post.png"');
+    expect(post).toMatch(/<figure class="post-cover"><img src="\/img\/blog\/a-post\.png" alt="" width="1200" height="630"/);
+    expect(page(site, "/blog").html).toContain('href="/blog/tag/small-topic">Small Topic <span class="muted">(1)</span>');
+    const big = page(site, "/blog/tag/big-topic").html;
+    expect(big).toContain('<meta name="robots" content="index, follow">');
+    expect((big.match(/class="post-card"/g) || []).length).toBe(3);
+    expect(page(site, "/blog/tag/small-topic").html).toContain('<meta name="robots" content="noindex, follow">');
+    expect(site.sitemap).toContain("/blog/tag/big-topic<");
+    expect(site.sitemap).not.toContain("/blog/tag/small-topic");
+    // Every real post has a cover image file and at least one tag.
+    for (const f of realFiles().filter((x) => x.name.startsWith("blog/") && !x.name.includes("/_"))) {
+      expect(frontMatter(f.text).meta.tags, f.name).toBeTruthy();
+      expect(existsSync(new URL(`../public/img/blog/${f.name.slice(5, -3)}.png`, import.meta.url)), f.name).toBe(true);
+    }
+  });
+
+  it("every image's declared size matches the real file's shape (no stretched or squashed pictures)", () => {
+    const bad = [];
+    for (const p of build().pages) {
+      for (const [, src, w, h] of p.html.matchAll(/<img src="(\/[^"]+\.png)"[^>]*? width="(\d+)" height="(\d+)"/g)) {
+        const buf = readFileSync(new URL(`../public${src}`, import.meta.url));
+        const [fw, fh] = [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+        if (Math.abs(fw / fh - w / h) > 0.01 * (fw / fh)) bad.push(`${p.path} ${src} says ${w}x${h}, file is ${fw}x${fh}`);
+      }
+    }
+    expect(bad).toEqual([]);
   });
 
   it("raw HTML in Markdown is shown, never run; javascript: links are dropped; headings get ids", () => {

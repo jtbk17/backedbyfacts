@@ -6,6 +6,7 @@ lead: Many applications in Singapore don't ask for a cover letter. When one is a
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
+tags: Job applications, Career change
 ---
 
 Plenty of job seekers in Singapore never write a cover letter. Many online applications don't ask for one, and recruiters are busy.

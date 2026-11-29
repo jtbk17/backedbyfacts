@@ -643,3 +643,20 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 .site-main .page-head p { margin-bottom: 0.5rem; }
 /* Screenshots inside articles: framed so they don't look like live controls. */
 .site-article img { display: block; margin: 0.75rem 0 1rem; border: 1px solid var(--line); border-radius: 10px; padding: 6px; background: #fff; box-shadow: 0 6px 18px rgba(20, 40, 90, 0.10); }
+/* Blog: topic tags, post cards with thumbnails, post cover image. */
+.tags, .tag-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
+.tag-chip { display: inline-block; font-size: 0.82rem; font-weight: 600; text-decoration: none; padding: 0.15rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--accent); }
+.tag-chip:hover { border-color: var(--accent); }
+.tag-chip .muted { font-weight: 400; }
+.site-main .guide-list .post-card { list-style: none; display: grid; grid-template-columns: 1fr; gap: 0.75rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.site-main .guide-list .post-card:last-child { border-bottom: 0; }
+.post-card p { margin: 0.25rem 0; }
+.post-thumb img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+@media (min-width: 600px) {
+  .site-main .guide-list .post-card { grid-template-columns: 200px 1fr; align-items: start; }
+}
+.post-cover { margin: 0 auto 1rem; }
+.post-cover img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+@media (min-width: 900px) { .site-main > .post-cover { max-width: 860px; } }
+/* Template previews: shown smaller than full width so they read as a page. */
+.site-article img[src^="/img/templates/"] { max-width: min(100%, 520px); }

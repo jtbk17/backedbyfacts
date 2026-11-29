@@ -14,9 +14,13 @@ Your **fact bank** is a list of short, true statements about your work: "Built 6
 - **Add facts** any time, or answer a few quick questions and let the app help you word one.
 - **Add numbers.** If a fact is vague ("Improved website traffic"), the app asks whether you have a number for it.
 
+![Reviewing imported facts: each fact from the resume is shown for the user to confirm or edit before it's used](/img/review-facts.png "728x382")
+
 ## 2. Paste a job
 
 Paste the job ad, or a link from MyCareersFuture or most company career pages. The app reads what the job asks for: must-have skills, nice-to-haves and the main duties.
+
+![The Tailor to a job screen with a job ad pasted in](/img/how-job.png "728x768")
 
 ## 3. Get a tailored resume, checked line by line
 
@@ -29,16 +33,24 @@ The AI picks your most relevant facts and rewords them for the job. Then **our o
 
 A line that passes is marked as backed by your facts. A line that doesn't is **highlighted with the reason**, and you decide: edit it, link the right fact, use your original wording, remove it, or keep it anyway.
 
+![A tailored resume in the app, with one line opened to show the fact behind it](/img/resume-demo.png "728x756")
+
 ## 4. See your match, and your gaps
 
 You get a **job match** score based on how many of the job's requirements your facts cover. For anything missing, the app asks: *"Do you have real experience with this?"*
 
+![The job match score: 71% for a Marketing Executive job](/img/how-score.png "728x202")
+
 - **Yes:** pick a fact you already have that shows it, or add a new one, then regenerate.
 - **No:** it's marked as a gap and never added. We don't stuff keywords you can't back up.
+
+![What the job asks for: three must-have skills matched, and HubSpot missing with the question Do you have real experience with HubSpot?](/img/how-gaps.png "728x399")
 
 ## 5. Download
 
 Download a clean, single-column **PDF or Word** file in a Classic or Compact layout. It's easy for applicant tracking systems (ATS) to read and has no photo, NRIC or date of birth. Downloads wait until every flagged line has been handled.
+
+![The download bar: Classic layout, and the PDF and Word buttons locked while 1 line needs attention](/img/how-download.png "728x177")
 
 ## Your data
 

@@ -11,6 +11,10 @@ parent: /resume-examples
 
 Every person and company below is made up. The level of detail is what works in real Singapore applications.
 
+![The ATS-friendly resume template, page 1](/img/templates/ats-resume-template.png "760x680")
+
+*A layout that suits these examples: our free [ATS-friendly resume template](/resume-templates), in Word and PDF.*
+
 ## Example 1: junior software engineer
 
 **Daniel Tan**\

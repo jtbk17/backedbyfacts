@@ -60,7 +60,21 @@ await seedBank(srv.env.DB, "demo@example.com", {
   skills: ["SEO", "Google Analytics", "Meta Ads", "Canva"],
 });
 await page.goto(srv.url + "/app#/tailor");
-await page.getByRole("textbox", { name: "Job description" }).fill("Marketing Executive at Peranakan Home. Requirements: SEO, Google Analytics, Meta Ads. HubSpot is a plus.");
+await page.getByRole("textbox", { name: "Job description" }).fill([
+  "Marketing Executive, Peranakan Home (made-up company)",
+  "",
+  "What you'll do:",
+  "- Plan and run SEO and paid social campaigns for our online store",
+  "- Report on campaign results each month",
+  "",
+  "Requirements:",
+  "- 2+ years in digital marketing",
+  "- SEO, Google Analytics, Meta Ads",
+  "- HubSpot is a plus",
+].join("\n"));
+await page.evaluate(() => { for (const el of document.querySelectorAll(".feedback-fab")) el.style.display = "none"; });
+// Step 2 on /how-it-works: pasting a job
+await page.locator("section.card", { has: page.getByRole("textbox", { name: "Job description" }) }).screenshot({ path: "public/img/how-job.png" });
 await page.getByRole("button", { name: "Tailor my resume" }).click();
 await page.waitForURL((u) => u.hash.startsWith("#/resume/"));
 await page.locator(".line", { hasText: "Grew organic website traffic" }).getByRole("button").first().click();
@@ -75,6 +89,13 @@ await page.locator(".line", { hasText: "Built Google Analytics 4 dashboards" }).
 await page.locator(".line", { hasText: "Built Google Analytics 4 dashboards" }).getByRole("button", { name: "Edit" }).click();
 await page.evaluate(() => { for (const el of document.querySelectorAll(".feedback-fab, .export-bar, .back-row")) el.style.display = "none"; });
 await page.locator(".r-role").first().screenshot({ path: "public/img/edit-line.png" });
+
+// Steps 4 and 5 on /how-it-works: the match score, the gap finder, and the download bar
+await page.evaluate(() => { for (const el of document.querySelectorAll(".export-bar")) el.style.display = ""; });
+await page.locator("section.score-card").screenshot({ path: "public/img/how-score.png" });
+await page.locator("section.card", { has: page.getByRole("heading", { name: "What the job asks for" }) }).screenshot({ path: "public/img/how-gaps.png" });
+await page.locator(".export-bar").evaluate((el) => { el.style.position = "static"; });
+await page.locator(".export-bar").screenshot({ path: "public/img/how-download.png" });
 
 // The review screen after an upload (for /edit-resume-online)
 const pending = (text, extra = {}) => ({ kind: "R1", text, confidence: "needs_review", source: "resume_import", ...extra });
@@ -93,4 +114,4 @@ await page.evaluate(() => { for (const el of document.querySelectorAll(".feedbac
 await page.getByRole("region", { name: "Digital Marketing Executive, Lion City Retail" }).screenshot({ path: "public/img/review-facts.png" });
 await browser.close();
 await srv.close();
-console.log("wrote public/img/resume-demo.png and icons");
+console.log("wrote icons and screenshots in public/img");

@@ -6,6 +6,7 @@ lead: Tailored resumes get more interviews. But there's a line between tailoring
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
+tags: Resume writing, Job applications, ATS
 ---
 
 You've probably heard you should tailor your resume for every job. You've probably also heard advice that sounds a lot like "copy the keywords from the job ad into your resume".

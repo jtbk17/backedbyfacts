@@ -12,6 +12,8 @@ parent: /resume-templates
 - **[Download the Word template (.docx)](/downloads/ats-resume-template.docx)**: edit it in Microsoft Word, Google Docs or Pages.
 - **[Download the PDF version](/downloads/ats-resume-template.pdf)**: to see how the finished layout looks.
 
+![ATS-friendly resume template, page 1: name, contact line, then Summary, Experience, Projects, Certifications, Education and Skills in one column](/img/templates/ats-resume-template.png "760x680")
+
 Every line in the template tells you what goes there. Replace the guidance with your own details, delete what you don't need, and save it as a PDF when you're done.
 
 Want a different layout? See all our [free resume templates](/resume-templates): one-page, fresh graduate and career change versions too.

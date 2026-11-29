@@ -6,6 +6,7 @@ lead: A resume summary is the two or three lines at the top that tell a recruite
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
+tags: Resume writing, Career change
 ---
 
 **The short answer:** a good resume summary (or professional summary, or CV summary) is two or three lines that say what you do, how long you've done it, and your strongest relevant result. It sits right under your name and contact details. Skip personality adjectives; give evidence instead.

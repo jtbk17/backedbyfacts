@@ -6,6 +6,7 @@ lead: One short paragraph under the heading that sums up the post.
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
+tags: Resume writing, Job applications
 ---
 
 <!--
@@ -13,7 +14,9 @@ HOW TO WRITE A BLOG POST
 - Copy this file to content/blog/your-post-name.md (lowercase, words joined by hyphens).
   The file name becomes the address: backedbyfacts.com/blog/your-post-name
 - Files starting with "_" (like this one) are never published.
-- Fill in the lines between the --- marks above. Keep the "title:" style (name: value).
+- Fill in the lines between the --- marks above (keep the "name: value" style). "tags:" is a comma-separated list; reuse existing tags
+  where you can (Resume writing, Resume format, Job applications, Career change, ATS, Fresh graduates).
+- Each post gets a cover image at /img/blog/<file name>.png: run  node scripts/make-covers.mjs  after adding a post.
 - Write below in plain text. Formatting:
     ## A section heading
     **bold text**

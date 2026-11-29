@@ -12,6 +12,8 @@ All four are free to download, with no sign-up. Each line in the template tells 
 
 The standard layout for most jobs: summary, experience, projects, certifications, education and skills, in that order. A good default if you have some work experience.
 
+![ATS-friendly resume template, page 1](/img/templates/ats-resume-template.png "760x680")
+
 - [Download Word (.docx)](/downloads/ats-resume-template.docx) · [Download PDF](/downloads/ats-resume-template.pdf)
 - More about it: [why this template is ATS-friendly](/ats-resume-template)
 
@@ -19,11 +21,15 @@ The standard layout for most jobs: summary, experience, projects, certifications
 
 A tighter layout with smaller type and margins, so three jobs fit on a single page. Useful when you have a few years of experience and want to keep to one page.
 
+![One-page resume template, page 1](/img/templates/one-page-resume-template.png "760x513")
+
 - [Download Word (.docx)](/downloads/one-page-resume-template.docx) · [Download PDF](/downloads/one-page-resume-template.pdf)
 
 ## Fresh graduate resume template
 
 Education comes right after the summary, followed by internships, part-time work or National Service, then projects and CCAs. Built for your first job after a degree or diploma.
+
+![Fresh graduate resume template, page 1](/img/templates/fresh-graduate-resume-template.png "760x646")
 
 - [Download Word (.docx)](/downloads/fresh-graduate-resume-template.docx) · [Download PDF](/downloads/fresh-graduate-resume-template.pdf)
 - Step by step: [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore)
@@ -31,6 +37,8 @@ Education comes right after the summary, followed by internships, part-time work
 ## Career change resume template
 
 A hybrid layout: relevant projects and training first, then your work history, so a recruiter sees what you can do in the new field before what you did in the old one.
+
+![Career change resume template, page 1](/img/templates/career-change-resume-template.png "760x643")
 
 - [Download Word (.docx)](/downloads/career-change-resume-template.docx) · [Download PDF](/downloads/career-change-resume-template.pdf)
 - See it filled in: the career switcher example in our [resume examples](/resume-examples)

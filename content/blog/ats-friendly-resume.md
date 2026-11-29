@@ -6,6 +6,7 @@ lead: Applicant tracking systems read your resume before a person does. Here's w
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
+tags: ATS, Resume format
 ---
 
 "Make sure your resume is ATS-friendly." If you've looked for a job in Singapore recently, someone has probably told you this. Fewer people explain what it actually means.

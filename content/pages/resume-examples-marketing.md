@@ -11,6 +11,10 @@ parent: /resume-examples
 
 Every person and company below is made up.
 
+![The one-page resume template, page 1](/img/templates/one-page-resume-template.png "760x513")
+
+*A layout that suits these examples: our free [one-page resume template](/resume-templates), in Word and PDF.*
+
 ## Example 1: digital marketing executive (SEO and paid ads)
 
 **Marcus Ong**\

@@ -6,6 +6,7 @@ lead: A resume objective says what you're aiming for. It's useful in a few situa
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
+tags: Resume writing, Fresh graduates, Career change
 ---
 
 **The short answer:** a resume objective (or career objective) is one or two lines saying what role you want and what you bring to it. Use one when you have little directly relevant experience, such as for an internship, a scholarship, your first job or a career change. If you have relevant work experience, a [resume summary](/blog/resume-summary-examples) is usually stronger.

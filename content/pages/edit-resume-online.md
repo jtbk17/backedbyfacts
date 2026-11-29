@@ -18,7 +18,7 @@ Upload a PDF or Word file, or paste the text. The file is read inside your brows
 
 Your resume becomes a list of facts, grouped by job. Confirm each one, or edit, split, merge or delete it. Anything with a number or a company name that wasn't in your file is left out, never guessed.
 
-![The review screen after uploading a resume: facts grouped under a job, each with Confirm, Edit, Split and Delete buttons](/img/review-facts.png "728x454")
+![The review screen after uploading a resume: facts grouped under a job, each with Confirm, Edit, Split and Delete buttons](/img/review-facts.png "728x382")
 
 ## 3. Edit any line
 

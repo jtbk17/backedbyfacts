@@ -11,6 +11,10 @@ parent: /resume-examples
 
 Every person and company below is made up. Each example is shortened to its most useful parts.
 
+![The ATS-friendly resume template, page 1](/img/templates/ats-resume-template.png "760x680")
+
+*A layout that suits these examples: our free [ATS-friendly resume template](/resume-templates), in Word and PDF.*
+
 ## Civil engineer resume example
 
 **Ahmad Yusof**\

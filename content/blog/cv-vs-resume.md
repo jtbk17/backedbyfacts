@@ -6,6 +6,7 @@ lead: Two words, one document, most of the time. Here's when a CV and a resume r
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
+tags: Resume format, Job applications
 ---
 
 **The short answer:** in Singapore, "CV" and "resume" usually mean the same thing: a one- or two-page summary of your experience, education and skills, tailored to the job. They differ mainly in academia, research and some international applications, where a CV is a longer, complete record of your career.
