@@ -18,7 +18,7 @@ const page = (site, path) => site.pages.find((p) => p.path === path);
 describe("AT-P.1 pages, sitemap, robots", () => {
   it("every real page has its own title, description, canonical, OG tags; the template isn't published", () => {
     const site = build();
-    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/blog/tag/ats", "/blog/tag/career-change", "/blog/tag/fresh-graduates", "/blog/tag/job-applications", "/blog/tag/resume-format", "/blog/tag/resume-writing", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates", "/sitemap"].sort());
+    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/blog/tag/ats", "/blog/tag/career-change", "/blog/tag/fresh-graduates", "/blog/tag/job-applications", "/blog/tag/resume-format", "/blog/tag/resume-writing", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].sort());
     const titles = new Set();
     for (const p of site.pages) {
       const title = /<title>([^<]+)<\/title>/.exec(p.html)[1];
@@ -71,13 +71,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
   it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
     const site = build();
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates", "/sitemap"].map((p) => "https://backedbyfacts.com" + p).sort());
-    // People opening sitemap.xml are pointed to the readable /sitemap page, which groups every listed page.
-    expect(site.sitemap).toContain("<!-- Sitemap for search engines. The readable version for people is at https://backedbyfacts.com/sitemap -->");
-    const human = page(site, "/sitemap").html;
-    for (const g of ["Main pages", "Resume templates", "Resume examples", "Blog"]) expect(human).toContain(`<h2>${g}</h2>`);
-    for (const loc of locs) expect(human).toContain(`<a href="${loc.replace("https://backedbyfacts.com", "")}">`);
-    expect(page(site, "/").html).toContain('<a href="/sitemap">Sitemap</a>');
+    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p).sort());
     expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
     expect(site.notFound).toContain('<meta name="robots" content="noindex">');
   });

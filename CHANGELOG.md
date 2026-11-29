@@ -1,9 +1,5 @@
 # Changelog
 
-## 2026-11-29 — Readable sitemap
-
-- New /sitemap page listing every page by section (Main pages, Resume templates, Resume examples, Blog), linked from the footer. sitemap.xml (for search engines) now points people to it.
-
 ## 2026-11-29 — Tidier footer, sticky sign-up button, latest posts on the home page
 
 - New footer: links grouped under Product, Resources and Company, with a short description and a Get started button.

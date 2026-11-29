@@ -215,26 +215,10 @@ export function buildSite({ files, layout, config, today }) {
     }
   }
 
-  // ---- /sitemap: the same pages as sitemap.xml, grouped and titled for people.
-  {
-    const titled = [...docs.filter((d) => !d.isGuide), ...guides].map((d) => ({ path: d.path, name: d.meta.h1 || d.meta.title, parent: d.meta.parent, isGuide: d.isGuide }));
-    const group = (d) => d.isGuide || d.path === "/blog" ? "Blog"
-      : d.path.startsWith("/resume-examples") ? "Resume examples"
-      : d.path === "/resume-templates" || d.parent === "/resume-templates" ? "Resume templates" : "Main pages";
-    if (guides.length) titled.push({ path: "/blog", name: "Blog: all articles" });
-    const groups = ["Main pages", "Resume templates", "Resume examples", "Blog"].map((g) => [g, titled.filter((d) => group(d) === g)
-      .sort((a, b) => (a.path === "/" ? -1 : b.path === "/" ? 1 : (a.parent ? 1 : 0) - (b.parent ? 1 : 0) || a.path.split("/").length - b.path.split("/").length || a.name.localeCompare(b.name)))]).filter(([, l]) => l.length);
-    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-    const body = `<header class="page-head"><h1>Sitemap</h1><p class="lead">Every page on Backed by Facts, by section.</p></header>\n<section class="card sitemap-groups">${groups.map(([g, list]) =>
-      `<div class="sitemap-group"><h2>${escapeHtml(g)}</h2><ul>${list.map((d) => `<li><a href="${d.path}">${escapeHtml(cap(d.path === "/" ? "Home" : d.name))}</a></li>`).join("")}</ul></div>`).join("")}</section>`;
-    add("/sitemap", render({ path: "/sitemap", title: `Sitemap | ${config.name}`, description: "Every page on Backed by Facts: how it works, free resume templates, resume examples for Singapore jobs, and resume tips from the blog.",
-      ld: [breadcrumbs(origin, [["Home", "/"], ["Sitemap", "/sitemap"]])], body }), pages.map((p) => p.lastmod).sort().at(-1));
-  }
-
   const notFound = render({ path: "/404", title: `Page not found | ${config.name}`, description: "This page doesn't exist.", robots: "noindex",
     body: `<header class="page-head"><h1>Page not found</h1><p class="lead">That page doesn't exist, or it has moved.</p></header><section class="card"><p><a href="/">Home</a> · <a href="/how-it-works">How it works</a> · <a href="/faq">FAQ</a> · <a href="/app">Open the app</a></p></section>` });
 
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Sitemap for search engines. The readable version for people is at ${origin}/sitemap -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.inSitemap)
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.inSitemap)
     .map((p) => `  <url><loc>${escapeHtml(origin + (p.path === "/" ? "/" : p.path))}</loc><lastmod>${escapeHtml(p.lastmod)}</lastmod></url>`).join("\n")}\n</urlset>\n`;
   // /app isn't blocked here: it carries a noindex tag, which Google has to crawl to see.
   const robots = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;

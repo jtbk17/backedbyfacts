@@ -695,12 +695,3 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 .post-tile:hover strong { text-decoration: underline; }
 .post-tile .small { line-height: 1.45; }
 @media (min-width: 900px) { .site-main > .home-posts { max-width: 860px; margin-left: auto; margin-right: auto; } }
-/* /sitemap: grouped page list */
-.sitemap-groups { display: grid; gap: 0.5rem 2rem; grid-template-columns: 1fr; }
-@media (min-width: 760px) { .sitemap-groups { grid-template-columns: 1fr 1fr; } }
-.sitemap-group h2 { margin: 0.5rem 0 0.4rem; font-size: 1.05rem; }
-.site-main .sitemap-group ul { list-style: none; padding: 0; margin: 0 0 0.75rem; }
-.sitemap-group li { padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
-.sitemap-group li:last-child { border-bottom: 0; }
-.sitemap-group a { text-decoration: none; }
-.sitemap-group a:hover { text-decoration: underline; }
