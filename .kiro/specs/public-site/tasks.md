@@ -7,7 +7,7 @@ Approved by the owner 2026-11-30 (D1 `/app`, D2 owner writes the guides, D3 adva
 - [x] 3. Page text drafts: Home, How it works, FAQ (owner to review/edit); privacy policy moved to Markdown with the website analytics section; guide template `content/guides/_template.md` — _AT-P.3_
 - [x] 4. Consent banner + GA4 (Consent Mode v2, advanced) on public pages; app events from the server (Measurement Protocol) — _AT-P.4, P.6_
 - [x] 5. Browser tests moved to `/app`; link-preview image (`scripts/make-og.mjs`)
-- [ ] 6. **Owner:** deploy; submit the sitemap in Search Console; check GA4 Realtime after accepting the banner; PageSpeed Insights on the home page (target ≥ 90 on mobile) — _AT-P.8_
+- [ ] 6. **Owner:** deploy ✓; submit the sitemap in Search Console ✓ (Success, 4 pages); check GA4 Realtime after accepting the banner; PageSpeed Insights on the home page (target ≥ 90 on mobile) — _AT-P.8_
 - [ ] 7. **Owner:** review the Home / How it works / FAQ text; write the first guide from the template
 
 ## Found while building
