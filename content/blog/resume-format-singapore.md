@@ -1,6 +1,6 @@
 ---
-title: Resume Format for Singapore: What to Include and Leave Out
-description: Should you add a photo, your NRIC or your age? A plain-English guide to the Singapore resume format: what employers expect, what to leave off, and why.
+title: Resume Format for Singapore: What to Include & How to Format
+description: Photo, NRIC, age? What goes on a Singapore resume, what to leave off, and how to format it: fonts, margins, length and layout that work with ATS.
 h1: Resume format for Singapore: what to include, and what to leave out
 lead: Photo or no photo? NRIC? Age, race, marital status? Here's what a Singapore resume should look like today, and the details you're better off without.
 date: 2026-11-30
@@ -103,6 +103,20 @@ Your current salary and expected salary don't go on the resume. Many application
 
 Employers know. You can use the line for something more useful.
 
+## Resume formatting: fonts, margins and spacing
+
+Good formatting is mostly invisible. The reader should notice your experience, not your design choices.
+
+- **Font:** one clean, common font throughout, such as Arial, Calibri or Helvetica. Body text at 10 to 11 points, your name a little larger, section headings in bold.
+- **Margins:** about 1.5 to 2 cm on each side. Squeezing them smaller to fit more in makes the page look crowded, and recruiters notice.
+- **Spacing:** a small gap between sections and between jobs, so the eye can find its way. Don't double-space everything.
+- **Bullets:** simple round bullets. Keep each one to one or two lines.
+- **Dates:** right-aligned on the same line as the job title, in one consistent style (*Mar 2022 – Present*).
+- **Colour:** black text on white. A single accent colour for headings is fine; more than that starts to distract.
+- **Consistency:** if one job title is bold, they all are. If one date is abbreviated, they all are. Small inconsistencies make a resume look rushed.
+
+If you'd rather not format it yourself, our [free ATS resume template](/ats-resume-template) already follows all of this.
+
 ## Formatting that works with applicant tracking systems
 
 Plenty of Singapore employers, especially larger ones, run resumes through an applicant tracking system (ATS) before a person reads them. You don't need to game it. You just need a resume it can read.
@@ -119,7 +133,7 @@ A simple test: open your PDF, select all the text, and paste it into a plain tex
 
 One "master" resume is a good start. But the resumes that get interviews are usually tailored: they lead with the experience that matches the job and use the same words the job ad uses, where those words are true for you.
 
-That doesn't mean rewriting from scratch every time, and it never means inventing skills. We've written a separate guide on [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description).
+That doesn't mean rewriting from scratch every time, and it never means inventing skills. We've written a separate guide on [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description). For more on getting past screening software, see our guide to the [ATS-friendly resume](/blog/ats-friendly-resume), and for finished examples, our [resume examples for Singapore jobs](/resume-examples).
 
 ## A quick checklist before you send it
 

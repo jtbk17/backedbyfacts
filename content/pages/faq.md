@@ -22,6 +22,10 @@ Import your resume once, then paste the job description (or a MyCareersFuture li
 
 A general chatbot can rewrite your resume, but nothing checks what it writes, and it may add skills, numbers or results you never had. Backed by Facts keeps your experience as confirmed facts, cites a fact for every line, and checks each line with code before you see it. Missing skills are shown as gaps, not added.
 
+## Is it a free resume builder? Can I make a CV?
+
+Yes to both. Backed by Facts is a free AI resume builder: you can create your resume (or CV, as many people in Singapore call it) online for free, tailor it to each job, and download it as PDF or Word. There's also a free [ATS resume template](/ats-resume-template) you can download without signing up.
+
 ## Is the resume ATS-friendly?
 
 Yes. Downloads are single-column PDF or Word files with real, selectable text and standard section headings, which applicant tracking systems (ATS) read reliably. There are no tables, columns, photos or text inside images.

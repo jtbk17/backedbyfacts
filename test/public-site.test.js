@@ -1,6 +1,6 @@
 // Public website, SEO and analytics: AT-P.1, P.5, P.6, P.7.
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { buildSite, frontMatter, faqEntries, longDate } from "../scripts/site-build.mjs";
 import worker from "../src/index.js";
 import { createD1 } from "./d1-shim.js";
@@ -18,7 +18,7 @@ const page = (site, path) => site.pages.find((p) => p.path === path);
 describe("AT-P.1 pages, sitemap, robots", () => {
   it("every real page has its own title, description, canonical, OG tags; the template isn't published", () => {
     const site = build();
-    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/blog", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy"]);
+    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy", "/resume-examples"]);
     const titles = new Set();
     for (const p of site.pages) {
       const title = /<title>([^<]+)<\/title>/.exec(p.html)[1];
@@ -34,10 +34,25 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(site.pages.some((p) => p.html.includes("your-guide-name"))).toBe(false);
   });
 
+  it("no broken internal links: every link points to a real page or file", () => {
+    const site = build();
+    const paths = new Set(site.pages.map((p) => p.path));
+    const bad = [];
+    for (const p of site.pages) {
+      for (const [, href] of p.html.matchAll(/href="(\/[^"#?]*)/g)) {
+        if (href === "/app" || paths.has(href)) continue;
+        if (existsSync(new URL(`../public${href}`, import.meta.url))) continue; // styles, icons, downloads, images
+        bad.push(`${p.path} → ${href}`);
+      }
+      for (const [, src] of p.html.matchAll(/src="(\/[^"]+)"/g)) if (!existsSync(new URL(`../public${src}`, import.meta.url))) bad.push(`${p.path} → ${src}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
   it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
     const site = build();
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    expect(locs).toEqual(["/", "/blog", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy"].map((p) => "https://backedbyfacts.com" + p));
+    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy", "/resume-examples"].map((p) => "https://backedbyfacts.com" + p));
     expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
     expect(site.notFound).toContain('<meta name="robots" content="noindex">');
   });

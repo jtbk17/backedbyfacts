@@ -1,8 +1,8 @@
 ---
-title: AI Resume Tailor for Singapore Jobs | Backed by Facts
-description: Tailor your resume to any job description in minutes with AI that never makes things up. Every line checked against your real experience. Free, ATS-friendly.
-h1: Tailor your resume to any job description, with AI that never makes things up
-lead: Paste a job ad from MyCareersFuture, LinkedIn or any company site and get a tailored, ATS-friendly resume in minutes. Every line is checked against what you've actually done.
+title: Free AI Resume Builder, ATS-Friendly | Backed by Facts
+description: Free AI resume builder for Singapore jobs. Create an ATS-friendly resume (CV) tailored to each job, with every line checked against your real experience.
+h1: The free AI resume builder that never makes things up
+lead: Create an ATS-friendly resume (or CV) tailored to every job you apply for. Paste a job ad from MyCareersFuture, LinkedIn or any company site, and every line is checked against what you've actually done.
 hero_note: Free while we launch. No credit card. Built for job seekers in Singapore.
 hero_image: /img/resume-demo.png
 hero_alt: A tailored resume in Backed by Facts. One line is open to show the fact it's based on, and another line is highlighted because the tool it names isn't in the person's facts.
@@ -20,6 +20,12 @@ schema: home
 3. **Download a tailored resume you can trust.** The AI picks and rewords your most relevant experience for that job. Then our checker tests every line against your facts: numbers, employers, job titles, tools, skills and dates. Anything it can't back up is highlighted for you to fix.
 
 [See how it works in detail →](/how-it-works)
+
+## A free resume maker, built for Singapore
+
+Create your resume online for free, then reuse it for every application. Import the resume you already have, or build one from scratch by adding your experience as short facts. From there you can make a new, tailored version for each job in a few minutes, and edit any line in the built-in resume editor before you download it.
+
+Need inspiration first? Browse our [resume examples for Singapore jobs](/resume-examples), or download the free [ATS resume template](/ats-resume-template).
 
 ## An AI resume builder that only uses what you've really done
 

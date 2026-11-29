@@ -15,7 +15,7 @@ const DIST = fileURLToPath(new URL("../../dist/", import.meta.url));
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
   ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".json": "application/json",
-  ".csv": "text/csv", ".txt": "text/plain", ".woff2": "font/woff2", ".map": "application/json",
+  ".csv": "text/csv", ".pdf": "application/pdf", ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".xml": "application/xml", ".txt": "text/plain", ".woff2": "font/woff2", ".map": "application/json",
 };
 
 /** Static assets the way Cloudflare serves them with html_handling = "none": exact files only, else 404. */
