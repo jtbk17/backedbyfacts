@@ -11,6 +11,7 @@
 - **Fix:** email sign-in links opened in a new browser tab now sign you in (they used to land on the sign-in screen).
 - "Import" moved from the bottom tab bar to a button on My facts.
 - Privacy policy: job tracker data, reminder emails, and anonymous totals.
+- Website analytics: on unless you decline (in the EU, UK and Switzerland, only if you accept). Cookie banner and privacy policy updated.
 
 ## 2026-11-30 — Blog, resume examples and free ATS template (live)
 

@@ -13,7 +13,7 @@ Backed by Facts (backedbyfacts.com) is run by BackedByFacts ("we"). This page ex
 There are two parts to the site, and they're treated differently:
 
 - **The app** (backedbyfacts.com/app), where you sign in and keep your facts and resumes. Nothing you put in the app is ever shared with analytics or advertising services.
-- **The website** (the home page, how it works, FAQ, guides and this page). We use Google Analytics here, only if you accept, to see which pages help people. See [Website analytics](#website-analytics).
+- **The website** (the home page, how it works, FAQ, guides and this page). We use Google Analytics here to see which pages help people. It's on unless you decline; in the EU, UK and Switzerland it's off unless you accept. See [Website analytics](#website-analytics).
 
 ## What we store in the app
 
@@ -45,9 +45,12 @@ There are two parts to the site, and they're treated differently:
 
 On the **website** pages (not the app), we use **Google Analytics 4** to understand how many people visit, which pages and searches bring them, and whether they go on to sign up.
 
-- **You choose.** A banner asks before any analytics cookies are set. If you decline, no analytics cookies are stored, and Google receives only anonymous, cookie-free signals (for example "a page was viewed") that it uses to estimate visitor numbers. You can change your choice at any time with **Cookie settings** at the bottom of every website page.
-- **What Google Analytics receives if you accept:** the pages you view, how you arrived (for example a search engine or a link), your approximate location (country or city), device and browser type, and a random ID stored in a cookie (`_ga`) so repeat visits can be counted. We don't send your name, email or anything you type.
-- **In the app**, no Google code runs. If you accepted analytics on the website, our server tells Google Analytics only that one of these things happened: *signed up*, *signed in*, *imported a resume*, *created a tailored resume*, *downloaded a resume*. It sends the event name and the random `_ga` ID, and nothing else: no facts, resumes, job ads, names or email addresses.
+- **On unless you decline.** When you first visit, a banner tells you about analytics, with a **Decline** button. Analytics cookies are used unless you decline.
+- **In Europe, off unless you accept.** If you visit from the European Economic Area, the UK or Switzerland, no analytics cookies are set unless you click **Accept**. Google works out the region from your connection.
+- **If you decline** (or, in Europe, until you accept), no analytics cookies are stored, and Google receives only anonymous, cookie-free signals (for example "a page was viewed") that it uses to estimate visitor numbers. You can change your choice at any time with **Cookie settings** at the bottom of every website page.
+- You can also block analytics with your browser's settings or an ad blocker; the site works the same.
+- **What Google Analytics receives when analytics cookies are on:** the pages you view, how you arrived (for example a search engine or a link), your approximate location (country or city), device and browser type, and a random ID stored in a cookie (`_ga`) so repeat visits can be counted. We don't send your name, email or anything you type.
+- **In the app**, no Google code runs. If analytics cookies are on for you (you didn't decline, and in Europe you accepted), our server tells Google Analytics only that one of these things happened: *signed up*, *signed in*, *imported a resume*, *created a tailored resume*, *downloaded a resume*. It sends the event name and the random `_ga` ID, and nothing else: no facts, resumes, job ads, names or email addresses.
 - Google Signals and advertising features are turned off. Analytics data is kept for 14 months.
 - Your choice is remembered in a cookie called `bbf_consent` for a year.
 
@@ -69,7 +72,7 @@ We don't sell your data or show ads.
 ## Cookies
 
 - **App:** one essential cookie to keep you signed in (7 days), and a short-lived one (10 minutes) during Google sign-in.
-- **Website:** `bbf_consent` remembers your analytics choice (1 year). If you accept analytics, Google Analytics sets `_ga` cookies (up to 2 years) to count repeat visits.
+- **Website:** `bbf_consent` remembers your analytics choice (1 year). Unless you decline (in Europe: only if you accept), Google Analytics sets `_ga` cookies (up to 2 years) to count repeat visits.
 - No advertising cookies.
 
 ## How long we keep it

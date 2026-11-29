@@ -5,9 +5,11 @@
 // Sent only when ALL of these hold:
 //   - the event name is one of ALLOWED_EVENTS (names only, no parameters
 //     except GA's technical engagement_time_msec);
-//   - the visitor accepted analytics on the website (cookie bbf_consent=granted);
-//   - they have GA's own first-party _ga cookie (so the event joins their
-//     existing anonymous visitor id; we never create ids);
+//   - the visitor hasn't declined analytics (cookie bbf_consent is not "denied");
+//   - they have GA's own first-party _ga cookie. Google only sets it where
+//     analytics is allowed for that visitor: by default outside Europe, and in
+//     the EEA/UK/Switzerland only after they accept. So no _ga = no event, and
+//     we never create ids ourselves;
 //   - GA_MEASUREMENT_ID and the GA_API_SECRET secret are configured.
 // Never sent: facts, resume text, job ads, names, emails, user or resume ids.
 // Fire-and-forget: a failure never affects the user's request.
@@ -26,10 +28,10 @@ function cookieMap(header) {
   return out;
 }
 
-/** GA's client id from the _ga cookie ("GA1.1.123.456" → "123.456"), only with consent. */
+/** GA's client id from the _ga cookie ("GA1.1.123.456" → "123.456"), unless the visitor declined. */
 export function consentedClientId(request) {
   const c = cookieMap(request.headers.get("cookie"));
-  if (c.bbf_consent !== "granted") return null;
+  if (c.bbf_consent === "denied") return null;
   const m = /^GA\d+\.\d+\.(\d+\.\d+)$/.exec(c._ga || "");
   return m ? m[1] : null;
 }

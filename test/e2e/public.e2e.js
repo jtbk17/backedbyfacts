@@ -30,7 +30,7 @@ afterEach(async () => { await context?.close(); await srv?.close(); });
 
 const visible = (locator) => expect.poll(() => locator.isVisible(), { timeout: 10_000 }).toBe(true);
 const noSideScroll = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(WIDTH);
-const consentCalls = () => page.evaluate(() => (window.dataLayer || []).filter((a) => a && a[0] === "consent").map((a) => [a[1], a[2].analytics_storage]));
+const consentCalls = () => page.evaluate(() => (window.dataLayer || []).filter((a) => a && a[0] === "consent").map((a) => [a[1], a[2].analytics_storage, a[2].region ? "europe" : "all"]));
 
 describe("AT-P.2 old links keep working", () => {
   it("/#/tailor → /app#/tailor; email sign-in links → /app#/email-login…; signing in lands in /app", async () => {
@@ -80,28 +80,34 @@ describe("AT-P.3 public pages", () => {
 });
 
 describe("AT-P.4 cookie banner and Consent Mode", () => {
-  it("denied by default; Accept grants and is remembered; Decline keeps it denied; Cookie settings reopens", async () => {
+  it("on by default, opt-in for Europe; Accept and Decline are remembered; Cookie settings reopens", async () => {
     await open();
     await page.goto(srv.url + "/");
     await visible(page.getByRole("dialog", { name: "Cookies" }));
-    expect(await consentCalls()).toEqual([["default", "denied"]]);
-    expect((await context.cookies()).map((c) => c.name)).not.toContain("_ga");
+    // On by default; Europe (EEA, UK, Switzerland) off until Accept.
+    expect(await consentCalls()).toEqual([["default", "granted", "all"], ["default", "denied", "europe"]]);
+    const europe = await page.evaluate(() => window.dataLayer.find((a) => a[0] === "consent" && a[2].region)[2]);
+    expect(europe.region).toEqual(expect.arrayContaining(["DE", "FR", "GB", "CH", "NO", "IE"]));
+    expect(europe.region).not.toContain("SG");
+    const adsOff = await page.evaluate(() => window.dataLayer.filter((a) => a[0] === "consent").every((a) => a[2].ad_storage === "denied" && a[2].ad_user_data === "denied" && a[2].ad_personalization === "denied"));
+    expect(adsOff).toBe(true);
     expect(googleRequests.some((u) => u.includes("googletagmanager.com/gtag/js?id=G-BXJ13QR0EQ"))).toBe(true); // advanced mode: script loads, no cookies
 
     await page.getByRole("button", { name: "Accept" }).click();
-    expect(await consentCalls()).toEqual([["default", "denied"], ["update", "granted"]]);
+    expect(await consentCalls()).toEqual([["default", "granted", "all"], ["default", "denied", "europe"], ["update", "granted", "all"]]);
     expect((await context.cookies()).find((c) => c.name === "bbf_consent").value).toBe("granted");
     await expect.poll(() => page.getByRole("dialog", { name: "Cookies" }).isVisible()).toBe(false);
 
     await page.goto(srv.url + "/faq");
-    expect(await consentCalls()).toEqual([["default", "granted"]]); // remembered
+    expect(await consentCalls()).toEqual([["default", "granted", "all"], ["default", "granted", "europe"]]); // remembered, Europe included
     expect(await page.getByRole("dialog", { name: "Cookies" }).isVisible()).toBe(false);
 
     await page.getByRole("button", { name: "Cookie settings" }).click();
     await page.getByRole("button", { name: "Decline" }).click();
-    expect(await consentCalls()).toEqual([["default", "granted"], ["update", "denied"]]);
+    expect(await consentCalls()).toEqual([["default", "granted", "all"], ["default", "granted", "europe"], ["update", "denied", "all"]]);
     await page.reload();
-    expect(await consentCalls()).toEqual([["default", "denied"]]);
+    expect(await consentCalls()).toEqual([["default", "denied", "all"], ["default", "denied", "europe"]]); // declined everywhere
+    expect((await context.cookies()).find((c) => c.name === "bbf_consent").value).toBe("denied");
     await noSideScroll();
   }, 60_000);
 

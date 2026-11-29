@@ -1,11 +1,12 @@
 // Public website script (home, how it works, guides, FAQ, privacy). Never
 // loaded by the app at /app.
 //  1. Old links: "/#/tailor" (before the app moved) → "/app#/tailor".
-//  2. Google Analytics 4 with Consent Mode v2, "advanced": Google's script
-//     loads, but analytics cookies stay off until the visitor clicks Accept
-//     (declined visitors only send cookieless pings). The choice is kept in a
-//     first-party cookie, bbf_consent, which our server also reads before it
-//     sends the app's few event names to GA4.
+//  2. Google Analytics 4 with Consent Mode v2: on unless the visitor declines;
+//     in the EEA, UK and Switzerland off until they accept (declined or
+//     not-yet-accepted visitors only send cookieless pings). The choice is
+//     kept in a first-party cookie, bbf_consent; our server sends the app's few
+//     event names only when GA's own _ga cookie exists and the visitor hasn't
+//     declined.
 //  3. The cookie banner and the "Cookie settings" link.
 (function () {
   if (location.pathname === "/" && location.hash.indexOf("#/") === 0) {
@@ -28,10 +29,17 @@
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   var choice = read();
-  gtag("consent", "default", {
-    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
-    analytics_storage: choice === "granted" ? "granted" : "denied",
-  });
+  // Owner decision 2026-12-01: analytics on by default with an easy opt-out,
+  // except in the EEA, UK and Switzerland, where it stays off until the visitor
+  // accepts (Google's EU User Consent Policy). Google applies the region-specific
+  // default by the visitor's location; it wins over the general one.
+  // Advertising storage is always off.
+  var EUROPE = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
+    "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+    "IS", "LI", "NO", "GB", "CH"];
+  var NO_ADS = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
+  gtag("consent", "default", Object.assign({}, NO_ADS, { analytics_storage: choice === "denied" ? "denied" : "granted" }));
+  gtag("consent", "default", Object.assign({}, NO_ADS, { region: EUROPE, analytics_storage: choice === "granted" ? "granted" : "denied" }));
   if (id) {
     gtag("js", new Date());
     gtag("config", id);

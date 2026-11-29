@@ -188,14 +188,21 @@ describe("AT-P.6 app events to GA4", () => {
     expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "import_completed", "resume_created", "resume_downloaded"]);
   });
 
-  it("not sent: no consent, declined, no _ga cookie, unknown event, GA not configured", async () => {
+  it("not sent: declined, no _ga cookie (e.g. Europe before Accept), unknown event, GA not configured", async () => {
     const f = fake();
     for (const [e, cookie, name] of [
-      [gaEnv, "_ga=GA1.1.1.2", "login"], [gaEnv, "bbf_consent=denied; _ga=GA1.1.1.2", "login"], [gaEnv, "bbf_consent=granted", "login"],
+      [gaEnv, "bbf_consent=denied; _ga=GA1.1.1.2", "login"], [gaEnv, "bbf_consent=granted", "login"], [gaEnv, "", "login"],
       [gaEnv, OK, "fact_added"], [{ GA_MEASUREMENT_ID: "G-X" }, OK, "login"], [{}, OK, "login"],
     ]) expect(await sendAppEvent(e, req(cookie), null, name, f)).toBe(false);
     expect(f.calls).toHaveLength(0);
     expect(consentedClientId(req("bbf_consent=granted; _ga=evil"))).toBe(null);
+  });
+
+  it("no choice yet but Google set _ga (analytics on by default outside Europe) → sent; declined → never", async () => {
+    const f = fake();
+    expect(await sendAppEvent(gaEnv, req("_ga=GA1.1.42.1700000000"), null, "login", f)).toBe(true);
+    expect(f.calls[0].body.client_id).toBe("42.1700000000");
+    expect(consentedClientId(req("bbf_consent=denied; _ga=GA1.1.42.1700000000"))).toBe(null);
   });
 
   it("a failing GA call never breaks anything", async () => {
