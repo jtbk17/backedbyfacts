@@ -10,7 +10,8 @@
     "db:remote": "wrangler d1 migrations apply resume-tailor --remote",
     "test": "vitest --run",
     "test:e2e": "node scripts/build.mjs && vitest --run --config vitest.e2e.config.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "uat": "node scripts/build.mjs && node scripts/uat.mjs uat-output"
   },
   "devDependencies": {
     "docx": "^8.5.0",

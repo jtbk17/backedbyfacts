@@ -183,7 +183,10 @@ async function showView(viewFn, name = "") {
 async function refreshMe() {
   // Quiet: being signed out is normal here (e.g. opening an emailed link in a new tab);
   // render() decides where to go, so links like #/email-login keep their token.
-  try { state.me = await api("GET", "/api/me", undefined, { quiet: true }); } catch { state.me = null; }
+  try {
+    const me = await api("GET", "/api/session", undefined, { quiet: true });
+    state.me = me && me.email ? me : null;
+  } catch { state.me = null; }
 }
 
 // ================================================================ views
@@ -201,7 +204,7 @@ async function SignIn() {
   const opts = await api("GET", "/api/auth/options").catch(() => ({}));
   const err = new URLSearchParams(location.hash.split("?")[1] || "").get("error");
   const st = status();
-  const email = h("input", { type: "email", placeholder: "you@example.com", autocomplete: "email", required: true });
+  const email = h("input", { type: "email", placeholder: "you@example.com", autocomplete: "email", required: true, "aria-label": "Email for dev sign-in" });
 
   // "Email me a sign-in link"
   const linkSt = status();

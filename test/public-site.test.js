@@ -56,6 +56,11 @@ describe("AT-P.1 pages, sitemap, robots", () => {
       if ((m.title || "").length > 60) tooLong.push(`${f.name} title ${m.title.length}`);
       if ((m.description || "").length > 160 || (m.description || "").length < 50) tooLong.push(`${f.name} description ${(m.description || "").length}`);
     }
+    // Pages the build writes itself (blog index, 404) too.
+    for (const p of build().pages) {
+      const t = /<title>([^<]*)<\/title>/.exec(p.html)[1].replace(/&amp;/g, "&");
+      if (t.length > 60) tooLong.push(`${p.path} title ${t.length}`);
+    }
     expect(tooLong).toEqual([]);
   });
 

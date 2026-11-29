@@ -394,3 +394,15 @@ describe("tailor", () => {
     expect((await call(c, "POST", "/api/tailor", { jobDescription: "jd" })).status).toBe(404);
   });
 });
+
+describe("GET /api/session (the app's start-up check)", () => {
+  it("signed out: 200 with signedIn false (no 401 in the console); signed in: the same data as /api/me", async () => {
+    const out = await call(null, "GET", "/api/session");
+    expect([out.status, out.body]).toEqual([200, { signedIn: false }]);
+    const c = await login("a@x.com");
+    const me = (await call(c, "GET", "/api/me")).body;
+    const s = (await call(c, "GET", "/api/session")).body;
+    expect(s.email).toBe("a@x.com");
+    expect(Object.keys(s).sort()).toEqual(Object.keys(me).sort());
+  });
+});

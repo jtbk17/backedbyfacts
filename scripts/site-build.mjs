@@ -159,7 +159,7 @@ export function buildSite({ files, layout, config, today }) {
 
   if (guides.length) {
     const list = guides.map((g) => `<li><a href="${g.path}"><strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong></a><p class="muted small">${escapeHtml(g.meta.description)}</p></li>`).join("\n");
-    add("/blog", render({ path: "/blog", title: `Resume and Job Search Tips for Singapore | ${config.name} Blog`, description: "Practical, honest advice on resumes and job applications in Singapore: formats, fresh graduate resumes, ATS, and tailoring your resume to each job.",
+    add("/blog", render({ path: "/blog", title: `Resume and Job Search Tips (Singapore) | ${config.name}`, description: "Practical, honest advice on resumes and job applications in Singapore: formats, fresh graduate resumes, ATS, and tailoring your resume to each job.",
       ld: [breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"]])],
       body: `<header class="page-head"><h1>Blog</h1><p class="lead">Practical, honest advice on resumes and job hunting in Singapore.</p></header>\n<section class="card"><ul class="guide-list">${list}</ul></section>` }),
       guides.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1));

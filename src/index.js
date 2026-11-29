@@ -101,7 +101,8 @@ route("POST", "/api/auth/email/verify", async ({ env, request, body, ctx }) => t
 route("POST", "/api/auth/logout", ({ env, request }) => logout(env, request), { auth: false });
 
 // --- account
-route("GET", "/api/me", async ({ env, user }) => {
+/** The signed-in user's account summary (Account page, nav badges, limits). */
+async function meData(env, user) {
   const usage = await db.usageToday(env.DB, user.id);
   const { n, review } = await env.DB.prepare(
     "SELECT SUM(confidence = 'confirmed') AS n, SUM(confidence = 'needs_review') AS review FROM facts WHERE user_id = ? AND deleted_at IS NULL",
@@ -124,7 +125,14 @@ route("GET", "/api/me", async ({ env, user }) => {
       ai: { used: usage.ai || 0, limit: limits.ai_per_day },
     },
   });
-});
+}
+route("GET", "/api/me", async ({ env, user }) => meData(env, user));
+// "Am I signed in?" for the app's start-up: 200 either way, so a signed-out
+// visit doesn't log a 401 in the browser console.
+route("GET", "/api/session", async ({ env, request }) => {
+  const user = await getUser(env, request);
+  return user ? meData(env, user) : json({ signedIn: false });
+}, { auth: false });
 
 // --- privacy: export, sign out everywhere, delete account
 route("GET", "/api/account/export", async ({ env, user }) => {
