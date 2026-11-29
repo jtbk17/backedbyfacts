@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Phase 3: job tracker (built 2026-12-01, not yet live)
+## 2026-12-01 — Phase 3: job tracker (live)
 
 - New **Tracker** tab: Saved → Applied → Interviewing → Offer / Rejected / Withdrawn. Drag cards on a computer, or use each card's status menu.
 - Downloading a resume puts the job on your tracker automatically (one card per job).
