@@ -157,6 +157,7 @@ route("GET", "/api/admin/feedback", (c) => admin.listFeedback(c));
 route("POST", "/api/admin/import-check", (c) => admin.importCheck(c));
 route("GET", "/api/admin/tailor-check", (c) => admin.tailorCheckList(c));
 route("GET", "/api/admin/tracker", (c) => admin.trackerStats(c));
+route("GET", "/api/admin/users", (c) => admin.userStats(c));
 route("POST", "/api/admin/tailor-check", (c) => admin.tailorCheck(c));
 
 // --- fact bank

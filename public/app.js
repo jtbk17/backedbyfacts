@@ -1704,6 +1704,43 @@ async function Admin() {
         cl.active === "anthropic" ? h("p", { class: "muted small" }, why) : alertBox("warn", why));
     })(),
 
+    (() => {
+      // Users: totals and percentages only, never a list of people. Admin accounts left out.
+      const body = h("div", {}, spinner("Loading…"));
+      api("GET", "/api/admin/users").then((m) => {
+        const pctOf = (n, of) => (of ? `${Math.round((100 * n) / of)}%` : "–");
+        const funnelRows = m.funnel.all.map((s, i) => h("tr", {},
+          h("td", { "data-label": "Step" }, s.step),
+          h("td", { "data-label": "All time" }, `${fmt(s.users)} (${pctOf(s.users, m.funnel.all[0].users)})`),
+          h("td", { "data-label": "Signed up in last 30 days" }, `${fmt(m.funnel.last30[i].users)} (${pctOf(m.funnel.last30[i].users, m.funnel.last30[0].users)})`)));
+        put(body,
+          h("dl", { class: "facts-list" },
+            h("dt", {}, "Users"), h("dd", {}, fmt(m.total)),
+            h("dt", {}, "New sign-ups"), h("dd", {}, `${fmt(m.signups.today)} today · ${fmt(m.signups.last7)} in 7 days · ${fmt(m.signups.last30)} in 30 days`),
+            h("dt", {}, "Active users"), h("dd", {}, `${fmt(m.active.today)} today · ${fmt(m.active.last7)} in 7 days · ${fmt(m.active.last30)} in 30 days`)),
+          h("h3", { class: "section-label" }, "Funnel"),
+          h("table", { class: "reqs" },
+            h("thead", {}, h("tr", {}, ["Step", "All time", "Signed up in last 30 days"].map((x) => h("th", {}, x)))),
+            h("tbody", {}, funnelRows)),
+          h("h3", { class: "section-label" }, "Came back within a week"),
+          m.returning.length
+            ? h("table", { class: "reqs" },
+                h("thead", {}, h("tr", {}, ["Signed up (week of)", "People", "Came back", "Rate"].map((x) => h("th", {}, x)))),
+                h("tbody", {}, m.returning.map((w) => h("tr", {},
+                  h("td", { "data-label": "Signed up (week of)" }, w.week), h("td", { "data-label": "People" }, fmt(w.signed_up)),
+                  h("td", { "data-label": "Came back" }, fmt(w.came_back)), h("td", { "data-label": "Rate" }, pctOf(w.came_back, w.signed_up))))))
+            : h("p", { class: "muted small" }, "Not enough data yet: shown once a sign-up week is at least 7 days old."),
+          h("h3", { class: "section-label" }, "Feature use (last 30 days)"),
+          h("table", { class: "reqs" },
+            h("thead", {}, h("tr", {}, ["Action", "People", "Of active users"].map((x) => h("th", {}, x)))),
+            h("tbody", {}, m.features.map((f) => h("tr", {},
+              h("td", { "data-label": "Action" }, f.label), h("td", { "data-label": "People" }, fmt(f.users)),
+              h("td", { "data-label": "Of active users" }, pctOf(f.users, m.active.last30)))))),
+          h("p", { class: "muted small" }, "Admin accounts aren't counted. \"Active\" means signed in or did something in the app that day; just opening it isn't counted. Totals only: no names or emails."));
+      }).catch((err) => put(body, alertBox("error", err.message)));
+      return h("section", { class: "card" }, h("h2", { class: "section-label" }, "Users"), body);
+    })(),
+
     h("section", { class: "card" },
       h("h2", { class: "section-label" }, "AI usage today"),
       (() => {

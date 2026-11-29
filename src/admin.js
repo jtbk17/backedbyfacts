@@ -12,6 +12,7 @@ import { FIXTURES, scoreImport } from "./eval-fixtures.js";
 import { BANKS, JOBS, bankView, scoreTailor } from "./tailor-fixtures.js";
 import { runPipeline, checkOutput } from "./tailoring.js";
 import { outcomeRows, interviewRateByBand } from "./applications.js";
+import { computeUserMetrics, FEATURE_EVENTS } from "./user-metrics.js";
 
 async function requireAdmin(c) {
   const row = await c.env.DB.prepare("SELECT is_admin FROM users WHERE id = ?").bind(c.user.id).first();
@@ -165,4 +166,32 @@ export async function trackerStats(c) {
     withOutcome: rows.length,
     byMatchScore: interviewRateByBand(rows),
   });
+}
+
+// User metrics card: totals only (see src/user-metrics.js). Admin accounts excluded.
+export async function userStats(c) {
+  await requireAdmin(c);
+  const { env } = c;
+  const today = new Date().toISOString().slice(0, 10);
+  const since35 = new Date(Date.now() - 35 * 86400000).toISOString();
+  const since30 = new Date(Date.parse(`${today}T00:00:00Z`) - 29 * 86400000).toISOString();
+  const ids = (r) => new Set(r.results.map((x) => x.user_id));
+  const [users, activity, facts, tailored, downloaded, tracker, features] = await Promise.all([
+    env.DB.prepare("SELECT id, created_at, last_seen_at FROM users WHERE is_admin = 0").all(),
+    env.DB.prepare("SELECT DISTINCT user_id, substr(created_at, 1, 10) AS day FROM events WHERE user_id IS NOT NULL AND created_at >= ?").bind(since35).all(),
+    env.DB.prepare("SELECT DISTINCT user_id FROM facts").all(),
+    env.DB.prepare("SELECT DISTINCT user_id FROM tailored_resumes").all(),
+    env.DB.prepare("SELECT DISTINCT user_id FROM events WHERE name = 'resume_exported' AND user_id IS NOT NULL").all(),
+    env.DB.prepare("SELECT DISTINCT user_id FROM applications").all(),
+    env.DB.prepare(`SELECT name, COUNT(DISTINCT e.user_id) AS n FROM events e JOIN users u ON u.id = e.user_id
+                    WHERE u.is_admin = 0 AND e.created_at >= ? AND e.name IN (${FEATURE_EVENTS.map(() => "?").join(", ")}) GROUP BY name`)
+      .bind(since30, ...FEATURE_EVENTS.map(([n]) => n)).all(),
+  ]);
+  return json(computeUserMetrics({
+    users: users.results,
+    activity: activity.results,
+    reached: { facts: ids(facts), tailored: ids(tailored), downloaded: ids(downloaded), tracker: ids(tracker) },
+    featureUsers: Object.fromEntries(features.results.map((r) => [r.name, r.n])),
+    today,
+  }));
 }

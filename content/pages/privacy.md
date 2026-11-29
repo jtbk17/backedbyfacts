@@ -25,6 +25,7 @@ There are two parts to the site, and they're treated differently:
 - **Email settings:** whether you want reminder emails, and single-use links for answering them (stored only in scrambled, hashed form).
 - **Usage counts:** how many AI requests you made each day, so we can apply daily limits. Kept for 30 days.
 - **Login sessions:** a scrambled (hashed) version of your login token, valid for 7 days.
+- **Activity log:** a record of what you did in the app and when, such as *imported a resume*, *tailored a resume* or *downloaded a resume*, with counts (for example how many facts were imported) but never the content itself. We use it to fix problems, keep AI costs under control, and look at anonymous totals, such as how many people who tailor a resume go on to download it. Kept for about 13 months. If you delete your account, your entries are unlinked from you straight away, so they can no longer be connected to you.
 
 ## What we never store
 
@@ -83,6 +84,7 @@ We don't sell your data or show ads.
 - A fact you delete is hidden straight away and erased for good 90 days later. It stays in "Download my data" until then. Deleting your account erases everything immediately.
 - Accounts with no activity for 12 months are **deleted automatically**, with all their data.
 - Usage counts: 30 days. Expired logins: removed daily. Sign-in links: removed within a day.
+- Activity log: about 13 months.
 - Website analytics: 14 months, in Google Analytics.
 
 ## Your choices and rights

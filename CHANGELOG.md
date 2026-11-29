@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-29 — Admin: user metrics
+
+- New **Users** card on the admin page: sign-ups and active users (today, 7 and 30 days), a funnel from sign-up to download and tracker, how many people came back within a week of signing up, and feature use. Totals only: no names or emails, and admin accounts aren't counted.
+- Privacy policy now describes the activity log the app keeps (what was done and when, never the content; about 13 months; unlinked from you if you delete your account).
+
 ## 2026-11-29 — Content Wave 4: hobbies and skills posts
 
 - New post: hobbies and interests on a resume (when to include them, which help, what to leave out, vague vs specific examples). Linked from the fresh graduate guide.

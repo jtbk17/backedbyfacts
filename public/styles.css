@@ -695,3 +695,5 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 .post-tile:hover strong { text-decoration: underline; }
 .post-tile .small { line-height: 1.45; }
 @media (min-width: 900px) { .site-main > .home-posts { max-width: 860px; margin-left: auto; margin-right: auto; } }
+/* Admin: space between a table and the next small heading */
+.card .reqs + .section-label, .card .facts-list + .section-label { margin-top: 1.25rem; }
