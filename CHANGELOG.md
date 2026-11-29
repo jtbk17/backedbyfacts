@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 — Content Wave 4: hobbies and interests post
+
+- New post: hobbies and interests on a resume (when to include them, which help, what to leave out, vague vs specific examples). Linked from the fresh graduate guide.
+
 ## 2026-11-29 — Tidier footer, sticky sign-up button, latest posts on the home page
 
 - New footer: links grouped under Product, Resources and Company, with a short description and a Get started button.

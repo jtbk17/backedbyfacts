@@ -109,7 +109,7 @@ Interviewers love CCA stories, because they show how you behave when nobody's pa
 
 > Organised a 300-participant inter-faculty sports day as logistics director; managed a $4,000 budget and a team of 12 volunteers.
 
-If your CCA wasn't a leadership role but taught you something relevant, one line is enough.
+If your CCA wasn't a leadership role but taught you something relevant, one line is enough. Hobbies outside school can go in a short interests line; see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume) for what to include.
 
 ## Step 8: Skills
 
