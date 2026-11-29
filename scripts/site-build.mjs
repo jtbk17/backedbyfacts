@@ -92,6 +92,12 @@ export function buildSite({ files, layout, config, today }) {
       const html = marked.parse(body.replace(/<!--[\s\S]*?-->/g, ""));
       return { meta, html, isGuide, path };
     });
+  // Front-matter fields are shown as plain text: a Markdown link there would show its brackets.
+  for (const d of docs) {
+    for (const k of ["title", "description", "h1", "lead"]) {
+      if (/\]\(/.test(String(d.meta[k] || ""))) throw new Error(`${d.path}: "${k}" contains a Markdown link; put links in the body instead.`);
+    }
+  }
   // No post may claim a date after the build day (it would show as published in the future).
   for (const d of docs.filter((x) => x.isGuide)) {
     for (const k of ["date", "updated"]) {
@@ -109,6 +115,8 @@ export function buildSite({ files, layout, config, today }) {
       jsonld: ld.map(jsonLd).join("\n"), body,
       navHow: path === "/how-it-works" ? ' aria-current="page"' : "",
       navFaq: path === "/faq" ? ' aria-current="page"' : "",
+      navTemplates: path === "/resume-templates" || path === "/ats-resume-template" ? ' aria-current="page"' : "",
+      navExamples: path.startsWith("/resume-examples") ? ' aria-current="page"' : "",
       navBlog: guides.length ? `<a href="/blog"${path.startsWith("/blog") ? ' aria-current="page"' : ""}>Blog</a>` : "",
     };
     return layout.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
@@ -129,7 +137,9 @@ export function buildSite({ files, layout, config, today }) {
         offers: { "@type": "Offer", price: "0", priceCurrency: "SGD" },
         featureList: ["Tailors your resume to a job description with AI", "Checks every line against your own facts", "Job match score and gap finder", "ATS-friendly PDF and Word downloads"] });
     } else {
-      ld.push(breadcrumbs(origin, [["Home", "/"], [m.h1 || m.title, d.path]]));
+      // "parent: /resume-templates" puts the page under its hub in the breadcrumb.
+      const parent = m.parent && docs.find((x) => !x.isGuide && x.path === m.parent);
+      ld.push(breadcrumbs(origin, [["Home", "/"], ...(parent ? [[parent.meta.h1 || parent.meta.title, parent.path]] : []), [m.h1 || m.title, d.path]]));
     }
     if (m.schema === "faq") {
       ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqEntries(d.html).map((e) => ({ "@type": "Question", name: e.q, acceptedAnswer: { "@type": "Answer", text: e.a } })) });

@@ -556,7 +556,10 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
   .site-top { gap: 0.5rem; padding: 0.6rem 16px 0.5rem; }
   .site-top .brand { order: 1; }
   .site-cta { order: 2; margin-left: auto; }
-  .site-links { order: 3; margin: 0; gap: 1.1rem; font-size: 0.9rem; flex: 1 1 auto; }
+  .site-top::after { content: ""; order: 2; flex-basis: 100%; height: 0; } /* line break after logo + Get started */
+  /* Five links don't fit beside Sign in at 360 px: the row scrolls sideways on its own (never the page). */
+  .site-links { order: 3; margin: 0; gap: 1.1rem; font-size: 0.9rem; flex: 1 1 0; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .site-links::-webkit-scrollbar { display: none; }
   .site-signin { order: 4; }
 }
 .site-main { line-height: 1.6; }

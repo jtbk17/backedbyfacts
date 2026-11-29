@@ -1,12 +1,14 @@
 ---
-title: Resume Format for Singapore: What to Include & How to Format
-description: Photo, NRIC, age? What goes on a Singapore resume, what to leave off, and how to format it: fonts, margins, length and layout that work with ATS.
-h1: Resume format for Singapore: what to include, and what to leave out
-lead: Photo or no photo? NRIC? Age, race, marital status? Here's what a Singapore resume should look like today, and the details you're better off without.
+title: Resume Format: Best Format, Fonts & Layout (Singapore)
+description: The best resume format for Singapore jobs: reverse-chronological layout, fonts and sizes, length, and what to leave off (photo, NRIC, age), with sources.
+h1: The best resume format for Singapore jobs
+lead: Which layout to use, which fonts and sizes, how long it should be, and what to leave off. With links to the official guidance behind the photo, NRIC and age advice.
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 ---
+
+**The short answer:** for most Singapore jobs, use a one- or two-page **reverse-chronological** resume (latest job first) in a single column, with a clear font at 10 to 11 points and standard headings. Leave off your photo, NRIC number, age and marital status. Fresh graduates should aim for one page.
 
 Ask five people how a Singapore resume should look and you'll get five answers. An uncle remembers attaching a passport photo. A friend swears by a two-column template full of icons. A recruiter on LinkedIn says one page, no exceptions.
 
@@ -22,6 +24,18 @@ The good news is that the modern Singapore resume is simpler than people think. 
 - **Leave out:** photo, NRIC number, date of birth or age, race, religion, marital status, full home address, and salary details.
 
 Now the detail.
+
+## Which resume format to use
+
+There are three common layouts. Most Singapore employers expect the first.
+
+| Format | What it looks like | Best for | Watch out for |
+|---|---|---|---|
+| **Reverse-chronological** | Jobs listed newest first, each with dates and achievements | Almost everyone with some work history, including internships | Gaps show clearly, so be ready to explain them |
+| **Skills-based (functional)** | Grouped by skill, with a short job list at the end | Rarely the best choice | Many recruiters find it hard to tell what you did where, and some read it as hiding something |
+| **Hybrid (combination)** | A short skills or projects section first, then reverse-chronological experience | Career switchers, and fresh graduates with strong projects | Keep the skills section short and back it with real examples |
+
+If you're not sure, use reverse-chronological. If you're changing careers, the hybrid lets you lead with relevant projects or training without hiding your work history. Our [career change and other resume examples](/resume-examples) show both.
 
 ## What to include
 
@@ -71,7 +85,7 @@ Some applicants add a line such as "Singapore Citizen" or "Singapore PR". It's n
 
 ### Your photo
 
-Photos used to be common on Singapore resumes. They aren't any more, and most recruiters would rather not see one. A photo adds nothing about whether you can do the job. It can also invite bias, conscious or not. And applicant tracking systems ignore images anyway.
+Photos used to be common on Singapore resumes. They aren't any more. TAFEP advises employers to remove photograph fields from application forms ([TAFEP](https://www.tal.sg/tafep/employment-practices/recruitment/preparing-job-application-forms)), and many recruiters would rather not see one. A photo adds nothing about whether you can do the job. It can also invite bias, conscious or not. And applicant tracking systems ignore images anyway.
 
 If an employer genuinely needs a photo, say for a front-of-house or modelling role, they'll ask for one.
 
@@ -79,11 +93,11 @@ If an employer genuinely needs a photo, say for a front-of-house or modelling ro
 
 Leave it off. Full stop.
 
-Since September 2019, the Personal Data Protection Commission's guidelines have restricted organisations from collecting full NRIC numbers unless the law requires it or it's needed to verify your identity to a high degree of accuracy. A resume that floats around inboxes and recruitment databases is not the place for it. If an employer needs your NRIC later, for example when preparing your employment contract, they'll ask.
+Since September 2019, the Personal Data Protection Commission's guidelines have restricted organisations from collecting full NRIC numbers unless the law requires it or it's needed to verify your identity to a high degree of accuracy ([PDPC media release](https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/press-room/2019/media-release-on-reminder-on-nric-advisory-guidelines.pdf)). TAFEP's guidance on job application forms also says employers that need an NRIC number should ask for it at the point of a job offer, or explain why ([TAFEP: fair job application forms](https://www.tal.sg/tafep/employment-practices/recruitment/preparing-job-application-forms)). A resume that floats around inboxes and recruitment databases is not the place for it. If an employer needs your NRIC later, for example when preparing your employment contract, they'll ask.
 
 ### Date of birth and age
 
-Your age doesn't belong on a resume. Singapore's Tripartite Guidelines on Fair Employment Practices, published by TAFEP, discourage employers from asking for personal details like age in job applications unless there's a genuine job-related reason. The Workplace Fairness Act, passed in 2025, puts protection against age discrimination into law.
+Your age doesn't belong on a resume. Singapore's [Tripartite Guidelines on Fair Employment Practices](https://www.tal.sg/tafep/getting-started/fair/tripartite-guidelines) say employers should hire on merit, regardless of age, race, gender, religion, marital status, family responsibilities or disability, and TAFEP advises employers to leave such fields off application forms. The Workplace Fairness Bill, passed by Parliament in January 2025, puts protection against discrimination on these grounds into law ([MOM press release](https://www.mom.gov.sg/newsroom/press-releases/2025/passing-of-workplace-fairness-bill-marks-next-step-in-building-fair-and-harmonious-workplaces)).
 
 Don't volunteer what employers are told not to ask for.
 
@@ -103,11 +117,12 @@ Your current salary and expected salary don't go on the resume. Many application
 
 Employers know. You can use the line for something more useful.
 
-## Resume formatting: fonts, margins and spacing
+## Fonts, sizes and spacing
 
 Good formatting is mostly invisible. The reader should notice your experience, not your design choices.
 
-- **Font:** one clean, common font throughout, such as Arial, Calibri or Helvetica. Body text at 10 to 11 points, your name a little larger, section headings in bold.
+- **Font:** one clean, common font throughout. Arial, Calibri, Helvetica and Georgia all work well; they're installed almost everywhere, so your resume looks the same on the recruiter's screen as on yours. Avoid decorative or handwriting-style fonts.
+- **Sizes:** body text at 10 to 11 points, your name at 16 to 20, and section headings at 11 to 12 in bold. Going below 10 to squeeze more in makes the page harder to read, not more impressive.
 - **Margins:** about 1.5 to 2 cm on each side. Squeezing them smaller to fit more in makes the page look crowded, and recruiters notice.
 - **Spacing:** a small gap between sections and between jobs, so the eye can find its way. Don't double-space everything.
 - **Bullets:** simple round bullets. Keep each one to one or two lines.

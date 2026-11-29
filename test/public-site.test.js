@@ -18,7 +18,7 @@ const page = (site, path) => site.pages.find((p) => p.path === path);
 describe("AT-P.1 pages, sitemap, robots", () => {
   it("every real page has its own title, description, canonical, OG tags; the template isn't published", () => {
     const site = build();
-    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy", "/resume-examples"]);
+    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-templates"]);
     const titles = new Set();
     for (const p of site.pages) {
       const title = /<title>([^<]+)<\/title>/.exec(p.html)[1];
@@ -52,7 +52,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
   it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
     const site = build();
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy", "/resume-examples"].map((p) => "https://backedbyfacts.com" + p));
+    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p));
     expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
     expect(site.notFound).toContain('<meta name="robots" content="noindex">');
   });
@@ -96,6 +96,15 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(html).toContain('<a href="/faq">ok</a>');
     expect(html).toContain('<a href="https://example.com" rel="noopener" target="_blank">ext</a>');
     expect(html).toContain('<h2 id="website-analytics">');
+  });
+
+  it("refuses a Markdown link in front matter (it would show as text); breadcrumbs follow a page's parent hub", () => {
+    const text = ["---", "title: X", "description: d", "lead: See [this](/faq)", "path: /x", "---", "Body"].join("\n");
+    expect(() => buildSite({ files: [{ name: "pages/x.md", text }], layout, config, today: "2026-11-29" })).toThrow(/Markdown link/);
+    const site = build();
+    const crumbs = [...page(site, "/ats-resume-template").html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
+      .map((m) => JSON.parse(m[1])).find((x) => x["@type"] === "BreadcrumbList");
+    expect(crumbs.itemListElement.map((i) => i.name)).toEqual(["Home", "Free resume templates", "Free ATS-friendly resume template"]);
   });
 
   it("refuses a blog post dated after the build day", () => {

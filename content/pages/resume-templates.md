@@ -1,0 +1,51 @@
+---
+title: Free Resume Templates (Word & PDF) | Backed by Facts
+description: Free resume templates in Word and PDF: ATS-friendly, one-page, fresh graduate and career change layouts. Single column, no sign-up, made for Singapore jobs.
+h1: Free resume templates
+lead: Four free resume templates in Word and PDF, each a clean single-column layout that applicant tracking systems can read. Pick the one that fits where you are in your career.
+path: /resume-templates
+---
+
+All four are free to download, with no sign-up. Each line in the template tells you what to write there; replace it with your own details and save as a PDF when you're done. They open in Microsoft Word, Google Docs and Pages.
+
+## ATS-friendly resume template
+
+The standard layout for most jobs: summary, experience, projects, certifications, education and skills, in that order. A good default if you have some work experience.
+
+- [Download Word (.docx)](/downloads/ats-resume-template.docx) · [Download PDF](/downloads/ats-resume-template.pdf)
+- More about it: [why this template is ATS-friendly](/ats-resume-template)
+
+## One-page resume template
+
+A tighter layout with smaller type and margins, so three jobs fit on a single page. Useful when you have a few years of experience and want to keep to one page.
+
+- [Download Word (.docx)](/downloads/one-page-resume-template.docx) · [Download PDF](/downloads/one-page-resume-template.pdf)
+
+## Fresh graduate resume template
+
+Education comes right after the summary, followed by internships, part-time work or National Service, then projects and CCAs. Built for your first job after a degree or diploma.
+
+- [Download Word (.docx)](/downloads/fresh-graduate-resume-template.docx) · [Download PDF](/downloads/fresh-graduate-resume-template.pdf)
+- Step by step: [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore)
+
+## Career change resume template
+
+A hybrid layout: relevant projects and training first, then your work history, so a recruiter sees what you can do in the new field before what you did in the old one.
+
+- [Download Word (.docx)](/downloads/career-change-resume-template.docx) · [Download PDF](/downloads/career-change-resume-template.pdf)
+- See it filled in: the career switcher example in our [resume examples](/resume-examples)
+
+## What all four have in common
+
+- **One column** and **standard headings**, so the text comes out in the right order when software reads it.
+- **Real text only:** no photos, icons, charts or skill bars.
+- **Singapore conventions:** no photo, NRIC, date of birth or marital status. Our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore) explains why, with links to the official guidance.
+- **Common fonts:** Arial in Word, Helvetica in the PDF.
+
+Not sure what a recruiter means by "CV"? Here's [CV vs resume: what is the difference](/blog/cv-vs-resume).
+
+## Tailor it to each job
+
+A template gets the layout right. Choosing what to put in it for each job is the harder part. Backed by Facts builds a tailored resume in this same clean format from your real experience, checks every line against your facts, and lets you download it as Word or PDF. It's free.
+
+[Build your tailored resume free →](/app)

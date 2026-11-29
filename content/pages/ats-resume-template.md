@@ -4,6 +4,7 @@ description: Download a free ATS-friendly resume template in Word and PDF. A cle
 h1: Free ATS-friendly resume template
 lead: A clean, single-column resume template that applicant tracking systems can read without trouble. Free to download in Word and PDF, no sign-up needed.
 path: /ats-resume-template
+parent: /resume-templates
 ---
 
 ## Download the template
@@ -12,6 +13,8 @@ path: /ats-resume-template
 - **[Download the PDF version](/downloads/ats-resume-template.pdf)**: to see how the finished layout looks.
 
 Every line in the template tells you what goes there. Replace the guidance with your own details, delete what you don't need, and save it as a PDF when you're done.
+
+Want a different layout? See all our [free resume templates](/resume-templates): one-page, fresh graduate and career change versions too.
 
 ## Why this template is ATS-friendly
 

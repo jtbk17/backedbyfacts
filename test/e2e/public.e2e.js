@@ -58,7 +58,7 @@ describe("AT-P.2 old links keep working", () => {
 describe("AT-P.3 public pages", () => {
   it("readable with JavaScript off, at 360 px, no sideways scroll", async () => {
     await open({ javaScriptEnabled: false });
-    for (const [path, h1] of [["/", /free AI resume builder/], ["/how-it-works", /How the AI resume tailor works/], ["/faq", /Frequently asked questions/], ["/privacy", /Privacy policy/], ["/blog", /^Blog$/], ["/blog/resume-format-singapore", /Resume format for Singapore/]]) {
+    for (const [path, h1] of [["/", /free AI resume builder/], ["/how-it-works", /How the AI resume tailor works/], ["/faq", /Frequently asked questions/], ["/privacy", /Privacy policy/], ["/blog", /^Blog$/], ["/blog/resume-format-singapore", /best resume format for Singapore jobs/], ["/resume-templates", /Free resume templates/], ["/blog/cv-vs-resume", /CV vs resume/]]) {
       const res = await page.goto(srv.url + path);
       expect([path, res.status()]).toEqual([path, 200]);
       await visible(page.getByRole("heading", { level: 1, name: h1 }));

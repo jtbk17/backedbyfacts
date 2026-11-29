@@ -9,33 +9,50 @@ export const TEMPLATES = {
   compact: { label: "Compact", name: 16, head: 10.5, body: 9.5, gap: 1.22, margin: 42, serifHeads: false, center: false },
 };
 
-/** The resume as ordered blocks; the same structure feeds PDF, Word and tests. */
+export const DEFAULT_ORDER = ["summary", "experience", "projects", "certifications", "education", "skills"];
+
+/**
+ * The resume as ordered blocks; the same structure feeds PDF, Word and tests.
+ * `v.order` (optional) changes the order of sections, e.g. education first for
+ * a fresh graduate. Sections left out of it keep their default place at the end.
+ */
 export function resumeBlocks(v) {
   const bySection = (s) => v.lines.filter((l) => l.section === s);
   const blocks = [{ type: "name", text: v.header.name || "" }];
   if (v.header.contact) blocks.push({ type: "contact", text: v.header.contact });
-  const summary = bySection("summary");
-  if (summary.length) blocks.push({ type: "heading", text: "Summary" }, { type: "para", text: summary.map((l) => l.text).join(" ") });
-  if (v.roles.length) {
-    blocks.push({ type: "heading", text: "Experience" });
-    for (const r of v.roles) {
-      blocks.push({ type: "role", left: [r.job_title, r.org].filter(Boolean).join(", ") || r.title, right: r.dates || "" });
-      for (const l of bySection(`role:${r.id}`)) blocks.push({ type: "bullet", text: l.text });
-    }
-  }
-  for (const [s, title] of [["projects", "Projects"], ["certifications", "Certifications"]]) {
+  const add = {
+    summary() {
+      const summary = bySection("summary");
+      if (summary.length) blocks.push({ type: "heading", text: "Summary" }, { type: "para", text: summary.map((l) => l.text).join(" ") });
+    },
+    experience() {
+      if (!v.roles.length) return;
+      blocks.push({ type: "heading", text: "Experience" });
+      for (const r of v.roles) {
+        blocks.push({ type: "role", left: [r.job_title, r.org].filter(Boolean).join(", ") || r.title, right: r.dates || "" });
+        for (const l of bySection(`role:${r.id}`)) blocks.push({ type: "bullet", text: l.text });
+      }
+    },
+    projects() { list("projects", "Projects"); },
+    certifications() { list("certifications", "Certifications"); },
+    education() {
+      if (!v.education.length) return;
+      blocks.push({ type: "heading", text: "Education" });
+      for (const e of v.education) blocks.push({ type: "role", left: e.text, right: e.dates || "", plain: true });
+    },
+    skills() {
+      const skills = (v.resume.skills || []).filter((g) => g.items.length);
+      if (!skills.length) return;
+      blocks.push({ type: "heading", text: "Skills" });
+      for (const g of skills) blocks.push({ type: "para", label: g.group && g.group !== "Skills" ? `${g.group}: ` : "", text: g.items.join(", ") });
+    },
+  };
+  function list(s, title) {
     const ls = bySection(s);
     if (ls.length) { blocks.push({ type: "heading", text: title }); for (const l of ls) blocks.push({ type: "bullet", text: l.text }); }
   }
-  if (v.education.length) {
-    blocks.push({ type: "heading", text: "Education" });
-    for (const e of v.education) blocks.push({ type: "role", left: e.text, right: e.dates || "", plain: true });
-  }
-  const skills = (v.resume.skills || []).filter((g) => g.items.length);
-  if (skills.length) {
-    blocks.push({ type: "heading", text: "Skills" });
-    for (const g of skills) blocks.push({ type: "para", label: g.group && g.group !== "Skills" ? `${g.group}: ` : "", text: g.items.join(", ") });
-  }
+  const order = Array.isArray(v.order) ? v.order.filter((k) => add[k]) : [];
+  for (const k of [...new Set([...order, ...DEFAULT_ORDER])]) add[k]();
   return blocks;
 }
 

@@ -21,11 +21,11 @@ schema: home
 
 [See how it works in detail →](/how-it-works)
 
-## A free resume maker, built for Singapore
+## Build your resume online for free
 
-Create your resume online for free, then reuse it for every application. Import the resume you already have, or build one from scratch by adding your experience as short facts. From there you can make a new, tailored version for each job in a few minutes, and edit any line in the built-in resume editor before you download it.
+Create your resume (or CV, as many job ads in Singapore call it) online for free, then reuse it for every application. Import the resume you already have, or build one from scratch by adding your experience as short facts. From there you can make a new, tailored version for each job in a few minutes, and edit any line before you download it as Word or PDF.
 
-Need inspiration first? Browse our [resume examples for Singapore jobs](/resume-examples), or download the free [ATS resume template](/ats-resume-template).
+Need inspiration first? Browse our [resume examples for Singapore jobs](/resume-examples), or start from one of our [free resume templates](/resume-templates). Not sure whether you need a CV or a resume? [Here's the difference](/blog/cv-vs-resume).
 
 ## An AI resume builder that only uses what you've really done
 
