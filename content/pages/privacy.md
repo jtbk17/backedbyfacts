@@ -2,7 +2,7 @@
 title: Privacy Policy | Backed by Facts
 description: What Backed by Facts stores, why, who helps us process it, how website analytics work, and how you can see or delete your data.
 h1: Privacy policy
-lead: Last updated: 30 November 2026
+lead: Last updated: 1 December 2026
 path: /privacy
 ---
 
@@ -21,6 +21,8 @@ There are two parts to the site, and they're treated differently:
 - **Email sign-in links:** if you ask for one, we keep a scrambled (hashed) copy of the link, your email address, and a scrambled version of your IP address (used only to stop abuse). Deleted within a day.
 - **Your fact bank:** the resume header (name and contact details), jobs, education, facts and skills you save or import, including each fact's numbers, skills, whether you've reviewed it, and how many times it was edited.
 - **Jobs and tailored resumes:** each job description you paste (or the text we read from a job link you give us), what it asks for, and the tailored resumes you make for it, line by line, with the facts each line is based on and whether it passed our checks. Kept so you can come back to them, see when a fact you changed affects a resume, and download them.
+- **Your job tracker:** the jobs on your tracker (job title, company, link, status, the dates you saved and applied, your notes, and whether you heard back), linked to the job description and tailored resume you used, if any.
+- **Email settings:** whether you want reminder emails, and single-use links for answering them (stored only in scrambled, hashed form).
 - **Usage counts:** how many AI requests you made each day, so we can apply daily limits. Kept for 30 days.
 - **Login sessions:** a scrambled (hashed) version of your login token, valid for 7 days.
 
@@ -49,12 +51,18 @@ On the **website** pages (not the app), we use **Google Analytics 4** to underst
 - Google Signals and advertising features are turned off. Analytics data is kept for 14 months.
 - Your choice is remembered in a cookie called `bbf_consent` for a year.
 
+## Job tracker reminders and what we learn from them
+
+- **Reminder emails:** 14 days after you mark a job as applied, we email you once to ask whether you heard back. You can turn these off on your Account page or with the unsubscribe link in any reminder. Sign-in emails are always sent when you ask for one.
+- **What we learn:** we look at anonymous totals across all users, for example how often applications with a higher match score led to an interview, to improve the product. We may publish such totals (for example "applications with a match score above 70 got interviews more often"). We never publish or share anyone's individual jobs, companies, resumes or answers, and the totals never include names or contact details.
+- Your answers stay part of your account: you can change them on your tracker, they're in "Download my data", and deleting your account erases them.
+
 ## Who processes your data
 
 - **Cloudflare**: hosting, database and backup AI.
 - **Anthropic**: AI (Claude). It receives only what's described under "How the AI uses your data", and may process it outside Singapore.
 - **Google**: sign-in, if you choose "Sign in with Google"; and Google Analytics on the website, if you accept analytics cookies.
-- **Resend**: sends sign-in link emails, if you choose "Email me a sign-in link". It receives your email address and the link.
+- **Resend**: sends emails: sign-in links, if you choose "Email me a sign-in link", and job tracker reminders, if they're on. For sign-in it receives your email address and the link. For a reminder it receives your email address, the job title and company you're tracking, and the answer and unsubscribe links. Nothing else from your account.
 
 We don't sell your data or show ads.
 
@@ -67,7 +75,8 @@ We don't sell your data or show ads.
 ## How long we keep it
 
 - Your account and fact bank: until you delete them.
-- Jobs and tailored resumes: until you delete them (each one can be deleted on its own).
+- Jobs, tailored resumes and your job tracker: until you delete them (each one can be deleted on its own).
+- Used or expired reminder answer links: removed within about 60 days.
 - A fact you delete is hidden straight away and erased for good 90 days later. It stays in "Download my data" until then. Deleting your account erases everything immediately.
 - Accounts with no activity for 12 months are **deleted automatically**, with all their data.
 - Usage counts: 30 days. Expired logins: removed daily. Sign-in links: removed within a day.

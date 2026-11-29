@@ -435,7 +435,7 @@ export async function exportUserData(db, userId) {
   const prefs = await db.prepare("SELECT email_reminders FROM users WHERE id = ?").bind(userId).first();
   return {
     exportedAt: new Date().toISOString(),
-    note: "This is everything Backed by Facts stores about you. Deleted facts are kept for 90 days, then erased. Job descriptions and tailored resumes are kept until you delete them. Your resume files are never stored.",
+    note: "This is everything Backed by Facts stores about you. Deleted facts are kept for 90 days, then erased. Job descriptions, tailored resumes and your job tracker are kept until you delete them. Your resume files are never stored.",
     account: {
       email: account ? account.email : null,
       createdAt: account ? account.created_at : null,

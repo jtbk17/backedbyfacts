@@ -109,7 +109,8 @@ class ApiError extends Error {
   constructor(status, err) { super(err.message || `Request failed (${status})`); this.status = status; this.code = err.code; this.field = err.field; }
 }
 
-async function api(method, path, body) {
+/** quiet: don't jump to the sign-in screen on 401 (used for "am I signed in?" checks). */
+async function api(method, path, body, { quiet = false } = {}) {
   let res;
   try {
     res = await fetch(path, {
@@ -123,7 +124,7 @@ async function api(method, path, body) {
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 401 && !path.startsWith("/api/auth/")) { state.me = null; go("signin"); }
+    if (res.status === 401 && !quiet && !path.startsWith("/api/auth/")) { state.me = null; go("signin"); }
     throw new ApiError(res.status, data.error || {});
   }
   return data;
@@ -135,7 +136,7 @@ const state = { me: null, job: "", importResult: null, interview: null };
 
 function go(name) { if (location.hash !== `#/${name}`) location.hash = `#/${name}`; else render(); }
 
-const routes = { signin: SignIn, onboarding: Onboarding, review: Review, bank: Bank, interview: Interview, tailor: Tailor, resume: ResumePage };
+const routes = { signin: SignIn, onboarding: Onboarding, review: Review, bank: Bank, interview: Interview, tailor: Tailor, resume: ResumePage, tracker: Tracker };
 /** Where a signed-in user lands: tailor if they have facts, review if facts are waiting, else import. */
 const home = () => (state.me.factCount ? "tailor" : state.me.reviewCount ? "review" : "onboarding");
 
@@ -144,6 +145,9 @@ async function render() {
   const param = rest.map(decodeURIComponent).join("/");
   // The email-login page must run even when signed in (e.g. switching accounts).
   if (name === "email-login") return showView(EmailLogin);
+  // Email answer and unsubscribe links work signed in or out.
+  if (name === "outcome") return showView(Outcome);
+  if (name === "unsubscribe") return showView(Unsubscribe);
   if (!state.me && name !== "signin") return go("signin");
   if (state.me && (!routes[name] || name === "signin")) return go(home());
   return showView(() => routes[name](param), name);
@@ -152,7 +156,7 @@ async function render() {
 async function showView(viewFn, name = "") {
   $("#nav").hidden = !state.me;
   document.querySelectorAll("#nav [data-route]").forEach((a) =>
-    a.classList.toggle("active", a.dataset.route === name || (name === "resume" && a.dataset.route === "tailor") || (name === "review" && a.dataset.route === "bank")));
+    a.classList.toggle("active", a.dataset.route === name || (name === "resume" && a.dataset.route === "tailor") || ((name === "review" || name === "onboarding") && a.dataset.route === "bank")));
   updateNavBadge();
 
   const view = $("#view");
@@ -167,7 +171,9 @@ async function showView(viewFn, name = "") {
 }
 
 async function refreshMe() {
-  try { state.me = await api("GET", "/api/me"); } catch { state.me = null; }
+  // Quiet: being signed out is normal here (e.g. opening an emailed link in a new tab);
+  // render() decides where to go, so links like #/email-login keep their token.
+  try { state.me = await api("GET", "/api/me", undefined, { quiet: true }); } catch { state.me = null; }
 }
 
 // ================================================================ views
@@ -849,7 +855,7 @@ async function Bank() {
   append(root, [
     h("section", { class: "card page-head" },
       h("div", {},
-        h("h1", {}, "My facts"),
+        h("div", { class: "row space-between" }, h("h1", {}, "My facts"), h("a", { class: "btn btn-sm", href: "#/onboarding" }, "Import a resume")),
         h("p", { class: "muted" }, `Everything the tailor is allowed to use — ${confirmed.length} fact${confirmed.length === 1 ? "" : "s"}. Every resume line must be backed by one of these.`)),
       h("div", { class: "row" },
         h("a", { class: "btn btn-primary", href: "#/interview" }, "+ Add a fact"),
@@ -1001,16 +1007,19 @@ async function Interview() {
 }
 
 // ---------------------------------------------------------------- tailor
-async function Tailor() {
+async function Tailor(postingId) {
   await refreshMe();
+  // From a tracker card (Phase 3): the job's saved ad, so the resume joins the same card.
+  const tracked = postingId ? await api("GET", `/api/postings/${encodeURIComponent(postingId)}`).catch(() => null) : null;
+  if (tracked) state.job = tracked.raw_text;
   const u = state.me.usage.tailor;
   const left = Math.max(0, u.limit - u.used);
   const facts = state.me.factCount;
   const st = status();
   const linkSt = status();
   const ta = h("textarea", { rows: 12, class: "resume-text", value: state.job, placeholder: "Paste the full job ad here: title, responsibilities and requirements…", "aria-label": "Job description", oninput: (e) => { state.job = e.target.value; } });
-  const title = h("input", { type: "text", "aria-label": "Job title (optional)", placeholder: "Job title (optional)", maxlength: 120 });
-  const company = h("input", { type: "text", "aria-label": "Company (optional)", placeholder: "Company (optional)", maxlength: 120 });
+  const title = h("input", { type: "text", "aria-label": "Job title (optional)", placeholder: "Job title (optional)", maxlength: 120, value: tracked ? tracked.title : "" });
+  const company = h("input", { type: "text", "aria-label": "Company (optional)", placeholder: "Company (optional)", maxlength: 120, value: tracked ? tracked.company : "" });
   const link = h("input", { type: "url", inputmode: "url", "aria-label": "Job ad link", placeholder: "https://www.mycareersfuture.gov.sg/job/…" });
   let fromUrl = "";
   const readBtn = h("button", { class: "btn", type: "button", onclick: async () => {
@@ -1035,7 +1044,7 @@ async function Tailor() {
     st.busy(stages[0]);
     const timer = setInterval(() => { n = Math.min(n + 1, stages.length - 1); st.busy(stages[n]); }, 4000);
     try {
-      const v = await api("POST", "/api/resumes", { jobDescription: ta.value, title: title.value, company: company.value, url: fromUrl || undefined });
+      const v = await api("POST", "/api/resumes", { jobDescription: ta.value, title: title.value, company: company.value, url: fromUrl || undefined, posting_id: tracked ? tracked.id : undefined });
       state.job = "";
       go(`resume/${v.resume.id}`);
     } catch (err) { btn.disabled = false; st.set("error", err.message); } finally { clearInterval(timer); }
@@ -1056,6 +1065,7 @@ async function Tailor() {
   return h("div", {},
     h("section", { class: "card" },
       h("h1", {}, "Tailor to a job"),
+      tracked && alertBox("ok", `Tailoring for the job on your tracker: ${[tracked.title, tracked.company].filter(Boolean).join(" at ")}. The resume will be linked to that card.`),
       h("ol", { class: "how-steps" },
         h("li", {}, h("strong", {}, "Paste a job ad or its link")),
         h("li", {}, h("strong", {}, "AI matches it to your facts")),
@@ -1366,6 +1376,157 @@ function downloadBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(href), 2000);
 }
 
+// ---------------------------------------------------------------- tracker (Phase 3)
+
+const STATUS_LABEL = { saved: "Saved", applied: "Applied", interviewing: "Interviewing", offer: "Offer", rejected: "Rejected", withdrawn: "Withdrawn" };
+const ANSWER_LABEL = { interview: "Interview", no_response: "No response yet", rejected: "Rejected" };
+const shortDate = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "");
+const hashQuery = () => new URLSearchParams(location.hash.split("?")[1] || "");
+
+async function Tracker() {
+  const root = h("div", { class: "tracker" });
+  let data = await api("GET", "/api/applications");
+  let adding = false;
+  const reload = async (msg) => { data = await api("GET", "/api/applications"); draw(); if (msg) toast(msg); };
+  const act = async (fn, msg) => { try { await fn(); await reload(msg); } catch (err) { toast(err.message); } };
+  const setStatus = (a, status) => act(() => api("PUT", `/api/applications/${a.id}`, { status }), `Moved to ${STATUS_LABEL[status]}`);
+
+  function addForm() {
+    const st = status();
+    const title = h("input", { type: "text", "aria-label": "Job title", placeholder: "Job title", maxlength: 120 });
+    const company = h("input", { type: "text", "aria-label": "Company", placeholder: "Company", maxlength: 120 });
+    const url = h("input", { type: "url", inputmode: "url", "aria-label": "Link to the job (optional)", placeholder: "Link to the job (optional)" });
+    const statusSel = h("select", { "aria-label": "Status" }, Object.entries(STATUS_LABEL).map(([v, l]) => h("option", { value: v }, l)));
+    const ad = h("textarea", { rows: 4, "aria-label": "Job ad (optional)", placeholder: "Paste the job ad (optional). You can tailor a resume for it later in one tap." });
+    const notes = h("textarea", { rows: 2, "aria-label": "Notes (optional)", placeholder: "Notes (optional)" });
+    return h("section", { class: "card" },
+      h("h2", {}, "Add a job"),
+      h("div", { class: "row two-inputs" }, title, company),
+      h("label", { class: "field" }, url),
+      h("label", { class: "field-inline" }, h("span", {}, "Status"), statusSel),
+      h("label", { class: "field mt" }, ad),
+      h("label", { class: "field" }, notes),
+      h("div", { class: "row" },
+        h("button", { class: "btn btn-primary", type: "button", onclick: async () => {
+          try {
+            await api("POST", "/api/applications", { title: title.value, company: company.value, url: url.value || undefined, status: statusSel.value, jobDescription: ad.value || undefined, notes: notes.value || undefined });
+            adding = false; await reload("Job added");
+          } catch (err) { st.set("error", err.message); }
+        } }, "Add job"),
+        h("button", { class: "btn btn-ghost", type: "button", onclick: () => { adding = false; draw(); } }, "Cancel")),
+      st);
+  }
+
+  function card(a) {
+    const followup = data.followups.includes(a.id);
+    const sel = h("select", { "aria-label": `Status for ${a.title} at ${a.company}`, onchange: (e) => setStatus(a, e.target.value) },
+      Object.entries(STATUS_LABEL).map(([v, l]) => h("option", { value: v, selected: v === a.status }, l)));
+    const notes = h("textarea", { rows: 3, value: a.notes, "aria-label": `Notes for ${a.title}` });
+    const editTitle = h("input", { type: "text", value: a.title, "aria-label": "Job title", maxlength: 120 });
+    const editCompany = h("input", { type: "text", value: a.company, "aria-label": "Company", maxlength: 120 });
+    return h("li", { class: "app-card", draggable: "true", "data-id": a.id,
+      ondragstart: (e) => { e.dataTransfer.setData("text/plain", a.id); e.dataTransfer.effectAllowed = "move"; } },
+      h("div", { class: "app-head" }, h("strong", {}, a.title || "Untitled job"), h("span", { class: "muted small" }, a.company)),
+      h("div", { class: "muted small" },
+        a.applied_at ? `Applied ${shortDate(a.applied_at)}` : `Saved ${shortDate(a.created_at)}`,
+        a.match_score !== null ? ` · Match ${a.match_score}` : "",
+        a.outcome ? ` · ${ANSWER_LABEL[a.outcome]}` : ""),
+      followup && h("div", { class: "nudge small" }, "It's been a week. Consider a short follow-up. ",
+        h("button", { class: "link-btn", type: "button", onclick: () => act(() => api("POST", `/api/applications/${a.id}/dismiss`, { what: "followup" })) }, "Dismiss")),
+      h("div", { class: "app-actions" }, sel,
+        a.resume_id && h("a", { class: "btn btn-sm", href: `#/resume/${a.resume_id}` }, "Resume"),
+        !a.resume_id && a.has_job_ad && h("a", { class: "btn btn-sm btn-primary", href: `#/tailor/${a.job_posting_id}` }, "Tailor a resume for this job"),
+        a.url && h("a", { class: "btn btn-sm btn-ghost", href: a.url, target: "_blank", rel: "noopener noreferrer" }, "Job ad")),
+      h("details", { class: "app-more" }, h("summary", { class: "small" }, a.notes ? "Notes and details" : "Add notes"),
+        h("label", { class: "field" }, notes),
+        h("div", { class: "row two-inputs" }, editTitle, editCompany),
+        h("div", { class: "row" },
+          h("button", { class: "btn btn-sm", type: "button", onclick: () => act(() => api("PUT", `/api/applications/${a.id}`, { notes: notes.value, title: editTitle.value, company: editCompany.value }), "Saved") }, "Save"),
+          h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { if (confirm("Remove this job from your tracker?")) act(() => api("DELETE", `/api/applications/${a.id}`), "Removed"); } }, "Delete"))));
+  }
+
+  function column(status) {
+    const items = data.applications.filter((a) => a.status === status);
+    return h("section", { class: `col col-${status}`, "aria-label": `${STATUS_LABEL[status]} (${items.length})`,
+      ondragover: (e) => { e.preventDefault(); e.currentTarget.classList.add("drop"); },
+      ondragleave: (e) => e.currentTarget.classList.remove("drop"),
+      ondrop: (e) => {
+        e.preventDefault(); e.currentTarget.classList.remove("drop");
+        const a = data.applications.find((x) => x.id === e.dataTransfer.getData("text/plain"));
+        if (a && a.status !== status) setStatus(a, status);
+      } },
+      h("h2", { class: "col-head" }, STATUS_LABEL[status], h("span", { class: "count-chip" }, String(items.length))),
+      items.length ? h("ul", { class: "cards" }, items.map(card)) : h("p", { class: "muted small empty-col" }, "Nothing here yet"));
+  }
+
+  function prompts() {
+    const due = data.applications.filter((a) => data.prompts.includes(a.id));
+    if (!due.length) return null;
+    return h("section", { class: "card prompt-card" }, due.map((a) => h("div", { class: "prompt" },
+      h("p", {}, h("strong", {}, `Did you hear back from ${a.company}?`), h("span", { class: "muted small" }, ` (${a.title}, applied ${shortDate(a.applied_at)})`)),
+      h("div", { class: "row" },
+        Object.entries(ANSWER_LABEL).map(([v, l]) => h("button", { class: "btn btn-sm", type: "button", onclick: () => act(() => api("POST", `/api/applications/${a.id}/outcome`, { answer: v }), "Thanks, tracker updated") }, l)),
+        h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => act(() => api("POST", `/api/applications/${a.id}/dismiss`, { what: "prompt" })) }, "Not now")))));
+  }
+
+  function statsCard() {
+    const s = data.stats;
+    const box = (label, value) => h("div", { class: "stat" }, h("div", { class: "stat-value" }, value), h("div", { class: "muted small" }, label));
+    const pct = (v) => (v === null ? "–" : `${v}%`);
+    const matchNote = s.avg_match_interviewed !== null && s.avg_match_not_interviewed !== null
+      ? `Your applications that got an interview had an average match score of ${s.avg_match_interviewed}, compared with ${s.avg_match_not_interviewed} for the rest.`
+      : "Once you have a few interviews and a few without, you'll see how match scores compare.";
+    return h("section", { class: "card" },
+      h("div", { class: "stats" }, box("added this month", String(s.this_month)), box("response rate", pct(s.response_rate)), box("interview rate", pct(s.interview_rate))),
+      h("p", { class: "muted small" }, `Rates are out of the ${s.applied} job${s.applied === 1 ? "" : "s"} you've applied to. ${matchNote}`));
+  }
+
+  function draw() {
+    root.replaceChildren(
+      h("section", { class: "card" },
+        h("div", { class: "row space-between" }, h("h1", {}, "Tracker"),
+          !adding && h("button", { class: "btn btn-primary", type: "button", onclick: () => { adding = true; draw(); } }, "+ Add a job")),
+        h("p", { class: "muted small" }, "Jobs appear here when you download a resume for them. Add any other job yourself. Move cards with the status menu, or drag them on a computer.")),
+      adding && addForm(),
+      prompts(),
+      data.applications.length ? statsCard() : null,
+      data.applications.length
+        ? h("div", { class: "board" }, Object.keys(STATUS_LABEL).map(column))
+        : h("section", { class: "card empty-state" }, h("p", {}, "No jobs yet. Tailor and download a resume, or add a job you've applied to."),
+          h("a", { class: "btn", href: "#/tailor" }, "Tailor a resume")));
+  }
+  draw();
+  return root;
+}
+
+/** Email answer link: /app#/outcome?t=…&a=interview (works signed out). */
+async function Outcome() {
+  const q = hashQuery();
+  const r = await api("POST", "/api/outcome", { token: q.get("t") || "", answer: q.get("a") || "" }).catch(() => ({ expired: true }));
+  history.replaceState(null, "", location.pathname + "#/outcome"); // don't leave the token in the address bar
+  if (r.expired) {
+    return h("section", { class: "card empty-state" }, h("h1", {}, "This link has expired"),
+      h("p", { class: "muted" }, "It has already been used, or it's more than 30 days old. You can update the job on your tracker instead."),
+      h("a", { class: "btn", href: state.me ? "#/tracker" : "#/signin" }, state.me ? "Open my tracker" : "Sign in"));
+  }
+  return h("section", { class: "card empty-state" }, h("h1", {}, "Thanks, noted"),
+    h("p", {}, `We've marked ${r.title ? `${r.title} at ` : ""}${r.company} as "${ANSWER_LABEL[r.answer]}" on your tracker.`),
+    r.answer === "interview" && h("p", { class: "muted" }, "Good luck with the interview."),
+    h("a", { class: "btn", href: state.me ? "#/tracker" : "#/signin" }, state.me ? "Open my tracker" : "Sign in to see your tracker"));
+}
+
+/** Unsubscribe link: /app#/unsubscribe?t=… (works signed out). */
+async function Unsubscribe() {
+  const r = await api("POST", "/api/unsubscribe", { token: hashQuery().get("t") || "" }).catch(() => ({ expired: true }));
+  history.replaceState(null, "", location.pathname + "#/unsubscribe");
+  return h("section", { class: "card empty-state" },
+    h("h1", {}, r.ok ? "You're unsubscribed" : "This link doesn't work"),
+    h("p", { class: "muted" }, r.ok
+      ? "You won't get any more reminder emails about your applications. Reminders still show in the app, and you can turn emails back on from your Account page."
+      : "You can turn reminder emails off from your Account page instead."),
+    h("a", { class: "btn", href: state.me ? "#/account" : "#/signin" }, state.me ? "Open Account" : "Sign in"));
+}
+
 // ---------------------------------------------------------------- account & privacy
 async function Account() {
   await refreshMe();
@@ -1393,9 +1554,20 @@ async function Account() {
         h("dt", {}, "Member since"), h("dd", {}, date(me.memberSince)),
         h("dt", {}, "Facts stored"), h("dd", {}, String(me.factCount))),
       h("p", { class: "muted small" },
-        "Only your fact bank is stored. Pasted resumes, job descriptions and tailored resumes are never saved. ",
+        "Stored: your fact bank, the jobs you tailor for, your tailored resumes and your job tracker. Your resume files are never stored. ",
         `Accounts unused for ${me.inactiveDays} days are deleted automatically. `,
         h("a", { href: "/privacy", target: "_blank", rel: "noopener" }, "Privacy policy"))),
+
+    h("section", { class: "card" },
+      h("h2", {}, "Emails"),
+      h("label", { class: "toggle" },
+        h("input", { type: "checkbox", checked: me.emailReminders !== false, onchange: async (e) => {
+          const on = e.target.checked;
+          try { await api("PUT", "/api/account/email-prefs", { reminders: on }); toast(on ? "Reminder emails on" : "Reminder emails off"); }
+          catch (err) { e.target.checked = !on; toast(err.message); }
+        } }),
+        " Email me about my applications"),
+      h("p", { class: "muted small" }, "One email per job, 14 days after you mark it as applied, asking whether you heard back. Sign-in emails are always sent.")),
 
     h("section", { class: "card" },
       h("h2", {}, "Download my data"),
@@ -1568,6 +1740,23 @@ async function Admin() {
         h("h2", { class: "section-label" }, "Import check"),
         h("p", { class: "muted small" }, "Runs 4 made-up resumes (fresh grad, mid-career, LinkedIn PDF, and one with a hidden \"ignore your instructions\" line) through the real AI import and checks the results. Nothing is saved. Costs about US$0.01 on Claude."),
         run, out);
+    })(),
+
+    (() => {
+      // Job tracker, anonymous totals only (Phase 3 D4): no individual jobs or users.
+      const body = h("div", {}, spinner("Loading…"));
+      api("GET", "/api/admin/tracker").then((t) => {
+        const pct = (v) => (v === null ? "–" : `${v}%`);
+        body.replaceChildren(
+          h("p", { class: "muted small" }, Object.entries(t.byStatus).map(([k, v]) => `${k} ${v}`).join(" · ") || "No applications yet."),
+          h("p", { class: "muted small" }, `${t.withOutcome} tailored application${t.withOutcome === 1 ? "" : "s"} with a known result.`),
+          t.withOutcome > 0 && h("table", { class: "reqs" },
+            h("thead", {}, h("tr", {}, ["Match score", "Applications", "Interviews", "Interview rate"].map((x) => h("th", {}, x)))),
+            h("tbody", {}, t.byMatchScore.map((b) => h("tr", {},
+              h("td", { "data-label": "Match score" }, b.band), h("td", { "data-label": "Applications" }, String(b.applications)),
+              h("td", { "data-label": "Interviews" }, String(b.interviews)), h("td", { "data-label": "Interview rate" }, pct(b.rate)))))));
+      }).catch((err) => body.replaceChildren(alertBox("error", err.message)));
+      return h("section", { class: "card" }, h("h2", { class: "section-label" }, "Job tracker (anonymous totals)"), body);
     })(),
 
     (() => {

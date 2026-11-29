@@ -599,3 +599,31 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
   .site-main > .site-article, .site-main > .page-head, .site-main > section.card { max-width: 860px; margin-left: auto; margin-right: auto; }
 }
 .site-main .guide-list { padding-left: 0; }
+
+/* ---------------------------------------------------------------- tracker (Phase 3) */
+.row.space-between { justify-content: space-between; align-items: center; }
+.row.space-between h1 { margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+.stat-value { font-size: 1.5rem; font-weight: 800; }
+.board { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  body:has(.board) .view { max-width: 1240px; }
+  .board { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; }
+}
+.col { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem; min-width: 0; }
+.col.drop { outline: 2px dashed var(--accent); }
+.col-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.95rem; margin: 0 0 0.4rem; }
+.count-chip { font-size: 0.75rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 0 0.5rem; }
+.empty-col { margin: 0.25rem 0; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.app-card { border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem; background: var(--bg); overflow-wrap: anywhere; cursor: grab; }
+.app-card:active { cursor: grabbing; }
+.app-head { display: flex; flex-direction: column; }
+.app-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; align-items: center; }
+.app-actions select { max-width: 100%; }
+.app-more { margin-top: 0.35rem; }
+.app-more summary { cursor: pointer; color: var(--accent); }
+.app-more textarea, .app-more input { width: 100%; max-width: 100%; box-sizing: border-box; }
+.nudge { margin-top: 0.35rem; padding: 0.3rem 0.45rem; border-radius: 6px; background: var(--warn-bg); color: var(--warn); }
+.prompt-card .prompt + .prompt { border-top: 1px solid var(--line); padding-top: 0.6rem; margin-top: 0.6rem; }
+.prompt p { margin: 0 0 0.4rem; }

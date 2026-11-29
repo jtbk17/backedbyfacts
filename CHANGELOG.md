@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — Phase 3: job tracker (built 2026-12-01, not yet live)
+
+- New **Tracker** tab: Saved → Applied → Interviewing → Offer / Rejected / Withdrawn. Drag cards on a computer, or use each card's status menu.
+- Downloading a resume puts the job on your tracker automatically (one card per job).
+- Add any job by hand, optionally with its job ad; then "Tailor a resume for this job" in one tap.
+- 14 days after you apply: one email (and a note in the app) asking "Did you hear back?". One tap to answer. Turn emails off on the Account page or with the unsubscribe link.
+- A week after applying: a gentle "consider a follow-up" note in the app.
+- Your stats: jobs added this month, response rate, interview rate.
+- **Fix:** email sign-in links opened in a new browser tab now sign you in (they used to land on the sign-in screen).
+- "Import" moved from the bottom tab bar to a button on My facts.
+- Privacy policy: job tracker data, reminder emails, and anonymous totals.
+
 ## 2026-11-30 — Blog, resume examples and free ATS template (live)
 
 - Blog with 5 guides: Singapore resume format, fresh graduate resume, tailoring your resume honestly, ATS-friendly resumes, cover letters.
