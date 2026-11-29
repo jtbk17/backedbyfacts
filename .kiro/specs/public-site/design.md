@@ -1,6 +1,6 @@
 # Design: Public website, SEO and analytics
 
-**Status:** draft for owner review (2026-11-30). Requirements: `requirements.md`. Decisions: end of this file.
+**Status:** approved by the owner 2026-11-30 (D1 `/app`, D2 owner writes the guides, D3 advanced consent mode, D4 server-side app events). Requirements: `requirements.md`. Decisions: end of this file.
 
 ## Overview
 
@@ -70,7 +70,7 @@ Unit: build output (titles, canonicals, sitemap, robots, JSON-LD), routing/CSP p
 
 ## Decisions for the owner
 
-- **D1. Address of the app: `/app` (recommended).** Short and clear. Alternative: `app.backedbyfacts.com` (a subdomain): cleaner separation, but GA4 cross-domain setup, a second address for sign-in, and more moving parts.
-- **D2. Two starter guides.** Suggested: (a) "How to tailor your resume to a MyCareersFuture job ad (without making things up)", (b) "Fresh graduate resume in Singapore: what to include and what to leave out (no photo, NRIC, age)". Alternatives: "Resume for career switchers in Singapore", "How ATS reads your resume". Pick two, or name your own.
-- **D3. Consent mode: "advanced" (recommended)** — Google's script loads but sets no cookies until Accept; declined visitors still send anonymous, cookieless pings that GA4 uses to estimate totals. *Alternative "basic":* nothing is sent at all until Accept (stricter, but GA4 sees only those who accept, typically 40–70% of visitors).
-- **D4. App events sent from our server (recommended)** so the app page stays free of Google scripts. Needs one extra secret (`GA_API_SECRET`, created in GA4 → Admin → Data streams → Measurement Protocol). *Alternative:* load Google's script in the app too: no secret, but third-party code would run on the pages that show people's facts and resumes.
+- **D1 — approved: `/app`** (also slightly better for SEO: one domain, no cross-domain GA setup). Short and clear. Alternative: `app.backedbyfacts.com` (a subdomain): cleaner separation, but GA4 cross-domain setup, a second address for sign-in, and more moving parts.
+- **D2 — owner writes the guides.** Build ships the guides system and a template (`content/guides/_template.md`, not published). Claude drafts Home / How it works / FAQ for owner review. Original suggestions: Suggested: (a) "How to tailor your resume to a MyCareersFuture job ad (without making things up)", (b) "Fresh graduate resume in Singapore: what to include and what to leave out (no photo, NRIC, age)". Alternatives: "Resume for career switchers in Singapore", "How ATS reads your resume". Pick two, or name your own.
+- **D3 — approved: "advanced"** — Google's script loads but sets no cookies until Accept; declined visitors still send anonymous, cookieless pings that GA4 uses to estimate totals. *Alternative "basic":* nothing is sent at all until Accept (stricter, but GA4 sees only those who accept, typically 40–70% of visitors).
+- **D4 — approved: server-side app events** so the app page stays free of Google scripts. Needs one extra secret (`GA_API_SECRET`, created in GA4 → Admin → Data streams → Measurement Protocol). *Alternative:* load Google's script in the app too: no secret, but third-party code would run on the pages that show people's facts and resumes.

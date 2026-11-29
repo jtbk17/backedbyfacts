@@ -2,7 +2,7 @@
 
 **Goal:** public pages that search engines can index and visitors can understand before signing in, plus Google Search Console and GA4 to measure what works.
 
-**Status:** draft for owner review (2026-11-30). Agreed in principle 2026-11-29 (do this before Phase 3; GSC + GA4 wanted; the "no tracking" promise covers app data, not the website).
+**Status:** approved by the owner 2026-11-30. Agreed in principle 2026-11-29 (do this before Phase 3; GSC + GA4 wanted; the "no tracking" promise covers app data, not the website).
 
 ## What exists today (and what changes)
 
@@ -15,7 +15,7 @@
 
 ## R1. Public pages
 1. Plain HTML pages with their text in the page (no JavaScript needed to read them), built at deploy time from Markdown files in `content/`.
-2. Pages: **Home** (what it is, the "every line backed by your facts" promise, how it works in 3 steps, who it's for, "Get started free" → `/app`), **How it works**, **FAQ**, **Guides** index, 2 starter guides (owner picks topics, D2), **Privacy**.
+2. Pages: **Home** (what it is, the "every line backed by your facts" promise, how it works in 3 steps, who it's for, "Get started free" → `/app`), **How it works**, **FAQ**, **Guides** index, guides written by the owner (a template is provided; D2), **Privacy**.
 3. Shared header (logo, How it works, Guides, FAQ, "Sign in" / "Get started") and footer (privacy, contact).
 4. Works at 360 px wide with no sideways scrolling; light and dark mode; fast (Lighthouse performance ≥ 90 on phone).
 5. Singapore English (UK spelling), matching the app.
