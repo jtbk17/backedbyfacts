@@ -18,12 +18,11 @@ const TYPES = {
   ".csv": "text/csv", ".txt": "text/plain", ".woff2": "font/woff2", ".map": "application/json",
 };
 
-/** Static assets the way Cloudflare serves them: /x → x.html, unknown → SPA index. */
+/** Static assets the way Cloudflare serves them with html_handling = "none": exact files only, else 404. */
 const assets = {
   async fetch(request) {
     const path = decodeURIComponent(new URL(request.url).pathname);
-    const candidates = path.endsWith("/") ? [path + "index.html"] : [path, path + ".html"];
-    for (const p of [...candidates, "/index.html"]) {
+    for (const p of [path]) {
       const file = normalize(join(DIST, p));
       if (!file.startsWith(normalize(DIST).replace(/[\\/]$/, "") + sep)) continue; // no path traversal
       try {

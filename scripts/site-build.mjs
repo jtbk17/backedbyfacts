@@ -1,0 +1,144 @@
+// Public website builder: Markdown in content/ → static HTML pages, sitemap,
+// robots.txt and a 404 page. Pure (no file writes) so tests can check it;
+// scripts/build.mjs writes the result into dist/.
+//
+// Page front matter (between --- lines):  title, description, h1, lead, path,
+// schema (home | faq), robots. Guides also: date, updated, author.
+// Files whose name starts with "_" are never published (e.g. the template).
+// Raw HTML inside Markdown is shown as text, never run; <!-- notes --> are removed.
+
+import { Marked } from "marked";
+
+export const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+export const slugify = (s) => String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+/** Split "---\nkey: value\n---\nbody". Values are plain text (no quotes needed). */
+export function frontMatter(src) {
+  const text = String(src).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(text);
+  if (!m) return { meta: {}, body: text };
+  const meta = {};
+  for (const line of m[1].split("\n")) {
+    const kv = /^([A-Za-z_]+):\s*(.*)$/.exec(line);
+    if (kv) meta[kv[1].toLowerCase()] = kv[2].trim();
+  }
+  return { meta, body: m[2] };
+}
+
+function makeMarked() {
+  const marked = new Marked({ gfm: true });
+  marked.use({
+    renderer: {
+      html(token) { return escapeHtml(token.text); }, // raw HTML is shown, never run
+      heading(token) {
+        const inner = this.parser.parseInline(token.tokens);
+        return `<h${token.depth} id="${slugify(inner)}">${inner}</h${token.depth}>\n`;
+      },
+      link(token) {
+        const inner = this.parser.parseInline(token.tokens);
+        const href = String(token.href || "");
+        if (!/^(https?:|mailto:|\/|#)/i.test(href)) return inner; // no javascript: etc.
+        const ext = /^https?:/i.test(href) && !href.startsWith("https://backedbyfacts.com");
+        return `<a href="${escapeHtml(href)}"${ext ? ' rel="noopener" target="_blank"' : ""}>${inner}</a>`;
+      },
+    },
+  });
+  return marked;
+}
+
+const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+
+/** FAQPage entries from "## Question" headings and the text under each. */
+export function faqEntries(html) {
+  const out = [];
+  const re = /<h2[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2|$)/g;
+  let m;
+  while ((m = re.exec(html)) !== null) out.push({ q: plain(m[1]), a: plain(m[2]) });
+  return out.filter((e) => e.q && e.a);
+}
+
+const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+
+/**
+ * @param files   [{ name: "pages/home.md" | "guides/x.md", text }]
+ * @param layout  templates/layout.html
+ * @param config  site.config.json
+ * @param today   "YYYY-MM-DD" (lastmod fallback)
+ * @returns { pages: [{ path, file, html, lastmod, inSitemap }], sitemap, robots, notFound }
+ */
+export function buildSite({ files, layout, config, today }) {
+  const marked = makeMarked();
+  const origin = config.origin.replace(/\/$/, "");
+  const year = today.slice(0, 4);
+  const docs = files
+    .filter((f) => /\.md$/.test(f.name) && !/(^|\/)_/.test(f.name))
+    .map((f) => {
+      const { meta, body } = frontMatter(f.text);
+      const isGuide = f.name.startsWith("guides/");
+      const slug = f.name.replace(/^.*\//, "").replace(/\.md$/, "");
+      const path = isGuide ? `/guides/${slugify(slug)}` : (meta.path || `/${slugify(slug)}`);
+      const html = marked.parse(body.replace(/<!--[\s\S]*?-->/g, ""));
+      return { meta, html, isGuide, path };
+    });
+  const guides = docs.filter((d) => d.isGuide).sort((a, b) => String(b.meta.date || "").localeCompare(String(a.meta.date || "")));
+
+  const render = ({ path, title, description, ogTitle, body, ld = [], robots = "index, follow", ogType = "website" }) => {
+    const canonical = origin + (path === "/" ? "/" : path);
+    const vars = {
+      title: escapeHtml(title), description: escapeHtml(description), canonical: escapeHtml(canonical), robots,
+      ogType, siteName: escapeHtml(config.name), ogTitle: escapeHtml(ogTitle || title), origin: escapeHtml(origin),
+      gaId: escapeHtml(config.gaMeasurementId || ""), contact: escapeHtml(config.contactEmail), year,
+      jsonld: ld.map(jsonLd).join("\n"), body,
+      navHow: path === "/how-it-works" ? ' aria-current="page"' : "",
+      navFaq: path === "/faq" ? ' aria-current="page"' : "",
+      navGuides: guides.length ? `<a href="/guides"${path.startsWith("/guides") ? ' aria-current="page"' : ""}>Guides</a>` : "",
+    };
+    return layout.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
+  };
+
+  const pages = [];
+  const add = (path, html, lastmod, inSitemap = true) => pages.push({ path, file: path === "/" ? "index.html" : `${path.slice(1)}/index.html`, html, lastmod, inSitemap });
+
+  for (const d of docs.filter((x) => !x.isGuide)) {
+    const m = d.meta;
+    const ld = [];
+    if (m.schema === "home") {
+      ld.push({ "@context": "https://schema.org", "@type": "Organization", name: config.name, url: origin + "/", logo: origin + "/favicon.svg", email: config.contactEmail });
+      ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: config.name, url: origin + "/" });
+    }
+    if (m.schema === "faq") {
+      ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqEntries(d.html).map((e) => ({ "@type": "Question", name: e.q, acceptedAnswer: { "@type": "Answer", text: e.a } })) });
+    }
+    const hero = m.schema === "home"
+      ? `<section class="hero"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="hero-cta"><a class="btn btn-primary btn-lg" href="/app" data-event="get_started_click">Get started free</a> <a class="btn btn-lg" href="/how-it-works">How it works</a></p></section>`
+      : `<header class="page-head"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}</header>`;
+    add(d.path, render({ path: d.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, robots: m.robots || "index, follow",
+      body: `${hero}\n<article class="card site-article">${d.html}</article>` }), m.updated || today);
+  }
+
+  if (guides.length) {
+    const list = guides.map((g) => `<li><a href="${g.path}"><strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong></a><p class="muted small">${escapeHtml(g.meta.description)}</p></li>`).join("\n");
+    add("/guides", render({ path: "/guides", title: `Guides: resumes and job hunting in Singapore | ${config.name}`, description: "Practical guides to tailoring your resume and applying for jobs in Singapore, without making anything up.",
+      body: `<header class="page-head"><h1>Guides</h1><p class="lead">Practical, honest advice for job seekers in Singapore.</p></header>\n<section class="card"><ul class="guide-list">${list}</ul></section>` }),
+      guides.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1));
+    for (const g of guides) {
+      const m = g.meta;
+      const published = m.date || today, modified = m.updated || published;
+      const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: m.h1 || m.title, description: m.description,
+        datePublished: published, dateModified: modified, author: { "@type": "Organization", name: m.author || config.name },
+        publisher: { "@type": "Organization", name: config.name, logo: { "@type": "ImageObject", url: origin + "/favicon.svg" } },
+        mainEntityOfPage: origin + g.path, image: origin + "/og.png" }];
+      add(g.path, render({ path: g.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, ogType: "article",
+        body: `<header class="page-head"><p class="small"><a href="/guides">← Guides</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="muted small">Updated ${escapeHtml(modified)}</p></header>\n<article class="card site-article">${g.html}</article>` }), modified);
+    }
+  }
+
+  const notFound = render({ path: "/404", title: `Page not found | ${config.name}`, description: "This page doesn't exist.", robots: "noindex",
+    body: `<header class="page-head"><h1>Page not found</h1><p class="lead">That page doesn't exist, or it has moved.</p></header><section class="card"><p><a href="/">Home</a> · <a href="/how-it-works">How it works</a> · <a href="/faq">FAQ</a> · <a href="/app">Open the app</a></p></section>` });
+
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.inSitemap)
+    .map((p) => `  <url><loc>${escapeHtml(origin + (p.path === "/" ? "/" : p.path))}</loc><lastmod>${escapeHtml(p.lastmod)}</lastmod></url>`).join("\n")}\n</urlset>\n`;
+  // /app isn't blocked here: it carries a noindex tag, which Google has to crawl to see.
+  const robots = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
+  return { pages, sitemap, robots, notFound };
+}

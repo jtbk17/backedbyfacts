@@ -162,7 +162,7 @@ export async function logout(env, request) {
 /**
  * POST /api/auth/email { email }
  * Sends a single-use link valid for 15 minutes. The link points at
- * /#/email-login?token=… — the token sits in the URL fragment, so it is never
+ * /app#/email-login?token=… — the token sits in the URL fragment, so it is never
  * sent to servers or leaked via Referer, and email scanners that pre-open
  * links can't use it up (the page must POST it back with JavaScript).
  */
@@ -200,7 +200,7 @@ export async function requestEmailLink(env, request, url, body) {
   const token = randomToken();
   await env.DB.prepare("INSERT INTO login_links (token_hash, email, ip_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?)")
     .bind(await sha256(token), email, ipHash, new Date(now).toISOString(), new Date(now + LINK_MINUTES * 6e4).toISOString()).run();
-  const link = `${url.origin}/#/email-login?token=${token}`;
+  const link = `${url.origin}/app#/email-login?token=${token}`;
 
   // Local development without Resend: show the link instead of emailing it.
   if (!emailConfigured(env) && opts.dev) return json({ ok: true, devLink: link });
@@ -256,7 +256,7 @@ function decodeJwtPayload(jwt) {
 
 export async function googleCallback(env, request, url, fetchImpl = fetch) {
   const fail = (why) => {
-    const headers = new Headers({ location: `/#/signin?error=${encodeURIComponent(why)}` });
+    const headers = new Headers({ location: `/app#/signin?error=${encodeURIComponent(why)}` });
     headers.append("set-cookie", cookie(STATE_COOKIE, "", 0, "/api/auth"));
     return new Response(null, { status: 302, headers });
   };
@@ -293,7 +293,7 @@ export async function googleCallback(env, request, url, fetchImpl = fetch) {
     if (err instanceof ApiError) return fail(err.message); // not invited / app full
     throw err;
   }
-  const headers = new Headers({ location: "/" });
+  const headers = new Headers({ location: "/app" });
   headers.append("set-cookie", sessionCookie);
   headers.append("set-cookie", cookie(STATE_COOKIE, "", 0, "/api/auth"));
   return new Response(null, { status: 302, headers });

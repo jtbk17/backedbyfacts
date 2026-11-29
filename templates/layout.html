@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="robots" content="{{robots}}">
+<meta property="og:type" content="{{ogType}}">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:title" content="{{ogTitle}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{origin}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ogTitle}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="{{origin}}/og.png">
+<meta name="ga-id" content="{{gaId}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="/site.js"></script>
+{{jsonld}}
+</head>
+<body class="site">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar site-top">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Backed by Facts</a>
+<nav class="site-nav" aria-label="Site">
+<a href="/how-it-works"{{navHow}}>How it works</a>
+{{navGuides}}
+<a href="/faq"{{navFaq}}>FAQ</a>
+<a href="/app#/signin" class="site-signin" data-event="sign_in_click">Sign in</a>
+<a href="/app" class="btn btn-primary btn-sm" data-event="get_started_click">Get started free</a>
+</nav>
+</header>
+<main id="main" class="view prose site-main">
+{{body}}
+</main>
+<footer class="footer site-footer">
+<a href="/how-it-works">How it works</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy policy</a> · <a href="mailto:{{contact}}">{{contact}}</a> · <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
+<p class="muted small">© {{year}} Backed by Facts · Made in Singapore</p>
+</footer>
+<div class="consent" role="dialog" aria-label="Cookies" aria-live="polite" hidden>
+<p>We use Google Analytics cookies to see which pages help people. They're only on this website, never on your facts or resumes. <a href="/privacy#website-analytics">Details</a></p>
+<div class="consent-actions"><button type="button" class="btn btn-sm" data-consent="denied">Decline</button><button type="button" class="btn btn-primary btn-sm" data-consent="granted">Accept</button></div>
+</div>
+</body>
+</html>

@@ -40,7 +40,7 @@ async function eventually(fn, ms = 3000) {
 }
 
 async function signIn(email) {
-  await page.goto(srv.url + "/#/signin");
+  await page.goto(srv.url + "/app#/signin");
   const form = page.locator("form", { has: page.getByRole("button", { name: "Dev sign in" }) });
   await form.locator("input").fill(email);
   await form.getByRole("button", { name: "Dev sign in" }).click();
@@ -49,7 +49,7 @@ async function signIn(email) {
 }
 
 async function askForQuestions(note) {
-  await page.goto(srv.url + "/#/interview");
+  await page.goto(srv.url + "/app#/interview");
   await page.getByRole("textbox", { name: "Rough note" }).fill(note);
   await page.getByRole("button", { name: "Next" }).click();
 }
@@ -59,7 +59,7 @@ describe("AT-0.5 kill switch, through the UI", () => {
     await signIn("boss@example.com");
 
     // Admin presses the kill switch.
-    await page.goto(srv.url + "/#/admin");
+    await page.goto(srv.url + "/app#/admin");
     await page.getByRole("button", { name: "Pause AI (kill switch)" }).click();
     await expect.poll(() => page.getByRole("button", { name: "Resume AI" }).isVisible()).toBe(true);
     await expect.poll(() => page.getByText("AI features are paused. Users see a maintenance message").isVisible()).toBe(true);
@@ -71,12 +71,12 @@ describe("AT-0.5 kill switch, through the UI", () => {
     expect(await page.getByText("What changed before and after?").count()).toBe(0);
 
     // Non-AI features keep working.
-    await page.goto(srv.url + "/#/bank");
+    await page.goto(srv.url + "/app#/bank");
     await expect.poll(() => page.locator("h1").first().textContent()).toBeTruthy();
     expect(await page.getByText(PAUSED).count()).toBe(0);
 
     // Resume → the same action works with no other step.
-    await page.goto(srv.url + "/#/admin");
+    await page.goto(srv.url + "/app#/admin");
     await page.getByRole("button", { name: "Resume AI" }).click();
     await expect.poll(() => page.getByRole("button", { name: "Pause AI (kill switch)" }).isVisible()).toBe(true);
     await askForQuestions("made the monthly report faster");
@@ -101,24 +101,24 @@ describe("AT-0.9 feedback button, through the UI", () => {
   }
 
   it("signed out: saved with no user, the page path, the browser's user agent, status new", async () => {
-    await page.goto(srv.url + "/#/signin");
+    await page.goto(srv.url + "/app#/signin");
     await sendFeedback("bug", "The sign-in button is hard to find");
     const [row] = await eventually(() => { const r = rows("SELECT * FROM feedback"); return r.length && r; });
-    expect(row).toMatchObject({ type: "bug", message: "The sign-in button is hard to find", page_url: "/#/signin", status: "new", user_id: null });
+    expect(row).toMatchObject({ type: "bug", message: "The sign-in button is hard to find", page_url: "/app#/signin", status: "new", user_id: null });
     expect(row.user_agent).toMatch(/Chrome|Edg/);
   }, 30_000);
 
   it("signed in: saved against the user; the page URL never keeps query strings", async () => {
     await signIn("jane@example.com");
-    await page.goto(srv.url + "/#/bank?token=secret123");
+    await page.goto(srv.url + "/app#/bank?token=secret123");
     await sendFeedback("feature_request", "Let me reorder my roles");
     const [row] = await eventually(() => { const r = rows("SELECT f.*, u.email FROM feedback f JOIN users u ON u.id = f.user_id"); return r.length && r; });
-    expect(row).toMatchObject({ type: "feature_request", email: "jane@example.com", page_url: "/#/bank" });
+    expect(row).toMatchObject({ type: "feature_request", email: "jane@example.com", page_url: "/app#/bank" });
     expect(JSON.stringify(rows("SELECT * FROM feedback"))).not.toContain("secret123");
   }, 30_000);
 
   it("a filled honeypot looks like success to the bot but stores nothing", async () => {
-    await page.goto(srv.url + "/#/signin");
+    await page.goto(srv.url + "/app#/signin");
     await sendFeedback("other", "buy cheap pills", { honeypot: "http://spam.example" });
     await new Promise((r) => setTimeout(r, 300));
     expect(rows("SELECT * FROM feedback")).toHaveLength(0);

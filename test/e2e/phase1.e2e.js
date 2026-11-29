@@ -36,7 +36,7 @@ const visible = (locator) => expect.poll(() => locator.isVisible(), { timeout: 1
 const noSideScroll = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(WIDTH);
 
 async function signIn(email) {
-  await page.goto(srv.url + "/#/signin");
+  await page.goto(srv.url + "/app#/signin");
   const form = page.locator("form", { has: page.getByRole("button", { name: "Dev sign in" }) });
   await form.locator("input").fill(email);
   await form.getByRole("button", { name: "Dev sign in" }).click();
@@ -80,13 +80,13 @@ describe("AT-1.11 activation: sign-in → import a 2-page PDF → confirm all, i
     await visible(page.getByText(/facts? added for review/));
 
     // Confirm every group with its "Confirm all" button.
-    for (let i = 0; i < 10; i++) {
+    const done = page.getByRole("heading", { name: "All reviewed" });
+    for (let i = 0; i < 40 && !(await done.isVisible()); i++) {
       const btn = page.getByRole("button", { name: /^Confirm all/ }).first();
-      if (!(await btn.count())) break;
-      await btn.click();
-      await page.waitForTimeout(150);
+      if (await btn.count()) await btn.click();
+      await page.waitForTimeout(200);
     }
-    await visible(page.getByRole("heading", { name: "All reviewed" }));
+    await visible(done);
     const elapsed = Date.now() - t0;
     expect(elapsed).toBeLessThan(120_000);
 
@@ -102,7 +102,7 @@ describe("AT-1.5 review screen", () => {
   it("groups by job; confirm, edit, merge, split and delete each work; 'Confirm all' touches one group only", async () => {
     await signIn("jane@example.com");
     await seedReview();
-    await page.goto(srv.url + "/#/review");
+    await page.goto(srv.url + "/app#/review");
     await visible(page.getByRole("heading", { name: "Review your facts" }));
     for (const name of ["Data Analyst, Acme", "Intern, Beta", "Projects", "Other background"]) await visible(group(name));
     await noSideScroll(); // AT-X.4
@@ -154,7 +154,7 @@ describe("AT-1.8 'Add a number' nudge", () => {
       profile: { name: "Jane" }, roles: [{ id: "R1", title: "Marketer", org: "Acme", dates: "2022" }],
       facts: [{ kind: "R1", text: "Improved website traffic" }, { kind: "R1", text: "Helped the sales team" }, { kind: "R1", text: "Grew signups by 20%" }],
     });
-    await page.goto(srv.url + "/#/bank");
+    await page.goto(srv.url + "/app#/bank");
     const fact = (t) => page.locator(".fact", { hasText: t });
     await visible(fact("Improved website traffic").getByRole("group", { name: "Add a number" }));
     expect(await fact("Grew signups by 20%").getByRole("group", { name: "Add a number" }).count()).toBe(0); // AT-1.7 in the UI

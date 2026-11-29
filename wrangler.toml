@@ -16,13 +16,17 @@ routes = [
 # scripts/build.mjs, automatically before every `wrangler dev` / `deploy`.
 [build]
 command = "node scripts/build.mjs"
-watch_dir = "public"
+watch_dir = ["public", "content", "templates"]
 
 # The Worker runs first so it can add security headers and keep /api/* behind sessions.
 [assets]
 directory = "dist"
 binding = "ASSETS"
 run_worker_first = true
+# The Worker asks for exact files (e.g. /how-it-works/index.html), so no automatic
+# .html / trailing-slash handling; unknown files are a plain 404 (the Worker shows 404.html).
+html_handling = "none"
+not_found_handling = "none"
 
 # Free Cloudflare Workers AI (no API key; shared free daily allowance).
 [ai]
@@ -39,6 +43,9 @@ migrations_dir = "migrations"
 # in with: npx wrangler secret put GOOGLE_CLIENT_SECRET
 GOOGLE_CLIENT_ID = "117407233988-7jovspnmbhb8mur4s55ig034so5q2qdc.apps.googleusercontent.com"
 AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+# Google Analytics 4 Measurement ID (not secret; also in site.config.json for the
+# public pages). The app's server-side events also need the GA_API_SECRET secret.
+GA_MEASUREMENT_ID = "G-BXJ13QR0EQ"
 # First-choice AI: "anthropic" (Claude, needs the ANTHROPIC_API_KEY secret; capped by
 # monthly_budget_usd on the admin page) or "workers-ai" (free only). Admin page can override.
 AI_PROVIDER = "anthropic"

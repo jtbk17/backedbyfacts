@@ -48,6 +48,10 @@ const COMMON_HEADERS = {
 const PAGE_CSP =
   "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
 const API_CSP = "default-src 'none'; frame-ancestors 'none'";
+// Public website pages only (never /app): also allows Google Analytics 4.
+const GA_HOSTS = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+const PUBLIC_CSP =
+  `default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
 
 function withSecurityHeaders(res, url, csp) {
   const out = new Response(res.body, res);
@@ -359,6 +363,44 @@ export default {
       }
       return withSecurityHeaders(res, url, API_CSP);
     }
-    return withSecurityHeaders(await env.ASSETS.fetch(request), url, PAGE_CSP);
+    return servePage(request, env, url);
   },
 };
+
+// ---------------------------------------------------------------- pages
+//   /app                      → the app (strict PAGE_CSP, noindex)
+//   /, /how-it-works, /faq, /guides, /guides/x, /privacy → public pages (PUBLIC_CSP, GA4 allowed)
+//   /file.ext                 → static file
+//   /x/ → /x, /x.html → /x, /index.html → /   (one address per page, 301)
+//   anything else             → 404.html with status 404
+
+const assetAt = (env, url, file) => env.ASSETS.fetch(new Request(new URL(file, url), { method: "GET" }));
+const redirect = (url, path) => Response.redirect(new URL(path + url.search, url).toString(), 301);
+
+async function servePage(request, env, url) {
+  const path = url.pathname;
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  if (path === "/index.html" || path === "/app/index.html") return redirect(url, path.replace(/index\.html$/, "").replace(/\/$/, "") || "/");
+  if (/\.html$/.test(path) && path !== "/404.html") return redirect(url, path.replace(/(\/index)?\.html$/, ""));
+  if (path.length > 1 && path.endsWith("/")) return redirect(url, path.replace(/\/+$/, ""));
+
+  if (path === "/app") {
+    const res = withSecurityHeaders(await assetAt(env, url, "/app/index.html"), url, PAGE_CSP);
+    res.headers.set("x-robots-tag", "noindex, nofollow");
+    return res;
+  }
+  if (/\.[a-z0-9]+$/i.test(path)) {
+    const res = await env.ASSETS.fetch(request);
+    if (res.status !== 404) return withSecurityHeaders(res, url, PAGE_CSP);
+    return notFoundPage(env, url);
+  }
+  const res = await assetAt(env, url, path === "/" ? "/index.html" : `${path}/index.html`);
+  if (res.status === 404) return notFoundPage(env, url);
+  return withSecurityHeaders(res, url, PUBLIC_CSP);
+}
+
+async function notFoundPage(env, url) {
+  const page = await assetAt(env, url, "/404.html");
+  const res = new Response(page.status === 200 ? page.body : "Not found", { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
+  return withSecurityHeaders(res, url, PUBLIC_CSP);
+}

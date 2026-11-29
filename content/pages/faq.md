@@ -1,0 +1,47 @@
+---
+title: FAQ: Backed by Facts resume tailoring
+description: Answers to common questions about Backed by Facts: is it free, does the AI make things up, which job sites work, and what happens to your data.
+h1: Frequently asked questions
+path: /faq
+schema: faq
+---
+
+## Is Backed by Facts free?
+
+Yes. It's free while we're launching: no credit card and no trial that runs out. There's a daily limit on tailored resumes to keep the service running for everyone.
+
+## Will the AI make things up on my resume?
+
+No. Every line must be backed by a fact you entered, and our checker, which is plain code rather than another AI, tests each line's numbers, employers, job titles, tools, skills and dates against those facts. If something can't be backed up, it's highlighted so you can fix it. It never goes through silently.
+
+## What does "100% sourced" mean?
+
+Every claim on that resume is backed by one of your facts. If you choose to keep a line the checker couldn't back up, the badge doesn't show.
+
+## What is the job match score?
+
+How much of what the job asks for your confirmed facts cover. Must-have skills count for half, the main duties for 30% and nice-to-have skills for 20%. It's calculated in code from your facts, not guessed by the AI.
+
+## Which job sites can I paste a link from?
+
+MyCareersFuture and most company career pages, including those run on Greenhouse and Lever. LinkedIn and JobStreet don't allow their pages to be read automatically, so for those, copy the job text and paste it in.
+
+## Can I edit the resume?
+
+Yes. Tap any line to edit it, link a different fact, use your original wording, move it, or remove it. You can also add a line from a fact the AI left out and change your skills list. Every edit is checked again.
+
+## What file formats can I download?
+
+PDF and Word (.docx), in a Classic or Compact layout. Both are single-column and easy for applicant tracking systems (ATS) to read.
+
+## Does it follow Singapore resume conventions?
+
+Yes: no photo, no NRIC, no date of birth or marital status, and UK spelling. Local qualifications such as Diplomas and "Honours with Distinction" are kept as you write them.
+
+## Is my data private?
+
+Your facts, resumes and the job ads you paste are visible only to you. They're never sold or used to train AI models. You can download everything or delete your account at any time from your account page. See the [privacy policy](/privacy).
+
+## Which AI does it use?
+
+Claude, by Anthropic. If Claude is unavailable, a backup AI from Cloudflare is used. Either way, the same checker tests every line.

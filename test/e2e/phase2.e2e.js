@@ -44,7 +44,7 @@ const visible = (locator, timeout = 10_000) => expect.poll(() => locator.isVisib
 const noSideScroll = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(WIDTH);
 
 async function signIn(email) {
-  await page.goto(srv.url + "/#/signin");
+  await page.goto(srv.url + "/app#/signin");
   const form = page.locator("form", { has: page.getByRole("button", { name: "Dev sign in" }) });
   await form.locator("input").fill(email);
   await form.getByRole("button", { name: "Dev sign in" }).click();
@@ -101,7 +101,7 @@ async function seedJane() {
 }
 
 async function tailor(jd = JD) {
-  await page.goto(srv.url + "/#/tailor");
+  await page.goto(srv.url + "/app#/tailor");
   await page.getByRole("textbox", { name: "Job description" }).fill(jd);
   await page.getByRole("button", { name: "Tailor my resume" }).click();
   await page.waitForURL((u) => u.hash.startsWith("#/resume/"), { timeout: 20_000 });
@@ -132,7 +132,7 @@ describe("AT-2.16 / 2.17 / 2.19 / 2.22 / 2.23 / X.4: generate, see sources, fix,
       out.roles[0].bullets.push({ text: "Built 6 dashboards in Python for 30 store managers", kind: "claim", facts: ["F1"] }); // Python unsupported
       return {};
     } });
-    await page.goto(srv.url + "/#/tailor");
+    await page.goto(srv.url + "/app#/tailor");
     await page.getByRole("textbox", { name: "Job description" }).fill(JD);
     const t0 = Date.now();
     await page.getByRole("button", { name: "Tailor my resume" }).click();
@@ -275,14 +275,14 @@ describe("AT-2.24 activation + AT-X.5 keyboard only", () => {
     await visible(page.getByText(/Read 2 pages from sg_fresh_grad\.pdf/));
     await page.getByRole("button", { name: "Import", exact: true }).press("Enter");
     await page.waitForURL((u) => u.hash === "#/review");
-    for (let i = 0; i < 10; i++) {
+    const done = page.getByRole("heading", { name: "All reviewed" });
+    for (let i = 0; i < 40 && !(await done.isVisible()); i++) {
       const btn = page.getByRole("button", { name: /^Confirm all/ }).first();
-      if (!(await btn.count())) break;
-      await btn.press("Enter");
-      await page.waitForTimeout(150);
+      if (await btn.count()) await btn.press("Enter");
+      await page.waitForTimeout(200);
     }
-    await visible(page.getByRole("heading", { name: "All reviewed" }));
-    await page.goto(srv.url + "/#/tailor");
+    await visible(done);
+    await page.goto(srv.url + "/app#/tailor");
     await page.getByRole("textbox", { name: "Job description" }).fill(JD);
     await page.getByRole("button", { name: "Tailor my resume" }).press("Enter");
     await page.waitForURL((u) => u.hash.startsWith("#/resume/"), { timeout: 20_000 });

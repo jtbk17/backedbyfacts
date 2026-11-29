@@ -61,7 +61,7 @@ describe("email sign-in link", () => {
     expect(sent[0].body.from).toBe("Backed by Facts <noreply@backedbyfacts.com>");
     // token lives in the URL fragment (never sent to servers) and isn't stored raw
     const token = tokenFromEmail();
-    expect(sent[0].body.text).toContain(`${PROD}/#/email-login?token=${token}`);
+    expect(sent[0].body.text).toContain(`${PROD}/app#/email-login?token=${token}`);
     expect(env.DB.raw.prepare("SELECT * FROM login_links WHERE token_hash = ?").get(token)).toBeUndefined();
 
     const v = await call("POST", "/api/auth/email/verify", { token });
@@ -140,7 +140,7 @@ describe("email sign-in link", () => {
     delete env.RESEND_API_KEY;
     env.DEV_LOGIN = "1";
     const r = await call("POST", "/api/auth/email", { email: "a@x.com" }, { origin: "http://localhost:8787" });
-    expect(r.body.devLink).toMatch(/^http:\/\/localhost:8787\/#\/email-login\?token=[0-9a-f]{64}$/);
+    expect(r.body.devLink).toMatch(/^http:\/\/localhost:8787\/app#\/email-login\?token=[0-9a-f]{64}$/);
     expect(sent).toHaveLength(0);
   });
 
