@@ -1,6 +1,6 @@
 # Design: Phase 3 — Job tracker and outcome capture
 
-**Status:** draft for owner review (2026-11-30). Requirements: `requirements.md`.
+**Status:** approved by the owner 2026-11-30 (D1 option C, D2 job title + company in emails, D3 in-app follow-up only, D4 anonymous totals). Requirements: `requirements.md`.
 
 ## Overview
 
@@ -68,7 +68,7 @@ ALTER TABLE users ADD COLUMN email_reminders INTEGER NOT NULL DEFAULT 1;
 | `src/applications.js` (new) | CRUD, `upsertFromExport`, status transitions (sets `applied_at` once, logs `status_changed`), `stats()` (R5). |
 | `src/outcomes.js` (new) | `runOutcomePrompts(env, now)`: finds due applications, respects `email_reminders`, caps at 80, creates tokens, sends email, sets `outcome_prompt_sent_at` before sending (so a crash can't double-send). `answerOutcome(token, answer)`, `unsubscribe(token)`. |
 | `src/email.js` | `sendEmail` accepts optional `headers` (for `List-Unsubscribe`). |
-| `src/tailoring.js` | `exportCheck` calls `upsertFromExport`. |
+| `src/tailoring.js` | `exportCheck` calls `upsertFromExport`; `createTailored` accepts `posting_id` to reuse a hand-added job's posting (reads the job ad with AI only then). |
 | `src/index.js` | Routes below; cron runs cleanup **and** `runOutcomePrompts`. |
 | `src/db.js` | Export + delete include `applications`, `email_tokens`. |
 | `public/app.js` | **Tracker** page `#/tracker` (board, card menu, add-by-hand form, notes, stats, in-app prompt banner, follow-up nudge); `#/outcome` and `#/unsubscribe` pages (work signed out); Account page email toggle; nav link "Tracker" (phone tab bar gets 6 items → "Import" moves into the "My facts" page header to keep 5 tabs). |
@@ -79,7 +79,8 @@ ALTER TABLE users ADD COLUMN email_reminders INTEGER NOT NULL DEFAULT 1;
 | Route | What |
 |---|---|
 | `GET /api/applications` | Board data + stats + due prompts |
-| `POST /api/applications` | Add by hand `{title, company, url?, notes?, status?}` |
+| `POST /api/applications` | Add by hand `{title, company, url?, notes?, status?, jobDescription?}`; a job ad creates a job posting (no AI) linked to the card |
+| `GET /api/postings/:id` | A saved job posting's title, company, link and text (to pre-fill the Tailor page) |
 | `PUT /api/applications/:id` | `{status?, title?, company?, notes?, url?}` |
 | `DELETE /api/applications/:id` | Delete |
 | `POST /api/applications/:id/outcome` | In-app answer `{answer}` (same effect as the email link) |
@@ -131,7 +132,7 @@ Unit/API: transitions, upsert on export (no duplicates), stats formula (AT-3.8),
 
 ## Decisions for the owner
 
-- **D1 — pending: owner asked for the options (A title+company only, B none, C title+company + optional job ad with "Tailor a resume for this job"; Claude recommends C).** For jobs applied to without tailoring here, so the tracker holds the whole job search. Hand-added ones aren't used in the "which resumes get interviews" numbers (they have no resume).
+- **D1 — approved 2026-11-30: option C.** Add a job by hand (title + company, optional link, notes and **optional pasted job ad**). With a job ad, the card gets "Tailor a resume for this job": the Tailor page opens pre-filled and the new resume reuses the same job posting, so the card stays one card (no duplicate).
 - **D2 — approved 2026-11-30: job title and company in the email.** "Did you hear back from Acme about the Data Analyst role?" is far more useful than "about a job you applied to". This means Resend (the email service) also sees that job title and company. The privacy policy would say so. *Alternative:* a generic email with no job details.
 - **D3 — approved 2026-11-30: in the app only.** A small "Consider a follow-up" note on the card. *Alternative:* also email it, which doubles reminder emails and uses more of the free email allowance.
 - **D4 — approved 2026-11-30: anonymous totals only.** For example "applications with a match score above 70 got interviews twice as often", used to improve the product and possibly shared publicly as aggregate statistics, never anyone's individual jobs. The privacy policy would say so, and outcomes stay deletable with the account. *Alternative:* use outcomes only for the user's own stats.

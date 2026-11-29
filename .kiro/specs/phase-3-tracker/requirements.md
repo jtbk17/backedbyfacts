@@ -2,7 +2,7 @@
 
 **Goal:** give users a reason to come back while they job hunt, and learn which applications lead to interviews (data no competitor in this niche has).
 
-**Status:** draft for owner review (2026-11-30). Nothing is built yet. Decisions for the owner: end of `design.md`.
+**Status:** approved by the owner 2026-11-30 (decisions at the end of `design.md`).
 
 ## What exists today (and what changes)
 
@@ -17,7 +17,8 @@
 ## R1. Applications
 1. An application belongs to one user and has: job title, company, status (`saved` · `applied` · `interviewing` · `offer` · `rejected` · `withdrawn`), `applied_at` (set the first time it becomes applied, never changed after), `status_updated_at`, notes (optional, ≤ 2,000 characters), `outcome` (null · `interview` · `no_response` · `rejected`), `outcome_prompt_sent_at`, and links to its job posting, the tailored resume used, and (Phase 4) a cover letter.
 2. **One application per job posting.** Downloading a resume for a posting creates the application (status `saved`) if none exists; downloading again for the same posting updates `resume_id` only (AT-3.1).
-3. Users can also **add an application by hand** (job title + company, optional link and notes) for jobs they applied to without tailoring (owner decision D1).
+3. Users can also **add an application by hand** (job title + company, optional link, notes and pasted job ad) for jobs they applied to without tailoring (owner decision D1, option C). With a job ad, the card offers **"Tailor a resume for this job"**; the resume made from it is linked to the same card, never a second one.
+   - **AT-3.10 [U]** A hand-added job with a job ad, tailored from its card, then downloaded → still one application, now with `resume_id` set.
 4. Users can edit title, company, notes and status, and delete an application. Deleting a job posting keeps its application but unlinks it (the history stays).
 5. Every status change logs `status_changed` (from → to), counts only (AT-3.2).
 
