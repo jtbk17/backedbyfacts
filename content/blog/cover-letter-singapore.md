@@ -3,8 +3,8 @@ title: How to Write a Cover Letter in Singapore (With Example)
 description: Do you need a cover letter for jobs in Singapore? When to send one, how long it should be, a simple structure, and a full example you can adapt.
 h1: How to write a cover letter in Singapore (with an example)
 lead: Many applications in Singapore don't ask for a cover letter. When one is asked for, or when you have a story your resume can't tell, a short, specific letter can tip the balance. Here's how to write one.
-date: 2026-11-30
-updated: 2026-11-30
+date: 2026-11-29
+updated: 2026-11-29
 author: Backed by Facts
 ---
 

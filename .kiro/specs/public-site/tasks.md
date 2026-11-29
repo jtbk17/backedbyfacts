@@ -1,6 +1,6 @@
 # Tasks: Public website, SEO and analytics
 
-Approved by the owner 2026-11-30 (D1 `/app`, D2 owner writes the guides, D3 advanced consent, D4 server-side app events).
+Approved by the owner 2026-11-29 (D1 `/app`, D2 owner writes the guides, D3 advanced consent, D4 server-side app events).
 
 - [x] 1. Build pipeline: Markdown → pages (`scripts/site-build.mjs`), layout, sitemap, robots, 404, app → `/app` — _AT-P.1, P.7_
 - [x] 2. Routing (clean URLs, 301s, real 404), public vs app security rules, old-link redirect, sign-in → `/app` — _AT-P.2, P.5_

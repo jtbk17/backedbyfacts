@@ -3,8 +3,8 @@ title: Resume Format for Singapore: What to Include & How to Format
 description: Photo, NRIC, age? What goes on a Singapore resume, what to leave off, and how to format it: fonts, margins, length and layout that work with ATS.
 h1: Resume format for Singapore: what to include, and what to leave out
 lead: Photo or no photo? NRIC? Age, race, marital status? Here's what a Singapore resume should look like today, and the details you're better off without.
-date: 2026-11-30
-updated: 2026-11-30
+date: 2026-11-29
+updated: 2026-11-29
 author: Backed by Facts
 ---
 

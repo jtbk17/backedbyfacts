@@ -3,8 +3,8 @@ title: Fresh Graduate Resume in Singapore: A Step-by-Step Guide
 description: No full-time experience yet? How to write a one-page fresh graduate resume in Singapore using internships, projects, CCAs and NS, with examples.
 h1: Fresh graduate resume in Singapore: a step-by-step guide
 lead: You have more to put on a resume than you think. Here's how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
-date: 2026-11-30
-updated: 2026-11-30
+date: 2026-11-29
+updated: 2026-11-29
 author: Backed by Facts
 ---
 

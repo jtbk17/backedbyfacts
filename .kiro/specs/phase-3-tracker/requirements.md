@@ -2,7 +2,7 @@
 
 **Goal:** give users a reason to come back while they job hunt, and learn which applications lead to interviews (data no competitor in this niche has).
 
-**Status:** approved by the owner 2026-11-30 (decisions at the end of `design.md`).
+**Status:** approved by the owner 2026-11-29 (decisions at the end of `design.md`).
 
 ## What exists today (and what changes)
 

@@ -3,8 +3,8 @@ title: How to Tailor Your Resume to a Job Description (Honestly)
 description: A practical method for tailoring your resume to each job description: read the ad, match your real experience, use the right words, and never invent skills.
 h1: How to tailor your resume to a job description (without making things up)
 lead: Tailored resumes get more interviews. But there's a line between tailoring and fiction, and it's easy to cross. Here's a method that stays on the right side of it.
-date: 2026-11-30
-updated: 2026-11-30
+date: 2026-11-29
+updated: 2026-11-29
 author: Backed by Facts
 ---
 

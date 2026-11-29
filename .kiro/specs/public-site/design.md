@@ -1,6 +1,6 @@
 # Design: Public website, SEO and analytics
 
-**Status:** approved by the owner 2026-11-30 (D1 `/app`, D2 owner writes the guides, D3 advanced consent mode, D4 server-side app events). Requirements: `requirements.md`. Decisions: end of this file.
+**Status:** approved by the owner 2026-11-29 (D1 `/app`, D2 owner writes the guides, D3 advanced consent mode, D4 server-side app events). Requirements: `requirements.md`. Decisions: end of this file.
 
 ## Overview
 

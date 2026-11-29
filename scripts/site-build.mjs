@@ -92,6 +92,12 @@ export function buildSite({ files, layout, config, today }) {
       const html = marked.parse(body.replace(/<!--[\s\S]*?-->/g, ""));
       return { meta, html, isGuide, path };
     });
+  // No post may claim a date after the build day (it would show as published in the future).
+  for (const d of docs.filter((x) => x.isGuide)) {
+    for (const k of ["date", "updated"]) {
+      if (d.meta[k] && String(d.meta[k]) > today) throw new Error(`${d.path}: "${k}: ${d.meta[k]}" is after today (${today}). Use the real date.`);
+    }
+  }
   const guides = docs.filter((d) => d.isGuide).sort((a, b) => String(b.meta.date || "").localeCompare(String(a.meta.date || "")));
 
   const render = ({ path, title, description, ogTitle, body, ld = [], robots = "index, follow", ogType = "website" }) => {

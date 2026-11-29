@@ -29,7 +29,7 @@
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   var choice = read();
-  // Owner decision 2026-12-01: analytics on by default with an easy opt-out,
+  // Owner decision 2026-11-29: analytics on by default with an easy opt-out,
   // except in the EEA, UK and Switzerland, where it stays off until the visitor
   // accepts (Google's EU User Consent Policy). Google applies the region-specific
   // default by the visitor's location; it wins over the general one.

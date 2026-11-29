@@ -12,7 +12,7 @@ const config = JSON.parse(readFileSync(new URL("../site.config.json", import.met
 const realFiles = () => ["pages", "blog"].flatMap((d) => readdirSync(new URL(`../content/${d}/`, import.meta.url)).filter((n) => n.endsWith(".md"))
   .map((n) => ({ name: `${d}/${n}`, text: readFileSync(new URL(`../content/${d}/${n}`, import.meta.url), "utf8") })));
 const pageFiles = () => realFiles().filter((f) => f.name.startsWith("pages/"));
-const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-11-30" });
+const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-11-29" });
 const page = (site, path) => site.pages.find((p) => p.path === path);
 
 describe("AT-P.1 pages, sitemap, robots", () => {
@@ -77,11 +77,11 @@ describe("AT-P.1 pages, sitemap, robots", () => {
 
   it("blog posts: published with BlogPosting data, listed on /blog and in the nav and sitemap, newest first", () => {
     const g = (slug, date, extra = "") => ({ name: `blog/${slug}.md`, text: `---\ntitle: ${slug} title\ndescription: About ${slug}, a guide for job seekers in Singapore with practical steps.\ndate: ${date}\n---\n## Hello\n\nText ${extra}` });
-    const site = build([...pageFiles(), g("older-guide", "2026-12-01"), g("newer-guide", "2026-12-05")]);
+    const site = build([...pageFiles(), g("older-guide", "2026-11-01"), g("newer-guide", "2026-11-05")]);
     expect(page(site, "/blog").html.indexOf("newer-guide")).toBeLessThan(page(site, "/blog").html.indexOf("older-guide"));
     expect(page(site, "/blog/newer-guide").html).toContain('"@type":"BlogPosting"');
     expect(page(site, "/").html).toContain('<a href="/blog">Blog</a>');
-    expect(site.sitemap).toContain("https://backedbyfacts.com/blog/older-guide</loc><lastmod>2026-12-01");
+    expect(site.sitemap).toContain("https://backedbyfacts.com/blog/older-guide</loc><lastmod>2026-11-01");
     // No posts yet → no Blog link and no empty /blog page.
     expect(build(pageFiles()).pages.some((p) => p.path === "/blog")).toBe(false);
     expect(page(build(pageFiles()), "/").html).not.toContain('href="/blog"');
@@ -96,6 +96,17 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(html).toContain('<a href="/faq">ok</a>');
     expect(html).toContain('<a href="https://example.com" rel="noopener" target="_blank">ext</a>');
     expect(html).toContain('<h2 id="website-analytics">');
+  });
+
+  it("refuses a blog post dated after the build day", () => {
+    const post = (date) => ({ name: "blog/x.md", text: `---
+title: X
+description: d
+date: ${date}
+---
+Body` });
+    expect(() => buildSite({ files: [post("2026-12-01")], layout, config, today: "2026-11-29" })).toThrow(/after today/);
+    expect(() => buildSite({ files: [post("2026-11-29")], layout, config, today: "2026-11-29" })).not.toThrow();
   });
 
   it("front matter and FAQ helpers", () => {

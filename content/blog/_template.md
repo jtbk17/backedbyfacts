@@ -3,8 +3,8 @@ title: The page title Google shows (50–60 characters), e.g. How to tailor your
 description: One or two sentences for Google's results (140–160 characters). Say what the reader gets.
 h1: The big heading on the page (can match the title)
 lead: One short paragraph under the heading that sums up the post.
-date: 2026-12-01
-updated: 2026-12-01
+date: 2026-11-29
+updated: 2026-11-29
 author: Backed by Facts
 ---
 

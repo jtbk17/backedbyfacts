@@ -3,8 +3,8 @@ title: ATS-Friendly Resume: Format, Template & Tips (Singapore)
 description: What an ATS-friendly resume is, how applicant tracking systems read it, the right format, common myths and a free template. A practical guide for Singapore.
 h1: ATS-friendly resume: what it means, the right format, and a free template
 lead: Applicant tracking systems read your resume before a person does. Here's what they actually look for, which formatting trips them up, and how to make sure yours gets through cleanly.
-date: 2026-11-30
-updated: 2026-11-30
+date: 2026-11-29
+updated: 2026-11-29
 author: Backed by Facts
 ---
 

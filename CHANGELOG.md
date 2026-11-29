@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-01 — Phase 3: job tracker (live)
+## 2026-11-29 — Phase 3: job tracker (live)
 
 - New **Tracker** tab: Saved → Applied → Interviewing → Offer / Rejected / Withdrawn. Drag cards on a computer, or use each card's status menu.
 - Downloading a resume puts the job on your tracker automatically (one card per job).
@@ -13,14 +13,14 @@
 - Privacy policy: job tracker data, reminder emails, and anonymous totals.
 - Website analytics: on unless you decline (in the EU, UK and Switzerland, only if you accept). Cookie banner and privacy policy updated.
 
-## 2026-11-30 — Blog, resume examples and free ATS template (live)
+## 2026-11-29 — Blog, resume examples and free ATS template (live)
 
 - Blog with 5 guides: Singapore resume format, fresh graduate resume, tailoring your resume honestly, ATS-friendly resumes, cover letters.
 - Resume examples for six common Singapore roles.
 - Free ATS-friendly resume template to download (Word and PDF), no sign-up.
 - Home page: now "The free AI resume builder that never makes things up", with a product screenshot.
 
-## 2026-11-30 — Public website (live)
+## 2026-11-29 — Public website (live)
 
 - New public pages: home, How it works, FAQ, Guides (once the first guide is published), privacy policy.
 - The app moves to backedbyfacts.com/app. Old links, including email sign-in links, still work.

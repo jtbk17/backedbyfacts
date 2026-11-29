@@ -2,7 +2,7 @@
 
 **Goal:** public pages that search engines can index and visitors can understand before signing in, plus Google Search Console and GA4 to measure what works.
 
-**Status:** approved by the owner 2026-11-30. Agreed in principle 2026-11-29 (do this before Phase 3; GSC + GA4 wanted; the "no tracking" promise covers app data, not the website).
+**Status:** approved by the owner 2026-11-29. Agreed in principle 2026-11-29 (do this before Phase 3; GSC + GA4 wanted; the "no tracking" promise covers app data, not the website).
 
 ## What exists today (and what changes)
 
@@ -33,7 +33,7 @@
 5. Google Search Console verification (DNS record in Cloudflare, owner step) and a way to add an HTML-tag verification if needed.
 
 ## R4. GA4 and consent
-1. *(Changed by the owner 2026-12-01: analytics **on by default with opt-out**, except **opt-in in the EEA, UK and Switzerland** (Consent Mode region default); advertising storage always off; app events sent only when GA's `_ga` cookie exists and the visitor hasn't declined.)* Originally: GA4 (owner's Measurement ID) on public pages, with **Google Consent Mode v2**: analytics storage **denied by default** for everyone; a small banner ("Accept" / "Decline"); the choice is remembered; "Cookie settings" link in the footer to change it.
+1. *(Changed by the owner 2026-11-29: analytics **on by default with opt-out**, except **opt-in in the EEA, UK and Switzerland** (Consent Mode region default); advertising storage always off; app events sent only when GA's `_ga` cookie exists and the visitor hasn't declined.)* Originally: GA4 (owner's Measurement ID) on public pages, with **Google Consent Mode v2**: analytics storage **denied by default** for everyone; a small banner ("Accept" / "Decline"); the choice is remembered; "Cookie settings" link in the footer to change it.
 2. Tracked on public pages: page views, traffic sources, clicks on "Get started" / "Sign in", guide reading (scroll), outbound links (GA4 default enhanced measurement).
 3. **In the app:** only these events, by name, with no content: `sign_up`, `login`, `import_completed`, `resume_created`, `resume_downloaded`. Never facts, resume text, job ads, names, emails, fact or resume ids. Sent from our server (GA4 Measurement Protocol), so the app page loads **no third-party scripts** and keeps its strict security policy. Sent only if that visitor accepted analytics on the website.
 4. Privacy policy updated: what GA4 collects on the website, consent, how to opt out, that app data never goes to Google.
