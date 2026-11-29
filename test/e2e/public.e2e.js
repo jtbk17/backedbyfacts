@@ -77,6 +77,24 @@ describe("AT-P.3 public pages", () => {
     await page.waitForURL((u) => u.pathname === "/app");
     await visible(page.getByRole("button", { name: "Dev sign in" }));
   }, 60_000);
+
+  it("sticky Get started: hidden at the top, shown once the header scrolls away, hidden over the footer and while the cookie banner is open", async () => {
+    await open();
+    await page.goto(srv.url + "/how-it-works");
+    const sticky = page.locator(".sticky-cta");
+    await visible(page.getByRole("dialog", { name: "Cookies" }));
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await expect.poll(() => sticky.isVisible()).toBe(false); // banner open → hidden, so they don't overlap
+    await page.getByRole("button", { name: "Decline" }).click();
+    await expect.poll(() => sticky.isVisible()).toBe(true);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(() => sticky.isVisible()).toBe(false);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect.poll(() => sticky.isVisible()).toBe(false);
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await sticky.click();
+    await page.waitForURL((u) => u.pathname === "/app");
+  }, 60_000);
 });
 
 describe("AT-P.4 cookie banner and Consent Mode", () => {

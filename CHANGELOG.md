@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29 — Tidier footer, sticky sign-up button, latest posts on the home page
+
+- New footer: links grouped under Product, Resources and Company, with a short description and a Get started button.
+- A "Get started free" button stays in the corner once you scroll past the top of the page (hidden over the footer and while the cookie banner is open).
+- The home page shows the 3 newest blog posts, updated automatically whenever a post is added.
+
 ## 2026-11-29 — Blog topics and more pictures
 
 - Blog posts have topic tags (Resume writing, Resume format, Job applications, Career change, ATS, Fresh graduates), shown on each post and on the blog page, with a page per topic. Topics with fewer than 3 posts are kept out of Google until they grow.

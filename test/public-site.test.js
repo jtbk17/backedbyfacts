@@ -101,6 +101,17 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(page(site, "/blog/newer-guide").html).toContain('"@type":"BlogPosting"');
     expect(page(site, "/").html).toContain('<a href="/blog">Blog</a>');
     expect(site.sitemap).toContain("https://backedbyfacts.com/blog/older-guide</loc><lastmod>2026-11-01");
+    // Home shows the newest posts automatically (at most 3), newest first, and its lastmod follows them.
+    const many = build([...pageFiles(), ...["01", "02", "03", "04"].map((d) => g(`post-${d}`, `2026-11-${d}`))]);
+    const tiles = [...page(many, "/").html.matchAll(/class="post-tile" href="([^"]+)"/g)].map((x) => x[1]);
+    expect(tiles).toEqual(["/blog/post-04", "/blog/post-03", "/blog/post-02"]);
+    expect(page(build(pageFiles()), "/").html).not.toContain("home-posts");
+    // Footer: grouped links, the blog link only when there are posts, sticky sign-up button present.
+    const home = page(site, "/").html;
+    for (const label of ["Product", "Resources", "Company"]) expect(home).toContain(`<p class="footer-head">${label}</p>`);
+    expect(home).toMatch(/<nav class="footer-col" aria-label="Resources">[\s\S]*<a href="\/blog">Blog<\/a>/);
+    expect(page(build(pageFiles()), "/faq").html).not.toMatch(/footer-col[^]*href="\/blog"/);
+    expect(home).toContain('class="btn btn-primary sticky-cta" data-event="sticky_cta_click" hidden>');
     // No posts yet → no Blog link and no empty /blog page.
     expect(build(pageFiles()).pages.some((p) => p.path === "/blog")).toBe(false);
     expect(page(build(pageFiles()), "/").html).not.toContain('href="/blog"');

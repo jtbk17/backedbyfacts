@@ -8,6 +8,7 @@
 //     event names only when GA's own _ga cookie exists and the visitor hasn't
 //     declined.
 //  3. The cookie banner and the "Cookie settings" link.
+//  4. The sticky "Get started free" button.
 (function () {
   if (location.pathname === "/" && location.hash.indexOf("#/") === 0) {
     location.replace("/app" + location.hash);
@@ -52,6 +53,18 @@
   document.addEventListener("DOMContentLoaded", function () {
     var banner = document.querySelector(".consent");
     if (banner && id && !choice) banner.hidden = false;
+
+    // Sticky "Get started free": shown once the header's own button has scrolled
+    // out of view, hidden again over the footer (which has its own button).
+    var sticky = document.querySelector(".sticky-cta");
+    var headCta = document.querySelector(".site-cta");
+    var foot = document.querySelector(".site-footer");
+    if (sticky && headCta && foot && "IntersectionObserver" in window) {
+      var headSeen = true, footSeen = false;
+      var sync = function () { sticky.hidden = headSeen || footSeen; };
+      new IntersectionObserver(function (es) { headSeen = es[0].isIntersecting; sync(); }).observe(headCta);
+      new IntersectionObserver(function (es) { footSeen = es[0].isIntersecting; sync(); }).observe(foot);
+    }
     document.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target.closest("[data-consent],[data-cookie-settings],[data-event]") : null;
       if (!t) return;

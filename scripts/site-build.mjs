@@ -108,6 +108,7 @@ export function buildSite({ files, layout, config, today }) {
     }
   }
   const guides = docs.filter((d) => d.isGuide).sort((a, b) => String(b.meta.date || "").localeCompare(String(a.meta.date || "")));
+  const HOME_POSTS = 3; // how many of the newest posts the home page shows
 
   const render = ({ path, title, description, ogTitle, body, ld = [], robots = "index, follow", ogType = "website", ogImage = "/og.png", ogImageAlt = "Backed by Facts: tailor your resume to any job, every line backed by facts" }) => {
     const canonical = origin + (path === "/" ? "/" : path);
@@ -121,6 +122,7 @@ export function buildSite({ files, layout, config, today }) {
       navFaq: path === "/faq" ? ' aria-current="page"' : "",
       navTemplates: path === "/resume-templates" || path === "/ats-resume-template" ? ' aria-current="page"' : "",
       navExamples: path.startsWith("/resume-examples") ? ' aria-current="page"' : "",
+      footerBlog: guides.length ? '<a href="/blog">Blog</a>' : "",
       navBlog: guides.length ? `<a href="/blog"${path.startsWith("/blog") ? ' aria-current="page"' : ""}>Blog</a>` : "",
     };
     return layout.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
@@ -154,8 +156,17 @@ export function buildSite({ files, layout, config, today }) {
     const hero = m.schema === "home"
       ? `<section class="hero"><div class="hero-text"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="hero-cta"><a class="btn btn-primary btn-lg" href="/app" data-event="get_started_click">Get started free</a> <a class="btn btn-lg" href="/how-it-works">How it works</a></p>${m.hero_note ? `<p class="muted small">${escapeHtml(m.hero_note)}</p>` : ""}</div>${heroImg}</section>`
       : `<header class="page-head"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}</header>`;
+    // Home: the newest posts, rebuilt from content/blog on every deploy (no hand edits).
+    const homePosts = m.schema === "home" ? guides.slice(0, HOME_POSTS) : [];
+    const latest = homePosts.length
+      ? `\n<section class="card home-posts" aria-labelledby="latest-posts"><div class="home-posts-head"><h2 id="latest-posts">Latest resume tips</h2><a href="/blog">All articles →</a></div><ul class="post-grid">${homePosts.map((g) => {
+          const when = g.meta.updated || g.meta.date || today;
+          return `<li><a class="post-tile" href="${g.path}"><img src="/img/blog/${g.path.split("/").pop()}.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong><span class="muted small">${escapeHtml(g.meta.description)}</span><span class="muted small"><time datetime="${escapeHtml(when)}">${escapeHtml(longDate(when))}</time></span></a></li>`;
+        }).join("")}</ul></section>`
+      : "";
     add(d.path, render({ path: d.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, robots: m.robots || "index, follow",
-      body: `${hero}\n<article class="card site-article">${d.html}</article>` }), m.updated || today);
+      body: `${hero}\n<article class="card site-article">${d.html}</article>${latest}` }),
+      [m.updated || today, ...homePosts.map((g) => g.meta.updated || g.meta.date || today)].sort().at(-1));
   }
 
   // ---- blog: index, tag pages, posts. Tags come from "tags: A, B" in each post.

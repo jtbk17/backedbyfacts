@@ -49,13 +49,39 @@
 <main id="main" class="view prose site-main">
 {{body}}
 </main>
-<footer class="footer site-footer">
-<a href="/how-it-works">How it works</a> · <a href="/resume-templates">Resume templates</a> · <a href="/resume-examples">Resume examples</a> · <a href="/blog/cv-vs-resume">CV vs resume</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy policy</a> · <a href="mailto:{{contact}}">{{contact}}</a> · <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
-<p class="muted small">© {{year}} Backed by Facts · Made in Singapore</p>
+<footer class="site-footer">
+<div class="footer-grid">
+<div class="footer-about">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24">Backed by Facts</a>
+<p>The free AI resume tailor for job seekers in Singapore. Every line is backed by your real experience.</p>
+<a href="/app" class="btn btn-sm btn-primary" data-event="get_started_click">Get started free</a>
+</div>
+<nav class="footer-col" aria-label="Product">
+<p class="footer-head">Product</p>
+<a href="/how-it-works">How it works</a>
+<a href="/faq">FAQ</a>
+<a href="/app#/signin">Sign in</a>
+</nav>
+<nav class="footer-col" aria-label="Resources">
+<p class="footer-head">Resources</p>
+<a href="/resume-templates">Resume templates</a>
+<a href="/resume-examples">Resume examples</a>
+{{footerBlog}}
+<a href="/blog/cv-vs-resume">CV vs resume</a>
+</nav>
+<nav class="footer-col" aria-label="Company">
+<p class="footer-head">Company</p>
+<a href="/privacy">Privacy policy</a>
+<a href="mailto:{{contact}}">Contact us</a>
+<button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
+</nav>
+</div>
+<div class="footer-bottom"><span>© {{year}} Backed by Facts</span><span>Made in Singapore</span></div>
 </footer>
 <div class="consent" role="dialog" aria-label="Cookies" aria-live="polite" hidden>
 <p>We use Google Analytics cookies to see which pages help people. They're on unless you decline (in Europe, only if you accept), and they never see your facts or resumes. <a href="/privacy#website-analytics">Details</a></p>
 <div class="consent-actions"><button type="button" class="btn btn-sm" data-consent="denied">Decline</button><button type="button" class="btn btn-primary btn-sm" data-consent="granted">Accept</button></div>
 </div>
+<a href="/app" class="btn btn-primary sticky-cta" data-event="sticky_cta_click" hidden>Get started free <span aria-hidden="true">→</span></a>
 </body>
 </html>
