@@ -135,9 +135,15 @@ describe("AT-P.5 / P.7 routing and security rules", () => {
     expect((await get("/styles.css")).status).toBe(200);
   });
 
-  it("www → bare domain still applies", async () => {
-    const r = await worker.fetch(new Request("https://www.backedbyfacts.com/faq"), env, {});
-    expect([r.status, r.headers.get("location")]).toEqual([301, "https://backedbyfacts.com/faq"]);
+  it("one address: www and http both go to https://backedbyfacts.com (301), keeping the path", async () => {
+    for (const from of ["https://www.backedbyfacts.com/faq?x=1", "http://backedbyfacts.com/faq?x=1", "http://www.backedbyfacts.com/faq?x=1"]) {
+      const r = await worker.fetch(new Request(from), env, {});
+      expect([from, r.status, r.headers.get("location")]).toEqual([from, 301, "https://backedbyfacts.com/faq?x=1"]);
+    }
+    // https pages tell browsers to always use https (HSTS)
+    expect((await get("/faq")).headers.get("strict-transport-security")).toBe("max-age=31536000; includeSubDomains");
+    // local development isn't redirected
+    expect((await worker.fetch(new Request("http://localhost:8787/api/me"), env, {})).status).toBe(401);
   });
 });
 

@@ -364,9 +364,13 @@ export default {
 
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    // One official address: www.<domain> → <domain> (keeps sign-in cookies and Google redirects consistent).
-    if (url.hostname.startsWith("www.")) {
-      url.hostname = url.hostname.slice(4);
+    // One official address: https://<domain>. www.<domain> → <domain> and http → https
+    // (keeps sign-in cookies, Google redirects and search results consistent).
+    // Local development (localhost) stays on http.
+    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    if (url.hostname.startsWith("www.") || (url.protocol === "http:" && !local)) {
+      url.hostname = url.hostname.replace(/^www\./, "");
+      if (!local) url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname.startsWith("/api/")) {
