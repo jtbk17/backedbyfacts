@@ -34,6 +34,11 @@ function makeMarked() {
         const inner = this.parser.parseInline(token.tokens);
         return `<h${token.depth} id="${slugify(inner)}">${inner}</h${token.depth}>\n`;
       },
+      image(token) {
+        const src = String(token.href || "");
+        if (!/^(https:|\/)/i.test(src)) return escapeHtml(token.text || "");
+        return `<img src="${escapeHtml(src)}" alt="${escapeHtml(token.text || "")}" loading="lazy" decoding="async">`;
+      },
       link(token) {
         const inner = this.parser.parseInline(token.tokens);
         const href = String(token.href || "");
@@ -56,6 +61,9 @@ export function faqEntries(html) {
   while ((m = re.exec(html)) !== null) out.push({ q: plain(m[1]), a: plain(m[2]) });
   return out.filter((e) => e.q && e.a);
 }
+
+const breadcrumbs = (origin, items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: origin + (path === "/" ? "/" : path) })) });
 
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
@@ -103,14 +111,24 @@ export function buildSite({ files, layout, config, today }) {
     const m = d.meta;
     const ld = [];
     if (m.schema === "home") {
-      ld.push({ "@context": "https://schema.org", "@type": "Organization", name: config.name, url: origin + "/", logo: origin + "/favicon.svg", email: config.contactEmail });
-      ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: config.name, url: origin + "/" });
+      ld.push({ "@context": "https://schema.org", "@type": "Organization", name: config.name, url: origin + "/", logo: origin + "/icon-512.png", email: config.contactEmail, areaServed: "SG" });
+      ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: config.name, url: origin + "/", inLanguage: "en-SG" });
+      ld.push({ "@context": "https://schema.org", "@type": "WebApplication", name: config.name, url: origin + "/app",
+        applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)", inLanguage: "en-SG",
+        description: m.description, image: origin + "/img/resume-demo.png",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "SGD" },
+        featureList: ["Tailors your resume to a job description with AI", "Checks every line against your own facts", "Job match score and gap finder", "ATS-friendly PDF and Word downloads"] });
+    } else {
+      ld.push(breadcrumbs(origin, [["Home", "/"], [m.h1 || m.title, d.path]]));
     }
     if (m.schema === "faq") {
       ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqEntries(d.html).map((e) => ({ "@type": "Question", name: e.q, acceptedAnswer: { "@type": "Answer", text: e.a } })) });
     }
+    const heroImg = m.hero_image
+      ? `<figure class="hero-shot"><img src="${escapeHtml(m.hero_image)}" alt="${escapeHtml(m.hero_alt || "")}" width="${Number(m.hero_width) || 728}" height="${Number(m.hero_height) || 756}" fetchpriority="high" decoding="async">${m.hero_caption ? `<figcaption class="muted small">${escapeHtml(m.hero_caption)}</figcaption>` : ""}</figure>`
+      : "";
     const hero = m.schema === "home"
-      ? `<section class="hero"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="hero-cta"><a class="btn btn-primary btn-lg" href="/app" data-event="get_started_click">Get started free</a> <a class="btn btn-lg" href="/how-it-works">How it works</a></p></section>`
+      ? `<section class="hero"><div class="hero-text"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="hero-cta"><a class="btn btn-primary btn-lg" href="/app" data-event="get_started_click">Get started free</a> <a class="btn btn-lg" href="/how-it-works">How it works</a></p>${m.hero_note ? `<p class="muted small">${escapeHtml(m.hero_note)}</p>` : ""}</div>${heroImg}</section>`
       : `<header class="page-head"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}</header>`;
     add(d.path, render({ path: d.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, robots: m.robots || "index, follow",
       body: `${hero}\n<article class="card site-article">${d.html}</article>` }), m.updated || today);
@@ -118,7 +136,8 @@ export function buildSite({ files, layout, config, today }) {
 
   if (guides.length) {
     const list = guides.map((g) => `<li><a href="${g.path}"><strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong></a><p class="muted small">${escapeHtml(g.meta.description)}</p></li>`).join("\n");
-    add("/guides", render({ path: "/guides", title: `Guides: resumes and job hunting in Singapore | ${config.name}`, description: "Practical guides to tailoring your resume and applying for jobs in Singapore, without making anything up.",
+    add("/guides", render({ path: "/guides", title: `Resume and job search guides for Singapore | ${config.name}`, description: "Practical guides to tailoring your resume and applying for jobs in Singapore, without making anything up.",
+      ld: [breadcrumbs(origin, [["Home", "/"], ["Guides", "/guides"]])],
       body: `<header class="page-head"><h1>Guides</h1><p class="lead">Practical, honest advice for job seekers in Singapore.</p></header>\n<section class="card"><ul class="guide-list">${list}</ul></section>` }),
       guides.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1));
     for (const g of guides) {
@@ -127,7 +146,7 @@ export function buildSite({ files, layout, config, today }) {
       const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: m.h1 || m.title, description: m.description,
         datePublished: published, dateModified: modified, author: { "@type": "Organization", name: m.author || config.name },
         publisher: { "@type": "Organization", name: config.name, logo: { "@type": "ImageObject", url: origin + "/favicon.svg" } },
-        mainEntityOfPage: origin + g.path, image: origin + "/og.png" }];
+        mainEntityOfPage: origin + g.path, image: origin + "/og.png" }, breadcrumbs(origin, [["Home", "/"], ["Guides", "/guides"], [m.h1 || m.title, g.path]])];
       add(g.path, render({ path: g.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, ogType: "article",
         body: `<header class="page-head"><p class="small"><a href="/guides">← Guides</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="muted small">Updated ${escapeHtml(modified)}</p></header>\n<article class="card site-article">${g.html}</article>` }), modified);
     }

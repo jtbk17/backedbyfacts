@@ -44,8 +44,16 @@ describe("AT-P.1 pages, sitemap, robots", () => {
   it("structured data: Organization + WebSite on Home, FAQPage on FAQ", () => {
     const site = build();
     const ld = (p) => [...p.html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-    expect(ld(page(site, "/")).map((x) => x["@type"])).toEqual(["Organization", "WebSite"]);
-    const faq = ld(page(site, "/faq"))[0];
+    const home = ld(page(site, "/"));
+    expect(home.map((x) => x["@type"])).toEqual(["Organization", "WebSite", "WebApplication"]);
+    expect(home[2].offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "SGD" });
+    expect(home[0].logo).toBe("https://backedbyfacts.com/icon-512.png");
+    // Inner pages get breadcrumbs
+    const crumbs = ld(page(site, "/how-it-works")).find((x) => x["@type"] === "BreadcrumbList");
+    expect(crumbs.itemListElement.map((i) => i.item)).toEqual(["https://backedbyfacts.com/", "https://backedbyfacts.com/how-it-works"]);
+    // The hero screenshot has its size set (no layout shift) and real alt text
+    expect(page(site, "/").html).toMatch(/<img src="\/img\/resume-demo\.png" alt="A tailored resume[^"]+" width="728" height="756" fetchpriority="high"/);
+    const faq = ld(page(site, "/faq")).find((x) => x["@type"] === "FAQPage");
     expect(faq["@type"]).toBe("FAQPage");
     expect(faq.mainEntity.length).toBeGreaterThanOrEqual(8);
     expect(faq.mainEntity[0]).toMatchObject({ "@type": "Question", name: "Is Backed by Facts free?", acceptedAnswer: { "@type": "Answer" } });

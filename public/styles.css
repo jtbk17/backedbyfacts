@@ -582,3 +582,19 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 .consent p { margin: 0 0 0.6rem; }
 .consent a { color: var(--accent); }
 .consent-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.hero { display: grid; gap: 1.25rem; align-items: center; }
+.hero-shot { margin: 0; }
+.hero-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(20, 40, 90, 0.14); }
+.hero-shot figcaption { margin-top: 0.4rem; text-align: center; }
+@media (min-width: 900px) {
+  body.site .view { max-width: 1080px; }
+  .hero { grid-template-columns: 1.1fr 1fr; gap: 2rem; padding-top: 2rem; }
+  .site-article { max-width: 860px; }
+}
+.site-article img { max-width: 100%; height: auto; border-radius: 8px; }
+.compare { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.site-article table { width: 100%; border-collapse: collapse; font-size: 0.92rem; display: block; overflow-x: auto; }
+.site-article th, .site-article td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+@media (min-width: 900px) {
+  .site-main > .site-article, .site-main > .page-head, .site-main > section.card { max-width: 860px; margin-left: auto; margin-right: auto; }
+}

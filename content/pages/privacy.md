@@ -1,5 +1,5 @@
 ---
-title: Privacy policy: Backed by Facts
+title: Privacy Policy | Backed by Facts
 description: What Backed by Facts stores, why, who helps us process it, how website analytics work, and how you can see or delete your data.
 h1: Privacy policy
 lead: Last updated: 30 November 2026

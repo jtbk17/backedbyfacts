@@ -50,7 +50,8 @@ await build({
   logLevel: "warning",
 });
 
-for (const f of ["favicon.svg", "resume-template.csv", "og.png"]) if (existsSync(`public/${f}`)) cpSync(`public/${f}`, `dist/${f}`);
+for (const f of ["favicon.svg", "resume-template.csv", "og.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]) if (existsSync(`public/${f}`)) cpSync(`public/${f}`, `dist/${f}`);
+if (existsSync("public/img")) cpSync("public/img", "dist/img", { recursive: true });
 // Third-party libraries (docx export, PDF.js, pdf-lib) are copied as-is.
 cpSync("public/vendor", "dist/vendor", { recursive: true });
 

@@ -1,37 +1,69 @@
 ---
-title: Backed by Facts: tailor your resume to any job, honestly
-description: Tailor your resume to any job ad in minutes. Every line is checked against what you actually did, so nothing is made up. Free, built for job seekers in Singapore.
-h1: Tailor your resume to any job. Every line backed by facts.
-lead: Paste a job ad and get a resume written for it, using only what you've really done. Every line is checked against your own facts, so nothing is invented.
+title: AI Resume Tailor for Singapore Jobs | Backed by Facts
+description: Tailor your resume to any job description in minutes with AI that never makes things up. Every line checked against your real experience. Free, ATS-friendly.
+h1: Tailor your resume to any job description, with AI that never makes things up
+lead: Paste a job ad from MyCareersFuture, LinkedIn or any company site and get a tailored, ATS-friendly resume in minutes. Every line is checked against what you've actually done.
+hero_note: Free while we launch. No credit card. Built for job seekers in Singapore.
+hero_image: /img/resume-demo.png
+hero_alt: A tailored resume in Backed by Facts. One line is open to show the fact it's based on, and another line is highlighted because the tool it names isn't in the person's facts.
+hero_width: 728
+hero_height: 756
+hero_caption: Tap any line to see the fact behind it. Anything that isn't backed up is flagged.
 path: /
 schema: home
 ---
 
-## How it works
+## How to tailor your resume to a job description in 3 steps
 
-1. **Import your resume once.** Upload your PDF or Word resume, or your LinkedIn profile. We turn it into a list of facts about your work, and you confirm each one.
-2. **Paste a job ad, or its link.** MyCareersFuture, company career pages, or any job description.
-3. **Get a tailored resume you can trust.** The AI picks and rewords your most relevant facts. Then our checker tests every line against your facts: numbers, employers, tools, skills and dates. Anything it can't back up is flagged for you to fix.
+1. **Import your resume once.** Upload your PDF or Word resume, or your LinkedIn profile. It becomes a list of facts about your work, and you confirm each one, so nothing is guessed.
+2. **Paste the job description, or its link.** MyCareersFuture and most company career pages can be read straight from the link.
+3. **Download a tailored resume you can trust.** The AI picks and rewords your most relevant experience for that job. Then our checker tests every line against your facts: numbers, employers, job titles, tools, skills and dates. Anything it can't back up is highlighted for you to fix.
 
 [See how it works in detail →](/how-it-works)
 
-## Why "backed by facts"?
+## An AI resume builder that only uses what you've really done
 
-Most AI resume tools happily add skills you don't have, round your numbers up, or invent achievements. That can cost you the job at interview, or worse, after you're hired.
+Most AI resume writers will happily add skills you don't have, round your numbers up, or invent achievements. That can cost you the job at the interview, or after you're hired.
 
 Backed by Facts works the other way round:
 
 - **Nothing is invented.** Every line on your resume points to a fact you entered. Tap any line to see which one.
 - **Numbers are copied, never inflated.** If your fact says "about 20%", your resume can't say 25%.
-- **Gaps are shown honestly.** If the job wants Python and you've never used it, we tell you it's a gap. We never sneak the keyword in.
-- **A "100% sourced" badge** when every line is backed by your facts.
+- **Gaps are shown honestly.** If the job wants Python and you've never used it, it's listed as a gap. The keyword is never slipped in.
+- **A "100% sourced" badge** shows when every line is backed by your facts.
 
-## Made for job seekers in Singapore
+| | Backed by Facts | Pasting into an AI chatbot |
+|---|---|---|
+| Uses only your real experience | Yes, every line cites a fact | Not checked; it can invent details |
+| Numbers, employers, tools and dates checked | Yes, line by line, by code | No |
+| Missing skills | Shown as gaps for you to answer | Often added anyway |
+| Shows where each line came from | Yes, tap any line | No |
+| Job match score | Yes | No |
+| ATS-friendly PDF and Word download | Yes | Copy and paste, then format it yourself |
 
-Fresh graduates from NUS, NTU, SMU, SUSS and the polytechnics, and career switchers applying through MyCareersFuture, LinkedIn, JobStreet and company sites. Resumes follow local conventions: no photo, no NRIC, no age or marital status, UK spelling.
+## See how well you match the job
 
-## Free while we're launching
+Every tailored resume comes with a **job match score**: how much of what the job asks for (must-have skills, main duties and nice-to-haves) your experience covers. For anything missing, you're asked one question: *"Do you have real experience with this?"*
 
-No credit card, no trial that runs out. Your facts are private to you, never used to train AI, and you can download or delete everything at any time.
+- **Yes:** pick a fact you already have that shows it, or add a new one.
+- **No:** it's marked as a gap and stays off your resume.
 
-[Get started free →](/app)
+It's a quick way to see which jobs fit you best, and what to add before you apply.
+
+## ATS-friendly resumes for Singapore job applications
+
+Many employers in Singapore screen resumes with an applicant tracking system (ATS) before a person reads them. Backed by Facts downloads a clean, **single-column PDF or Word file** with real text that ATS software can read, in a Classic or Compact layout.
+
+Resumes follow Singapore conventions: **no photo, no NRIC, no date of birth or marital status**, and UK spelling. Local qualifications such as Diplomas and "Honours with Distinction" stay exactly as you write them.
+
+## Who it's for
+
+- **Fresh graduates** from NUS, NTU, SMU, SUSS, SIT, SUTD and the polytechnics, turning internships, CCAs and projects into a resume for each job.
+- **Career switchers** who need to show how their real experience fits a new field, without stretching the truth.
+- **Anyone applying to many jobs** on MyCareersFuture, LinkedIn, JobStreet or company sites, who wants a tailored resume for each application in minutes, not hours.
+
+## Free, private, and yours
+
+Backed by Facts is free while we launch: no credit card and no trial that runs out. Your facts and resumes are visible only to you, never sold and never used to train AI models, and you can download or delete everything at any time. [Read the privacy policy](/privacy) or the [FAQ](/faq).
+
+[Tailor your resume free →](/app)

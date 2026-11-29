@@ -1,7 +1,7 @@
 ---
-title: How Backed by Facts works: honest AI resume tailoring
-description: How Backed by Facts builds a tailored resume from your own facts, checks every line against them, and shows you the gaps instead of inventing skills.
-h1: How it works
+title: How Our AI Resume Tailor Works | Backed by Facts
+description: See how Backed by Facts tailors your resume to a job description: import your resume, paste the job ad, and every line is checked against your real experience.
+h1: How the AI resume tailor works
 lead: A tailored resume in a few minutes, where every line can be traced back to something you really did.
 path: /how-it-works
 ---
