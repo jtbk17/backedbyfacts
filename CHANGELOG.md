@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-30 — Blog, resume examples and free ATS template (live)
+
+- Blog with 5 guides: Singapore resume format, fresh graduate resume, tailoring your resume honestly, ATS-friendly resumes, cover letters.
+- Resume examples for six common Singapore roles.
+- Free ATS-friendly resume template to download (Word and PDF), no sign-up.
+- Home page: now "The free AI resume builder that never makes things up", with a product screenshot.
+
 ## 2026-11-30 — Public website (live)
 
 - New public pages: home, How it works, FAQ, Guides (once the first guide is published), privacy policy.

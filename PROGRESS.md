@@ -3,6 +3,7 @@
 ## Status (2026-11-28)
 
 - **Public website + SEO + GA4 — live 2026-11-30** (deployed by Claude at the owner's request; live checks: pages 200, unknown 404, http/www/.html → https 301, /app noindex with strict CSP). Home, How it works, FAQ, privacy as static pages from Markdown (`content/`); guides system with a template (owner writes guides); app moved to `/app` (old links redirect); sitemap, robots, canonical, link previews, structured data, real 404; GA4 with consent banner (Consent Mode v2, advanced) on public pages only; app sends 5 event names from the server (only with consent). 342 unit/API + 19 browser tests pass. See `.kiro/specs/public-site/tasks.md`.
+  - **SEO content (live 2026-11-30):** home retargeted to "free AI resume builder, ATS-friendly" (from the owner's Keyword Planner data: ATS terms ≈ 500/mo each in SG); blog at /blog with 5 posts (Singapore resume format + formatting, fresh graduate resume, tailoring honestly, ATS-friendly resume, cover letter); /resume-examples (6 made-up SG examples); /ats-resume-template with free Word/PDF downloads built by the app's own export code; product screenshot, WebApplication + breadcrumb data, PNG icons; broken-link test. 12 public pages in the sitemap.
   - **Search Console:** verified; sitemap read 2026-11-29, Success, 4 pages discovered.
   - **Waiting on the owner:** GA4 Realtime check; PageSpeed score; review page text; first guide; optional Cloudflare "Always Use HTTPS" toggle.
   - Next: Phase 3 (job tracker).
