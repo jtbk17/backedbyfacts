@@ -1,7 +1,7 @@
 // Public website, SEO and analytics: AT-P.1, P.5, P.6, P.7.
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
-import { buildSite, frontMatter, faqEntries } from "../scripts/site-build.mjs";
+import { buildSite, frontMatter, faqEntries, longDate } from "../scripts/site-build.mjs";
 import worker from "../src/index.js";
 import { createD1 } from "./d1-shim.js";
 import { clearConfigCache } from "../src/config.js";
@@ -9,15 +9,16 @@ import { sendAppEvent, sendAuthEvent, consentedClientId, ALLOWED_EVENTS } from "
 
 const layout = readFileSync(new URL("../templates/layout.html", import.meta.url), "utf8");
 const config = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8"));
-const realFiles = () => ["pages", "guides"].flatMap((d) => readdirSync(new URL(`../content/${d}/`, import.meta.url)).filter((n) => n.endsWith(".md"))
+const realFiles = () => ["pages", "blog"].flatMap((d) => readdirSync(new URL(`../content/${d}/`, import.meta.url)).filter((n) => n.endsWith(".md"))
   .map((n) => ({ name: `${d}/${n}`, text: readFileSync(new URL(`../content/${d}/${n}`, import.meta.url), "utf8") })));
+const pageFiles = () => realFiles().filter((f) => f.name.startsWith("pages/"));
 const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-11-30" });
 const page = (site, path) => site.pages.find((p) => p.path === path);
 
 describe("AT-P.1 pages, sitemap, robots", () => {
   it("every real page has its own title, description, canonical, OG tags; the template isn't published", () => {
     const site = build();
-    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/faq", "/how-it-works", "/privacy"]);
+    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/blog", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy"]);
     const titles = new Set();
     for (const p of site.pages) {
       const title = /<title>([^<]+)<\/title>/.exec(p.html)[1];
@@ -36,7 +37,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
   it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
     const site = build();
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    expect(locs).toEqual(["https://backedbyfacts.com/", "https://backedbyfacts.com/faq", "https://backedbyfacts.com/how-it-works", "https://backedbyfacts.com/privacy"]);
+    expect(locs).toEqual(["/", "/blog", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy"].map((p) => "https://backedbyfacts.com" + p));
     expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
     expect(site.notFound).toContain('<meta name="robots" content="noindex">');
   });
@@ -59,16 +60,16 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(faq.mainEntity[0]).toMatchObject({ "@type": "Question", name: "Is Backed by Facts free?", acceptedAnswer: { "@type": "Answer" } });
   });
 
-  it("guides: published with Article data, listed on /guides and in the nav and sitemap, newest first", () => {
-    const g = (slug, date, extra = "") => ({ name: `guides/${slug}.md`, text: `---\ntitle: ${slug} title\ndescription: About ${slug}, a guide for job seekers in Singapore with practical steps.\ndate: ${date}\n---\n## Hello\n\nText ${extra}` });
-    const site = build([...realFiles(), g("older-guide", "2026-12-01"), g("newer-guide", "2026-12-05")]);
-    expect(page(site, "/guides").html.indexOf("newer-guide")).toBeLessThan(page(site, "/guides").html.indexOf("older-guide"));
-    expect(page(site, "/guides/newer-guide").html).toContain('"@type":"Article"');
-    expect(page(site, "/").html).toContain('<a href="/guides">Guides</a>');
-    expect(site.sitemap).toContain("https://backedbyfacts.com/guides/older-guide</loc><lastmod>2026-12-01");
-    // No guides yet → no Guides link and no empty /guides page.
-    expect(build().pages.some((p) => p.path === "/guides")).toBe(false);
-    expect(page(build(), "/").html).not.toContain('href="/guides"');
+  it("blog posts: published with BlogPosting data, listed on /blog and in the nav and sitemap, newest first", () => {
+    const g = (slug, date, extra = "") => ({ name: `blog/${slug}.md`, text: `---\ntitle: ${slug} title\ndescription: About ${slug}, a guide for job seekers in Singapore with practical steps.\ndate: ${date}\n---\n## Hello\n\nText ${extra}` });
+    const site = build([...pageFiles(), g("older-guide", "2026-12-01"), g("newer-guide", "2026-12-05")]);
+    expect(page(site, "/blog").html.indexOf("newer-guide")).toBeLessThan(page(site, "/blog").html.indexOf("older-guide"));
+    expect(page(site, "/blog/newer-guide").html).toContain('"@type":"BlogPosting"');
+    expect(page(site, "/").html).toContain('<a href="/blog">Blog</a>');
+    expect(site.sitemap).toContain("https://backedbyfacts.com/blog/older-guide</loc><lastmod>2026-12-01");
+    // No posts yet → no Blog link and no empty /blog page.
+    expect(build(pageFiles()).pages.some((p) => p.path === "/blog")).toBe(false);
+    expect(page(build(pageFiles()), "/").html).not.toContain('href="/blog"');
   });
 
   it("raw HTML in Markdown is shown, never run; javascript: links are dropped; headings get ids", () => {
@@ -83,6 +84,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
   });
 
   it("front matter and FAQ helpers", () => {
+    expect([longDate("2026-11-30"), longDate("2026-01-05"), longDate("soon")]).toEqual(["30 November 2026", "5 January 2026", "soon"]);
     expect(frontMatter("---\ntitle: A: B\nPath: /x\nh1: Big\n---\nbody")).toEqual({ meta: { title: "A: B", path: "/x", h1: "Big" }, body: "body" });
     expect(faqEntries("<h2>Q1?</h2><p>A <b>1</b></p><h2>Q2?</h2><p>A2</p>")).toEqual([{ q: "Q1?", a: "A 1" }, { q: "Q2?", a: "A2" }]);
   });

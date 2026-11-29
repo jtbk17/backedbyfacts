@@ -3,7 +3,7 @@
 // scripts/build.mjs writes the result into dist/.
 //
 // Page front matter (between --- lines):  title, description, h1, lead, path,
-// schema (home | faq), robots. Guides also: date, updated, author.
+// schema (home | faq), robots. Blog posts also: date, updated, author.
 // Files whose name starts with "_" are never published (e.g. the template).
 // Raw HTML inside Markdown is shown as text, never run; <!-- notes --> are removed.
 
@@ -62,13 +62,17 @@ export function faqEntries(html) {
   return out.filter((e) => e.q && e.a);
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2026-11-30" → "30 November 2026" (UK style); anything else is shown as given. */
+export const longDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d)); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : String(d); };
+
 const breadcrumbs = (origin, items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
   itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: origin + (path === "/" ? "/" : path) })) });
 
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
 /**
- * @param files   [{ name: "pages/home.md" | "guides/x.md", text }]
+ * @param files   [{ name: "pages/home.md" | "blog/x.md", text }]
  * @param layout  templates/layout.html
  * @param config  site.config.json
  * @param today   "YYYY-MM-DD" (lastmod fallback)
@@ -82,9 +86,9 @@ export function buildSite({ files, layout, config, today }) {
     .filter((f) => /\.md$/.test(f.name) && !/(^|\/)_/.test(f.name))
     .map((f) => {
       const { meta, body } = frontMatter(f.text);
-      const isGuide = f.name.startsWith("guides/");
+      const isGuide = f.name.startsWith("blog/");
       const slug = f.name.replace(/^.*\//, "").replace(/\.md$/, "");
-      const path = isGuide ? `/guides/${slugify(slug)}` : (meta.path || `/${slugify(slug)}`);
+      const path = isGuide ? `/blog/${slugify(slug)}` : (meta.path || `/${slugify(slug)}`);
       const html = marked.parse(body.replace(/<!--[\s\S]*?-->/g, ""));
       return { meta, html, isGuide, path };
     });
@@ -99,7 +103,7 @@ export function buildSite({ files, layout, config, today }) {
       jsonld: ld.map(jsonLd).join("\n"), body,
       navHow: path === "/how-it-works" ? ' aria-current="page"' : "",
       navFaq: path === "/faq" ? ' aria-current="page"' : "",
-      navGuides: guides.length ? `<a href="/guides"${path.startsWith("/guides") ? ' aria-current="page"' : ""}>Guides</a>` : "",
+      navBlog: guides.length ? `<a href="/blog"${path.startsWith("/blog") ? ' aria-current="page"' : ""}>Blog</a>` : "",
     };
     return layout.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
   };
@@ -136,19 +140,19 @@ export function buildSite({ files, layout, config, today }) {
 
   if (guides.length) {
     const list = guides.map((g) => `<li><a href="${g.path}"><strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong></a><p class="muted small">${escapeHtml(g.meta.description)}</p></li>`).join("\n");
-    add("/guides", render({ path: "/guides", title: `Resume and job search guides for Singapore | ${config.name}`, description: "Practical guides to tailoring your resume and applying for jobs in Singapore, without making anything up.",
-      ld: [breadcrumbs(origin, [["Home", "/"], ["Guides", "/guides"]])],
-      body: `<header class="page-head"><h1>Guides</h1><p class="lead">Practical, honest advice for job seekers in Singapore.</p></header>\n<section class="card"><ul class="guide-list">${list}</ul></section>` }),
+    add("/blog", render({ path: "/blog", title: `Resume and Job Search Tips for Singapore | ${config.name} Blog`, description: "Practical, honest advice on resumes and job applications in Singapore: formats, fresh graduate resumes, ATS, and tailoring your resume to each job.",
+      ld: [breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"]])],
+      body: `<header class="page-head"><h1>Blog</h1><p class="lead">Practical, honest advice on resumes and job hunting in Singapore.</p></header>\n<section class="card"><ul class="guide-list">${list}</ul></section>` }),
       guides.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1));
     for (const g of guides) {
       const m = g.meta;
       const published = m.date || today, modified = m.updated || published;
-      const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: m.h1 || m.title, description: m.description,
+      const ld = [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: m.h1 || m.title, description: m.description,
         datePublished: published, dateModified: modified, author: { "@type": "Organization", name: m.author || config.name },
-        publisher: { "@type": "Organization", name: config.name, logo: { "@type": "ImageObject", url: origin + "/favicon.svg" } },
-        mainEntityOfPage: origin + g.path, image: origin + "/og.png" }, breadcrumbs(origin, [["Home", "/"], ["Guides", "/guides"], [m.h1 || m.title, g.path]])];
+        publisher: { "@type": "Organization", name: config.name, logo: { "@type": "ImageObject", url: origin + "/icon-512.png" } },
+        mainEntityOfPage: origin + g.path, image: origin + "/og.png" }, breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [m.h1 || m.title, g.path]])];
       add(g.path, render({ path: g.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, ogType: "article",
-        body: `<header class="page-head"><p class="small"><a href="/guides">← Guides</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="muted small">Updated ${escapeHtml(modified)}</p></header>\n<article class="card site-article">${g.html}</article>` }), modified);
+        body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="muted small">Updated <time datetime="${escapeHtml(modified)}">${escapeHtml(longDate(modified))}</time></p></header>\n<article class="card site-article">${g.html}</article>` }), modified);
     }
   }
 

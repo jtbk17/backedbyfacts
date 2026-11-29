@@ -1,0 +1,136 @@
+---
+title: Resume Format for Singapore: What to Include and Leave Out
+description: Should you add a photo, your NRIC or your age? A plain-English guide to the Singapore resume format: what employers expect, what to leave off, and why.
+h1: Resume format for Singapore: what to include, and what to leave out
+lead: Photo or no photo? NRIC? Age, race, marital status? Here's what a Singapore resume should look like today, and the details you're better off without.
+date: 2026-11-30
+updated: 2026-11-30
+author: Backed by Facts
+---
+
+Ask five people how a Singapore resume should look and you'll get five answers. An uncle remembers attaching a passport photo. A friend swears by a two-column template full of icons. A recruiter on LinkedIn says one page, no exceptions.
+
+Most of that advice is out of date. Some of it was never right.
+
+The good news is that the modern Singapore resume is simpler than people think. It's short, it's plain, and it leaves out a surprising amount. Here's what goes in, what stays out, and the reasons behind each.
+
+## The short version
+
+- **Length:** one page if you're a fresh graduate or have a few years of experience. Two pages is fine for most mid-career roles. Rarely more.
+- **Layout:** one column, clear headings, real text. No photos, no charts, no skill bars.
+- **Include:** name, phone, email, LinkedIn (optional), a short summary, experience, education, skills, and things like National Service or certifications where they help.
+- **Leave out:** photo, NRIC number, date of birth or age, race, religion, marital status, full home address, and salary details.
+
+Now the detail.
+
+## What to include
+
+### Your name and contact details
+
+Put your full name at the top, followed by one line with your mobile number (with +65), a professional email address, and your LinkedIn URL if your profile is up to date. If you have a portfolio or GitHub that's relevant to the job, add that too.
+
+"Singapore" is enough for location. Nobody needs your block number.
+
+### A short summary
+
+Two or three lines that say who you are professionally and what you're good at. Skip the clichés ("hardworking team player with excellent communication skills"). Say something only you could say:
+
+> Operations executive with four years in last-mile logistics. Cut late deliveries by 18% by redesigning driver routes, and trained six new coordinators on SAP.
+
+That's specific. A hiring manager can picture it.
+
+### Work experience
+
+List your jobs with the most recent first. For each one: job title, company, and dates (month and year is plenty, e.g. *Mar 2022 – Present*). Then three to six bullet points.
+
+Each bullet should be something you actually did, ideally with a result. "Handled customer enquiries" tells the reader very little. "Handled about 60 customer calls a day and resolved billing disputes with the finance team" tells them a lot more.
+
+Numbers help. But only real ones. If you don't know the exact figure, leave it out or say "about". Inflated numbers are easy to spot in an interview, and awkward to defend.
+
+### Education
+
+Degree or diploma, institution, and year of graduation. If you're early in your career, you can add your GPA or honours classification if it's strong. Write it exactly the way your university or polytechnic awards it.
+
+Once you have a few years of work behind you, education moves below experience and shrinks to a line or two.
+
+### Skills
+
+A short list of tools and skills that matter for the job: software, languages (spoken and programming), certifications. Group them if the list gets long.
+
+Be honest here. If you list Python, expect to be asked about Python.
+
+### National Service, if it helps
+
+For many men in Singapore, NS is two years of real experience. If you held a leadership role, managed equipment or people, or picked up skills relevant to the job, include it like any other role, with your rank and vocation and a couple of bullets about what you did. If it's not relevant, a single line is fine.
+
+### Citizenship or work pass status (optional)
+
+Some applicants add a line such as "Singapore Citizen" or "Singapore PR". It's not required, but it can save the employer a question, because hiring someone who needs a work pass involves extra steps. If you'd rather not include it, that's fine too. You can always answer it if asked.
+
+## What to leave out
+
+### Your photo
+
+Photos used to be common on Singapore resumes. They aren't any more, and most recruiters would rather not see one. A photo adds nothing about whether you can do the job. It can also invite bias, conscious or not. And applicant tracking systems ignore images anyway.
+
+If an employer genuinely needs a photo, say for a front-of-house or modelling role, they'll ask for one.
+
+### Your NRIC number
+
+Leave it off. Full stop.
+
+Since September 2019, the Personal Data Protection Commission's guidelines have restricted organisations from collecting full NRIC numbers unless the law requires it or it's needed to verify your identity to a high degree of accuracy. A resume that floats around inboxes and recruitment databases is not the place for it. If an employer needs your NRIC later, for example when preparing your employment contract, they'll ask.
+
+### Date of birth and age
+
+Your age doesn't belong on a resume. Singapore's Tripartite Guidelines on Fair Employment Practices, published by TAFEP, discourage employers from asking for personal details like age in job applications unless there's a genuine job-related reason. The Workplace Fairness Act, passed in 2025, puts protection against age discrimination into law.
+
+Don't volunteer what employers are told not to ask for.
+
+### Race, religion, gender and marital status
+
+Same reasoning. None of these tell an employer whether you can do the job, and fair-employment guidelines discourage asking for them. Leave them out.
+
+### Your full home address
+
+"Singapore" is enough. Some people mention their general area ("Tampines") if they're applying somewhere nearby and want to show they can commute easily. That's a judgement call, not a rule.
+
+### Salary details
+
+Your current salary and expected salary don't go on the resume. Many application forms will ask for them separately. Answer there, where you can give context.
+
+### "References available upon request"
+
+Employers know. You can use the line for something more useful.
+
+## Formatting that works with applicant tracking systems
+
+Plenty of Singapore employers, especially larger ones, run resumes through an applicant tracking system (ATS) before a person reads them. You don't need to game it. You just need a resume it can read.
+
+- **Use one column.** Two-column layouts can come out scrambled when the text is extracted.
+- **Use standard headings:** Summary, Experience, Education, Skills.
+- **Keep text as text.** No text inside images, no icons standing in for words, no skill-rating bars.
+- **Save as PDF or Word.** Both are widely accepted. Check the job ad in case it asks for one.
+- **Name the file sensibly:** *Mei_Ling_Tan_Resume.pdf*, not *resume_final_v3_NEW.pdf*.
+
+A simple test: open your PDF, select all the text, and paste it into a plain text editor. If it comes out in the right order and nothing's missing, an ATS can read it too.
+
+## One resume, or one per job?
+
+One "master" resume is a good start. But the resumes that get interviews are usually tailored: they lead with the experience that matches the job and use the same words the job ad uses, where those words are true for you.
+
+That doesn't mean rewriting from scratch every time, and it never means inventing skills. We've written a separate guide on [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description).
+
+## A quick checklist before you send it
+
+- One column, one or two pages
+- Name, mobile, email, LinkedIn at the top
+- No photo, NRIC, age, race, religion or marital status
+- Every bullet is something you really did, with real numbers where you have them
+- Skills you can talk about in an interview
+- Text copies cleanly out of the PDF
+- A sensible file name
+
+---
+
+*Backed by Facts builds Singapore-format resumes like this from your own experience, and checks every line against what you've actually done. [Try it free](/app).*

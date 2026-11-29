@@ -1,0 +1,164 @@
+---
+title: Fresh Graduate Resume in Singapore: A Step-by-Step Guide
+description: No full-time experience yet? How to write a one-page fresh graduate resume in Singapore using internships, projects, CCAs and NS, with examples.
+h1: Fresh graduate resume in Singapore: a step-by-step guide
+lead: You have more to put on a resume than you think. Here's how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
+date: 2026-11-30
+updated: 2026-11-30
+author: Backed by Facts
+---
+
+Writing your first proper resume is strange. You've spent years doing things. Modules, internships, a CCA you actually cared about, maybe NS. And now you have to squeeze it all onto one page that a stranger will skim in under a minute.
+
+Most fresh grads make the same mistake. They describe what they were *responsible for* instead of what they *did*. The page fills up, but it doesn't say much.
+
+This guide walks through it section by section. By the end you should have a one-page resume that's specific, honest, and built around the job you want.
+
+## Before you start: collect your raw material
+
+Don't open a template yet. Open a blank note instead and list everything you've done since you started your diploma or degree. Don't filter.
+
+- Internships and part-time jobs (yes, including retail and F&B)
+- Final-year project, capstone, or major group projects
+- CCAs, especially anything you led or organised
+- National Service, if you served
+- Competitions, hackathons, case challenges
+- Volunteering
+- Online courses or certifications you finished
+- Anything you built on your own: a website, an app, a spreadsheet tool someone actually used
+
+For each item, write down what you did and what happened as a result. Include numbers if you know them. How many people? How much money? How much time saved? How many users?
+
+This list is the real work. Once you have it, the resume almost writes itself.
+
+## Step 1: Keep it to one page
+
+As a fresh graduate, one page is the norm in Singapore. It forces you to choose your strongest points, and recruiters appreciate it. If you're going over, cut the weakest bullets, not the font size.
+
+## Step 2: The header
+
+Your name, then one line: mobile number, email, LinkedIn. Add a portfolio or GitHub link if it's relevant to the role.
+
+Use an email address that sounds like a grown-up's. Your school email works, but it may stop working after you graduate, so a personal one is safer.
+
+Leave off your photo, NRIC, date of birth and home address. We explain why in our guide to the [Singapore resume format](/blog/resume-format-singapore).
+
+## Step 3: A two-line summary (optional, but useful)
+
+A good summary tells the reader what you are and what you're aiming for, using evidence rather than adjectives.
+
+**Weak:**
+> Motivated and passionate fresh graduate seeking a challenging role to grow my skills.
+
+**Better:**
+> Business Analytics graduate (NUS) with two data internships. Built Tableau dashboards used by 14 outlet managers and automated a weekly stock report in Python.
+
+The second one is still short. But it gives a recruiter a reason to keep reading.
+
+## Step 4: Education goes near the top
+
+Unlike experienced hires, fresh grads usually put education right after the summary. It's your most recent and most relevant credential.
+
+Include:
+- Degree or diploma, and your major
+- University or polytechnic
+- Graduation month and year (or expected graduation)
+- GPA or honours classification, if it helps you (write it exactly as your institution awards it)
+- A few relevant modules, only if they match the job and aren't obvious from your degree title
+
+Skip your O-level or A-level results unless the employer asks for them.
+
+## Step 5: Experience: internships, part-time work and NS
+
+This is where most fresh grad resumes fall flat. Here's the formula that works: **action + what you did + result**.
+
+Take an internship bullet:
+
+**Before:**
+> Responsible for data analysis and reporting.
+
+**After:**
+> Cleaned two years of point-of-sale data with SQL and built six Tableau dashboards tracking weekly sales for 14 outlets.
+
+Same internship. The second version shows the tools, the scale and the output.
+
+### Part-time jobs count
+
+Working in F&B or retail teaches you things employers value: handling difficult customers, working under pressure, being reliable. Keep it to one or two bullets and pick the ones that relate to the job you're applying for.
+
+> Trained four new part-timers on the POS system and closing procedures at a 60-seat café.
+
+### National Service
+
+If you served, NS is real work experience. Treat it like a job: your rank and vocation, the dates, and one to three bullets about responsibilities or achievements. Leading a section, managing stores, planning exercises and handling logistics all translate well to civilian roles.
+
+## Step 6: Projects
+
+For many fresh grads, projects are the strongest part of the resume. Pick the two or three most relevant ones.
+
+For each, say what the project was, what *you* did (not the whole team), and the result.
+
+> **Final-year project: HDB resale price prediction.** Built and compared three regression models in Python; the best one placed in the top 15% on a public Kaggle leaderboard.
+
+If you worked in a group, it's fine to say so. Just make your own part clear.
+
+## Step 7: CCAs and leadership
+
+Interviewers love CCA stories, because they show how you behave when nobody's paying you. Leadership roles are the obvious ones to include, but organising and running anything counts.
+
+> Organised a 300-participant inter-faculty sports day as logistics director; managed a $4,000 budget and a team of 12 volunteers.
+
+If your CCA wasn't a leadership role but taught you something relevant, one line is enough.
+
+## Step 8: Skills
+
+A short, honest list. Group it if that helps:
+
+- **Tools:** Excel, SQL, Tableau, Python
+- **Languages:** English, Mandarin
+
+Only list what you could use in your first week, or talk about confidently in an interview. If you did one online tutorial in R two years ago, leave R out.
+
+## Step 9: Tailor it for each job
+
+Here's the part most people skip. A single generic resume sent to 50 jobs usually does worse than a tailored resume sent to 15.
+
+Tailoring doesn't mean rewriting everything. It means:
+
+- Moving your most relevant experience to the top
+- Using the same words the job ad uses, *where they're true for you*
+- Cutting bullets that don't relate to this role, to make room for ones that do
+
+If the job asks for Power BI and you've only used Tableau, don't write Power BI. Write Tableau, and be ready to say you're happy to learn. Interviewers respect that. They don't respect a skill that disappears the moment they ask about it.
+
+There's more on this in [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description).
+
+## A sample layout
+
+Here's how a fresh grad resume might be laid out, top to bottom:
+
+1. **Name** and contact line
+2. **Summary:** two lines
+3. **Education:** degree, university, graduation date, GPA or honours
+4. **Experience:** internships, part-time work, NS (most recent first)
+5. **Projects:** two or three, most relevant first
+6. **Leadership and activities:** CCAs, volunteering, competitions
+7. **Skills:** tools and languages
+
+One column, clear headings, saved as a PDF. That's it.
+
+## Common mistakes to avoid
+
+- **Listing duties instead of results.** "In charge of social media" vs "Grew the club's Instagram from 400 to 1,100 followers in a semester".
+- **Exaggerating.** If a number isn't real, it will come up in an interview and cost you more than leaving it out.
+- **Including everything.** Every bullet should earn its place for *this* job.
+- **Fancy templates.** Two columns, icons and skill bars look nice but can confuse applicant tracking systems. Keep it plain.
+- **Typos.** Read it out loud. Then ask a friend to read it.
+
+## You have more than you think
+
+It's easy to look at a blank page and feel like you've done nothing. You haven't. You've done internships, group projects, CCAs, maybe two years of NS. Your job now is to describe them clearly and honestly. One specific line at a time.
+
+---
+
+*Backed by Facts turns your internships, projects and CCAs into a fact bank you can reuse, then builds a tailored, one-page resume for each job using only what you've really done. [Try it free](/app).*

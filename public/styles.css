@@ -598,3 +598,4 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 @media (min-width: 900px) {
   .site-main > .site-article, .site-main > .page-head, .site-main > section.card { max-width: 860px; margin-left: auto; margin-right: auto; }
 }
+.site-main .guide-list { padding-left: 0; }

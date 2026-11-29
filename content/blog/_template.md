@@ -2,16 +2,16 @@
 title: The page title Google shows (50–60 characters), e.g. How to tailor your resume to a MyCareersFuture job ad
 description: One or two sentences for Google's results (140–160 characters). Say what the reader gets.
 h1: The big heading on the page (can match the title)
-lead: One short paragraph under the heading that sums up the guide.
+lead: One short paragraph under the heading that sums up the post.
 date: 2026-12-01
 updated: 2026-12-01
 author: Backed by Facts
 ---
 
 <!--
-HOW TO WRITE A GUIDE
-- Copy this file to content/guides/your-guide-name.md (lowercase, words joined by hyphens).
-  The file name becomes the address: backedbyfacts.com/guides/your-guide-name
+HOW TO WRITE A BLOG POST
+- Copy this file to content/blog/your-post-name.md (lowercase, words joined by hyphens).
+  The file name becomes the address: backedbyfacts.com/blog/your-post-name
 - Files starting with "_" (like this one) are never published.
 - Fill in the lines between the --- marks above. Keep the "title:" style (name: value).
 - Write below in plain text. Formatting:
@@ -20,7 +20,7 @@ HOW TO WRITE A GUIDE
     - a bullet point
     1. a numbered step
     [link text](/how-it-works)   or   [link text](https://example.com)
-- Then deploy (npm run deploy). The guides page and sitemap update by themselves.
+- Then deploy (npm run deploy). The blog page and sitemap update by themselves.
 - These grey notes are removed automatically.
 -->
 

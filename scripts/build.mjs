@@ -65,7 +65,7 @@ writeFileSync("dist/app/index.html", appHtml);
 
 // Public website: Markdown in content/ → pages, sitemap, robots, 404.
 const files = [];
-for (const dir of ["pages", "guides"]) {
+for (const dir of ["pages", "blog"]) {
   if (!existsSync(`content/${dir}`)) continue;
   for (const name of readdirSync(`content/${dir}`)) if (name.endsWith(".md")) files.push({ name: `${dir}/${name}`, text: readFileSync(`content/${dir}/${name}`, "utf8") });
 }
