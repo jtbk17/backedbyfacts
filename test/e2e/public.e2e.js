@@ -1,0 +1,112 @@
+// Public website browser tests: AT-P.2 (old links → /app), AT-P.3 (pages work
+// without JavaScript, 360 px, Get started → /app), AT-P.4 (consent banner and
+// Google Consent Mode). Google's script is blocked: nothing reaches Google.
+
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from "vitest";
+import { chromium } from "playwright-core";
+import { startServer } from "./server.mjs";
+
+const WIDTH = 360;
+let browser, srv, context, page, googleRequests;
+
+async function launch() {
+  for (const channel of ["chrome", "msedge"]) {
+    try { return await chromium.launch({ channel, headless: true, timeout: 30_000 }); } catch { /* next */ }
+  }
+  throw new Error("No installed Chrome or Edge found for the e2e tests.");
+}
+async function open(opts = {}) {
+  context = await browser.newContext({ viewport: { width: WIDTH, height: 780 }, ...opts });
+  googleRequests = [];
+  await context.route(/google(tagmanager|-analytics)\.com|analytics\.google\.com/, (route) => { googleRequests.push(route.request().url()); route.abort(); });
+  page = await context.newPage();
+  page.on("pageerror", (e) => { throw e; });
+}
+
+beforeAll(async () => { browser = await launch(); }, 60_000);
+afterAll(async () => { await browser?.close(); });
+beforeEach(async () => { srv = await startServer(); });
+afterEach(async () => { await context?.close(); await srv?.close(); });
+
+const visible = (locator) => expect.poll(() => locator.isVisible(), { timeout: 10_000 }).toBe(true);
+const noSideScroll = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(WIDTH);
+const consentCalls = () => page.evaluate(() => (window.dataLayer || []).filter((a) => a && a[0] === "consent").map((a) => [a[1], a[2].analytics_storage]));
+
+describe("AT-P.2 old links keep working", () => {
+  it("/#/tailor → /app#/tailor; email sign-in links → /app#/email-login…; signing in lands in /app", async () => {
+    await open();
+    await page.goto(srv.url + "/#/tailor");
+    await page.waitForURL((u) => u.pathname === "/app" && u.hash === "#/signin" || u.hash === "#/tailor");
+    expect(new URL(page.url()).pathname).toBe("/app");
+    await page.goto(srv.url + "/#/email-login?token=abc");
+    await page.waitForURL((u) => u.pathname === "/app");
+    expect(page.url()).toContain("/app#/");
+    // Sign in from /app
+    await page.goto(srv.url + "/app#/signin");
+    const form = page.locator("form", { has: page.getByRole("button", { name: "Dev sign in" }) });
+    await form.locator("input").fill("jane@example.com");
+    await form.getByRole("button", { name: "Dev sign in" }).click();
+    await page.waitForURL((u) => !u.hash.startsWith("#/signin"));
+    expect(new URL(page.url()).pathname).toBe("/app");
+  }, 60_000);
+});
+
+describe("AT-P.3 public pages", () => {
+  it("readable with JavaScript off, at 360 px, no sideways scroll", async () => {
+    await open({ javaScriptEnabled: false });
+    for (const [path, h1] of [["/", /Tailor your resume to any job/], ["/how-it-works", /How it works/], ["/faq", /Frequently asked questions/], ["/privacy", /Privacy policy/]]) {
+      const res = await page.goto(srv.url + path);
+      expect([path, res.status()]).toEqual([path, 200]);
+      await visible(page.getByRole("heading", { level: 1, name: h1 }));
+      await noSideScroll();
+    }
+    const res = await page.goto(srv.url + "/no-such-page");
+    expect(res.status()).toBe(404);
+    await visible(page.getByRole("heading", { name: "Page not found" }));
+  }, 60_000);
+
+  it("Get started goes to the app", async () => {
+    await open();
+    await page.goto(srv.url + "/");
+    await page.getByRole("button", { name: "Decline" }).click();
+    await page.locator(".hero").getByRole("link", { name: "Get started free" }).click();
+    await page.waitForURL((u) => u.pathname === "/app");
+    await visible(page.getByRole("button", { name: "Dev sign in" }));
+  }, 60_000);
+});
+
+describe("AT-P.4 cookie banner and Consent Mode", () => {
+  it("denied by default; Accept grants and is remembered; Decline keeps it denied; Cookie settings reopens", async () => {
+    await open();
+    await page.goto(srv.url + "/");
+    await visible(page.getByRole("dialog", { name: "Cookies" }));
+    expect(await consentCalls()).toEqual([["default", "denied"]]);
+    expect((await context.cookies()).map((c) => c.name)).not.toContain("_ga");
+    expect(googleRequests.some((u) => u.includes("googletagmanager.com/gtag/js?id=G-BXJ13QR0EQ"))).toBe(true); // advanced mode: script loads, no cookies
+
+    await page.getByRole("button", { name: "Accept" }).click();
+    expect(await consentCalls()).toEqual([["default", "denied"], ["update", "granted"]]);
+    expect((await context.cookies()).find((c) => c.name === "bbf_consent").value).toBe("granted");
+    await expect.poll(() => page.getByRole("dialog", { name: "Cookies" }).isVisible()).toBe(false);
+
+    await page.goto(srv.url + "/faq");
+    expect(await consentCalls()).toEqual([["default", "granted"]]); // remembered
+    expect(await page.getByRole("dialog", { name: "Cookies" }).isVisible()).toBe(false);
+
+    await page.getByRole("button", { name: "Cookie settings" }).click();
+    await page.getByRole("button", { name: "Decline" }).click();
+    expect(await consentCalls()).toEqual([["default", "granted"], ["update", "denied"]]);
+    await page.reload();
+    expect(await consentCalls()).toEqual([["default", "denied"]]);
+    await noSideScroll();
+  }, 60_000);
+
+  it("the app never loads Google's script", async () => {
+    await open();
+    await context.addCookies([{ name: "bbf_consent", value: "granted", url: srv.url }]);
+    await page.goto(srv.url + "/app#/signin");
+    await visible(page.getByRole("button", { name: "Dev sign in" }));
+    expect(googleRequests).toEqual([]);
+    expect(await page.evaluate(() => typeof window.gtag)).toBe("undefined");
+  }, 60_000);
+});

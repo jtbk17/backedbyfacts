@@ -19,7 +19,7 @@ export function frontMatter(src) {
   if (!m) return { meta: {}, body: text };
   const meta = {};
   for (const line of m[1].split("\n")) {
-    const kv = /^([A-Za-z_]+):\s*(.*)$/.exec(line);
+    const kv = /^([A-Za-z0-9_]+):\s*(.*)$/.exec(line);
     if (kv) meta[kv[1].toLowerCase()] = kv[2].trim();
   }
   return { meta, body: m[2] };

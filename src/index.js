@@ -24,6 +24,7 @@ import * as fb from "./factbank.js";
 import * as tl from "./tailoring.js";
 import * as store from "./resumes.js";
 import { readJobLink } from "./joblink.js";
+import { sendAppEvent, sendAuthEvent } from "./analytics.js";
 import { splitTitle } from "../public/shared/quality.js";
 
 const MAX_RESUME = 30000;
@@ -63,6 +64,12 @@ function withSecurityHeaders(res, url, csp) {
 
 // ---------------------------------------------------------------- routes
 
+/** Successful sign-ins also tell GA4 "sign_up" or "login" (only with consent; see analytics.js). */
+async function tracked(res, env, request, ctx) {
+  if (res && res.status < 400) await sendAuthEvent(env, request, ctx, res);
+  return res;
+}
+
 const routes = [];
 const route = (method, path, handler, { auth = true } = {}) =>
   routes.push({ method, parts: path.split("/").filter(Boolean), handler, auth });
@@ -82,10 +89,10 @@ function match(method, pathname) {
 // --- auth (public)
 route("GET", "/api/auth/options", ({ env, url }) => json(authOptions(env, url)), { auth: false });
 route("GET", "/api/auth/google", ({ env, url }) => googleStart(env, url), { auth: false });
-route("GET", "/api/auth/callback", ({ env, request, url }) => googleCallback(env, request, url), { auth: false });
-route("POST", "/api/auth/dev", ({ env, url, body }) => devLogin(env, url, body), { auth: false });
+route("GET", "/api/auth/callback", async ({ env, request, url, ctx }) => tracked(await googleCallback(env, request, url), env, request, ctx), { auth: false });
+route("POST", "/api/auth/dev", async ({ env, request, url, body, ctx }) => tracked(await devLogin(env, url, body), env, request, ctx), { auth: false });
 route("POST", "/api/auth/email", ({ env, request, url, body }) => requestEmailLink(env, request, url, body), { auth: false });
-route("POST", "/api/auth/email/verify", ({ env, body }) => verifyEmailLink(env, body), { auth: false });
+route("POST", "/api/auth/email/verify", async ({ env, request, body, ctx }) => tracked(await verifyEmailLink(env, body), env, request, ctx), { auth: false });
 route("POST", "/api/auth/logout", ({ env, request }) => logout(env, request), { auth: false });
 
 // --- account
@@ -176,6 +183,7 @@ route("POST", "/api/import", async (c) => {
   logEvent(env, c.ctx, user.id, "import_completed", {
     source, facts: saved.added, skipped: saved.skipped, dropped: leftOut.length, roles: saved.rolesAdded, duration_ms: Date.now() - started,
   });
+  sendAppEvent(env, c.request, c.ctx, "import_completed");
   return json({ source, added: saved.added, skipped: saved.skipped, leftOut, reviewCount: saved.reviewCount });
 });
 
@@ -198,6 +206,7 @@ route("POST", "/api/import/csv", async (c) => {
   };
   const saved = await fb.importIntoBank(env.DB, user.id, v, { source: "csv_import" });
   logEvent(env, c.ctx, user.id, "import_completed", { source: "csv_import", facts: saved.added, skipped: saved.skipped, dropped: saved.tooLong.length, roles: saved.rolesAdded });
+  sendAppEvent(env, c.request, c.ctx, "import_completed");
   return json({ source: "csv_import", added: saved.added, skipped: saved.skipped, leftOut: saved.tooLong, reviewCount: saved.reviewCount });
 });
 
@@ -273,6 +282,7 @@ route("POST", "/api/job-link", async ({ env, user, body, ctx }) => {
 // --- Phase 2: saved, checked resumes
 route("POST", "/api/resumes", async (c) => {
   const id = await tl.createTailored(c, c.body);
+  sendAppEvent(c.env, c.request, c.ctx, "resume_created");
   return json(await tl.getView(c.env, c.user.id, id));
 });
 route("GET", "/api/resumes", async ({ env, user }) => json({ resumes: await store.listResumes(env.DB, user.id) }));
@@ -287,10 +297,15 @@ route("DELETE", "/api/postings/:id", async ({ env, user, params }) => {
 });
 route("POST", "/api/resumes/:id/regenerate", async (c) => {
   const id = await tl.regenerate(c, c.params.id);
+  sendAppEvent(c.env, c.request, c.ctx, "resume_created");
   return json(await tl.getView(c.env, c.user.id, id));
 });
 route("POST", "/api/resumes/:id/recheck", async ({ env, user, params }) => json(await tl.recheck(env, user.id, params.id)));
-route("POST", "/api/resumes/:id/export", (c) => tl.exportCheck(c, c.params.id, c.body).then(json));
+route("POST", "/api/resumes/:id/export", async (c) => {
+  const view = await tl.exportCheck(c, c.params.id, c.body);
+  sendAppEvent(c.env, c.request, c.ctx, "resume_downloaded");
+  return json(view);
+});
 route("PUT", "/api/resumes/:id/lines/:lineId", async ({ env, user, params, body }) => json(await tl.updateLine(env, user.id, params.id, params.lineId, body)));
 route("POST", "/api/resumes/:id/lines/:lineId/override", (c) => tl.overrideLine(c, c.params.id, c.params.lineId).then(json));
 route("DELETE", "/api/resumes/:id/lines/:lineId", async ({ env, user, params }) => json(await tl.removeLine(env, user.id, params.id, params.lineId)));

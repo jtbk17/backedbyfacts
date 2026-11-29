@@ -1,0 +1,187 @@
+// Public website, SEO and analytics: AT-P.1, P.5, P.6, P.7.
+import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { buildSite, frontMatter, faqEntries } from "../scripts/site-build.mjs";
+import worker from "../src/index.js";
+import { createD1 } from "./d1-shim.js";
+import { clearConfigCache } from "../src/config.js";
+import { sendAppEvent, sendAuthEvent, consentedClientId, ALLOWED_EVENTS } from "../src/analytics.js";
+
+const layout = readFileSync(new URL("../templates/layout.html", import.meta.url), "utf8");
+const config = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8"));
+const realFiles = () => ["pages", "guides"].flatMap((d) => readdirSync(new URL(`../content/${d}/`, import.meta.url)).filter((n) => n.endsWith(".md"))
+  .map((n) => ({ name: `${d}/${n}`, text: readFileSync(new URL(`../content/${d}/${n}`, import.meta.url), "utf8") })));
+const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-11-30" });
+const page = (site, path) => site.pages.find((p) => p.path === path);
+
+describe("AT-P.1 pages, sitemap, robots", () => {
+  it("every real page has its own title, description, canonical, OG tags; the template isn't published", () => {
+    const site = build();
+    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/faq", "/how-it-works", "/privacy"]);
+    const titles = new Set();
+    for (const p of site.pages) {
+      const title = /<title>([^<]+)<\/title>/.exec(p.html)[1];
+      expect(titles.has(title)).toBe(false);
+      titles.add(title);
+      expect(p.html).toMatch(/<meta name="description" content="[^"]{50,}">/);
+      expect(p.html).toContain(`<link rel="canonical" href="https://backedbyfacts.com${p.path === "/" ? "/" : p.path}">`);
+      expect(p.html).toContain('<meta property="og:image" content="https://backedbyfacts.com/og.png">');
+      expect(p.html).toContain('<meta name="ga-id" content="G-BXJ13QR0EQ">');
+      expect(p.html).not.toMatch(/\{\{\w+\}\}/); // no unfilled placeholders
+      expect(p.html).not.toMatch(/DRAFT|HOW TO WRITE/); // <!-- notes --> removed
+    }
+    expect(site.pages.some((p) => p.html.includes("your-guide-name"))).toBe(false);
+  });
+
+  it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
+    const site = build();
+    const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
+    expect(locs).toEqual(["https://backedbyfacts.com/", "https://backedbyfacts.com/faq", "https://backedbyfacts.com/how-it-works", "https://backedbyfacts.com/privacy"]);
+    expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
+    expect(site.notFound).toContain('<meta name="robots" content="noindex">');
+  });
+
+  it("structured data: Organization + WebSite on Home, FAQPage on FAQ", () => {
+    const site = build();
+    const ld = (p) => [...p.html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    expect(ld(page(site, "/")).map((x) => x["@type"])).toEqual(["Organization", "WebSite"]);
+    const faq = ld(page(site, "/faq"))[0];
+    expect(faq["@type"]).toBe("FAQPage");
+    expect(faq.mainEntity.length).toBeGreaterThanOrEqual(8);
+    expect(faq.mainEntity[0]).toMatchObject({ "@type": "Question", name: "Is Backed by Facts free?", acceptedAnswer: { "@type": "Answer" } });
+  });
+
+  it("guides: published with Article data, listed on /guides and in the nav and sitemap, newest first", () => {
+    const g = (slug, date, extra = "") => ({ name: `guides/${slug}.md`, text: `---\ntitle: ${slug} title\ndescription: About ${slug}, a guide for job seekers in Singapore with practical steps.\ndate: ${date}\n---\n## Hello\n\nText ${extra}` });
+    const site = build([...realFiles(), g("older-guide", "2026-12-01"), g("newer-guide", "2026-12-05")]);
+    expect(page(site, "/guides").html.indexOf("newer-guide")).toBeLessThan(page(site, "/guides").html.indexOf("older-guide"));
+    expect(page(site, "/guides/newer-guide").html).toContain('"@type":"Article"');
+    expect(page(site, "/").html).toContain('<a href="/guides">Guides</a>');
+    expect(site.sitemap).toContain("https://backedbyfacts.com/guides/older-guide</loc><lastmod>2026-12-01");
+    // No guides yet → no Guides link and no empty /guides page.
+    expect(build().pages.some((p) => p.path === "/guides")).toBe(false);
+    expect(page(build(), "/").html).not.toContain('href="/guides"');
+  });
+
+  it("raw HTML in Markdown is shown, never run; javascript: links are dropped; headings get ids", () => {
+    const site = build([{ name: "pages/x.md", text: "---\ntitle: X\ndescription: d\npath: /x\n---\n## Website analytics\n\n<script>alert(1)</script>\n\n[bad](javascript:alert(1)) [ok](/faq) [ext](https://example.com)" }]);
+    const html = page(site, "/x").html;
+    expect(html).not.toContain("<script>alert(1)</script>");
+    expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(html).not.toMatch(/href="javascript:/i);
+    expect(html).toContain('<a href="/faq">ok</a>');
+    expect(html).toContain('<a href="https://example.com" rel="noopener" target="_blank">ext</a>');
+    expect(html).toContain('<h2 id="website-analytics">');
+  });
+
+  it("front matter and FAQ helpers", () => {
+    expect(frontMatter("---\ntitle: A: B\nPath: /x\nh1: Big\n---\nbody")).toEqual({ meta: { title: "A: B", path: "/x", h1: "Big" }, body: "body" });
+    expect(faqEntries("<h2>Q1?</h2><p>A <b>1</b></p><h2>Q2?</h2><p>A2</p>")).toEqual([{ q: "Q1?", a: "A 1" }, { q: "Q2?", a: "A2" }]);
+  });
+
+  it("the GA4 id is the same for the website and the server", () => {
+    const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+    expect(/GA_MEASUREMENT_ID = "([^"]+)"/.exec(toml)[1]).toBe(config.gaMeasurementId);
+  });
+});
+
+// ---------------------------------------------------------------- routing (AT-P.5, P.7)
+
+const ORIGIN = "https://backedbyfacts.com";
+const FILES = {
+  "/index.html": "<html>home</html>", "/how-it-works/index.html": "<html>how</html>", "/privacy/index.html": "<html>privacy</html>",
+  "/app/index.html": "<html>app</html>", "/404.html": "<html>not found page</html>", "/styles.css": "body{}", "/site.js": "1",
+};
+let env;
+beforeEach(() => {
+  clearConfigCache();
+  env = {
+    DB: createD1(), DEV_LOGIN: "1",
+    ASSETS: { fetch: async (req) => { const p = new URL(req.url).pathname; return p in FILES ? new Response(FILES[p], { headers: { "content-type": p.endsWith(".css") ? "text/css" : "text/html" } }) : new Response("nope", { status: 404 }); } },
+  };
+});
+const get = (path, init) => worker.fetch(new Request(ORIGIN + path, init), env, { waitUntil: () => {} });
+
+describe("AT-P.5 / P.7 routing and security rules", () => {
+  it("public pages allow Google Analytics; the app never does and isn't indexed", async () => {
+    const home = await get("/");
+    expect(home.status).toBe(200);
+    expect(await home.text()).toBe("<html>home</html>");
+    expect(home.headers.get("content-security-policy")).toContain("script-src 'self' https://www.googletagmanager.com");
+    const app = await get("/app");
+    expect(await app.text()).toBe("<html>app</html>");
+    const csp = app.headers.get("content-security-policy");
+    expect(csp).toContain("script-src 'self';");
+    expect(csp).not.toMatch(/google/);
+    expect(app.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    const api = await get("/api/me");
+    expect(api.headers.get("content-security-policy")).toBe("default-src 'none'; frame-ancestors 'none'");
+  });
+
+  it("clean addresses: one URL per page (301s)", async () => {
+    for (const [from, to] of [["/how-it-works/", "/how-it-works"], ["/privacy.html", "/privacy"], ["/index.html", "/"], ["/app/", "/app"], ["/app/index.html", "/app"], ["/how-it-works/index.html", "/how-it-works"]]) {
+      const r = await get(from, { redirect: "manual" });
+      expect([from, r.status, r.headers.get("location")]).toEqual([from, 301, ORIGIN + to]);
+    }
+    expect((await get("/how-it-works")).status).toBe(200);
+  });
+
+  it("unknown pages and files are a real 404 with the 404 page", async () => {
+    for (const p of ["/nope", "/guides/missing", "/nope.css"]) {
+      const r = await get(p);
+      expect([p, r.status]).toEqual([p, 404]);
+      expect(await r.text()).toBe("<html>not found page</html>");
+    }
+    expect((await get("/styles.css")).status).toBe(200);
+  });
+
+  it("www → bare domain still applies", async () => {
+    const r = await worker.fetch(new Request("https://www.backedbyfacts.com/faq"), env, {});
+    expect([r.status, r.headers.get("location")]).toEqual([301, "https://backedbyfacts.com/faq"]);
+  });
+});
+
+// ---------------------------------------------------------------- server-side app events (AT-P.6)
+
+describe("AT-P.6 app events to GA4", () => {
+  const gaEnv = { GA_MEASUREMENT_ID: "G-TEST123", GA_API_SECRET: "s3cret" };
+  const req = (cookie) => new Request(ORIGIN + "/api/x", { headers: cookie ? { cookie } : {} });
+  const fake = () => { const calls = []; const f = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return new Response(null, { status: 204 }); }; f.calls = calls; return f; };
+  const OK = "bbf_consent=granted; _ga=GA1.1.123456789.1700000000";
+
+  it("sends only an allowed event name and the anonymous GA id", async () => {
+    const f = fake();
+    expect(await sendAppEvent(gaEnv, req(OK), null, "resume_created", f)).toBe(true);
+    expect(f.calls).toEqual([{ url: "https://www.google-analytics.com/mp/collect?measurement_id=G-TEST123&api_secret=s3cret",
+      body: { client_id: "123456789.1700000000", events: [{ name: "resume_created", params: { engagement_time_msec: 1 } }] } }]);
+    expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "import_completed", "resume_created", "resume_downloaded"]);
+  });
+
+  it("not sent: no consent, declined, no _ga cookie, unknown event, GA not configured", async () => {
+    const f = fake();
+    for (const [e, cookie, name] of [
+      [gaEnv, "_ga=GA1.1.1.2", "login"], [gaEnv, "bbf_consent=denied; _ga=GA1.1.1.2", "login"], [gaEnv, "bbf_consent=granted", "login"],
+      [gaEnv, OK, "fact_added"], [{ GA_MEASUREMENT_ID: "G-X" }, OK, "login"], [{}, OK, "login"],
+    ]) expect(await sendAppEvent(e, req(cookie), null, name, f)).toBe(false);
+    expect(f.calls).toHaveLength(0);
+    expect(consentedClientId(req("bbf_consent=granted; _ga=evil"))).toBe(null);
+  });
+
+  it("a failing GA call never breaks anything", async () => {
+    const boom = async () => { throw new Error("down"); };
+    expect(await sendAppEvent(gaEnv, req(OK), null, "login", boom)).toBe(false);
+  });
+
+  it("sign_up on the first sign-in, login afterwards", async () => {
+    Object.assign(env, gaEnv);
+    const signIn = () => worker.fetch(new Request("http://localhost:8787/api/auth/dev", { method: "POST", headers: { origin: "http://localhost:8787", "content-type": "application/json" }, body: JSON.stringify({ email: "new@example.com" }) }), env, {});
+    const r1 = await signIn();
+    const f = fake();
+    expect(await sendAuthEvent(env, req(OK), null, r1, f)).toBe(true);
+    await new Promise((r) => setTimeout(r, 5));
+    const r2 = await signIn();
+    expect(await sendAuthEvent(env, req(OK), null, r2, f)).toBe(true);
+    expect(f.calls.map((c) => c.body.events[0].name)).toEqual(["sign_up", "login"]);
+    expect(JSON.stringify(f.calls)).not.toMatch(/new@example\.com|u_/);
+  });
+});

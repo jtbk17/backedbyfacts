@@ -541,3 +541,44 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 .pick-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .pick-list li span { flex: 1 1 200px; min-width: 0; }
 .fact-picker select { flex: 1 1 200px; min-width: 0; max-width: 100%; }
+
+/* ---------------------------------------------------------------- public website (/, /how-it-works, /faq, /guides, /privacy) */
+.site-top { flex-wrap: wrap; gap: 0.5rem 1rem; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; font-size: 0.95rem; }
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav .btn { color: var(--accent-ink); }
+@media (max-width: 639px) {
+  .site-top { flex-direction: column; align-items: flex-start; }
+  .site-nav { gap: 0.35rem 0.8rem; }
+}
+.site-main { line-height: 1.6; }
+.hero { padding: 1.5rem 0 1rem; }
+.hero h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+.page-head { padding: 0.75rem 0 0.25rem; }
+.page-head h1 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); line-height: 1.2; margin: 0 0 0.5rem; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 40em; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.site-article { overflow-wrap: anywhere; }
+.site-article h2 { font-size: 1.25rem; margin: 1.6rem 0 0.5rem; }
+.site-article h2:first-child { margin-top: 0.25rem; }
+.site-article h3 { font-size: 1.05rem; margin: 1.2rem 0 0.4rem; }
+.site-article ol, .site-article ul { padding-left: 1.3rem; }
+.site-article li { margin: 0.4rem 0; }
+.site-article a { color: var(--accent); }
+.guide-list { list-style: none; margin: 0; padding: 0; }
+.guide-list li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.guide-list li:last-child { border-bottom: 0; }
+.guide-list p { margin: 0.25rem 0 0; }
+.site-footer { line-height: 1.9; }
+.link-btn { all: unset; cursor: pointer; color: var(--muted); text-decoration: underline; }
+.link-btn:focus-visible { outline: 2px solid var(--accent); }
+.consent {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; max-width: 560px; margin: 0 auto;
+  padding: 0.85rem 1rem; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); font-size: 0.92rem;
+}
+.consent[hidden] { display: none; }
+.consent p { margin: 0 0 0.6rem; }
+.consent a { color: var(--accent); }
+.consent-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }

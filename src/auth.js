@@ -18,7 +18,7 @@ import { ApiError, bad, json } from "./http.js";
 import { sendEmail, emailConfigured } from "./email.js";
 import { logEvent } from "./events.js";
 
-const SESSION_COOKIE = "rt_session";
+export const SESSION_COOKIE = "rt_session";
 const STATE_COOKIE = "rt_oauth_state";
 const SESSION_DAYS = 7; // logins expire after a week
 
@@ -31,7 +31,7 @@ function randomToken() {
   return [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 
-async function sha256(value) {
+export async function sha256(value) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
