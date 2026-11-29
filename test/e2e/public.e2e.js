@@ -48,6 +48,10 @@ describe("AT-P.2 old links keep working", () => {
     await form.getByRole("button", { name: "Dev sign in" }).click();
     await page.waitForURL((u) => !u.hash.startsWith("#/signin"));
     expect(new URL(page.url()).pathname).toBe("/app");
+    // The logo in the app goes back to the public home page.
+    await page.getByRole("link", { name: "Backed by Facts" }).first().click();
+    await page.waitForURL((u) => u.pathname === "/" && !u.hash);
+    await visible(page.getByRole("heading", { level: 1, name: /free AI resume builder/ }));
   }, 60_000);
 });
 
