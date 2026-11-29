@@ -141,6 +141,7 @@ describe("AT-2.16 / 2.17 / 2.19 / 2.22 / 2.23 / X.4: generate, see sources, fix,
     await visible(exportBar());
     expect(Date.now() - t0).toBeLessThan(20_000);
     await noSideScroll(); // AT-X.4
+    expect(await page.locator("#view").innerText()).not.toMatch(/\bnull\b|\bfalse\b|\bundefined\b/);
 
     // AT-2.17: one flagged line blocks export
     await visible(line("in Python").getByText("“Python” isn't in the facts this line uses."));

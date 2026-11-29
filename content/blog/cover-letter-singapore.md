@@ -1,7 +1,7 @@
 ---
-title: How to Write a Cover Letter in Singapore (With Example)
-description: Do you need a cover letter for jobs in Singapore? When to send one, how long it should be, a simple structure, and a full example you can adapt.
-h1: How to write a cover letter in Singapore (with an example)
+title: Cover Letter Examples for Job Applications (Singapore)
+description: Cover letter examples for job applications in Singapore: a full sample, plus fresh graduate, career change and email versions, with a simple structure.
+h1: How to write a cover letter in Singapore, with examples
 lead: Many applications in Singapore don't ask for a cover letter. When one is asked for, or when you have a story your resume can't tell, a short, specific letter can tip the balance. Here's how to write one.
 date: 2026-11-29
 updated: 2026-11-29
@@ -49,7 +49,7 @@ One short paragraph on why you want *this* job at *this* organisation. Something
 
 Thank them, say you'd welcome a conversation, and sign off. No need for anything elaborate.
 
-## Example cover letter
+## Example cover letter: marketing executive
 
 Here's an example for a marketing executive role. The person and companies are made up.
 
@@ -72,6 +72,56 @@ Why it works:
 - **The evidence is specific and honest.** "About 35%" because that's the real, rounded figure. No invented numbers.
 - **The company paragraph couldn't be pasted into another letter.** It mentions something real about the employer.
 - **It's short.** Around 230 words.
+
+## More cover letter examples
+
+Three more samples for common situations. Names and companies are made up; adapt the structure, not the words.
+
+### Fresh graduate
+
+> Dear Hiring Manager,
+>
+> I'm applying for the Graduate Data Analyst role at Straits Insights. I graduated from NUS in Business Analytics this year, and during my internship at Kopi Analytics I built six Tableau dashboards that 14 outlet managers used to track weekly sales.
+>
+> The part of that internship I enjoyed most was turning messy data into something people used. I cleaned two years of point-of-sale data with SQL, and automated a weekly stock report in Python that saved the operations team about three hours a week. Your job ad mentions automating recurring reports, and that's exactly the kind of work I'd like to do more of.
+>
+> I'm drawn to Straits Insights because your team works with retail and F&B clients, where I've seen how quickly good data changes decisions.
+>
+> Thank you for your time. I'd be glad to walk you through my dashboards in an interview.
+>
+> Yours sincerely,
+> Alicia Lim
+
+### Career change
+
+> Dear Mr Lim,
+>
+> I'm applying for the Customer Success Associate role at Bishan Software. For seven years I've worked in hotel front offices, most recently leading a shift team of six that handled about 150 guest requests a day. I'm now moving into customer success, and I recently completed a course in its fundamentals.
+>
+> Much of what your role describes is what I do today: resolving customer issues, writing up recurring problems so they get fixed, and training new staff on our booking system. For the past six months I've also volunteered as support for a non-profit's booking app, answering about 30 user questions a week.
+>
+> I know software is new to me, and I'm keen to learn your product in depth. What I can bring from day one is calm, clear customer communication and a habit of tracking issues until they're resolved.
+>
+> Thank you for considering my application.
+>
+> Yours sincerely,
+> Marcus Lim
+
+### Short email application
+
+When you apply by email, the email itself can be the cover letter. Keep it shorter:
+
+> Subject: Application for Operations Executive (Ref: OPS-24)
+>
+> Dear Ms Wong,
+>
+> I'd like to apply for the Operations Executive role advertised on MyCareersFuture. I have six years in logistics operations at Merlion Logistics, where I coordinate daily deliveries for 40 trucks and cut late deliveries by 18% by re-planning routes with our drivers.
+>
+> My resume is attached. I'd welcome the chance to discuss the role.
+>
+> Best regards,
+> Siti Rahman
+> +65 9XXX XXXX
 
 ## Common mistakes
 

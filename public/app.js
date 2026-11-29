@@ -30,6 +30,16 @@ function h(tag, props, ...children) {
   append(el, children);
   return el;
 }
+/**
+ * Replace an element's contents. Like el.replaceChildren(...), but skips null,
+ * undefined and false (the browser's own version would show them as the text
+ * "null" or "false").
+ */
+function put(el, ...children) {
+  el.replaceChildren();
+  return append(el, children);
+}
+
 function append(el, children) {
   for (const c of children.flat(Infinity)) {
     if (c === null || c === undefined || c === false) continue;
@@ -69,9 +79,9 @@ const spinner = (msg) => h("div", { class: "busy" }, h("span", { class: "spinner
 
 function status() {
   const el = h("div", { class: "status-slot" });
-  el.set = (kind, ...msg) => el.replaceChildren(kind ? alertBox(kind, ...msg) : "");
-  el.busy = (msg) => el.replaceChildren(spinner(msg));
-  el.clear = () => el.replaceChildren();
+  el.set = (kind, ...msg) => put(el, kind ? alertBox(kind, ...msg) : "");
+  el.busy = (msg) => put(el, spinner(msg));
+  el.clear = () => put(el, );
   return el;
 }
 
@@ -160,11 +170,11 @@ async function showView(viewFn, name = "") {
   updateNavBadge();
 
   const view = $("#view");
-  view.replaceChildren(spinner("Loading…"));
+  put(view, spinner("Loading…"));
   try {
-    view.replaceChildren(await viewFn());
+    put(view, await viewFn());
   } catch (err) {
-    view.replaceChildren(alertBox("error", err.message));
+    put(view, alertBox("error", err.message));
   }
   view.focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -203,7 +213,7 @@ async function SignIn() {
     linkSt.busy("Sending…");
     try {
       const res = await api("POST", "/api/auth/email", { email: linkEmail.value });
-      linkForm.replaceChildren(alertBox("ok",
+      put(linkForm, alertBox("ok",
         h("strong", {}, "Check your inbox. "),
         `If ${linkEmail.value.trim()} can sign in, a link is on its way. It works once and expires in 15 minutes. Check spam if you don't see it.`,
         res.devLink ? h("div", { class: "mt-s" }, "Dev mode: ", h("a", { href: res.devLink }, "open the sign-in link")) : null));
@@ -444,7 +454,7 @@ function factForm({ roles, fact = null, kind = "G", onSaved, onCancel, onDelete,
 
   const metrics = [...(f.metrics || [])];
   const chips = h("div", { class: "chips" });
-  const drawMetrics = () => chips.replaceChildren(...metrics.map((m, i) => h("span", { class: "skill-chip" }, metricLabel(m),
+  const drawMetrics = () => put(chips, ...metrics.map((m, i) => h("span", { class: "skill-chip" }, metricLabel(m),
     h("button", { type: "button", "aria-label": `Remove ${metricLabel(m)}`, onclick: () => { metrics.splice(i, 1); drawMetrics(); } }, "×"))));
   drawMetrics();
   const mValue = h("input", { type: "text", inputmode: "decimal", "aria-label": "Number", placeholder: "e.g. 35", class: "nudge-num" });
@@ -521,7 +531,7 @@ async function Review() {
   const reviewItem = (f, selected, onSelect) => {
     const li = h("li", { class: "review-item" });
     const short = f.text.length > 40 ? `${f.text.slice(0, 40)}…` : f.text;
-    const showView = () => li.replaceChildren(
+    const showView = () => put(li, 
       h("div", { class: "review-row" },
         h("input", { type: "checkbox", class: "merge-pick", "aria-label": `Select "${short}" to merge`, checked: selected.has(f.id),
           onchange: (e) => { if (e.target.checked) selected.add(f.id); else selected.delete(f.id); onSelect(); } }),
@@ -540,7 +550,7 @@ async function Review() {
         } }, "Delete")));
     const showEdit = () => {
       const ta = h("textarea", { rows: 3, value: f.text, "aria-label": "Edit fact" });
-      li.replaceChildren(editorShell({
+      put(li, editorShell({
         fields: [ta, counter(ta, 500)],
         onSave: async () => { await api("PUT", `/api/facts/${f.id}`, { text: ta.value }); await reload("Fact saved"); },
         onCancel: showView,
@@ -555,7 +565,7 @@ async function Review() {
         return ta;
       };
       addBox(f.text); const second = addBox("");
-      li.replaceChildren(editorShell({
+      put(li, editorShell({
         fields: [h("p", { class: "muted small" }, "Write each part as its own fact. The original is replaced by these."), list,
           h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => addBox("").focus() }, "+ Another part")],
         saveLabel: "Save parts",
@@ -579,11 +589,11 @@ async function Review() {
     const mergeBtn = h("button", { class: "btn btn-sm", type: "button", hidden: true, onclick: () => {
       const picked = g.facts.filter((f) => selected.has(f.id));
       const ta = h("textarea", { rows: 3, "aria-label": "Merged fact", value: picked.map((f) => f.text.replace(/[.\s]+$/, "")).join("; ") });
-      mergeSlot.replaceChildren(editorShell({
+      put(mergeSlot, editorShell({
         fields: [h("p", { class: "muted small" }, `Write the merged fact in your own words. It replaces the ${picked.length} you picked.`), ta, counter(ta, 500)],
         saveLabel: "Save merged fact",
         onSave: async () => { await api("POST", "/api/facts/merge", { ids: picked.map((f) => f.id), text: ta.value }); await reload("Facts merged"); },
-        onCancel: () => mergeSlot.replaceChildren(),
+        onCancel: () => put(mergeSlot, ),
       }));
       ta.focus();
     } }, "Merge selected");
@@ -638,8 +648,8 @@ function updateNavBadge() {
 /** Swap `host` between a read view and an editor. */
 function editableItem(renderView, renderEditor) {
   const host = h("div", { class: "editable" });
-  const showView = () => host.replaceChildren(renderView(showEditor));
-  const showEditor = () => { host.replaceChildren(renderEditor(showView)); const f = host.querySelector("input, textarea"); if (f) f.focus(); };
+  const showView = () => put(host, renderView(showEditor));
+  const showEditor = () => { put(host, renderEditor(showView)); const f = host.querySelector("input, textarea"); if (f) f.focus(); };
   showView();
   host.edit = showEditor;
   return host;
@@ -700,9 +710,9 @@ async function Bank() {
   // ---- "+ Add a fact" for a given kind (full form, R8)
   const addFactButton = (kind, label = "Add a fact") => {
     const slot = h("div", {});
-    const close = () => slot.replaceChildren(h("button", { class: "btn btn-ghost btn-sm add-btn", type: "button", onclick: open }, "+ ", label));
+    const close = () => put(slot, h("button", { class: "btn btn-ghost btn-sm add-btn", type: "button", onclick: open }, "+ ", label));
     const open = () => {
-      slot.replaceChildren(factForm({ roles: bank.roles, kind, onSaved: reload, onCancel: close }));
+      put(slot, factForm({ roles: bank.roles, kind, onSaved: reload, onCancel: close }));
       const t = slot.querySelector("textarea"); if (t) t.focus();
     };
     close();
@@ -791,12 +801,12 @@ async function Bank() {
 
   const addRole = (() => {
     const slot = h("div", {});
-    const close = () => slot.replaceChildren(h("button", { class: "btn btn-sm add-btn", type: "button", onclick: open }, "+ Add a job"));
+    const close = () => put(slot, h("button", { class: "btn btn-sm add-btn", type: "button", onclick: open }, "+ Add a job"));
     const open = () => {
       const t = h("input", { type: "text", placeholder: "Job title", "aria-label": "Job title" });
       const o = h("input", { type: "text", placeholder: "Company", "aria-label": "Company" });
       const d = h("input", { type: "text", placeholder: "e.g. Jan 2021 – Present", "aria-label": "Dates" });
-      slot.replaceChildren(editorShell({
+      put(slot, editorShell({
         fields: [h("div", { class: "grid2" }, t, o, d)], saveLabel: "Add job",
         onSave: async () => { await api("POST", "/api/roles", { job_title: t.value, org: o.value, dates: d.value }); await reload("Job added"); },
         onCancel: close,
@@ -822,11 +832,11 @@ async function Bank() {
     });
   const addEdu = (() => {
     const slot = h("div", {});
-    const close = () => slot.replaceChildren(h("button", { class: "btn btn-ghost btn-sm add-btn", type: "button", onclick: open }, "+ Add education"));
+    const close = () => put(slot, h("button", { class: "btn btn-ghost btn-sm add-btn", type: "button", onclick: open }, "+ Add education"));
     const open = () => {
       const t = h("input", { type: "text", placeholder: "Degree, School", "aria-label": "Education" });
       const d = h("input", { type: "text", placeholder: "e.g. 2016 – 2020", "aria-label": "Dates" });
-      slot.replaceChildren(editorShell({
+      put(slot, editorShell({
         fields: [h("div", { class: "grid2" }, t, d)], saveLabel: "Add",
         onSave: async () => { await api("POST", "/api/education", { text: t.value, dates: d.value }); await reload("Education added"); },
         onCancel: close,
@@ -969,21 +979,21 @@ async function Interview() {
   const showFlags = () => {
     // Recompute live: flag any number the user didn't type in the note or answers.
     const flags = unsourcedNumbers(ta.value, sources);
-    preview.replaceChildren(...(flags.length ? [alertBox("warn",
+    put(preview, ...(flags.length ? [alertBox("warn",
       h("strong", {}, "Check these numbers: "), `${flags.join(", ")} — they're not in your note or answers. You can still save.`,
       h("div", { class: "flag-preview mt-s" }, markNumbers(ta.value, flags)))] : []));
   };
-  ta.addEventListener("input", () => { s.fact = ta.value; nudge.reset(); nudgeSlot.replaceChildren(); showFlags(); });
+  ta.addEventListener("input", () => { s.fact = ta.value; nudge.reset(); put(nudgeSlot, ); showFlags(); });
   showFlags();
 
   const doSave = async () => {
-    nudgeSlot.replaceChildren();
+    put(nudgeSlot, );
     st.busy("Saving…");
     try {
       const { id } = await api("POST", "/api/facts", { text: ta.value, kind: s.kind, source: "interview" });
       await refreshMe();
       state.interview = null;
-      $("#view").replaceChildren(h("section", { class: "card" },
+      put($("#view"), h("section", { class: "card" },
         h("h1", {}, `Saved as ${id}`), alertBox("ok", "Your fact is in the fact bank."),
         h("div", { class: "row" }, h("button", { class: "btn btn-primary", onclick: restart }, "Add another"), h("a", { class: "btn", href: "#/bank" }, "Fact bank"))));
     } catch (err) { st.set("error", err.message); } // input is kept for correction
@@ -1000,7 +1010,7 @@ async function Interview() {
     h("div", { class: "row" },
       h("button", { class: "btn btn-primary", onclick: () => {
         if (nudge.check(ta.value) === "save") return doSave();
-        nudgeSlot.replaceChildren(nudgeBox(() => { nudgeSlot.replaceChildren(); ta.focus(); }, doSave));
+        put(nudgeSlot, nudgeBox(() => { put(nudgeSlot, ); ta.focus(); }, doSave));
       } }, "Save fact"),
       h("button", { class: "btn btn-ghost", onclick: restart }, "Start over")),
     st);
@@ -1328,7 +1338,7 @@ async function ResumePage(id) {
     const blocked = v.attention > 0;
     const tplSel = h("select", { "aria-label": "Layout", onchange: (e) => { template = e.target.value; draw(); } },
       [["classic", "Classic"], ["compact", "Compact"]].map(([val, label]) => h("option", { value: val, selected: template === val }, label)));
-    root.replaceChildren(
+    put(root, 
       h("div", { class: "row back-row" }, h("a", { class: "btn btn-ghost btn-sm", href: "#/tailor" }, "← Tailor another job")),
       h("section", { class: "card score-card" },
         h("div", { class: "score-wrap" },
@@ -1482,7 +1492,7 @@ async function Tracker() {
   }
 
   function draw() {
-    root.replaceChildren(
+    put(root, 
       h("section", { class: "card" },
         h("div", { class: "row space-between" }, h("h1", {}, "Tracker"),
           !adding && h("button", { class: "btn btn-primary", type: "button", onclick: () => { adding = true; draw(); } }, "+ Add a job")),
@@ -1618,7 +1628,7 @@ async function Admin() {
   const ai = sum.ai;
   const pct = ai.pct_of_quota ?? 0;
   const fmt = (n, d = 0) => Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: d });
-  const reload = async (msg) => { const fresh = await Admin(); $("#view").replaceChildren(fresh); if (msg) toast(msg); };
+  const reload = async (msg) => { const fresh = await Admin(); put($("#view"), fresh); if (msg) toast(msg); };
   const save = async (key, value) => {
     try { await api("PUT", "/api/admin/config", { key, value }); await reload(`${key} saved`); } catch (err) { st.set("error", err.message); }
   };
@@ -1718,10 +1728,10 @@ async function Admin() {
       const out = h("div", {});
       const run = h("button", { class: "btn", type: "button", onclick: async () => {
         run.disabled = true;
-        out.replaceChildren(spinner("Importing 4 test resumes with the real AI… about 30 seconds."));
+        put(out, spinner("Importing 4 test resumes with the real AI… about 30 seconds."));
         try {
           const r = await api("POST", "/api/admin/import-check");
-          out.replaceChildren(
+          put(out, 
             alertBox(r.passed === r.total ? "ok" : "warn", h("strong", {}, `${r.passed} of ${r.total} passed.`),
               " A pass means: every position found, 90%+ of facts under the right job, enough facts, and nothing from the trap line."),
             h("table", { class: "reqs" },
@@ -1734,7 +1744,7 @@ async function Admin() {
                 h("td", { "data-label": "Right job" }, x.factAccuracy != null ? `${x.factAccuracy}%` : "–"),
                 h("td", { "data-label": "Left out" }, x.leftOut ?? "–"),
                 h("td", { "data-label": "Time" }, `${Math.round(x.ms / 100) / 10}s`))))));
-        } catch (err) { out.replaceChildren(alertBox("error", err.message)); } finally { run.disabled = false; }
+        } catch (err) { put(out, alertBox("error", err.message)); } finally { run.disabled = false; }
       } }, "Run import check");
       return h("section", { class: "card" },
         h("h2", { class: "section-label" }, "Import check"),
@@ -1747,7 +1757,7 @@ async function Admin() {
       const body = h("div", {}, spinner("Loading…"));
       api("GET", "/api/admin/tracker").then((t) => {
         const pct = (v) => (v === null ? "–" : `${v}%`);
-        body.replaceChildren(
+        put(body, 
           h("p", { class: "muted small" }, Object.entries(t.byStatus).map(([k, v]) => `${k} ${v}`).join(" · ") || "No applications yet."),
           h("p", { class: "muted small" }, `${t.withOutcome} tailored application${t.withOutcome === 1 ? "" : "s"} with a known result.`),
           t.withOutcome > 0 && h("table", { class: "reqs" },
@@ -1755,7 +1765,7 @@ async function Admin() {
             h("tbody", {}, t.byMatchScore.map((b) => h("tr", {},
               h("td", { "data-label": "Match score" }, b.band), h("td", { "data-label": "Applications" }, String(b.applications)),
               h("td", { "data-label": "Interviews" }, String(b.interviews)), h("td", { "data-label": "Interview rate" }, pct(b.rate)))))));
-      }).catch((err) => body.replaceChildren(alertBox("error", err.message)));
+      }).catch((err) => put(body, alertBox("error", err.message)));
       return h("section", { class: "card" }, h("h2", { class: "section-label" }, "Job tracker (anonymous totals)"), body);
     })(),
 
@@ -1769,7 +1779,7 @@ async function Admin() {
           const pairs = banks.flatMap((b) => jobs.map((j) => ({ bank: b.id, job: j.id })));
           const results = [];
           const progress = h("p", { class: "muted", role: "status" }, `0 of ${pairs.length} done…`);
-          out.replaceChildren(spinner("Tailoring test resumes with the real AI. Keep this page open, about 5–10 minutes."), progress);
+          put(out, spinner("Tailoring test resumes with the real AI. Keep this page open, about 5–10 minutes."), progress);
           let next = 0;
           const worker = async () => {
             while (next < pairs.length) {
@@ -1780,8 +1790,8 @@ async function Admin() {
             }
           };
           await Promise.all([worker(), worker(), worker()]);
-          out.replaceChildren(tailorCheckReport(results));
-        } catch (err) { out.replaceChildren(alertBox("error", err.message)); } finally { run.disabled = false; }
+          put(out, tailorCheckReport(results));
+        } catch (err) { put(out, alertBox("error", err.message)); } finally { run.disabled = false; }
       } }, "Run tailoring check");
       return h("section", { class: "card" },
         h("h2", { class: "section-label" }, "Tailoring check"),

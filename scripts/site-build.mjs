@@ -37,7 +37,10 @@ function makeMarked() {
       image(token) {
         const src = String(token.href || "");
         if (!/^(https:|\/)/i.test(src)) return escapeHtml(token.text || "");
-        return `<img src="${escapeHtml(src)}" alt="${escapeHtml(token.text || "")}" loading="lazy" decoding="async">`;
+        // ![alt](/img/x.png "728x756") sets the image's size, so the page doesn't jump as it loads.
+        const size = /^(\d+)x(\d+)$/.exec(String(token.title || ""));
+        const dims = size ? ` width="${size[1]}" height="${size[2]}"` : "";
+        return `<img src="${escapeHtml(src)}" alt="${escapeHtml(token.text || "")}"${dims} loading="lazy" decoding="async">`;
       },
       link(token) {
         const inner = this.parser.parseInline(token.tokens);

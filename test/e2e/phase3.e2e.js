@@ -76,6 +76,7 @@ describe("AT-3.1 / 3.2 tracker from a download; status menu and drag", () => {
     expect(await page.locator(".app-card").count()).toBe(1);
     await visible(card("Data Analyst").getByRole("link", { name: "Resume" }));
     await noSideScroll(); // AT-X.4
+    expect(await page.locator("#view").innerText()).not.toMatch(/\bnull\b|\bfalse\b|\bundefined\b/);
 
     // Keyboard / phone: status menu (AT-X.5)
     const menu = card("Data Analyst").getByRole("combobox", { name: /Status for Data Analyst/ });

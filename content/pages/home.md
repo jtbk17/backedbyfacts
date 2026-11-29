@@ -23,7 +23,7 @@ schema: home
 
 ## Build your resume online for free
 
-Create your resume (or CV, as many job ads in Singapore call it) online for free, then reuse it for every application. Import the resume you already have, or build one from scratch by adding your experience as short facts. From there you can make a new, tailored version for each job in a few minutes, and edit any line before you download it as Word or PDF.
+Create your resume (or CV, as many job ads in Singapore call it) online for free, then reuse it for every application. Import the resume you already have, or build one from scratch by adding your experience as short facts. From there you can make a new, tailored version for each job in a few minutes, and edit any line before you download it as Word or PDF ([see how editing works](/edit-resume-online)).
 
 Need inspiration first? Browse our [resume examples for Singapore jobs](/resume-examples), or start from one of our [free resume templates](/resume-templates). Not sure whether you need a CV or a resume? [Here's the difference](/blog/cv-vs-resume).
 

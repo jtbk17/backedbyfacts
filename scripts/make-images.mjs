@@ -69,6 +69,28 @@ await page.locator(".line-panel").waitFor();
 await page.evaluate(() => { for (const el of document.querySelectorAll(".feedback-fab, .export-bar, .back-row")) el.style.display = "none"; });
 const card = page.locator("section.card", { has: page.locator(".resume") });
 await card.screenshot({ path: "public/img/resume-demo.png" }); // PNG: smaller than JPEG for text
+
+// Editing a line (for /edit-resume-online)
+await page.locator(".line", { hasText: "Built Google Analytics 4 dashboards" }).getByRole("button").first().click();
+await page.locator(".line", { hasText: "Built Google Analytics 4 dashboards" }).getByRole("button", { name: "Edit" }).click();
+await page.evaluate(() => { for (const el of document.querySelectorAll(".feedback-fab, .export-bar, .back-row")) el.style.display = "none"; });
+await page.locator(".r-role").first().screenshot({ path: "public/img/edit-line.png" });
+
+// The review screen after an upload (for /edit-resume-online)
+const pending = (text, extra = {}) => ({ kind: "R1", text, confidence: "needs_review", source: "resume_import", ...extra });
+await seedBank(srv.env.DB, "demo@example.com", {
+  profile: { name: "Mei Ling Tan" },
+  roles: [{ id: "R1", title: "Digital Marketing Executive", org: "Lion City Retail", dates: "2022 – Present" }],
+  facts: [
+    pending("Grew organic website traffic by about 35% in a year with an SEO content plan"),
+    pending("Managed a monthly Meta Ads budget of $8,000 across 3 product lines"),
+    pending("Set up Google Analytics 4 dashboards for campaign reporting"),
+  ],
+});
+await page.goto(srv.url + "/app#/review");
+await page.getByRole("heading", { name: "Review your facts" }).waitFor();
+await page.evaluate(() => { for (const el of document.querySelectorAll(".feedback-fab")) el.style.display = "none"; });
+await page.getByRole("region", { name: "Digital Marketing Executive, Lion City Retail" }).screenshot({ path: "public/img/review-facts.png" });
 await browser.close();
 await srv.close();
 console.log("wrote public/img/resume-demo.png and icons");

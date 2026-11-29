@@ -18,7 +18,7 @@ const page = (site, path) => site.pages.find((p) => p.path === path);
 describe("AT-P.1 pages, sitemap, robots", () => {
   it("every real page has its own title, description, canonical, OG tags; the template isn't published", () => {
     const site = build();
-    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-templates"]);
+    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"]);
     const titles = new Set();
     for (const p of site.pages) {
       const title = /<title>([^<]+)<\/title>/.exec(p.html)[1];
@@ -49,10 +49,20 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(bad).toEqual([]);
   });
 
+  it("every page's title is at most 60 characters and its description 50 to 160 (what Google shows)", () => {
+    const tooLong = [];
+    for (const f of realFiles().filter((x) => !x.name.includes("/_"))) {
+      const m = frontMatter(f.text).meta;
+      if ((m.title || "").length > 60) tooLong.push(`${f.name} title ${m.title.length}`);
+      if ((m.description || "").length > 160 || (m.description || "").length < 50) tooLong.push(`${f.name} description ${(m.description || "").length}`);
+    }
+    expect(tooLong).toEqual([]);
+  });
+
   it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
     const site = build();
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/tailor-resume-to-job-description", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p));
+    expect(locs).toEqual(["/", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p));
     expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
     expect(site.notFound).toContain('<meta name="robots" content="noindex">');
   });

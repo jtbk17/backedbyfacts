@@ -105,6 +105,7 @@ describe("AT-1.5 review screen", () => {
     await page.goto(srv.url + "/app#/review");
     await visible(page.getByRole("heading", { name: "Review your facts" }));
     for (const name of ["Data Analyst, Acme", "Intern, Beta", "Projects", "Other background"]) await visible(group(name));
+    expect(await page.locator("#view").innerText()).not.toMatch(/\bnull\b|\bfalse\b|\bundefined\b/); // stray empty values never show as text
     await noSideScroll(); // AT-X.4
 
     // Confirm one

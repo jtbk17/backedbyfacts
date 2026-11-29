@@ -1,6 +1,6 @@
 ---
-title: Fresh Graduate Resume in Singapore: A Step-by-Step Guide
-description: No full-time experience yet? How to write a one-page fresh graduate resume in Singapore using internships, projects, CCAs and NS, with examples.
+title: Fresh Graduate Resume in Singapore: Guide & Example
+description: How to write a one-page fresh graduate resume in Singapore using internships, projects, CCAs and NS, plus tips for university and scholarship applications.
 h1: Fresh graduate resume in Singapore: a step-by-step guide
 lead: You have more to put on a resume than you think. Here's how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
 date: 2026-11-29
@@ -132,6 +132,24 @@ Tailoring doesn't mean rewriting everything. It means:
 If the job asks for Power BI and you've only used Tableau, don't write Power BI. Write Tableau, and be ready to say you're happy to learn. Interviewers respect that. They don't respect a skill that disappears the moment they ask about it.
 
 There's more on this in [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description).
+
+## Resumes for university and scholarship applications
+
+Some of you are reading this before your degree, not after it: applying for a university place, a scholarship, or a programme that asks for a resume or CV. The same principles apply, with a different emphasis.
+
+- **Lead with education and achievements.** Your school, results so far, and any academic awards or competitions go near the top.
+- **Show leadership and initiative.** CCA leadership, projects you started, events you organised. Say what you did and what came of it, as you would for a job.
+- **Include community involvement.** Volunteering, tutoring, mentoring. Scholarship panels often look for this, so describe it with the same specifics: how often, for whom, and what changed.
+- **Keep it to one page,** unless the application asks for more.
+- **Read the application's own instructions first.** Some scholarship and university forms ask for specific sections or a set format. Follow those over any general advice, including this.
+
+A short example of a scholarship-style section:
+
+> **Leadership and service**
+> - Captain, school robotics team: led 8 members to the national finals
+> - Volunteer tutor: teach mathematics to 2 lower-secondary students every week for a year
+
+For a simple objective line that suits these applications, see our [resume objective examples](/blog/resume-objective-examples). The [fresh graduate resume template](/resume-templates) puts education first and works for these applications too.
 
 ## A sample layout
 
