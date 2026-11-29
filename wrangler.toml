@@ -46,6 +46,8 @@ AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 # Google Analytics 4 Measurement ID (not secret; also in site.config.json for the
 # public pages). The app's server-side events also need the GA_API_SECRET secret.
 GA_MEASUREMENT_ID = "G-BXJ13QR0EQ"
+# Public address used in emails sent by the daily job (no request to take it from).
+SITE_ORIGIN = "https://backedbyfacts.com"
 # First-choice AI: "anthropic" (Claude, needs the ANTHROPIC_API_KEY secret; capped by
 # monthly_budget_usd on the admin page) or "workers-ai" (free only). Admin page can override.
 AI_PROVIDER = "anthropic"

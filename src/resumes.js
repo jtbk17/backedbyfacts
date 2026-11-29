@@ -117,6 +117,7 @@ export async function deleteResume(db, userId, id) {
   await db.batch([
     db.prepare("DELETE FROM resume_lines WHERE resume_id = ? AND user_id = ?").bind(r.id, userId),
     db.prepare("DELETE FROM tailored_resumes WHERE id = ? AND user_id = ?").bind(r.id, userId),
+    db.prepare("UPDATE applications SET resume_id = NULL WHERE resume_id = ? AND user_id = ?").bind(r.id, userId),
   ]);
   return true;
 }
@@ -129,6 +130,8 @@ export async function deletePosting(db, userId, id) {
     db.prepare("DELETE FROM resume_lines WHERE user_id = ? AND resume_id IN (SELECT id FROM tailored_resumes WHERE job_posting_id = ? AND user_id = ?)").bind(userId, p.id, userId),
     db.prepare("DELETE FROM tailored_resumes WHERE job_posting_id = ? AND user_id = ?").bind(p.id, userId),
     db.prepare("DELETE FROM job_postings WHERE id = ? AND user_id = ?").bind(p.id, userId),
+    // The tracker card stays (its history matters) but is unlinked.
+    db.prepare("UPDATE applications SET job_posting_id = NULL, resume_id = NULL WHERE job_posting_id = ? AND user_id = ?").bind(p.id, userId),
   ]);
   return true;
 }

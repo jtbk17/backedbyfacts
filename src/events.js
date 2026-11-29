@@ -16,6 +16,8 @@ export const ALLOWED_PROPS = new Set([
   // tailoring (Phase 2): counts and enums only, never line text or flag details
   "lines", "valid", "flagged", "stale", "overrides", "score", "sourced_pct", "template", "format", "site",
   "no_source", "mixed_context", "number", "date", "term", "unexpected",
+  // tracker (Phase 3)
+  "days_since_applied", "sent", "due",
 ]);
 
 /** Keep only allow-listed keys with simple values (string ≤ 120 chars, number, boolean). */

@@ -11,6 +11,7 @@ import { redactContacts, restoreContacts } from "./redact.js";
 import { FIXTURES, scoreImport } from "./eval-fixtures.js";
 import { BANKS, JOBS, bankView, scoreTailor } from "./tailor-fixtures.js";
 import { runPipeline, checkOutput } from "./tailoring.js";
+import { outcomeRows, interviewRateByBand } from "./applications.js";
 
 async function requireAdmin(c) {
   const row = await c.env.DB.prepare("SELECT is_admin FROM users WHERE id = ?").bind(c.user.id).first();
@@ -149,4 +150,19 @@ export async function tailorCheck(c) {
   } catch (err) {
     return json({ bank: bankId, job: jobId, ms: Date.now() - t0, pass: false, error: true, violations: [err.message || "failed"], claims: 0, valid: 0, flagged: 0, suspicious: 0, reasons: {}, sample: [] });
   }
+}
+
+/** GET: anonymous tracker totals (Phase 3 D4). Counts only, no individual jobs. */
+export async function trackerStats(c) {
+  await requireAdmin(c);
+  const { env } = c;
+  const [byStatus, rows] = await Promise.all([
+    env.DB.prepare("SELECT status, COUNT(*) AS n FROM applications GROUP BY status").all(),
+    outcomeRows(env.DB),
+  ]);
+  return json({
+    byStatus: Object.fromEntries(byStatus.results.map((r) => [r.status, r.n])),
+    withOutcome: rows.length,
+    byMatchScore: interviewRateByBand(rows),
+  });
 }

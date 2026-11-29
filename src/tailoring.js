@@ -13,6 +13,7 @@ import { makeContext, checkLine, checkResume, markStale, recheckLines, sourcedPc
 import { matchScore } from "./match.js";
 import { selectFacts } from "./select.js";
 import { canon, keyOf } from "../public/shared/aliases.js";
+import { upsertFromExport } from "./applications.js";
 
 const arr = (v) => (Array.isArray(v) ? v : []);
 const str = (v) => (typeof v === "string" ? v.trim() : "");
@@ -156,13 +157,22 @@ export async function createTailored(c, body) {
   const template = store.TEMPLATES.includes(body && body.template) ? body.template : "classic";
   const bank = await db.loadBank(env.DB, user.id, { forTailoring: true });
   if (bank.facts.length === 0) throw bad("Confirm some facts in your fact bank first.", "jobDescription");
+  // A hand-added tracker job (Phase 3, D1 option C): reuse its posting so the
+  // tracker card stays one card. Only this user's posting can be reused.
+  const existing = body && body.posting_id ? await store.getPosting(env.DB, user.id, body.posting_id) : null;
+  if (body && body.posting_id && !existing) throw notFound("Job");
   const gen = await generate(c, bank, job, null, []);
   const posting = {
-    title: str(body && body.title).slice(0, 120) || gen.parsed.title,
-    company: str(body && body.company).slice(0, 120) || gen.parsed.company,
-    url: str(body && body.url).slice(0, 500) || null,
-    raw_text: job, parsed: gen.parsed, known_gaps: [],
+    title: str(body && body.title).slice(0, 120) || (existing && existing.title) || gen.parsed.title,
+    company: str(body && body.company).slice(0, 120) || (existing && existing.company) || gen.parsed.company,
+    url: str(body && body.url).slice(0, 500) || (existing && existing.url) || null,
+    raw_text: job, parsed: gen.parsed, known_gaps: existing ? existing.known_gaps : [],
   };
+  if (existing) {
+    const upd = env.DB.prepare("UPDATE job_postings SET title = ?, company = ?, url = ?, raw_text = ?, parsed = ? WHERE id = ? AND user_id = ?")
+      .bind(posting.title, posting.company, posting.url, job, JSON.stringify(gen.parsed), existing.id, user.id);
+    return build(c, bank, { ...posting, id: existing.id }, gen, template, [upd]);
+  }
   const ins = store.insertPostingStmt(env.DB, user.id, posting);
   return build(c, bank, { ...posting, id: ins.id }, gen, template, [ins.stmt]);
 }
@@ -316,6 +326,8 @@ export async function exportCheck(c, resumeId, body) {
     format, template, sourced_pct: view.resume.sourced_pct ?? -1,
     overrides: d.lines.filter((l) => l.status === "user_override").length,
   });
+  // Phase 3: downloading puts the job on the tracker (or points its card at this resume).
+  await upsertFromExport(env, c.ctx, user.id, d.posting, resumeId);
   // Only valid and overridden claims, plus boilerplate, go into the file.
   return { ...view, template, lines: view.lines.filter((l) => l.status === "valid" || l.status === "user_override") };
 }

@@ -399,7 +399,7 @@ export async function usageToday(db, userId) {
 
 // ---------------------------------------------------------------- privacy: delete + export
 
-const USER_TABLES = ["resume_lines", "tailored_resumes", "job_postings", "profiles", "roles", "education", "facts", "skills", "usage", "sessions"];
+const USER_TABLES = ["email_tokens", "applications", "resume_lines", "tailored_resumes", "job_postings", "profiles", "roles", "education", "facts", "skills", "usage", "sessions"];
 
 /** Statements that permanently remove every row belonging to a user. */
 export function deleteUserStatements(db, userId) {
@@ -431,6 +431,8 @@ export async function exportUserData(db, userId) {
   // Soft-deleted facts are still stored (erased 90 days after deletion), so they are exported too.
   const deleted = await db.prepare(`SELECT ${FACT_COLS}, deleted_at FROM facts WHERE user_id = ? AND deleted_at IS NOT NULL ORDER BY seq`).bind(userId).all();
   const saved = await exportResumes(db, userId);
+  const apps = await db.prepare("SELECT id, title, company, url, status, applied_at, status_updated_at, notes, outcome, outcome_prompt_sent_at, source, job_posting_id, resume_id, created_at FROM applications WHERE user_id = ? ORDER BY created_at").bind(userId).all();
+  const prefs = await db.prepare("SELECT email_reminders FROM users WHERE id = ?").bind(userId).first();
   return {
     exportedAt: new Date().toISOString(),
     note: "This is everything Backed by Facts stores about you. Deleted facts are kept for 90 days, then erased. Job descriptions and tailored resumes are kept until you delete them. Your resume files are never stored.",
@@ -449,6 +451,8 @@ export async function exportUserData(db, userId) {
     activeLogins: sessions.results.map((s) => ({ expiresAt: s.expires_at })),
     jobPostings: saved.jobPostings,
     tailoredResumes: saved.tailoredResumes,
+    applications: apps.results,
+    emailReminders: prefs ? !!prefs.email_reminders : null,
     feedback: feedback.results,
   };
 }

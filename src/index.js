@@ -25,6 +25,8 @@ import * as tl from "./tailoring.js";
 import * as store from "./resumes.js";
 import { readJobLink } from "./joblink.js";
 import { sendAppEvent, sendAuthEvent } from "./analytics.js";
+import * as apps from "./applications.js";
+import { runOutcomePrompts, answerByToken, unsubscribeByToken, setEmailReminders } from "./outcomes.js";
 import { splitTitle } from "../public/shared/quality.js";
 
 const MAX_RESUME = 30000;
@@ -71,8 +73,11 @@ async function tracked(res, env, request, ctx) {
 }
 
 const routes = [];
-const route = (method, path, handler, { auth = true } = {}) =>
-  routes.push({ method, parts: path.split("/").filter(Boolean), handler, auth });
+// crossSite: the route may be called from other sites (only the one-click
+// unsubscribe that Gmail/Yahoo POST to; it can only turn emails off, for the
+// token's owner). Its body is not parsed.
+const route = (method, path, handler, { auth = true, crossSite = false } = {}) =>
+  routes.push({ method, parts: path.split("/").filter(Boolean), handler, auth, crossSite });
 
 function match(method, pathname) {
   const parts = pathname.split("/").filter(Boolean);
@@ -101,7 +106,7 @@ route("GET", "/api/me", async ({ env, user }) => {
   const { n, review } = await env.DB.prepare(
     "SELECT SUM(confidence = 'confirmed') AS n, SUM(confidence = 'needs_review') AS review FROM facts WHERE user_id = ? AND deleted_at IS NULL",
   ).bind(user.id).first();
-  const acct = await env.DB.prepare("SELECT created_at, is_admin, email_verified, plan FROM users WHERE id = ?").bind(user.id).first();
+  const acct = await env.DB.prepare("SELECT created_at, is_admin, email_verified, plan, email_reminders FROM users WHERE id = ?").bind(user.id).first();
   const config = await getConfig(env);
   const limits = config.plan_limits[acct?.plan] || config.plan_limits.free;
   return json({
@@ -113,6 +118,7 @@ route("GET", "/api/me", async ({ env, user }) => {
     inactiveDays: limit(env, "INACTIVE_DAYS", 365),
     factCount: n || 0,
     reviewCount: review || 0,
+    emailReminders: acct ? acct.email_reminders !== 0 : true,
     usage: {
       tailor: { used: usage.tailor || 0, limit: limits.tailor_per_day },
       ai: { used: usage.ai || 0, limit: limits.ai_per_day },
@@ -142,6 +148,7 @@ route("PUT", "/api/admin/config", (c) => admin.putSetting(c));
 route("GET", "/api/admin/feedback", (c) => admin.listFeedback(c));
 route("POST", "/api/admin/import-check", (c) => admin.importCheck(c));
 route("GET", "/api/admin/tailor-check", (c) => admin.tailorCheckList(c));
+route("GET", "/api/admin/tracker", (c) => admin.trackerStats(c));
 route("POST", "/api/admin/tailor-check", (c) => admin.tailorCheck(c));
 
 // --- fact bank
@@ -261,6 +268,33 @@ route("POST", "/api/interview/fact", async (c) => {
 });
 
 
+// --- Phase 3: job tracker
+route("GET", "/api/applications", async ({ env, user }) => {
+  const list = await apps.listApplications(env.DB, user.id);
+  const now = Date.now();
+  return json({ applications: list, stats: apps.stats(list, now),
+    prompts: list.filter((a) => apps.isPromptDue(a, now)).map((a) => a.id),
+    followups: list.filter((a) => apps.isFollowupDue(a, now)).map((a) => a.id) });
+});
+route("POST", "/api/applications", async ({ env, user, body, ctx }) => json(await apps.addApplication(env, ctx, user.id, body)));
+route("PUT", "/api/applications/:id", async ({ env, user, body, params, ctx }) => json(await apps.updateApplication(env, ctx, user.id, params.id, body)));
+route("DELETE", "/api/applications/:id", async ({ env, user, params }) => { await apps.deleteApplication(env.DB, user.id, params.id); return json({ ok: true }); });
+route("POST", "/api/applications/:id/outcome", async ({ env, user, body, params, ctx }) => json(await apps.recordOutcome(env, ctx, user.id, params.id, body && body.answer)));
+route("POST", "/api/applications/:id/dismiss", async ({ env, user, body, params }) => { await apps.dismiss(env.DB, user.id, params.id, body && body.what); return json({ ok: true }); });
+route("GET", "/api/postings/:id", async ({ env, user, params }) => {
+  const p = await store.getPosting(env.DB, user.id, params.id);
+  if (!p) throw new ApiError(404, "not_found", "Job not found");
+  return json({ id: p.id, title: p.title, company: p.company, url: p.url, raw_text: p.raw_text });
+});
+route("PUT", "/api/account/email-prefs", async ({ env, user, body, ctx }) => {
+  await setEmailReminders(env, ctx, user.id, !!(body && body.reminders));
+  return json({ reminders: !!(body && body.reminders) });
+});
+route("POST", "/api/outcome", async ({ env, body, ctx }) => json(await answerByToken(env, ctx, body && body.token, body && body.answer)), { auth: false });
+route("POST", "/api/unsubscribe", async ({ env, body, ctx }) => json(await unsubscribeByToken(env, ctx, body && body.token)), { auth: false });
+// One-click unsubscribe (RFC 8058) for Gmail/Yahoo's Unsubscribe button: a POST from their servers.
+route("POST", "/api/unsubscribe/one-click", async ({ env, url, ctx }) => json(await unsubscribeByToken(env, ctx, url.searchParams.get("t"))), { auth: false, crossSite: true });
+
 // --- Phase 2: read a job from a link (no AI; 10 links an hour per user)
 const JOB_LINKS_PER_HOUR = 10;
 route("POST", "/api/job-link", async ({ env, user, body, ctx }) => {
@@ -322,7 +356,7 @@ async function handleApi(request, env, url, ctx) {
 
   // CSRF: state-changing requests must provably come from our own pages.
   // Browsers always send Origin (or Sec-Fetch-Site) on these; missing both = refuse.
-  if (request.method !== "GET") {
+  if (request.method !== "GET" && !found.r.crossSite) {
     const origin = request.headers.get("origin");
     const site = request.headers.get("sec-fetch-site");
     const sameOrigin = origin ? origin === url.origin : site === "same-origin";
@@ -346,7 +380,7 @@ async function handleApi(request, env, url, ctx) {
   }
 
   let body;
-  if (["POST", "PUT"].includes(request.method)) {
+  if (["POST", "PUT"].includes(request.method) && !found.r.crossSite) {
     if (Number(request.headers.get("content-length") || 0) > 100_000) throw bad("Request too large");
     const raw = await request.text();
     if (raw.length > 100_000) throw bad("Request too large");
@@ -360,6 +394,8 @@ export default {
   // expired logins, old usage counters.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runCleanup(env).then((r) => console.log("[cleanup]", JSON.stringify(r))));
+    // Phase 3: "did you hear back?" emails, 14 days after applying.
+    ctx.waitUntil(runOutcomePrompts(env).then((r) => console.log("[outcomes]", JSON.stringify(r))).catch((e) => console.log("[outcomes] failed", e && e.message)));
   },
 
   async fetch(request, env, ctx) {

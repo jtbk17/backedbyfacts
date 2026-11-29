@@ -26,6 +26,8 @@ export async function runCleanup(env, now = Date.now()) {
   const links = await env.DB.prepare("DELETE FROM login_links WHERE created_at < ?").bind(new Date(now - DAY).toISOString()).run();
   const events = await env.DB.prepare("DELETE FROM events WHERE created_at < ?").bind(new Date(now - 396 * DAY).toISOString()).run(); // ~13 months
   const rate = await env.DB.prepare("DELETE FROM ai_requests WHERE at < ?").bind(now - 3600e3).run();
+  // Outcome answer links: used or expired more than 30 days ago (unsubscribe links are kept).
+  const tokens = await env.DB.prepare("DELETE FROM email_tokens WHERE purpose = 'outcome' AND (expires_at < ? OR used_at < ?)").bind(new Date(now - 30 * DAY).toISOString(), new Date(now - 30 * DAY).toISOString()).run();
   const deletedFacts = await env.DB.prepare("DELETE FROM facts WHERE deleted_at IS NOT NULL AND deleted_at < ?").bind(new Date(now - 90 * DAY).toISOString()).run();
 
   return {
@@ -36,5 +38,6 @@ export async function runCleanup(env, now = Date.now()) {
     oldEvents: events.meta.changes,
     oldRateRows: rate.meta.changes,
     erasedFacts: deletedFacts.meta.changes,
+    oldEmailTokens: tokens.meta.changes,
   };
 }
