@@ -1,12 +1,13 @@
 # Changelog
 
-## Unreleased — Public website (built 2026-11-30, not yet live)
+## 2026-11-30 — Public website (live)
 
 - New public pages: home, How it works, FAQ, Guides (once the first guide is published), privacy policy.
 - The app moves to backedbyfacts.com/app. Old links, including email sign-in links, still work.
 - Search engines: sitemap, page titles and descriptions, link previews for WhatsApp/LinkedIn, structured data for FAQ and articles.
 - Google Analytics on the website, with a cookie banner (Accept / Decline). The app loads no Google code; with your consent it records only "signed up", "signed in", "imported", "made a resume" and "downloaded".
 - Privacy policy: new "Website analytics" section.
+- One address: http and www always go to https://backedbyfacts.com.
 
 ## 2026-11-29 — Phase 2: tailoring you can trust (live)
 
