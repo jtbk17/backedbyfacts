@@ -3,7 +3,7 @@
 ## 2026-11-29 — Blog topics and more pictures
 
 - Blog posts have topic tags (Resume writing, Resume format, Job applications, Career change, ATS, Fresh graduates), shown on each post and on the blog page, with a page per topic. Topics with fewer than 3 posts are kept out of Google until they grow.
-- Every blog post has its own cover image, also used as its picture when the link is shared.
+- Every blog post has its own cover image (title only; the colour follows its main topic), also used as its picture when the link is shared.
 - The template pages show a picture of each template, made from the actual download.
 - Each resume example page shows a template that suits it.
 - How it works has a real app screenshot for each step (made-up person and job).

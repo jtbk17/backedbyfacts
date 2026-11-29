@@ -1,5 +1,5 @@
 // Render a 1200×630 cover image for every blog post into public/img/blog/<slug>.png,
-// from the post's own front matter (h1 or title, tags). Used on the post page,
+// from the post's own front matter (h1 or title; the first tag picks the colour). Used on the post page,
 // as its thumbnail on /blog, and as its link-preview image.
 // Run after adding or renaming a post:  node scripts/make-covers.mjs
 // Nothing here reaches the internet: the page is built in memory and screenshotted.
@@ -41,8 +41,7 @@ const cover = ({ heading, tags }) => {
   <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;height:100%">
     <div style="display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800">${logo}Backed by Facts</div>
     <div>
-      <div style="display:flex;gap:12px;margin-bottom:22px">${tags.slice(0, 2).map((t) =>
-        `<span style="font-size:24px;font-weight:700;color:${accent};background:#fff;border:2px solid ${accent};border-radius:999px;padding:6px 18px">${escapeHtml(t)}</span>`).join("")}</div>
+      <div style="width:90px;height:8px;border-radius:4px;background:${accent};margin-bottom:26px"></div>
       <div style="font-size:${size}px;font-weight:800;line-height:1.1;letter-spacing:-1px">${escapeHtml(heading)}</div>
     </div>
     <div style="font-size:26px;color:#5d6b7b">Resume tips for job seekers in Singapore</div>
