@@ -156,6 +156,10 @@ export function buildSite({ files, layout, config, today }) {
     const hero = m.schema === "home"
       ? `<section class="hero"><div class="hero-text"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="hero-cta"><a class="btn btn-primary btn-lg" href="/app" data-event="get_started_click">Get started free</a> <a class="btn btn-lg" href="/how-it-works">How it works</a></p>${m.hero_note ? `<p class="muted small">${escapeHtml(m.hero_note)}</p>` : ""}</div>${heroImg}</section>`
       : `<header class="page-head"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}</header>`;
+    // "widget: ats-checker" puts the free checker above the page text (script: public/checker.js).
+    const widget = m.widget === "ats-checker"
+      ? `<section class="card checker" aria-label="ATS resume checker"><div id="ats-checker"><noscript><p>The checker runs in your browser and needs JavaScript turned on.</p></noscript><p class="muted">Loading the checker…</p></div></section>\n<script type="module" src="/checker.js"></script>\n`
+      : "";
     // Home: the newest posts, rebuilt from content/blog on every deploy (no hand edits).
     const homePosts = m.schema === "home" ? guides.slice(0, HOME_POSTS) : [];
     const latest = homePosts.length
@@ -165,7 +169,7 @@ export function buildSite({ files, layout, config, today }) {
         }).join("")}</ul></section>`
       : "";
     add(d.path, render({ path: d.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, robots: m.robots || "index, follow",
-      body: `${hero}\n<article class="card site-article">${d.html}</article>${latest}` }),
+      body: `${hero}\n${widget}<article class="card site-article">${d.html}</article>${latest}` }),
       [m.updated || today, ...homePosts.map((g) => g.meta.updated || g.meta.date || today)].sort().at(-1));
   }
 

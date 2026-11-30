@@ -62,6 +62,8 @@ Many employers in Singapore screen resumes with an applicant tracking system (AT
 
 Resumes follow Singapore conventions: **no photo, no NRIC, no date of birth or marital status**, and UK spelling. Local qualifications such as Diplomas and "Honours with Distinction" stay exactly as you write them.
 
+Want to check a resume you already have? Try our [free ATS resume checker](/ats-resume-checker): no sign-up, and your resume is checked on your own device.
+
 ## Who it's for
 
 - **Fresh graduates** from NUS, NTU, SMU, SUSS, SIT, SUTD and the polytechnics, turning internships, CCAs and projects into a resume for each job.

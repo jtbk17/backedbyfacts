@@ -140,12 +140,20 @@ export async function pdfToText(buffer, lib = null) {
     throw new FileReadError("Couldn't read that PDF. Try exporting it again, or paste the text instead.");
   }
   const pages = [];
+  const layout = []; // text positions per page, for the ATS checker's two-column check
   for (let i = 1; i <= Math.min(doc.numPages, 30); i++) {
     const page = await doc.getPage(i);
-    pages.push(pdfItemsToText((await page.getTextContent()).items).trim());
+    const items = (await page.getTextContent()).items;
+    pages.push(pdfItemsToText(items).trim());
+    layout.push({
+      width: page.getViewport ? page.getViewport({ scale: 1 }).width : 600,
+      items: items.filter((it) => typeof it.str === "string" && it.transform)
+        .map((it) => ({ x: it.transform[4], y: it.transform[5], w: it.width || 0, str: it.str })),
+    });
   }
+  const numPages = doc.numPages;
   await doc.destroy();
-  return { text: pages.join("\n\n").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim(), pages: doc.numPages };
+  return { text: pages.join("\n\n").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim(), pages: numPages, layout };
 }
 
 // ---------------------------------------------------------------- tidy line breaks
@@ -232,11 +240,11 @@ export async function readResumeFile(file, opts = {}) {
   const real = sniffBytes(buffer);
 
   if (real === "pdf") {
-    const { text, pages } = await pdfToText(buffer, opts.pdfjs || null);
+    const { text, pages, layout } = await pdfToText(buffer, opts.pdfjs || null);
     if (text.replace(/\s/g, "").length < 40) {
       throw new FileReadError("This PDF has no readable text — it's probably a scanned image or photo. Export your resume from Word/Google Docs as PDF, or paste the text instead.");
     }
-    return { kind: "pdf", text: tidyResumeText(text), pages };
+    return { kind: "pdf", text: tidyResumeText(text), pages, layout };
   }
   if (real === "zip") {
     const text = await docxToText(buffer); // throws a clear error if it isn't a Word document

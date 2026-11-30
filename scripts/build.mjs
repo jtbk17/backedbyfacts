@@ -39,6 +39,19 @@ await build({
   logLevel: "warning",
 });
 
+// Free ATS resume checker (runs only on /ats-resume-checker, entirely in the browser).
+await build({
+  entryPoints: ["public/checker.js"],
+  bundle: true,
+  minify: true,
+  format: "esm",
+  target: "es2020",
+  legalComments: "none",
+  banner: { js: banner },
+  outfile: "dist/checker.js",
+  logLevel: "warning",
+});
+
 // Public website script (consent banner + GA4); never used by the app.
 await build({
   entryPoints: ["public/site.js"],

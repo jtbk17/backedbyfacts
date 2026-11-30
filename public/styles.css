@@ -697,3 +697,30 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 @media (min-width: 900px) { .site-main > .home-posts { max-width: 860px; margin-left: auto; margin-right: auto; } }
 /* Admin: space between a table and the next small heading */
 .card .reqs + .section-label, .card .facts-list + .section-label { margin-top: 1.25rem; }
+/* ---------------------------------------------------------------- ATS resume checker */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.checker { margin-bottom: 1rem; }
+.checker-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .checker-grid { grid-template-columns: 1fr 1fr; } }
+.checker-field { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.checker-field textarea { width: 100%; box-sizing: border-box; font: inherit; }
+.checker-field .row { align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.checker-field label.btn { cursor: pointer; }
+.checker-field label.btn:focus-within, #ats-file:focus-visible + * { outline: 2px solid var(--accent); }
+.checker-label { font-weight: 700; }
+.checker-summary { font-size: 1.15rem; font-weight: 700; margin: 0.25rem 0 0.75rem; }
+.site-main .checker-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
+.check { display: flex; gap: 0.75rem; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.85rem; background: var(--card); }
+.check p { margin: 0.2rem 0 0; }
+.check-icon { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; }
+.check-pass .check-icon { color: var(--ok); background: var(--ok-bg); }
+.check-warn .check-icon { color: var(--warn); background: var(--warn-bg); }
+.check-fail .check-icon { color: var(--bad); background: var(--bad-bg); }
+.check-fail { border-color: var(--bad); }
+.check-fix { font-size: 0.92rem; }
+.checker-match { margin: 1rem 0; }
+.chip-ok { border-color: var(--ok); color: var(--ok); }
+.chip-miss { border-color: var(--warn); color: var(--warn); }
+.checker-cta { margin-top: 1rem; }
+.checker-cta .btn { text-decoration: none; }
+@media (min-width: 900px) { .site-main > .checker { max-width: 860px; margin-left: auto; margin-right: auto; } }

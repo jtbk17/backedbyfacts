@@ -66,6 +66,8 @@ Stick to widely available fonts such as Arial, Calibri or Helvetica. Save your r
 
 Some systems don't read the header and footer areas of a Word document. Put your name and contact line at the top of the page itself, not in the document header.
 
+Want to test your own resume against these points? Our [free ATS resume checker](/ats-resume-checker) checks the text, headings, dates, contact details and layout, on your own device.
+
 ## Keywords: the part people overdo
 
 Recruiters search an ATS using words from the job description. If the job ad asks for "stakeholder management" and your resume says "worked with department heads", a person might connect the two. A keyword search might not.

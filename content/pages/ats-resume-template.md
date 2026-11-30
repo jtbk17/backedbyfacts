@@ -29,7 +29,7 @@ An applicant tracking system (ATS) reads the text of your resume and sorts it in
 - **Common fonts.** Arial in Word, Helvetica in the PDF. Nothing that needs installing.
 - **Dates on the same line as the job.** Easy for both software and people to match up.
 
-A quick check you can do on any resume: open the PDF, select all the text and paste it into a plain text editor. If it comes out in the right order, an ATS can read it too.
+A quick check you can do on any resume: open the PDF, select all the text and paste it into a plain text editor. If it comes out in the right order, an ATS can read it too. Or run it through our [free ATS resume checker](/ats-resume-checker), which also checks headings, dates and contact details.
 
 ## How to fill it in
 

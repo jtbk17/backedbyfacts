@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30 — Free ATS resume checker
+
+- New page /ats-resume-checker: upload or paste a resume (and optionally a job ad) to see whether software can read it: text, contact details, headings, dates, layout, length, and NRIC / date of birth. Shows which of the job's tools and skills the resume includes.
+- Runs entirely in your browser: the resume isn't uploaded, saved or sent to any AI. No score, just what was checked and how to fix it.
+- Linked from the footer, home page, templates and the ATS guide.
+
 ## 2026-11-29 — Admin: user metrics
 
 - New **Users** card on the admin page: sign-ups and active users (today, 7 and 30 days), a funnel from sign-up to download and tracker, how many people came back within a week of signing up, and feature use. Totals only: no names or emails, and admin accounts aren't counted.

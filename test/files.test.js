@@ -105,7 +105,8 @@ describe("PDF", () => {
   it("extracts text from every page and never enables eval", async () => {
     const lib = fakePdfjs([[{ str: "Page one", hasEOL: true }], [{ str: "Page two", hasEOL: true }]]);
     const r = await pdfToText(new ArrayBuffer(8), lib);
-    expect(r).toEqual({ text: "Page one\n\nPage two", pages: 2 });
+    expect(r).toMatchObject({ text: "Page one\n\nPage two", pages: 2 });
+    expect(r.layout).toHaveLength(2); // text positions per page, for the ATS checker
     expect(fakePdfjs.lastOpts.isEvalSupported).toBe(false);
   });
 

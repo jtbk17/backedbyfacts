@@ -52,6 +52,8 @@ A hybrid layout: relevant projects and training first, then your work history, s
 
 Not sure what a recruiter means by "CV"? Here's [CV vs resume: what is the difference](/blog/cv-vs-resume).
 
+Already have a resume? Check it with our [free ATS resume checker](/ats-resume-checker).
+
 ## Tailor it to each job
 
 A template gets the layout right. Choosing what to put in it for each job is the harder part. Backed by Facts builds a tailored resume in this same clean format from your real experience, checks every line against your facts, and lets you download it as Word or PDF. It's free.
