@@ -724,3 +724,6 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 .checker-cta { margin-top: 1rem; }
 .checker-cta .btn { text-decoration: none; }
 @media (min-width: 900px) { .site-main > .checker { max-width: 860px; margin-left: auto; margin-right: auto; } }
+/* Reserve the checker's space before its script runs, so the page doesn't jump (PageSpeed CLS). */
+#ats-checker { min-height: 406px; }
+@media (min-width: 760px) { #ats-checker { min-height: 284px; } }
