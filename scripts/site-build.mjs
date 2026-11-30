@@ -25,7 +25,9 @@ export function pic(src, attrs, { thumb = false, sizes = "100vw" } = {}) {
   if (!/^\/img\/.+\.png$/.test(src)) return img;
   const base = src.replace(/\.png$/, "");
   if (!IMAGES) return `<picture><source srcset="${escapeHtml(base + (thumb ? "-480.webp" : ".webp"))}" type="image/webp">${img}</picture>`;
-  const set = [`${base}-480.webp`, `${base}-960.webp`, `${base}.webp`].filter((f) => IMAGES.has(f)).map((f) => `${f} ${IMAGES.get(f)}w`);
+  // Thumbnails (blog cards and tiles) only ever need the small version.
+  const candidates = thumb ? [`${base}-480.webp`] : [`${base}-480.webp`, `${base}-960.webp`, `${base}.webp`];
+  const set = candidates.filter((f) => IMAGES.has(f)).map((f) => `${f} ${IMAGES.get(f)}w`);
   return set.length ? `<picture><source type="image/webp" srcset="${escapeHtml(set.join(", "))}" sizes="${sizes}">${img}</picture>` : img;
 }
 export const slugify = (s) => String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");

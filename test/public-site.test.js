@@ -339,6 +339,10 @@ describe("PageSpeed fixes", () => {
     // Phones get a small file: the home screenshot offers 480, 960 and full size.
     const home = site.pages.find((x) => x.path === "/").html;
     expect(home).toContain('srcset="/img/resume-demo-480.webp 480w, /img/resume-demo-960.webp 960w, /img/resume-demo.webp 1456w" sizes="(min-width: 900px) 520px, calc(100vw - 32px)"');
+    // Blog cards only offer the small thumbnail.
+    const blogPage = site.pages.find((x) => x.path === "/blog").html;
+    expect(blogPage).not.toMatch(/img\/blog\/[a-z-]+-960\.webp/);
+    expect(blogPage).toMatch(/srcset="\/img\/blog\/[a-z-]+-480\.webp 480w"/);
     // The blog list uses small thumbnails, and loads the first one straight away.
     const blog = build().pages.find((x) => x.path === "/blog").html;
     expect(blog).toMatch(/<source srcset="\/img\/blog\/[a-z-]+-480\.webp" type="image\/webp"><img src="\/img\/blog\/[a-z-]+\.png" alt="" width="240" height="126" fetchpriority="high"/);
