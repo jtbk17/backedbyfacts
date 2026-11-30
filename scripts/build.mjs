@@ -83,7 +83,18 @@ for (const dir of ["pages", "blog"]) {
   if (!existsSync(`content/${dir}`)) continue;
   for (const name of readdirSync(`content/${dir}`)) if (name.endsWith(".md")) files.push({ name: `${dir}/${name}`, text: readFileSync(`content/${dir}/${name}`, "utf8") });
 }
+// Widths of the WebP images (for each page's srcset): "-480" / "-960" in the name, else the PNG's width.
+const images = new Map();
+const walkImg = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkImg(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+for (const f of existsSync("public/img") ? walkImg("public/img") : []) {
+  if (!f.endsWith(".webp")) continue;
+  const sized = /-(480|960)\.webp$/.exec(f);
+  const png = f.replace(/\.webp$/, ".png");
+  const width = sized ? Number(sized[1]) : existsSync(png) ? readFileSync(png).readUInt32BE(16) : null;
+  if (width) images.set(f.slice("public".length), width);
+}
 const site = buildSite({
+  images,
   files,
   layout: readFileSync("templates/layout.html", "utf8"),
   config: JSON.parse(readFileSync("site.config.json", "utf8")),

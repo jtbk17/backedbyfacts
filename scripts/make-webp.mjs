@@ -1,7 +1,8 @@
 // Make WebP copies of the site's PNG images (much smaller, same look), using the
 // installed Chrome. PNGs stay for link previews and as a fallback.
 //   public/img/**/x.png      → x.webp        (same size)
-//   public/img/blog/x.png    → x-480.webp    (480 px wide thumbnail for the blog list)
+//   public/img/**/x.png      → x-480.webp, x-960.webp (smaller copies when the image is wider;
+//                              the page lets each browser pick the size that fits its screen)
 // Run after making or changing images:  node scripts/make-webp.mjs
 // Only missing or out-of-date WebPs are made; add --all to redo every one.
 import { chromium } from "playwright-core";
@@ -35,8 +36,9 @@ const convert = (png, width) => page.evaluate(async ({ b64, width, q }) => {
 
 let made = 0;
 for (const png of pngs) {
+  const natural = readFileSync(png).readUInt32BE(16); // PNG header: image width
   const jobs = [[png.replace(/\.png$/, ".webp"), null]];
-  if (/[\\/]img[\\/]blog[\\/]/.test(png)) jobs.push([png.replace(/\.png$/, "-480.webp"), 480]);
+  for (const w of [480, 960]) if (natural > w * 1.15) jobs.push([png.replace(/\.png$/, `-${w}.webp`), w]);
   for (const [out, width] of jobs) {
     if (!stale(png, out)) continue;
     writeFileSync(out, Buffer.from(await convert(png, width), "base64"));

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 — Phone-sized images
+
+- Every page image now comes in 480 px and 960 px versions as well as full size, and each browser picks the one that fits its screen (the home screenshot on a phone: 93 KB → about 18–53 KB).
+- The ATS checker reserves its space while loading, so the page no longer jumps.
+
 ## 2026-11-30 — Faster pages (PageSpeed)
 
 - Images now load as WebP (about 90% smaller for blog covers, 40% for screenshots), with small thumbnails on the blog list; PNGs kept for link previews.

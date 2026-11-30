@@ -10,16 +10,23 @@
 import { Marked } from "marked";
 
 export const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// WebP files that exist, with their widths ("/img/x-480.webp" → 480). Set by buildSite
+// from `images` (scripts/build.mjs reads them from public/img). Without it (some tests),
+// pages name a single WebP.
+let IMAGES = null;
 /**
- * <img> for a site image, with its WebP copy offered first when it's one of our PNGs
- * (scripts/make-webp.mjs makes x.webp, and x-480.webp for blog covers). `attrs` is the
- * rest of the <img> tag; `thumb` uses the small 480 px version.
+ * <img> for a site image, offering WebP copies first when it's one of our PNGs
+ * (scripts/make-webp.mjs makes x.webp, x-480.webp and x-960.webp). With the list of real
+ * files, every size is offered and the browser picks the one that fits `sizes`
+ * (how wide the picture is shown). `attrs` is the rest of the <img> tag.
  */
-export function pic(src, attrs, thumb = false) {
+export function pic(src, attrs, { thumb = false, sizes = "100vw" } = {}) {
   const img = `<img src="${escapeHtml(src)}"${attrs}>`;
   if (!/^\/img\/.+\.png$/.test(src)) return img;
-  const webp = src.replace(/\.png$/, thumb ? "-480.webp" : ".webp");
-  return `<picture><source srcset="${escapeHtml(webp)}" type="image/webp">${img}</picture>`;
+  const base = src.replace(/\.png$/, "");
+  if (!IMAGES) return `<picture><source srcset="${escapeHtml(base + (thumb ? "-480.webp" : ".webp"))}" type="image/webp">${img}</picture>`;
+  const set = [`${base}-480.webp`, `${base}-960.webp`, `${base}.webp`].filter((f) => IMAGES.has(f)).map((f) => `${f} ${IMAGES.get(f)}w`);
+  return set.length ? `<picture><source type="image/webp" srcset="${escapeHtml(set.join(", "))}" sizes="${sizes}">${img}</picture>` : img;
 }
 export const slugify = (s) => String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
@@ -51,7 +58,8 @@ function makeMarked() {
         // ![alt](/img/x.png "728x756") sets the image's size, so the page doesn't jump as it loads.
         const size = /^(\d+)x(\d+)$/.exec(String(token.title || ""));
         const dims = size ? ` width="${size[1]}" height="${size[2]}"` : "";
-        return pic(src, ` alt="${escapeHtml(token.text || "")}"${dims} loading="lazy" decoding="async"`);
+        return pic(src, ` alt="${escapeHtml(token.text || "")}"${dims} loading="lazy" decoding="async"`,
+          { sizes: src.startsWith("/img/templates/") ? "(min-width: 600px) 520px, calc(100vw - 64px)" : "(min-width: 900px) 800px, calc(100vw - 64px)" });
       },
       link(token) {
         const inner = this.parser.parseInline(token.tokens);
@@ -92,7 +100,8 @@ const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj
  * @param today   "YYYY-MM-DD" (lastmod fallback)
  * @returns { pages: [{ path, file, html, lastmod, inSitemap }], sitemap, robots, notFound }
  */
-export function buildSite({ files, layout, config, today }) {
+export function buildSite({ files, layout, config, today, images = null }) {
+  IMAGES = images instanceof Map ? images : null;
   const marked = makeMarked();
   const origin = config.origin.replace(/\/$/, "");
   const year = today.slice(0, 4);
@@ -162,7 +171,7 @@ export function buildSite({ files, layout, config, today }) {
       ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqEntries(d.html).map((e) => ({ "@type": "Question", name: e.q, acceptedAnswer: { "@type": "Answer", text: e.a } })) });
     }
     const heroImg = m.hero_image
-      ? `<figure class="hero-shot">${pic(m.hero_image, ` alt="${escapeHtml(m.hero_alt || "")}" width="${Number(m.hero_width) || 728}" height="${Number(m.hero_height) || 756}" fetchpriority="high" decoding="async"`)}${m.hero_caption ? `<figcaption class="muted small">${escapeHtml(m.hero_caption)}</figcaption>` : ""}</figure>`
+      ? `<figure class="hero-shot">${pic(m.hero_image, ` alt="${escapeHtml(m.hero_alt || "")}" width="${Number(m.hero_width) || 728}" height="${Number(m.hero_height) || 756}" fetchpriority="high" decoding="async"`, { sizes: "(min-width: 900px) 520px, calc(100vw - 32px)" })}${m.hero_caption ? `<figcaption class="muted small">${escapeHtml(m.hero_caption)}</figcaption>` : ""}</figure>`
       : "";
     const hero = m.schema === "home"
       ? `<section class="hero"><div class="hero-text"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="hero-cta"><a class="btn btn-primary btn-lg" href="/app" data-event="get_started_click">Get started free</a> <a class="btn btn-lg" href="/how-it-works">How it works</a></p>${m.hero_note ? `<p class="muted small">${escapeHtml(m.hero_note)}</p>` : ""}</div>${heroImg}</section>`
@@ -176,7 +185,7 @@ export function buildSite({ files, layout, config, today }) {
     const latest = homePosts.length
       ? `\n<section class="card home-posts" aria-labelledby="latest-posts"><div class="home-posts-head"><h2 id="latest-posts">Latest resume tips</h2><a href="/blog">All articles →</a></div><ul class="post-grid">${homePosts.map((g) => {
           const when = g.meta.updated || g.meta.date || today;
-          return `<li><a class="post-tile" href="${g.path}">${pic(`/img/blog/${g.path.split("/").pop()}.png`, ` alt="" width="1200" height="630" loading="lazy" decoding="async"`, true)}<strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong><span class="muted small">${escapeHtml(g.meta.description)}</span><span class="muted small"><time datetime="${escapeHtml(when)}">${escapeHtml(longDate(when))}</time></span></a></li>`;
+          return `<li><a class="post-tile" href="${g.path}">${pic(`/img/blog/${g.path.split("/").pop()}.png`, ` alt="" width="1200" height="630" loading="lazy" decoding="async"`, { thumb: true, sizes: "(min-width: 760px) 260px, calc(100vw - 64px)" })}<strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong><span class="muted small">${escapeHtml(g.meta.description)}</span><span class="muted small"><time datetime="${escapeHtml(when)}">${escapeHtml(longDate(when))}</time></span></a></li>`;
         }).join("")}</ul></section>`
       : "";
     add(d.path, render({ path: d.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, robots: m.robots || "index, follow",
@@ -197,7 +206,7 @@ export function buildSite({ files, layout, config, today }) {
   };
   const coverOf = (g) => `/img/blog/${g.path.split("/").pop()}.png`;
   // The first card's picture is usually the biggest thing on screen: load it straight away.
-  const card = (g, i = 1) => `<li class="post-card"><div class="post-thumb">${pic(coverOf(g), ` alt="" width="240" height="126" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`, true)}</div><div><a href="${g.path}"><strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong></a><p class="muted small">${escapeHtml(g.meta.description)}</p>${tagLinks(g)}</div></li>`;
+  const card = (g, i = 1) => `<li class="post-card"><div class="post-thumb">${pic(coverOf(g), ` alt="" width="240" height="126" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`, { thumb: true, sizes: "(min-width: 600px) 200px, calc(100vw - 64px)" })}</div><div><a href="${g.path}"><strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong></a><p class="muted small">${escapeHtml(g.meta.description)}</p>${tagLinks(g)}</div></li>`;
   if (guides.length) {
     const allTags = [...new Set(guides.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b));
     const countOf = (t) => guides.filter((g) => tagsOf(g).includes(t)).length;
@@ -227,7 +236,7 @@ export function buildSite({ files, layout, config, today }) {
         breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [m.h1 || m.title, g.path]])];
       add(g.path, render({ path: g.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, ogType: "article",
         ogImage: cover, ogImageAlt: m.h1 || m.title,
-        body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="muted small">Updated <time datetime="${escapeHtml(modified)}">${escapeHtml(longDate(modified))}</time></p>${tagLinks(g)}</header>\n<figure class="post-cover">${pic(cover, ` alt="" width="1200" height="630" fetchpriority="high" decoding="async"`)}</figure>\n<article class="card site-article">${g.html}</article>` }), modified);
+        body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="muted small">Updated <time datetime="${escapeHtml(modified)}">${escapeHtml(longDate(modified))}</time></p>${tagLinks(g)}</header>\n<figure class="post-cover">${pic(cover, ` alt="" width="1200" height="630" fetchpriority="high" decoding="async"`, { sizes: "(min-width: 900px) 860px, calc(100vw - 32px)" })}</figure>\n<article class="card site-article">${g.html}</article>` }), modified);
     }
   }
 

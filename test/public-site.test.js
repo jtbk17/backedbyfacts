@@ -310,19 +310,35 @@ describe("AT-P.6 app events to GA4", () => {
 });
 
 describe("PageSpeed fixes", () => {
-  it("every page offers a WebP copy of our PNG images, and every WebP it names exists", () => {
+  it("every page offers WebP copies of our PNG images in every size, and every file it names exists", () => {
+    // The same list scripts/build.mjs makes: each WebP with its width.
+    const images = new Map();
+    const walk = (dir) => readdirSync(new URL(dir, import.meta.url), { withFileTypes: true })
+      .flatMap((e) => (e.isDirectory() ? walk(`${dir}${e.name}/`) : [`${dir}${e.name}`]));
+    for (const f of walk("../public/img/").filter((x) => x.endsWith(".webp"))) {
+      const sized = /-(480|960)\.webp$/.exec(f);
+      images.set(f.slice("../public".length), sized ? Number(sized[1]) : readFileSync(new URL(f.replace(/\.webp$/, ".png"), import.meta.url)).readUInt32BE(16));
+    }
+    const site = buildSite({ files: realFiles(), layout, config, today: "2026-11-29", images });
     const missing = [];
     let pictures = 0;
-    for (const p of build().pages) {
-      for (const [, src] of p.html.matchAll(/srcset="(\/[^"]+)"/g)) {
+    for (const p of site.pages) {
+      for (const [, set] of p.html.matchAll(/srcset="([^"]+)"/g)) {
         pictures++;
-        if (!existsSync(new URL(`../public${src}`, import.meta.url))) missing.push(`${p.path} → ${src}`);
+        for (const entry of set.split(",")) {
+          const [src, w] = entry.trim().split(/\s+/);
+          if (!existsSync(new URL(`../public${src}`, import.meta.url))) missing.push(`${p.path} → ${src}`);
+          if (!/^\d+w$/.test(w || "")) missing.push(`${p.path} → ${src} has no width`);
+        }
       }
       // No bare <img> of one of our PNGs left outside a <picture>.
-      for (const m of p.html.matchAll(/(.{0,60})<img src="(\/img\/[^"]+\.png)"/g)) if (!m[1].includes("type=\"image/webp\">")) missing.push(`${p.path} bare ${m[2]}`);
+      for (const m of p.html.matchAll(/(<source [^>]*>)?<img src="(\/img\/[^"]+\.png)"/g)) if (!(m[1] || "").includes('type="image/webp"')) missing.push(`${p.path} bare ${m[2]}`);
     }
     expect(pictures).toBeGreaterThan(30);
     expect(missing).toEqual([]);
+    // Phones get a small file: the home screenshot offers 480, 960 and full size.
+    const home = site.pages.find((x) => x.path === "/").html;
+    expect(home).toContain('srcset="/img/resume-demo-480.webp 480w, /img/resume-demo-960.webp 960w, /img/resume-demo.webp 1456w" sizes="(min-width: 900px) 520px, calc(100vw - 32px)"');
     // The blog list uses small thumbnails, and loads the first one straight away.
     const blog = build().pages.find((x) => x.path === "/blog").html;
     expect(blog).toMatch(/<source srcset="\/img\/blog\/[a-z-]+-480\.webp" type="image\/webp"><img src="\/img\/blog\/[a-z-]+\.png" alt="" width="240" height="126" fetchpriority="high"/);
