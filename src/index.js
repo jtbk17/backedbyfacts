@@ -53,8 +53,12 @@ const PAGE_CSP =
 const API_CSP = "default-src 'none'; frame-ancestors 'none'";
 // Public website pages only (never /app): also allows Google Analytics 4.
 const GA_HOSTS = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+// Cloudflare Web Analytics (owner decision 2026-11-30): Cloudflare adds its cookie-free visitor
+// counter to website pages. Allowed on public pages only; the app keeps its strict policy.
+const CF_ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com";
+const CF_ANALYTICS_BEACON = "https://cloudflareinsights.com";
 const PUBLIC_CSP =
-  `default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
+  `default-src 'self'; script-src 'self' https://www.googletagmanager.com ${CF_ANALYTICS_SCRIPT}; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS} ${CF_ANALYTICS_BEACON}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
 
 function withSecurityHeaders(res, url, csp) {
   const out = new Response(res.body, res);
@@ -455,8 +459,13 @@ async function servePage(request, env, url) {
   }
   if (/\.[a-z0-9]+$/i.test(path)) {
     const res = await env.ASSETS.fetch(request);
-    if (res.status !== 404) return withSecurityHeaders(res, url, PAGE_CSP);
-    return notFoundPage(env, url);
+    if (res.status === 404) return notFoundPage(env, url);
+    const out = withSecurityHeaders(res, url, PAGE_CSP);
+    // Images and third-party libraries rarely change: let browsers keep them for a day
+    // instead of re-checking on every page (PageSpeed). Pages, CSS and our scripts still
+    // re-check every time, so updates show straight away.
+    if (res.status === 200 && /^\/(img|vendor)\//.test(path)) out.headers.set("cache-control", "public, max-age=86400");
+    return out;
   }
   const res = await assetAt(env, url, path === "/" ? "/index.html" : `${path}/index.html`);
   if (res.status === 404) return notFoundPage(env, url);

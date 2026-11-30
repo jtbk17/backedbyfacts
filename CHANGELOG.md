@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-30 — Faster pages (PageSpeed)
+
+- Images now load as WebP (about 90% smaller for blog covers, 40% for screenshots), with small thumbnails on the blog list; PNGs kept for link previews.
+- The first blog picture loads straight away; the site script no longer delays the first paint; browsers keep images for a day.
+- Cloudflare Web Analytics (cookie-free visitor counts) allowed on website pages, not the app; privacy policy updated.
+- Home comparison table has a heading for screen readers.
+
 ## 2026-11-30 — Free ATS resume checker
 
 - New page /ats-resume-checker: upload or paste a resume (and optionally a job ad) to see whether software can read it: text, contact details, headings, dates, layout, length, and NRIC / date of birth. Shows which of the job's tools and skills the resume includes.

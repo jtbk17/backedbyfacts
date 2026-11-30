@@ -16,7 +16,7 @@ HOW TO WRITE A BLOG POST
 - Files starting with "_" (like this one) are never published.
 - Fill in the lines between the --- marks above (keep the "name: value" style). "tags:" is a comma-separated list; reuse existing tags
   where you can (Resume writing, Resume format, Job applications, Career change, ATS, Fresh graduates).
-- Each post gets a cover image at /img/blog/<file name>.png: run  node scripts/make-covers.mjs  after adding a post.
+- Each post gets a cover image at /img/blog/<file name>.png: after adding a post run  node scripts/make-covers.mjs  then  node scripts/make-webp.mjs  (smaller copies for faster pages).
 - Write below in plain text. Formatting:
     ## A section heading
     **bold text**

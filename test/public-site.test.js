@@ -124,7 +124,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(post).toContain('<a class="tag-chip" href="/blog/tag/big-topic">Big Topic</a>');
     expect(post).toContain('"keywords":"Big Topic, Small Topic"');
     expect(post).toContain('"image":"https://backedbyfacts.com/img/blog/a-post.png"');
-    expect(post).toMatch(/<figure class="post-cover"><img src="\/img\/blog\/a-post\.png" alt="" width="1200" height="630"/);
+    expect(post).toMatch(/<figure class="post-cover"><picture><source srcset="\/img\/blog\/a-post\.webp" type="image\/webp"><img src="\/img\/blog\/a-post\.png" alt="" width="1200" height="630"/);
     expect(page(site, "/blog").html).toContain('href="/blog/tag/small-topic">Small Topic <span class="muted">(1)</span>');
     const big = page(site, "/blog/tag/big-topic").html;
     expect(big).toContain('<meta name="robots" content="noindex, follow">');
@@ -199,7 +199,7 @@ Body` });
 const ORIGIN = "https://backedbyfacts.com";
 const FILES = {
   "/index.html": "<html>home</html>", "/how-it-works/index.html": "<html>how</html>", "/privacy/index.html": "<html>privacy</html>",
-  "/app/index.html": "<html>app</html>", "/404.html": "<html>not found page</html>", "/styles.css": "body{}", "/site.js": "1",
+  "/app/index.html": "<html>app</html>", "/404.html": "<html>not found page</html>", "/styles.css": "body{}", "/site.js": "1", "/img/x.webp": "img",
 };
 let env;
 beforeEach(() => {
@@ -216,12 +216,13 @@ describe("AT-P.5 / P.7 routing and security rules", () => {
     const home = await get("/");
     expect(home.status).toBe(200);
     expect(await home.text()).toBe("<html>home</html>");
-    expect(home.headers.get("content-security-policy")).toContain("script-src 'self' https://www.googletagmanager.com");
+    expect(home.headers.get("content-security-policy")).toContain("script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com;");
+    expect(home.headers.get("content-security-policy")).toMatch(/connect-src [^;]*https:\/\/cloudflareinsights\.com/);
     const app = await get("/app");
     expect(await app.text()).toBe("<html>app</html>");
     const csp = app.headers.get("content-security-policy");
     expect(csp).toContain("script-src 'self';");
-    expect(csp).not.toMatch(/google/);
+    expect(csp).not.toMatch(/google|cloudflareinsights/);
     expect(app.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     const api = await get("/api/me");
     expect(api.headers.get("content-security-policy")).toBe("default-src 'none'; frame-ancestors 'none'");
@@ -305,5 +306,36 @@ describe("AT-P.6 app events to GA4", () => {
     expect(await sendAuthEvent(env, req(OK), null, r2, f)).toBe(true);
     expect(f.calls.map((c) => c.body.events[0].name)).toEqual(["sign_up", "login"]);
     expect(JSON.stringify(f.calls)).not.toMatch(/new@example\.com|u_/);
+  });
+});
+
+describe("PageSpeed fixes", () => {
+  it("every page offers a WebP copy of our PNG images, and every WebP it names exists", () => {
+    const missing = [];
+    let pictures = 0;
+    for (const p of build().pages) {
+      for (const [, src] of p.html.matchAll(/srcset="(\/[^"]+)"/g)) {
+        pictures++;
+        if (!existsSync(new URL(`../public${src}`, import.meta.url))) missing.push(`${p.path} → ${src}`);
+      }
+      // No bare <img> of one of our PNGs left outside a <picture>.
+      for (const m of p.html.matchAll(/(.{0,60})<img src="(\/img\/[^"]+\.png)"/g)) if (!m[1].includes("type=\"image/webp\">")) missing.push(`${p.path} bare ${m[2]}`);
+    }
+    expect(pictures).toBeGreaterThan(30);
+    expect(missing).toEqual([]);
+    // The blog list uses small thumbnails, and loads the first one straight away.
+    const blog = build().pages.find((x) => x.path === "/blog").html;
+    expect(blog).toMatch(/<source srcset="\/img\/blog\/[a-z-]+-480\.webp" type="image\/webp"><img src="\/img\/blog\/[a-z-]+\.png" alt="" width="240" height="126" fetchpriority="high"/);
+    expect((blog.match(/fetchpriority="high"/g) || []).length).toBe(1);
+  });
+
+  it("images may be kept by the browser for a day; pages and styles are always re-checked", async () => {
+    expect((await get("/img/x.webp")).headers.get("cache-control")).toBe("public, max-age=86400");
+    expect((await get("/styles.css")).headers.get("cache-control")).toBeNull();
+    expect((await get("/")).headers.get("cache-control")).toBeNull();
+  });
+
+  it("the site script doesn't hold up the page", () => {
+    expect(layout).toContain('<script src="/site.js" defer></script>');
   });
 });

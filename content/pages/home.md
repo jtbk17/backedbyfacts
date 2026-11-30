@@ -38,7 +38,7 @@ Backed by Facts works the other way round:
 - **Gaps are shown honestly.** If the job wants Python and you've never used it, it's listed as a gap. The keyword is never slipped in.
 - **A "100% sourced" badge** shows when every line is backed by your facts.
 
-| | Backed by Facts | Pasting into an AI chatbot |
+| What you get | Backed by Facts | Pasting into an AI chatbot |
 |---|---|---|
 | Uses only your real experience | Yes, every line cites a fact | Not checked; it can invent details |
 | Numbers, employers, tools and dates checked | Yes, line by line, by code | No |

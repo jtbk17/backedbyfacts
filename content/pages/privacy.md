@@ -2,7 +2,7 @@
 title: Privacy Policy | Backed by Facts
 description: What Backed by Facts stores, why, who helps us process it, how website analytics work, and how you can see or delete your data.
 h1: Privacy policy
-lead: Last updated: 29 November 2026
+lead: Last updated: 30 November 2026
 path: /privacy
 ---
 
@@ -55,6 +55,8 @@ On the **website** pages (not the app), we use **Google Analytics 4** to underst
 - Google Signals and advertising features are turned off. Analytics data is kept for 14 months.
 - Your choice is remembered in a cookie called `bbf_consent` for a year.
 
+We also use **Cloudflare Web Analytics** on the website pages (not the app). It counts page views and measures how fast pages load. It uses no cookies and doesn't identify you: Cloudflare receives the page address, where you came from (for example a search engine), your browser and device type, and page-load timings. It runs whether or not you accept Google Analytics, because it doesn't store anything on your device. Your browser's settings or an ad blocker can block it; the site works the same.
+
 ## Job tracker reminders and what we learn from them
 
 - **Reminder emails:** 14 days after you mark a job as applied, we email you once to ask whether you heard back. You can turn these off on your Account page or with the unsubscribe link in any reminder. Sign-in emails are always sent when you ask for one.
@@ -63,9 +65,9 @@ On the **website** pages (not the app), we use **Google Analytics 4** to underst
 
 ## Who processes your data
 
-- **Cloudflare**: hosting, database and backup AI.
+- **Cloudflare**: hosting, database, backup AI, and cookie-free visitor counts on the website (Cloudflare Web Analytics).
 - **Anthropic**: AI (Claude). It receives only what's described under "How the AI uses your data", and may process it outside Singapore.
-- **Google**: sign-in, if you choose "Sign in with Google"; and Google Analytics on the website, if you accept analytics cookies.
+- **Google**: sign-in, if you choose "Sign in with Google"; and Google Analytics on the website (see "Website analytics" above for when it's on).
 - **Resend**: sends emails: sign-in links, if you choose "Email me a sign-in link", and job tracker reminders, if they're on. For sign-in it receives your email address and the link. For a reminder it receives your email address, the job title and company you're tracking, and the answer and unsubscribe links. Nothing else from your account.
 
 We don't sell your data or show ads.
