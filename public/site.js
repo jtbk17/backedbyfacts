@@ -44,10 +44,18 @@
   if (id) {
     gtag("js", new Date());
     gtag("config", id);
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-    document.head.appendChild(s);
+    // Google's script (about 180 KB) loads only after the page has finished loading, so it
+    // never competes with the page's own text and pictures (PageSpeed). Consent settings,
+    // the page view and any clicks wait in dataLayer and are sent when it arrives. A visitor
+    // who leaves within a second or so may not be counted.
+    var loadGa = function () {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+      document.head.appendChild(s);
+    };
+    if (document.readyState === "complete") setTimeout(loadGa, 0);
+    else window.addEventListener("load", function () { setTimeout(loadGa, 0); });
   }
 
   document.addEventListener("DOMContentLoaded", function () {

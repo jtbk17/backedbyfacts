@@ -109,7 +109,13 @@ describe("AT-P.4 cookie banner and Consent Mode", () => {
     expect(europe.region).not.toContain("SG");
     const adsOff = await page.evaluate(() => window.dataLayer.filter((a) => a[0] === "consent").every((a) => a[2].ad_storage === "denied" && a[2].ad_user_data === "denied" && a[2].ad_personalization === "denied"));
     expect(adsOff).toBe(true);
-    expect(googleRequests.some((u) => u.includes("googletagmanager.com/gtag/js?id=G-BXJ13QR0EQ"))).toBe(true); // advanced mode: script loads, no cookies
+    // Advanced mode: the script loads (after the page has finished loading), no cookies.
+    await expect.poll(() => googleRequests.some((u) => u.includes("googletagmanager.com/gtag/js?id=G-BXJ13QR0EQ"))).toBe(true);
+    expect(await page.evaluate(() => {
+      const ga = performance.getEntriesByType("resource").find((e) => e.name.includes("googletagmanager.com/gtag/js"));
+      const nav = performance.getEntriesByType("navigation")[0];
+      return !ga || ga.startTime >= nav.loadEventStart; // aborted requests may not be listed; if listed, it started after load
+    })).toBe(true);
 
     await page.getByRole("button", { name: "Accept" }).click();
     expect(await consentCalls()).toEqual([["default", "granted", "all"], ["default", "denied", "europe"], ["update", "granted", "all"]]);

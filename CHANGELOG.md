@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 — Google Analytics loads after the page
+
+- Google's analytics script now loads once the page has finished loading, so it doesn't slow the page's text and pictures. Consent settings and events are kept until it arrives. Visitors who leave within about a second may not be counted.
+
 ## 2026-12-01 — Phone-sized images
 
 - Every page image now comes in 480 px and 960 px versions as well as full size, and each browser picks the one that fits its screen (the home screenshot on a phone: 93 KB → about 18–53 KB).
