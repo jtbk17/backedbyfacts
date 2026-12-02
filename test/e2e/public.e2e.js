@@ -135,6 +135,21 @@ describe("AT-P.4 cookie banner and Consent Mode", () => {
     await noSideScroll();
   }, 60_000);
 
+  it("staff link marks this browser as internal traffic for GA4, and unmarks it", async () => {
+    await open();
+    const gaConfig = () => page.evaluate(() => (window.dataLayer || []).filter((a) => a && a[0] === "config").map((a) => a[2]));
+    await page.goto(srv.url + "/");
+    expect(await gaConfig()).toEqual([{}]);
+    await page.goto(srv.url + "/?bbf_internal=on");
+    expect(await gaConfig()).toEqual([{ traffic_type: "internal" }]);
+    await page.goto(srv.url + "/how-it-works"); // stays marked on other pages
+    expect(await gaConfig()).toEqual([{ traffic_type: "internal" }]);
+    expect((await context.cookies()).find((c) => c.name === "bbf_internal")?.value).toBe("1");
+    await page.goto(srv.url + "/?bbf_internal=off");
+    expect(await gaConfig()).toEqual([{}]);
+    expect((await context.cookies()).some((c) => c.name === "bbf_internal" && c.value === "1")).toBe(false);
+  }, 60_000);
+
   it("the app never loads Google's script", async () => {
     await open();
     await context.addCookies([{ name: "bbf_consent", value: "granted", url: srv.url }]);

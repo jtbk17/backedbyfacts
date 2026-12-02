@@ -12,11 +12,17 @@
 //     we never create ids ourselves;
 //   - GA_MEASUREMENT_ID and the GA_API_SECRET secret are configured.
 // Never sent: facts, resume text, job ads, names, emails, user or resume ids.
+// Also sent, so GA4 can measure the product properly (owner request 2026-12-02):
+//   - session_id from GA's own _ga_<ID> cookie, so the event belongs to the visit
+//     (and its source, e.g. Google search) instead of floating on its own;
+//   - traffic_type "internal" on staff devices (cookie bbf_internal=1, set by
+//     visiting the admin page or /?bbf_internal=on), so GA4's internal-traffic
+//     filter can drop the owner's own use.
 // Fire-and-forget: a failure never affects the user's request.
 
 import { sha256, SESSION_COOKIE } from "./auth.js";
 
-export const ALLOWED_EVENTS = ["sign_up", "login", "import_completed", "resume_created", "resume_downloaded", "cover_letter_created"];
+export const ALLOWED_EVENTS = ["sign_up", "login", "import_completed", "tailor_started", "resume_created", "resume_downloaded", "cover_letter_created"];
 const MP_URL = "https://www.google-analytics.com/mp/collect";
 
 function cookieMap(header) {
@@ -36,6 +42,19 @@ export function consentedClientId(request) {
   return m ? m[1] : null;
 }
 
+/**
+ * GA's session id for this property from its _ga_<ID> cookie, e.g.
+ * "GS1.1.1700000123.3.1..." (older) or "GS2.1.s1700000123$o3$g1..." (newer). Null if absent.
+ */
+export function gaSessionId(request, measurementId) {
+  const name = `_ga_${String(measurementId || "").replace(/^G-/, "")}`;
+  const v = cookieMap(request.headers.get("cookie"))[name] || "";
+  const m = /^GS1\.\d+\.(\d{6,12})\./.exec(v) || /^GS2\.\d+\.s(\d{6,12})\$/.exec(v);
+  return m ? m[1] : null;
+}
+
+const isInternal = (request) => cookieMap(request.headers.get("cookie")).bbf_internal === "1";
+
 /** Send one allowed event. Returns the pending promise (already handed to ctx.waitUntil when given). */
 export function sendAppEvent(env, request, ctx, name, fetchImpl = fetch) {
   if (!ALLOWED_EVENTS.includes(name)) return Promise.resolve(false);
@@ -43,7 +62,11 @@ export function sendAppEvent(env, request, ctx, name, fetchImpl = fetch) {
   const clientId = consentedClientId(request);
   if (!clientId) return Promise.resolve(false);
   const url = `${MP_URL}?measurement_id=${encodeURIComponent(env.GA_MEASUREMENT_ID)}&api_secret=${encodeURIComponent(env.GA_API_SECRET)}`;
-  const body = JSON.stringify({ client_id: clientId, events: [{ name, params: { engagement_time_msec: 1 } }] });
+  const params = { engagement_time_msec: 1 };
+  const sessionId = gaSessionId(request, env.GA_MEASUREMENT_ID);
+  if (sessionId) params.session_id = sessionId;
+  if (isInternal(request)) params.traffic_type = "internal";
+  const body = JSON.stringify({ client_id: clientId, events: [{ name, params }] });
   const p = Promise.resolve()
     .then(() => fetchImpl(url, { method: "POST", headers: { "content-type": "application/json" }, body }))
     .then((r) => r && r.ok !== false)

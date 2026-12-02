@@ -41,9 +41,17 @@
   var NO_ADS = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
   gtag("consent", "default", Object.assign({}, NO_ADS, { analytics_storage: choice === "denied" ? "denied" : "granted" }));
   gtag("consent", "default", Object.assign({}, NO_ADS, { region: EUROPE, analytics_storage: choice === "granted" ? "granted" : "denied" }));
+  // Staff devices (owner request 2026-12-02): /?bbf_internal=on marks this browser,
+  // /?bbf_internal=off unmarks it (the admin page also marks it). Marked visits are
+  // sent as traffic_type "internal", which GA4's internal-traffic filter removes.
+  var flag = /[?&]bbf_internal=(on|off)(?:&|$)/.exec(location.search);
+  if (flag) {
+    document.cookie = "bbf_internal=" + (flag[1] === "on" ? "1; Max-Age=31536000" : "0; Max-Age=0") + "; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+  }
+  var internal = /(?:^|;\s*)bbf_internal=1/.test(document.cookie);
   if (id) {
     gtag("js", new Date());
-    gtag("config", id);
+    gtag("config", id, internal ? { traffic_type: "internal" } : {});
     // Google's script (about 180 KB) loads only after the page has finished loading, so it
     // never competes with the page's own text and pictures (PageSpeed). Consent settings,
     // the page view and any clicks wait in dataLayer and are sent when it arrives. A visitor

@@ -332,6 +332,7 @@ route("POST", "/api/job-link", async ({ env, user, body, ctx }) => {
 
 // --- Phase 2: saved, checked resumes
 route("POST", "/api/resumes", async (c) => {
+  sendAppEvent(c.env, c.request, c.ctx, "tailor_started");
   const id = await tl.createTailored(c, c.body);
   sendAppEvent(c.env, c.request, c.ctx, "resume_created");
   return json(await tl.getView(c.env, c.user.id, id));

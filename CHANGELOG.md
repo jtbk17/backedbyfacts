@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02 — Better product measurement in GA4
+
+- New app event: *started tailoring a resume* (`tailor_started`), so GA4 can show tailor started → completed → downloaded.
+- App events now carry Google's session number, so they count as part of the visit (and its source, such as a Google search) in GA4 reports.
+- Staff devices are marked (`bbf_internal` cookie, set by the admin page or the staff link) and sent as internal traffic, for GA4's internal-traffic filter. Privacy policy updated.
+
 ## 2026-12-02 — Phase 4: cover letters
 
 - **Write a cover letter** from a tailored resume's page or a tracker card: choose a tone (concise, warm, formal) and a length (about 150 or 250 words).

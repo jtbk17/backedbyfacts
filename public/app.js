@@ -1820,6 +1820,9 @@ async function Admin() {
   if (!state.me || !state.me.isAdmin) {
     return h("section", { class: "card empty-state" }, h("h1", {}, "Not allowed"), h("p", { class: "muted" }, "This page is for admins only."));
   }
+  // Mark this browser as staff, so its visits and app events are sent to GA4 as
+  // internal traffic and filtered out (owner request 2026-12-02).
+  document.cookie = `bbf_internal=1; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
   const [sum, cfg, fb] = await Promise.all([api("GET", "/api/admin/summary"), api("GET", "/api/admin/config"), api("GET", "/api/admin/feedback")]);
   const st = status();
   const ai = sum.ai;

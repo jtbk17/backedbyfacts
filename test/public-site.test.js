@@ -270,7 +270,7 @@ describe("AT-P.6 app events to GA4", () => {
     expect(await sendAppEvent(gaEnv, req(OK), null, "resume_created", f)).toBe(true);
     expect(f.calls).toEqual([{ url: "https://www.google-analytics.com/mp/collect?measurement_id=G-TEST123&api_secret=s3cret",
       body: { client_id: "123456789.1700000000", events: [{ name: "resume_created", params: { engagement_time_msec: 1 } }] } }]);
-    expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "import_completed", "resume_created", "resume_downloaded", "cover_letter_created"]); // each one listed in the privacy policy
+    expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "import_completed", "tailor_started", "resume_created", "resume_downloaded", "cover_letter_created"]); // each one listed in the privacy policy
   });
 
   it("not sent: declined, no _ga cookie (e.g. Europe before Accept), unknown event, GA not configured", async () => {
@@ -288,6 +288,26 @@ describe("AT-P.6 app events to GA4", () => {
     expect(await sendAppEvent(gaEnv, req("_ga=GA1.1.42.1700000000"), null, "login", f)).toBe(true);
     expect(f.calls[0].body.client_id).toBe("42.1700000000");
     expect(consentedClientId(req("bbf_consent=denied; _ga=GA1.1.42.1700000000"))).toBe(null);
+  });
+
+  it("ties the event to the visitor's GA session (both cookie formats), so GA4 can credit the visit's source", async () => {
+    const f = fake();
+    await sendAppEvent(gaEnv, req(`${OK}; _ga_TEST123=GS1.1.1700000123.3.1.1700000200.0.0.0`), null, "sign_up", f);
+    await sendAppEvent(gaEnv, req(`${OK}; _ga_TEST123=GS2.1.s1700000456$o3$g1$t1700000500$j0$l0$h0`), null, "sign_up", f);
+    await sendAppEvent(gaEnv, req(`${OK}; _ga_OTHER=GS1.1.999.1.1.1.0.0.0; _ga_TEST123=junk`), null, "sign_up", f);
+    expect(f.calls.map((c) => c.body.events[0].params)).toEqual([
+      { engagement_time_msec: 1, session_id: "1700000123" },
+      { engagement_time_msec: 1, session_id: "1700000456" },
+      { engagement_time_msec: 1 }, // another property's cookie or a malformed one is ignored
+    ]);
+  });
+
+  it("staff devices (bbf_internal cookie) are marked internal so GA4's internal-traffic filter drops them", async () => {
+    const f = fake();
+    await sendAppEvent(gaEnv, req(`${OK}; bbf_internal=1`), null, "resume_created", f);
+    await sendAppEvent(gaEnv, req(`${OK}; bbf_internal=0`), null, "resume_created", f);
+    expect(f.calls[0].body.events[0].params).toEqual({ engagement_time_msec: 1, traffic_type: "internal" });
+    expect(f.calls[1].body.events[0].params).toEqual({ engagement_time_msec: 1 });
   });
 
   it("a failing GA call never breaks anything", async () => {
