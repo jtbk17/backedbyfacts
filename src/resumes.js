@@ -129,9 +129,11 @@ export async function deletePosting(db, userId, id) {
   await db.batch([
     db.prepare("DELETE FROM resume_lines WHERE user_id = ? AND resume_id IN (SELECT id FROM tailored_resumes WHERE job_posting_id = ? AND user_id = ?)").bind(userId, p.id, userId),
     db.prepare("DELETE FROM tailored_resumes WHERE job_posting_id = ? AND user_id = ?").bind(p.id, userId),
+    db.prepare("DELETE FROM cover_letter_lines WHERE user_id = ? AND letter_id IN (SELECT id FROM cover_letters WHERE job_posting_id = ? AND user_id = ?)").bind(userId, p.id, userId),
+    db.prepare("DELETE FROM cover_letters WHERE job_posting_id = ? AND user_id = ?").bind(p.id, userId),
     db.prepare("DELETE FROM job_postings WHERE id = ? AND user_id = ?").bind(p.id, userId),
     // The tracker card stays (its history matters) but is unlinked.
-    db.prepare("UPDATE applications SET job_posting_id = NULL, resume_id = NULL WHERE job_posting_id = ? AND user_id = ?").bind(p.id, userId),
+    db.prepare("UPDATE applications SET job_posting_id = NULL, resume_id = NULL, cover_letter_id = NULL WHERE job_posting_id = ? AND user_id = ?").bind(p.id, userId),
   ]);
   return true;
 }
@@ -164,4 +166,83 @@ export async function setSeqs(db, userId, resumeId, pairs) {
 
 export async function setSkills(db, userId, resumeId, groups) {
   await db.prepare("UPDATE tailored_resumes SET skills = ? WHERE id = ? AND user_id = ?").bind(JSON.stringify(arr(groups)), resumeId, userId).run();
+}
+
+// ---------------------------------------------------------------- cover letters (Phase 4)
+// Same shape and rules as resumes: every query scoped by user_id.
+
+function letterView(r) {
+  return {
+    id: r.id, job_posting_id: r.job_posting_id, resume_id: r.resume_id ?? null,
+    tone: r.tone, length: r.length, greeting: r.greeting, sourced_pct: r.sourced_pct ?? null,
+    created_at: r.created_at, last_validated_at: r.last_validated_at,
+  };
+}
+function letterLineView(r) {
+  return { ...lineView(r) };
+}
+
+export function insertLetterStmts(db, userId, l) {
+  const id = newId();
+  const at = nowIso();
+  return {
+    id,
+    stmts: [
+      db.prepare(`INSERT INTO cover_letters (id, user_id, job_posting_id, resume_id, tone, length, greeting, sourced_pct, created_at, last_validated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(id, userId, l.job_posting_id, l.resume_id ?? null, l.tone, l.length, l.greeting, l.sourced_pct ?? null, at, at),
+      ...arr(l.lines).map((x, i) => db.prepare(`INSERT INTO cover_letter_lines (id, letter_id, user_id, section, seq, kind, text, original_text, fact_ids, fact_versions, status, flag_reason, flag_detail)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(x.id || newId(), id, userId, x.section, i + 1, x.kind, x.text, x.original_text ?? null,
+        JSON.stringify(arr(x.fact_ids)), JSON.stringify(arr(x.fact_versions)), x.status, x.flag_reason ?? null, x.flag_detail ?? null)),
+    ],
+  };
+}
+
+export async function getLetter(db, userId, id) {
+  const r = await db.prepare("SELECT * FROM cover_letters WHERE id = ? AND user_id = ?").bind(String(id), userId).first();
+  if (!r) return null;
+  const [posting, lines] = await Promise.all([
+    getPosting(db, userId, r.job_posting_id),
+    db.prepare("SELECT * FROM cover_letter_lines WHERE letter_id = ? AND user_id = ? ORDER BY seq").bind(r.id, userId).all(),
+  ]);
+  return { letter: letterView(r), posting, lines: lines.results.map(letterLineView) };
+}
+
+export async function saveLetterChecked(db, userId, letterId, lines, sourced_pct) {
+  const stmts = arr(lines).map((l) => db.prepare(`UPDATE cover_letter_lines SET text = ?, original_text = ?, fact_ids = ?, fact_versions = ?, kind = ?, status = ?, flag_reason = ?, flag_detail = ?
+    WHERE id = ? AND letter_id = ? AND user_id = ?`).bind(l.text, l.original_text ?? null, JSON.stringify(arr(l.fact_ids)),
+    JSON.stringify(arr(l.fact_versions)), l.kind, l.status, l.flag_reason ?? null, l.flag_detail ?? null, l.id, letterId, userId));
+  stmts.push(db.prepare("UPDATE cover_letters SET sourced_pct = ?, last_validated_at = ? WHERE id = ? AND user_id = ?").bind(sourced_pct ?? null, nowIso(), letterId, userId));
+  await db.batch(stmts);
+}
+
+export async function setGreeting(db, userId, letterId, greeting) {
+  const r = await db.prepare("UPDATE cover_letters SET greeting = ? WHERE id = ? AND user_id = ?").bind(greeting, String(letterId), userId).run();
+  return r.meta.changes > 0;
+}
+
+export async function deleteLetterLine(db, userId, letterId, lineId) {
+  const r = await db.prepare("DELETE FROM cover_letter_lines WHERE id = ? AND letter_id = ? AND user_id = ?").bind(String(lineId), String(letterId), userId).run();
+  return r.meta.changes > 0;
+}
+
+export async function deleteLetter(db, userId, id) {
+  const r = await db.prepare("SELECT id FROM cover_letters WHERE id = ? AND user_id = ?").bind(String(id), userId).first();
+  if (!r) return false;
+  await db.batch([
+    db.prepare("DELETE FROM cover_letter_lines WHERE letter_id = ? AND user_id = ?").bind(r.id, userId),
+    db.prepare("DELETE FROM cover_letters WHERE id = ? AND user_id = ?").bind(r.id, userId),
+    db.prepare("UPDATE applications SET cover_letter_id = NULL WHERE cover_letter_id = ? AND user_id = ?").bind(r.id, userId),
+  ]);
+  return true;
+}
+
+/** For "Download my data". */
+export async function exportCoverLetters(db, userId) {
+  const [letters, lines] = await Promise.all([
+    db.prepare("SELECT * FROM cover_letters WHERE user_id = ? ORDER BY created_at").bind(userId).all(),
+    db.prepare("SELECT * FROM cover_letter_lines WHERE user_id = ? ORDER BY letter_id, seq").bind(userId).all(),
+  ]);
+  const byLetter = new Map();
+  for (const l of lines.results) byLetter.set(l.letter_id, [...(byLetter.get(l.letter_id) || []), letterLineView(l)]);
+  return letters.results.map((r) => ({ ...letterView(r), lines: byLetter.get(r.id) || [] }));
 }

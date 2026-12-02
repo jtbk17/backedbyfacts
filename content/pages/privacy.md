@@ -2,7 +2,7 @@
 title: Privacy Policy | Backed by Facts
 description: What Backed by Facts stores, why, who helps us process it, how website analytics work, and how you can see or delete your data.
 h1: Privacy policy
-lead: Last updated: 30 November 2026
+lead: Last updated: 2 December 2026
 path: /privacy
 ---
 
@@ -21,6 +21,7 @@ There are two parts to the site, and they're treated differently:
 - **Email sign-in links:** if you ask for one, we keep a scrambled (hashed) copy of the link, your email address, and a scrambled version of your IP address (used only to stop abuse). Deleted within a day.
 - **Your fact bank:** the resume header (name and contact details), jobs, education, facts and skills you save or import, including each fact's numbers, skills, whether you've reviewed it, and how many times it was edited.
 - **Jobs and tailored resumes:** each job description you paste (or the text we read from a job link you give us), what it asks for, and the tailored resumes you make for it, line by line, with the facts each line is based on and whether it passed our checks. Kept so you can come back to them, see when a fact you changed affects a resume, and download them.
+- **Cover letters:** the cover letters you make for a job, line by line, with the facts each line is based on, whether it passed our checks, the tone and length you chose, and the greeting. Kept so you can come back to them and download them.
 - **Your job tracker:** the jobs on your tracker (job title, company, link, status, the dates you saved and applied, your notes, and whether you heard back), linked to the job description and tailored resume you used, if any.
 - **Email settings:** whether you want reminder emails, and single-use links for answering them (stored only in scrambled, hashed form).
 - **Usage counts:** how many AI requests you made each day, so we can apply daily limits. Kept for 30 days.
@@ -39,6 +40,7 @@ There are two parts to the site, and they're treated differently:
 - Neither provider uses this data to train AI models. Anthropic deletes what it receives within 30 days, except where it must keep data longer by law or to look into misuse of its service. Cloudflare doesn't keep it.
 - **Import:** before your resume is sent to the AI, email addresses, phone numbers and web links are replaced with placeholders, so the AI never sees them. They're put back afterwards on our server.
 - **Tailoring:** the AI receives the job description, then your roles, the confirmed facts that best fit the job, and your skills. It does *not* receive your name or contact line. These are added from your saved profile afterwards. Every line it writes is then checked by our own code against your facts.
+- **Cover letters:** the AI receives the job description, the job's title and company, your roles, and the confirmed facts that best fit the job, plus the tone and length you chose. It does *not* receive your name or contact line; the letter's header, date and sign-off are added from your saved profile. If the job ad names a person to write to, the AI may suggest that name, and we only use it if it appears word for word in the ad. Every line is then checked by our own code against your facts.
 - **Job links:** if you give us a link instead of pasting the text, our server fetches that one page from the job site. The site sees a request from our server, not from you, and we send it nothing about you. We never fetch LinkedIn or JobStreet pages.
 - **Mini interview:** the AI receives your note and answers.
 
@@ -51,7 +53,7 @@ On the **website** pages (not the app), we use **Google Analytics 4** to underst
 - **If you decline** (or, in Europe, until you accept), no analytics cookies are stored, and Google receives only anonymous, cookie-free signals (for example "a page was viewed") that it uses to estimate visitor numbers. You can change your choice at any time with **Cookie settings** at the bottom of every website page.
 - You can also block analytics with your browser's settings or an ad blocker; the site works the same.
 - **What Google Analytics receives when analytics cookies are on:** the pages you view, how you arrived (for example a search engine or a link), your approximate location (country or city), device and browser type, and a random ID stored in a cookie (`_ga`) so repeat visits can be counted. We don't send your name, email or anything you type.
-- **In the app**, no Google code runs. If analytics cookies are on for you (you didn't decline, and in Europe you accepted), our server tells Google Analytics only that one of these things happened: *signed up*, *signed in*, *imported a resume*, *created a tailored resume*, *downloaded a resume*. It sends the event name and the random `_ga` ID, and nothing else: no facts, resumes, job ads, names or email addresses.
+- **In the app**, no Google code runs. If analytics cookies are on for you (you didn't decline, and in Europe you accepted), our server tells Google Analytics only that one of these things happened: *signed up*, *signed in*, *imported a resume*, *created a tailored resume*, *downloaded a resume*, *created a cover letter*. It sends the event name and the random `_ga` ID, and nothing else: no facts, resumes, job ads, names or email addresses.
 - Google Signals and advertising features are turned off. Analytics data is kept for 14 months.
 - Your choice is remembered in a cookie called `bbf_consent` for a year.
 
@@ -81,7 +83,7 @@ We don't sell your data or show ads.
 ## How long we keep it
 
 - Your account and fact bank: until you delete them.
-- Jobs, tailored resumes and your job tracker: until you delete them (each one can be deleted on its own).
+- Jobs, tailored resumes, cover letters and your job tracker: until you delete them (each one can be deleted on its own).
 - Used or expired reminder answer links: removed within about 60 days.
 - A fact you delete is hidden straight away and erased for good 90 days later. It stays in "Download my data" until then. Deleting your account erases everything immediately.
 - Accounts with no activity for 12 months are **deleted automatically**, with all their data.

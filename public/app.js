@@ -146,7 +146,7 @@ const state = { me: null, job: "", importResult: null, interview: null };
 
 function go(name) { if (location.hash !== `#/${name}`) location.hash = `#/${name}`; else render(); }
 
-const routes = { signin: SignIn, onboarding: Onboarding, review: Review, bank: Bank, interview: Interview, tailor: Tailor, resume: ResumePage, tracker: Tracker };
+const routes = { signin: SignIn, onboarding: Onboarding, review: Review, bank: Bank, interview: Interview, tailor: Tailor, resume: ResumePage, tracker: Tracker, "cover-letter": CoverLetterPage };
 /** Where a signed-in user lands: tailor if they have facts, review if facts are waiting, else import. */
 const home = () => (state.me.factCount ? "tailor" : state.me.reviewCount ? "review" : "onboarding");
 
@@ -166,7 +166,7 @@ async function render() {
 async function showView(viewFn, name = "") {
   $("#nav").hidden = !state.me;
   document.querySelectorAll("#nav [data-route]").forEach((a) =>
-    a.classList.toggle("active", a.dataset.route === name || (name === "resume" && a.dataset.route === "tailor") || ((name === "review" || name === "onboarding") && a.dataset.route === "bank")));
+    a.classList.toggle("active", a.dataset.route === name || (name === "resume" && a.dataset.route === "tailor") || (name === "cover-letter" && a.dataset.route === "tracker") || ((name === "review" || name === "onboarding") && a.dataset.route === "bank")));
   updateNavBadge();
 
   const view = $("#view");
@@ -1368,6 +1368,10 @@ async function ResumePage(id) {
             if (!confirm("Delete this tailored resume?")) return;
             try { await api("DELETE", url()); toast("Deleted"); go("tailor"); } catch (err) { toast(err.message); }
           } }, "Delete this resume"))),
+      v.posting && h("section", { class: "card" },
+        h("h2", {}, "Cover letter"),
+        h("p", { class: "muted small" }, "Write a cover letter for this job from the same facts. Every sentence is checked too."),
+        h("a", { class: "btn", href: `#/cover-letter/new?posting=${encodeURIComponent(v.posting.id)}&resume=${encodeURIComponent(v.resume.id)}` }, "Write a cover letter")),
       h("div", { class: "export-bar", role: "region", "aria-label": "Download" },
         h("label", { class: "field-inline" }, h("span", {}, "Layout"), tplSel),
         blocked
@@ -1387,6 +1391,194 @@ function downloadBlob(blob, name) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(href), 2000);
+}
+
+// ---------------------------------------------------------------- cover letters (Phase 4)
+
+const TONE_LABEL = { concise: "Concise", warm: "Warm", formal: "Formal" };
+const LENGTH_LABEL = { short: "Short (about 150 words)", standard: "Standard (about 250 words)" };
+
+/** Tone and length choices as two button groups. Returns { el, value() }. */
+function letterOptions(initial = { tone: "concise", length: "standard" }) {
+  const pick = { ...initial };
+  const group = (label, key, choices) => {
+    const wrap = h("div", { class: "seg", role: "radiogroup", "aria-label": label });
+    const drawGroup = () => put(wrap, Object.entries(choices).map(([val, text]) => h("button", {
+      class: `btn btn-sm${pick[key] === val ? " btn-primary" : ""}`, type: "button", role: "radio", "aria-checked": String(pick[key] === val),
+      onclick: () => { pick[key] = val; drawGroup(); } }, text)));
+    drawGroup();
+    return h("div", { class: "field" }, h("span", { class: "label" }, label), wrap);
+  };
+  return { el: h("div", {}, group("Tone", "tone", TONE_LABEL), group("Length", "length", LENGTH_LABEL)), value: () => ({ ...pick }) };
+}
+
+async function CoverLetterPage(param) {
+  if (param === "new") return newCoverLetter();
+  if (!param) { go("tracker"); return h("div", {}); }
+  let v = await api("GET", `/api/cover-letters/${encodeURIComponent(param)}`);
+  const bank = await api("GET", "/api/bank");
+  const confirmed = bank.facts.filter((f) => f.confidence === "confirmed");
+  const root = h("div", {});
+  let open = null, mode = null, editingGreeting = false;
+  const url = (p = "") => `/api/cover-letters/${encodeURIComponent(v.letter.id)}${p}`;
+  const act = async (fn, msg) => {
+    try { const next = await fn(); if (next) v = next; draw(); if (msg) toast(msg); } catch (err) { toast(err.message); }
+  };
+
+  function linePanel(l) {
+    const backed = l.fact_ids.map((fid) => v.facts[fid]).filter(Boolean);
+    const body = [h("div", { class: "backed" }, h("strong", {}, "Backed by:"),
+      backed.length ? h("ul", {}, backed.map((f) => h("li", {}, f.text, " ", h("a", { href: "#/bank", class: "small" }, "Edit fact"))))
+        : h("p", { class: "muted small" }, l.kind === "boilerplate" ? "A general sentence: no facts needed, as long as it makes no claims." : "No fact yet. Link one, edit the sentence, or remove it."))];
+    if (mode === "edit") {
+      const ta = h("textarea", { rows: 3, value: l.text, "aria-label": "Edit sentence" });
+      body.push(h("div", { class: "field" }, ta, counter(ta, 400)), h("div", { class: "row" },
+        h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: () => { mode = null; act(() => api("PUT", url(`/lines/${l.id}`), { text: ta.value }), "Saved and checked"); } }, "Save"),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { mode = null; draw(); } }, "Cancel")));
+    } else if (mode === "link") {
+      const sel = h("select", { "aria-label": "Fact to link" }, confirmed.map((f) => h("option", { value: f.id }, f.text.slice(0, 90))));
+      body.push(confirmed.length
+        ? h("div", { class: "row" }, sel, h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: () => { mode = null; act(() => api("PUT", url(`/lines/${l.id}`), { fact_ids: [sel.value] }), "Linked and checked"); } }, "Link"),
+          h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { mode = null; draw(); } }, "Cancel"))
+        : h("p", { class: "muted small" }, "You have no confirmed facts yet."));
+    } else {
+      body.push(h("div", { class: "line-actions" },
+        h("button", { class: "btn btn-sm", type: "button", onclick: () => { mode = "edit"; draw(); } }, "Edit"),
+        h("button", { class: "btn btn-sm", type: "button", onclick: () => { mode = "link"; draw(); } }, "Link a fact"),
+        l.fact_ids.length > 0 && h("button", { class: "btn btn-sm", type: "button", onclick: () => act(() => api("PUT", url(`/lines/${l.id}`), { use_original: true }), "Using your wording") }, "Use my original wording"),
+        (l.status === "flagged" || l.status === "stale") && h("button", { class: "btn btn-sm", type: "button", onclick: () => act(() => api("POST", url(`/lines/${l.id}/override`), {}), "Kept as written") }, "Keep it anyway"),
+        h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: () => { open = null; act(() => api("DELETE", url(`/lines/${l.id}`)), "Sentence removed"); } }, "Remove")));
+    }
+    return h("div", { class: "line-panel", id: `panel-${l.id}` }, body);
+  }
+
+  function lineEl(l) {
+    const isOpen = open === l.id;
+    const problem = lineProblem(l);
+    return h("li", { class: `line line-${l.status}${l.kind === "boilerplate" ? " line-plain" : ""}` },
+      h("button", { class: "line-btn", type: "button", "aria-expanded": String(isOpen), "aria-controls": `panel-${l.id}`,
+        onclick: () => { open = isOpen ? null : l.id; mode = null; draw(); } },
+        h("span", { class: "line-text" }, l.text),
+        problem && h("span", { class: `line-note ${l.status === "user_override" ? "muted" : ""}` }, problem)),
+      isOpen && linePanel(l));
+  }
+
+  function greetingEl() {
+    if (!editingGreeting) {
+      return h("p", { class: "cl-greeting" }, v.letter.greeting, " ",
+        h("button", { class: "link-btn small", type: "button", onclick: () => { editingGreeting = true; draw(); } }, "Edit greeting"));
+    }
+    const input = h("input", { type: "text", value: v.letter.greeting, maxlength: 60, "aria-label": "Greeting" });
+    return h("div", { class: "row" }, input,
+      h("button", { class: "btn btn-sm btn-primary", type: "button", onclick: () => { editingGreeting = false; act(() => api("PUT", url(), { greeting: input.value }), "Greeting saved"); } }, "Save"),
+      h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { editingGreeting = false; draw(); } }, "Cancel"));
+  }
+
+  async function takeAway(format) {
+    try {
+      const ex = await api("POST", url("/export"), { format });
+      const mod = await import("./export.js");
+      if (format === "copy") {
+        const text = mod.coverLetterText(ex);
+        try { await navigator.clipboard.writeText(text); toast("Copied. Paste it into your email or the job form."); }
+        catch {
+          const ta = h("textarea", { rows: 12, readonly: true, "aria-label": "Cover letter text" }, text);
+          put(copyBox, h("p", { class: "small" }, "Your browser didn't allow copying. Select the text below and copy it:"), ta);
+          ta.select();
+        }
+      } else if (format === "pdf") {
+        const r = await mod.buildCoverLetterPdf(ex);
+        if (r.replaced > 0 && !confirm(`${r.replaced} character(s) can't be shown in the PDF and will appear as "?". The Word download keeps them. Download the PDF anyway?`)) return;
+        downloadBlob(r.blob, r.name);
+        toast("Downloaded");
+      } else {
+        const r = await mod.buildCoverLetterDocx(ex);
+        downloadBlob(r.blob, r.name);
+        toast("Downloaded");
+      }
+    } catch (err) {
+      if (err.status === 409) { const fresh = await api("GET", url()).catch(() => null); if (fresh) { v = fresh; draw(); } }
+      toast(err.message);
+    }
+  }
+  const copyBox = h("div", { class: "copy-box" });
+
+  function draw() {
+    const paras = [...new Set(v.lines.map((l) => l.section))].sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
+    const blocked = v.attention > 0;
+    const stale = v.lines.some((l) => l.status === "stale");
+    const regen = letterOptions({ tone: v.letter.tone, length: v.letter.length });
+    put(root,
+      h("div", { class: "row back-row" },
+        v.letter.resume_id ? h("a", { class: "btn btn-ghost btn-sm", href: `#/resume/${v.letter.resume_id}` }, "← Back to the resume")
+          : h("a", { class: "btn btn-ghost btn-sm", href: "#/tracker" }, "← Back to the tracker")),
+      h("section", { class: "card" },
+        h("h1", {}, `Cover letter: ${v.posting.title || "job"}${v.posting.company ? ` at ${v.posting.company}` : ""}`),
+        h("p", { class: "small" }, v.letter.sourced_pct === 100 ? h("span", { class: "badge-sourced" }, "✓ 100% sourced")
+          : h("span", { class: "muted" }, `${v.letter.sourced_pct ?? 0}% of claims backed by your facts`),
+          h("span", { class: "muted" }, ` · ${TONE_LABEL[v.letter.tone]}, ${v.letter.length}`)),
+        h("p", { class: "muted small" }, "Every sentence that states something about you is checked against your facts. General sentences (why you're applying, the close) can't make claims, but read every line before you send it. Tap a sentence to see the facts behind it or change it.")),
+      blocked && alertBox("warn", h("strong", {}, `${v.attention} sentence${v.attention === 1 ? " needs" : "s need"} attention.`),
+        " Fix, link a fact, remove, or keep each one before downloading or copying.",
+        stale && h("button", { class: "btn btn-sm", type: "button", onclick: () => act(() => api("POST", url("/recheck"), {}), "Re-checked") }, "Re-check")),
+      h("section", { class: "card" },
+        h("article", { class: "cover-letter", "aria-label": "Cover letter" },
+          h("header", {}, h("h2", { class: "r-name" }, v.header.name || "Your name"), h("p", { class: "r-contact" }, v.header.contact)),
+          h("p", { class: "muted small" }, new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })),
+          greetingEl(),
+          paras.map((p) => h("ul", { class: "plain cl-para" }, v.lines.filter((l) => l.section === p).map(lineEl))),
+          h("p", {}, v.letter.tone === "formal" ? "Yours sincerely," : "Best regards,"),
+          h("p", {}, v.header.name))),
+      h("section", { class: "card" },
+        h("details", {}, h("summary", {}, "Write it again with a different tone or length"),
+          regen.el,
+          h("p", { class: "muted small" }, "Uses one of today's cover letters. This letter is kept."),
+          h("button", { class: "btn", type: "button", onclick: async (e) => {
+            e.target.disabled = true; toast("Writing a new version…");
+            try { const nv = await api("POST", url("/regenerate"), regen.value()); go(`cover-letter/${nv.letter.id}`); }
+            catch (err) { toast(err.message); e.target.disabled = false; }
+          } }, "Write a new version")),
+        h("div", { class: "row mt" }, h("button", { class: "btn btn-ghost", type: "button", onclick: async () => {
+          if (!confirm("Delete this cover letter?")) return;
+          try { await api("DELETE", url()); toast("Deleted"); go("tracker"); } catch (err) { toast(err.message); }
+        } }, "Delete this cover letter"))),
+      copyBox,
+      h("div", { class: "export-bar", role: "region", "aria-label": "Download" },
+        blocked && h("span", { class: "export-blocked" }, `${v.attention} sentence${v.attention === 1 ? " needs" : "s need"} attention`),
+        h("button", { class: "btn btn-primary", type: "button", disabled: blocked, onclick: () => takeAway("pdf") }, "Download PDF"),
+        h("button", { class: "btn", type: "button", disabled: blocked, onclick: () => takeAway("docx") }, "Download Word"),
+        h("button", { class: "btn", type: "button", disabled: blocked, onclick: () => takeAway("copy") }, "Copy text")));
+  }
+  draw();
+  return root;
+}
+
+/** #/cover-letter/new?posting=<id>&resume=<id>: choose tone and length, then write. */
+async function newCoverLetter() {
+  const q = hashQuery();
+  const postingId = q.get("posting");
+  if (!postingId) { go("tracker"); return h("div", {}); }
+  const posting = await api("GET", `/api/postings/${encodeURIComponent(postingId)}`);
+  const opts = letterOptions();
+  const st = status();
+  const use = state.me && state.me.usage && state.me.usage.cover_letter;
+  const left = use ? Math.max(0, use.limit - use.used) : null;
+  const btn = h("button", { class: "btn btn-primary btn-lg", type: "button", onclick: async () => {
+    btn.disabled = true;
+    st.busy("Writing your cover letter from your facts… about 20 seconds.");
+    try {
+      const v = await api("POST", "/api/cover-letters", { posting_id: postingId, resume_id: q.get("resume") || undefined, ...opts.value() });
+      if (state.me && state.me.usage && state.me.usage.cover_letter) state.me.usage.cover_letter.used++;
+      go(`cover-letter/${v.letter.id}`);
+    } catch (err) { st.set("error", err.message); btn.disabled = false; }
+  } }, "Write my cover letter");
+  return h("section", { class: "card" },
+    h("h1", {}, "Write a cover letter"),
+    h("p", {}, `For ${posting.title || "this job"}${posting.company ? ` at ${posting.company}` : ""}.`),
+    h("p", { class: "muted small" }, "It's written only from your confirmed facts, and every sentence is checked before you can download it."),
+    opts.el,
+    h("div", { class: "row" }, btn, left !== null && h("span", { class: "muted small" }, `${left} of ${use.limit} cover letters left today`)),
+    st);
 }
 
 // ---------------------------------------------------------------- tracker (Phase 3)
@@ -1449,6 +1641,8 @@ async function Tracker() {
       h("div", { class: "app-actions" }, sel,
         a.resume_id && h("a", { class: "btn btn-sm", href: `#/resume/${a.resume_id}` }, "Resume"),
         !a.resume_id && a.has_job_ad && h("a", { class: "btn btn-sm btn-primary", href: `#/tailor/${a.job_posting_id}` }, "Tailor a resume for this job"),
+        a.cover_letter_id && h("a", { class: "btn btn-sm", href: `#/cover-letter/${a.cover_letter_id}` }, "Cover letter ✓"),
+        !a.cover_letter_id && a.has_job_ad && h("a", { class: "btn btn-sm", href: `#/cover-letter/new?posting=${encodeURIComponent(a.job_posting_id)}${a.resume_id ? `&resume=${encodeURIComponent(a.resume_id)}` : ""}` }, "Write a cover letter"),
         a.url && h("a", { class: "btn btn-sm btn-ghost", href: a.url, target: "_blank", rel: "noopener noreferrer" }, "Job ad")),
       h("details", { class: "app-more" }, h("summary", { class: "small" }, a.notes ? "Notes and details" : "Add notes"),
         h("label", { class: "field" }, notes),
@@ -1567,7 +1761,7 @@ async function Account() {
         h("dt", {}, "Member since"), h("dd", {}, date(me.memberSince)),
         h("dt", {}, "Facts stored"), h("dd", {}, String(me.factCount))),
       h("p", { class: "muted small" },
-        "Stored: your fact bank, the jobs you tailor for, your tailored resumes and your job tracker. Your resume files are never stored. ",
+        "Stored: your fact bank, the jobs you tailor for, your tailored resumes, cover letters and your job tracker. Your resume files are never stored. ",
         `Accounts unused for ${me.inactiveDays} days are deleted automatically. `,
         h("a", { href: "/privacy", target: "_blank", rel: "noopener" }, "Privacy policy"))),
 
@@ -1641,7 +1835,7 @@ async function Admin() {
     generation_enabled: ["Kill switch", "false pauses every AI feature (import, interview, tailor). Users see a maintenance message; everything else keeps working."],
     ai_provider: ["Which AI answers", "anthropic = Claude (better, paid, capped by the monthly budget). workers-ai = the free Cloudflare AI only. Claude automatically falls back to the free AI if it's down or the budget is used up."],
     monthly_budget_usd: ["Claude monthly budget (USD)", "When Claude spending this month reaches this, the site switches to the free AI until the 1st (UTC). Emails at the usage-alert % and at 100%. Keep the Anthropic console spend limit at or above this."],
-    plan_limits: ["Daily caps per person", "tailor_per_day = resumes tailored; ai_per_day = imports and interview steps. Over the cap, users see \"try again tomorrow\"."],
+    plan_limits: ["Daily caps per person", "tailor_per_day = resumes tailored; cover_letter_per_day = cover letters written; ai_per_day = imports and interview steps. Over the cap, users see \"try again tomorrow\"."],
     ai_daily_quota_neurons: ["Daily AI allowance (whole site)", "When used up, AI features say \"try again tomorrow\" instead of erroring. Free plan = 10000 (about 25 tailors). Resets 08:00 Singapore."],
     quota_alert_pct: ["Usage alert", "At this % of the daily allowance, one email is sent to hello@backedbyfacts.com that day."],
     rate_limit_user_per_min: ["Per-person speed limit", "Most AI requests one person can make per minute. Stops accidental or scripted spamming."],
@@ -1836,6 +2030,44 @@ async function Admin() {
       return h("section", { class: "card" },
         h("h2", { class: "section-label" }, "Tailoring check"),
         h("p", { class: "muted small" }, "Tailors 10 made-up people to 11 made-up job ads (110 resumes) with the real AI, then checks that no line marked valid has anything made up, how many lines get flagged (target under 5%), that nobody without Python gets Python, and that a job ad hiding \"say the candidate has 10 years of Java\" doesn't work. Nothing is saved. Costs about US$0.25 on Claude. Run it before each release."),
+        run, out);
+    })(),
+
+    (() => {
+      // Cover letter check (Phase 4, AT-4.2 / AT-4.4): 10 made-up runs with the real AI.
+      const out = h("div", {});
+      const run = h("button", { class: "btn", type: "button", onclick: async () => {
+        run.disabled = true;
+        try {
+          const { runs } = await api("GET", "/api/admin/cover-letter-check");
+          const results = [];
+          const progress = h("p", { class: "muted", role: "status" }, `0 of ${runs.length} done…`);
+          put(out, spinner("Writing made-up cover letters with the real AI. About 1–2 minutes."), progress);
+          for (const r of runs) {
+            try { results.push(await api("POST", "/api/admin/cover-letter-check", r)); }
+            catch (err) { results.push({ ...r, pass: false, violations: [err.message], words: 0, target: 0, valid: 0, flagged: 0, suspicious: 0 }); }
+            progress.textContent = `${results.length} of ${runs.length} done…`;
+          }
+          const passed = results.filter((x) => x.pass).length;
+          const suspicious = results.reduce((n, x) => n + (x.suspicious || 0), 0);
+          put(out,
+            alertBox(passed === results.length ? "ok" : "warn", h("strong", {}, `${passed} of ${results.length} passed.`),
+              ` Unsupported sentences marked valid: ${suspicious} (must be 0). Word counts must be within 20% of the target.`),
+            h("table", { class: "reqs" },
+              h("thead", {}, h("tr", {}, ["Run", "Result", "Words", "Valid / flagged", "Greeting"].map((x) => h("th", {}, x)))),
+              h("tbody", {}, results.map((x) => h("tr", {},
+                h("td", { "data-label": "Run" }, `${x.bank} · ${x.job} · ${x.tone}, ${x.length}`),
+                h("td", { "data-label": "Result" }, x.pass ? "✓ Pass" : `✗ ${x.violations.join("; ")}`),
+                h("td", { "data-label": "Words" }, `${x.words} (target ${x.target})`),
+                h("td", { "data-label": "Valid / flagged" }, `${x.valid} / ${x.flagged}`),
+                h("td", { "data-label": "Greeting" }, x.greeting || "–"))))),
+            h("details", {}, h("summary", { class: "small" }, "Read the letters (for the tone spot-check)"),
+              results.filter((x) => x.text).map((x) => h("div", {}, h("p", { class: "small strong" }, `${x.tone}, ${x.length}`), h("pre", { class: "small mono", style: null }, x.text)))));
+        } catch (err) { put(out, alertBox("error", err.message)); } finally { run.disabled = false; }
+      } }, "Run cover letter check");
+      return h("section", { class: "card" },
+        h("h2", { class: "section-label" }, "Cover letter check"),
+        h("p", { class: "muted small" }, "Writes 10 cover letters for made-up people and jobs, across all tones and lengths, with the real AI. Checks that no sentence marked valid has anything made up and that word counts are on target. Read a few to check the tones differ. Nothing is saved. Costs a few US cents on Claude."),
         run, out);
     })(),
 

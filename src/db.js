@@ -2,7 +2,7 @@
 // read or write their own rows; another user's id simply matches nothing
 // and surfaces as 404.
 
-import { exportResumes } from "./resumes.js";
+import { exportResumes, exportCoverLetters } from "./resumes.js";
 import { ApiError, bad, notFound, text } from "./http.js";
 import { splitTitle, roleLabel, parseDates, FACT_TYPES } from "../public/shared/quality.js";
 import { extractNumbers } from "../public/shared/numbers.js";
@@ -380,7 +380,9 @@ export async function consumeQuota(db, userId, kind, limit) {
     throw new ApiError(429, "daily_limit",
       kind === "tailor"
         ? `You've used all ${limit} tailors for today. The limit resets at midnight UTC.`
-        : `You've reached today's limit of ${limit} AI requests. It resets at midnight UTC.`);
+        : kind === "cover_letter"
+          ? `You've written all ${limit} cover letters for today. The limit resets at midnight UTC.`
+          : `You've reached today's limit of ${limit} AI requests. It resets at midnight UTC.`);
   }
   return { used: row.count, limit };
 }
@@ -399,7 +401,7 @@ export async function usageToday(db, userId) {
 
 // ---------------------------------------------------------------- privacy: delete + export
 
-const USER_TABLES = ["email_tokens", "applications", "resume_lines", "tailored_resumes", "job_postings", "profiles", "roles", "education", "facts", "skills", "usage", "sessions"];
+const USER_TABLES = ["email_tokens", "applications", "cover_letter_lines", "cover_letters", "resume_lines", "tailored_resumes", "job_postings", "profiles", "roles", "education", "facts", "skills", "usage", "sessions"];
 
 /** Statements that permanently remove every row belonging to a user. */
 export function deleteUserStatements(db, userId) {
@@ -431,11 +433,12 @@ export async function exportUserData(db, userId) {
   // Soft-deleted facts are still stored (erased 90 days after deletion), so they are exported too.
   const deleted = await db.prepare(`SELECT ${FACT_COLS}, deleted_at FROM facts WHERE user_id = ? AND deleted_at IS NOT NULL ORDER BY seq`).bind(userId).all();
   const saved = await exportResumes(db, userId);
-  const apps = await db.prepare("SELECT id, title, company, url, status, applied_at, status_updated_at, notes, outcome, outcome_prompt_sent_at, source, job_posting_id, resume_id, created_at FROM applications WHERE user_id = ? ORDER BY created_at").bind(userId).all();
+  const letters = await exportCoverLetters(db, userId);
+  const apps = await db.prepare("SELECT id, title, company, url, status, applied_at, status_updated_at, notes, outcome, outcome_prompt_sent_at, source, job_posting_id, resume_id, cover_letter_id, created_at FROM applications WHERE user_id = ? ORDER BY created_at").bind(userId).all();
   const prefs = await db.prepare("SELECT email_reminders FROM users WHERE id = ?").bind(userId).first();
   return {
     exportedAt: new Date().toISOString(),
-    note: "This is everything Backed by Facts stores about you. Deleted facts are kept for 90 days, then erased. Job descriptions, tailored resumes and your job tracker are kept until you delete them. Your resume files are never stored.",
+    note: "This is everything Backed by Facts stores about you. Deleted facts are kept for 90 days, then erased. Job descriptions, tailored resumes, cover letters and your job tracker are kept until you delete them. Your resume files are never stored.",
     account: {
       email: account ? account.email : null,
       createdAt: account ? account.created_at : null,
@@ -451,6 +454,7 @@ export async function exportUserData(db, userId) {
     activeLogins: sessions.results.map((s) => ({ expiresAt: s.expires_at })),
     jobPostings: saved.jobPostings,
     tailoredResumes: saved.tailoredResumes,
+    coverLetters: letters,
     applications: apps.results,
     emailReminders: prefs ? !!prefs.email_reminders : null,
     feedback: feedback.results,

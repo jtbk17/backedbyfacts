@@ -27,7 +27,7 @@ async function countRecent(env, key, now) {
 }
 
 /**
- * Run `fn` (the AI work) behind all the guards. `kind` is "tailor" or "ai".
+ * Run `fn` (the AI work) behind all the guards. `kind` is "tailor", "cover_letter" or "ai".
  * Returns whatever `fn` returns.
  */
 export async function aiGate(c, kind, endpoint, fn, now = Date.now()) {
@@ -73,7 +73,9 @@ export async function aiGate(c, kind, endpoint, fn, now = Date.now()) {
 
   // 5. per-user daily cap (from plan_limits; refunded if the AI call fails)
   const limits = config.plan_limits[acct.plan] || config.plan_limits.free;
-  const max = kind === "tailor" ? limits.tailor_per_day : limits.ai_per_day;
+  const max = kind === "tailor" ? limits.tailor_per_day
+    : kind === "cover_letter" ? (limits.cover_letter_per_day ?? 5) // Phase 4 (D2): its own allowance
+    : limits.ai_per_day;
   await consumeQuota(env.DB, user.id, kind, max);
   try {
     return await fn(config);

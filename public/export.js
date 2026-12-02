@@ -207,3 +207,113 @@ export async function buildDocx(v, templateId) {
   }));
   return { blob, name: fileName(v, "docx") };
 }
+
+// ---------------------------------------------------------------- cover letters (Phase 4)
+
+/** "2 December 2026" (Singapore / UK style). */
+export const letterDate = (d = new Date()) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+export const signOff = (tone) => (tone === "formal" ? "Yours sincerely," : "Best regards,");
+
+/**
+ * The letter as ordered blocks (PDF, Word, copy and tests share it). Only lines
+ * the server returned after its final check are used; each paragraph's
+ * sentences are joined into one paragraph.
+ */
+export function letterBlocks(v, date = new Date()) {
+  const paras = new Map();
+  for (const l of v.lines || []) {
+    if (!/^para:\d+$/.test(l.section)) continue;
+    paras.set(l.section, [...(paras.get(l.section) || []), l.text]);
+  }
+  const order = [...paras.keys()].sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
+  return [
+    { type: "name", text: v.header.name || "" },
+    v.header.contact && { type: "contact", text: v.header.contact },
+    { type: "date", text: letterDate(date) },
+    { type: "greeting", text: v.letter.greeting || "Dear Hiring Manager," },
+    ...order.map((k) => ({ type: "para", text: paras.get(k).join(" ") })),
+    { type: "signoff", text: signOff(v.letter.tone) },
+    { type: "signature", text: v.header.name || "" },
+  ].filter(Boolean);
+}
+
+/** Plain text for "Copy text". */
+export function coverLetterText(v, date = new Date()) {
+  const b = letterBlocks(v, date);
+  const get = (t) => b.filter((x) => x.type === t).map((x) => x.text);
+  return [get("name")[0], get("contact")[0], "", get("date")[0], "", get("greeting")[0], "", ...get("para").flatMap((p) => [p, ""]), get("signoff")[0], get("signature")[0]]
+    .filter((x, i, all) => x !== undefined && !(x === "" && all[i - 1] === ""))
+    .join("\n").trim();
+}
+
+const letterFileName = (v, ext) => `Cover_letter_${(v.posting && v.posting.company || "job").replace(/[^\w-]+/g, "_")}_${(v.header.name || "").replace(/[^\w-]+/g, "_")}.${ext}`.replace(/_+\./, ".").slice(0, 120);
+
+/** Cover letter PDF in the Classic look. Returns { blob, name, replaced }. */
+export async function buildCoverLetterPdf(v, date = new Date()) {
+  const L = await loadPdfLib();
+  const t = TEMPLATES.classic;
+  const doc = await L.PDFDocument.create();
+  doc.setTitle(`${v.header.name || "Cover letter"}: cover letter`);
+  doc.setCreator("Backed by Facts");
+  doc.setProducer("Backed by Facts");
+  const sans = await doc.embedFont(L.StandardFonts.Helvetica);
+  const head = await doc.embedFont(L.StandardFonts.TimesRomanBold);
+  const safe = { body: safeFor(sans), head: safeFor(head) };
+  let replaced = 0;
+  const clean = (kind, s) => { const r = safe[kind](s); replaced += r.replaced; return r.text; };
+  const W = 595.28, H = 841.89, M = 64, width = W - 2 * M;
+  let page = doc.addPage([W, H]);
+  let y = H - M;
+  const ink = L.rgb(0.1, 0.1, 0.1), soft = L.rgb(0.35, 0.35, 0.35);
+  const size = 11, lead = size * 1.45;
+  const need = (h) => { if (y - h < M) { page = doc.addPage([W, H]); y = H - M; } };
+  const wrap = (text, font, sz, max) => {
+    const lines = [];
+    let cur = "";
+    for (const w of text.split(" ")) {
+      const next = cur ? `${cur} ${w}` : w;
+      if (font.widthOfTextAtSize(next, sz) <= max || !cur) cur = next; else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+  const write = (text, font = sans, color = ink, after = 0) => {
+    for (const line of wrap(clean(font === head ? "head" : "body", text), font, font === head ? t.name : size, width)) {
+      need(lead); y -= font === head ? t.name : lead;
+      page.drawText(line, { x: M, y, font, size: font === head ? t.name : size, color });
+    }
+    y -= after;
+  };
+  for (const b of letterBlocks(v, date)) {
+    if (b.type === "name") write(b.text, head, ink, 4);
+    else if (b.type === "contact") write(b.text, sans, soft, lead);
+    else if (b.type === "date") write(b.text, sans, ink, lead * 0.8);
+    else if (b.type === "greeting") write(b.text, sans, ink, lead * 0.5);
+    else if (b.type === "para") write(b.text, sans, ink, lead * 0.6);
+    else if (b.type === "signoff") write(b.text, sans, ink, lead * 0.2);
+    else if (b.type === "signature") write(b.text, sans, ink, 0);
+  }
+  const bytes = await doc.save();
+  return { blob: new Blob([bytes], { type: "application/pdf" }), name: letterFileName(v, "pdf"), replaced };
+}
+
+/** Cover letter Word file. Returns { blob, name }. */
+export async function buildCoverLetterDocx(v, date = new Date()) {
+  const d = window.docx;
+  if (!d) throw new Error("Word library missing");
+  const { Document, Packer, Paragraph, TextRun } = d;
+  const pt = (n) => Math.round(n * 2);
+  const para = (text, opts = {}) => new Paragraph({ spacing: { after: pt(opts.after ?? 8) }, children: [new TextRun({ text, size: pt(opts.size || 11), bold: !!opts.bold, font: opts.font, color: opts.color })] });
+  const kids = letterBlocks(v, date).map((b) => (
+    b.type === "name" ? para(b.text, { size: 18, bold: true, font: "Times New Roman", after: 2 })
+      : b.type === "contact" ? para(b.text, { color: "555555", after: 16 })
+        : b.type === "signoff" ? para(b.text, { after: 2 })
+          : para(b.text, { after: b.type === "signature" ? 0 : 10 })));
+  const margin = 64 * 20;
+  const blob = await Packer.toBlob(new Document({
+    creator: "Backed by Facts", title: `${v.header.name || "Cover letter"}: cover letter`,
+    styles: { default: { document: { run: { font: "Arial" } } } },
+    sections: [{ properties: { page: { margin: { top: margin, bottom: margin, left: margin, right: margin } } }, children: kids }],
+  }));
+  return { blob, name: letterFileName(v, "docx") };
+}

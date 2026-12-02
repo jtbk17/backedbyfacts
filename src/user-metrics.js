@@ -17,6 +17,7 @@ export const FEATURE_EVENTS = [
   ["known_gap_added", "Marked a skill as a gap"],
   ["line_override", "Kept a flagged line anyway"],
   ["resume_exported", "Downloaded a resume"],
+  ["cover_letter_created", "Wrote a cover letter"],
   ["application_created", "Added a job to the tracker"],
   ["outcome_reported", "Reported an outcome"],
 ];

@@ -18,6 +18,8 @@ export const ALLOWED_PROPS = new Set([
   "no_source", "mixed_context", "number", "date", "term", "unexpected",
   // tracker (Phase 3)
   "days_since_applied", "sent", "due",
+  // cover letters (Phase 4)
+  "tone", "length",
 ]);
 
 /** Keep only allow-listed keys with simple values (string ≤ 120 chars, number, boolean). */

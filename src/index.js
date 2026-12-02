@@ -23,6 +23,7 @@ import { validateImport } from "./import-validate.js";
 import * as fb from "./factbank.js";
 import * as tl from "./tailoring.js";
 import * as store from "./resumes.js";
+import * as cl from "./cover-letters.js";
 import { readJobLink } from "./joblink.js";
 import { sendAppEvent, sendAuthEvent } from "./analytics.js";
 import * as apps from "./applications.js";
@@ -127,6 +128,7 @@ async function meData(env, user) {
     usage: {
       tailor: { used: usage.tailor || 0, limit: limits.tailor_per_day },
       ai: { used: usage.ai || 0, limit: limits.ai_per_day },
+      cover_letter: { used: usage.cover_letter || 0, limit: limits.cover_letter_per_day ?? 5 },
     },
   });
 }
@@ -162,6 +164,8 @@ route("POST", "/api/admin/import-check", (c) => admin.importCheck(c));
 route("GET", "/api/admin/tailor-check", (c) => admin.tailorCheckList(c));
 route("GET", "/api/admin/tracker", (c) => admin.trackerStats(c));
 route("GET", "/api/admin/users", (c) => admin.userStats(c));
+route("GET", "/api/admin/cover-letter-check", (c) => admin.coverLetterCheckList(c));
+route("POST", "/api/admin/cover-letter-check", (c) => admin.coverLetterCheck(c));
 route("POST", "/api/admin/tailor-check", (c) => admin.tailorCheck(c));
 
 // --- fact bank
@@ -333,6 +337,26 @@ route("POST", "/api/resumes", async (c) => {
   return json(await tl.getView(c.env, c.user.id, id));
 });
 route("GET", "/api/resumes", async ({ env, user }) => json({ resumes: await store.listResumes(env.DB, user.id) }));
+
+// --- Phase 4: cover letters
+route("POST", "/api/cover-letters", async (c) => {
+  const id = await cl.createLetter(c, c.body);
+  sendAppEvent(c.env, c.request, c.ctx, "cover_letter_created");
+  return json(await cl.getLetterView(c.env, c.user.id, id));
+});
+route("GET", "/api/cover-letters/:id", async ({ env, user, params }) => json(await cl.getLetterView(env, user.id, params.id)));
+route("PUT", "/api/cover-letters/:id", async ({ env, user, params, body }) => json(await cl.updateLetter(env, user.id, params.id, body)));
+route("DELETE", "/api/cover-letters/:id", async ({ env, user, params }) => json(await cl.deleteLetter(env, user.id, params.id)));
+route("POST", "/api/cover-letters/:id/regenerate", async (c) => {
+  const id = await cl.regenerateLetter(c, c.params.id, c.body);
+  sendAppEvent(c.env, c.request, c.ctx, "cover_letter_created");
+  return json(await cl.getLetterView(c.env, c.user.id, id));
+});
+route("POST", "/api/cover-letters/:id/recheck", async ({ env, user, params }) => json(await cl.recheckLetter(env, user.id, params.id)));
+route("POST", "/api/cover-letters/:id/export", async (c) => json(await cl.exportLetter(c, c.params.id, c.body)));
+route("PUT", "/api/cover-letters/:id/lines/:lineId", async ({ env, user, params, body }) => json(await cl.updateLetterLine(env, user.id, params.id, params.lineId, body)));
+route("POST", "/api/cover-letters/:id/lines/:lineId/override", (c) => cl.overrideLetterLine(c, c.params.id, c.params.lineId).then(json));
+route("DELETE", "/api/cover-letters/:id/lines/:lineId", async ({ env, user, params }) => json(await cl.removeLetterLine(env, user.id, params.id, params.lineId)));
 route("GET", "/api/resumes/:id", async ({ env, user, params }) => json(await tl.getView(env, user.id, params.id)));
 route("DELETE", "/api/resumes/:id", async ({ env, user, params }) => {
   if (!(await store.deleteResume(env.DB, user.id, params.id))) throw new ApiError(404, "not_found", "Resume not found");

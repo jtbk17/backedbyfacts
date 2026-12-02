@@ -16,7 +16,7 @@
 
 import { sha256, SESSION_COOKIE } from "./auth.js";
 
-export const ALLOWED_EVENTS = ["sign_up", "login", "import_completed", "resume_created", "resume_downloaded"];
+export const ALLOWED_EVENTS = ["sign_up", "login", "import_completed", "resume_created", "resume_downloaded", "cover_letter_created"];
 const MP_URL = "https://www.google-analytics.com/mp/collect";
 
 function cookieMap(header) {

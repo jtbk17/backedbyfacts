@@ -727,3 +727,12 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 /* Reserve the checker's space before its script runs, so the page doesn't jump (PageSpeed CLS). */
 #ats-checker { min-height: 406px; }
 @media (min-width: 760px) { #ats-checker { min-height: 284px; } }
+/* ---------------------------------------------------------------- cover letters (Phase 4) */
+.seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.field > .label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.cover-letter { font-size: 0.98rem; line-height: 1.6; }
+.cover-letter header { margin-bottom: 0.75rem; }
+.cover-letter .cl-greeting { margin: 0.75rem 0 0.5rem; }
+.cover-letter .cl-para { margin: 0 0 0.9rem; padding: 0; list-style: none; }
+.cover-letter .cl-para .line { display: block; }
+.copy-box textarea { width: 100%; box-sizing: border-box; font: inherit; }

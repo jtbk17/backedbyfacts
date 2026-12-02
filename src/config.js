@@ -29,7 +29,7 @@ export const DEFAULTS = {
   },
   rate_limit_user_per_min: 10,
   rate_limit_ip_per_min: 20,
-  plan_limits: { free: { tailor_per_day: 5, ai_per_day: 20 } },
+  plan_limits: { free: { tailor_per_day: 5, ai_per_day: 20, cover_letter_per_day: 5 } },
 };
 
 // Light validation so a typo in /admin can't break the site.
@@ -47,7 +47,8 @@ const VALIDATORS = {
   model_rates: (v) => v && typeof v === "object" && !Array.isArray(v),
   rate_limit_user_per_min: (v) => Number.isInteger(v) && v > 0,
   rate_limit_ip_per_min: (v) => Number.isInteger(v) && v > 0,
-  plan_limits: (v) => v && typeof v === "object" && v.free && Number.isInteger(v.free.tailor_per_day) && Number.isInteger(v.free.ai_per_day),
+  plan_limits: (v) => v && typeof v === "object" && v.free && Number.isInteger(v.free.tailor_per_day) && Number.isInteger(v.free.ai_per_day)
+    && (v.free.cover_letter_per_day === undefined || Number.isInteger(v.free.cover_letter_per_day)),
 };
 
 let cache = null; // { at, values, invalid }

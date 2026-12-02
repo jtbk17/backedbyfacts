@@ -2,6 +2,8 @@
 
 ## Status (2026-12-02)
 
+- **Phase 4 (cover letters) — built 2026-12-02, not yet deployed** (spec `.kiro/specs/phase-4-cover-letters/`, D1 resume page + tracker card, D2 5 a day, D3 PDF + Word + copy, D4 contact name verified against the ad). Migration 0009 needs applying to the live database before deploy. Unit 410, e2e 32, UAT 0 issues. **Owner after deploy:** run the admin "Cover letter check" and spot-check tones.
+
 - **PageSpeed work — live 2026-12-02** (owner's PageSpeed Insights API key saved as the user environment variable `PSI_API_KEY`, never printed). WebP images in 480 / 960 / full sizes with srcset (`node scripts/make-webp.mjs` after any image change), blog cards offer only the 480 thumbnail, first blog picture prioritised, site script deferred, Google Analytics loads after the page load event, images and /vendor cached 1 day, checker reserves its space. Mobile performance: home 100 (×3), blog 96–100, templates 94–100, how it works 100, checker 100; desktop 99–100; accessibility, best practices and SEO 100 on every page.
 - **Cloudflare Web Analytics kept (owner decision 2026-11-30):** allowed in the public CSP only (not the app); privacy policy updated.
 - **Free ATS resume checker — live 2026-11-30** (spec `.kiro/specs/ats-checker/`, D1 browser-only/no AI, D3 checks passed/no score): /ats-resume-checker; nothing uploaded (browser test checks no request carries data). **Waiting on the owner:** try it with your own resume and a real job ad (AT-C.7).
@@ -87,5 +89,6 @@
 
 ## Next
 
-1. **Phase 4 (cover letters)** per the build plan: spec first (requirements and design for owner approval), then tests first.
+1. **Phase 4:** apply migration 0009 to the live database and deploy (needs the owner's go-ahead); then the owner runs the admin cover letter check.
+2. **Phase 5** per the build plan: feedback hub, fair use, monetisation hooks (spec first).
 2. **Owner, any time:** try the ATS checker with your own resume; in Search Console, request indexing for /ats-resume-checker and the two new posts; set up brand profiles (LinkedIn, X, Product Hunt) and send the links (brand search fix is waiting on them); test the tracker and email sign-in on your phone; add the site to Bing Webmaster Tools (import from Search Console).

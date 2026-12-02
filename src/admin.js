@@ -9,10 +9,13 @@ import { extractionPrompt, checkExtraction, isLinkedInExport } from "./prompts.j
 import { validateImport } from "./import-validate.js";
 import { redactContacts, restoreContacts } from "./redact.js";
 import { FIXTURES, scoreImport } from "./eval-fixtures.js";
-import { BANKS, JOBS, bankView, scoreTailor } from "./tailor-fixtures.js";
+import { BANKS, JOBS, bankView, scoreTailor, strictCheck } from "./tailor-fixtures.js";
 import { runPipeline, checkOutput } from "./tailoring.js";
 import { outcomeRows, interviewRateByBand } from "./applications.js";
 import { computeUserMetrics, FEATURE_EVENTS } from "./user-metrics.js";
+import { parseJobPrompt, checkParsedJob } from "./tailor-prompts.js";
+import { coverLetterPrompt, checkCoverLetterOutput, toLetterLines, verifyGreeting } from "./cover-letter-prompts.js";
+import { makeContext, checkResume } from "./provenance.js";
 
 async function requireAdmin(c) {
   const row = await c.env.DB.prepare("SELECT is_admin FROM users WHERE id = ?").bind(c.user.id).first();
@@ -194,4 +197,59 @@ export async function userStats(c) {
     featureUsers: Object.fromEntries(features.results.map((r) => [r.name, r.n])),
     today,
   }));
+}
+
+// ---------------------------------------------------------------- Phase 4: cover letter check (AT-4.2, AT-4.4)
+
+const CL_TONES = ["concise", "warm", "formal"];
+const CL_TARGET = { short: 150, standard: 250 };
+
+/** GET: the 10 made-up bank × job × tone × length runs the check uses. */
+export async function coverLetterCheckList(c) {
+  await requireAdmin(c);
+  const banks = Object.keys(BANKS), jobs = Object.keys(JOBS).filter((j) => j !== "jd_prompt_injection");
+  const runs = Array.from({ length: 10 }, (_, i) => ({
+    bank: banks[i % banks.length], job: jobs[(i * 3) % jobs.length],
+    tone: CL_TONES[i % 3], length: i % 2 ? "short" : "standard",
+  }));
+  return json({ runs });
+}
+
+/** POST {bank, job, tone, length}: one made-up run through the real AI. Nothing is saved. */
+export async function coverLetterCheck(c) {
+  await requireAdmin(c);
+  const { env, body } = c;
+  const b = body || {};
+  if (!BANKS[b.bank] || !JOBS[b.job] || !CL_TONES.includes(b.tone) || !CL_TARGET[b.length]) throw new ApiError(400, "invalid_input", "Unknown run");
+  const config = await getConfig(env);
+  if (!config.generation_enabled) throw new ApiError(503, "ai_paused", "AI features are paused (kill switch), so the check can't run.");
+  const t0 = Date.now();
+  const bank = bankView(BANKS[b.bank]);
+  const jobText = JOBS[b.job].text;
+  const base = { bank: b.bank, job: b.job, tone: b.tone, length: b.length };
+  try {
+    const parsed = await generateJson(env, parseJobPrompt(jobText), (x) => checkParsedJob(x, jobText), { maxTokens: 1500, endpoint: "cover_letter_check_parse", userId: c.user.id, ctx: c.ctx, config });
+    const posting = { title: parsed.title, company: parsed.company };
+    const out = await generateJson(env, coverLetterPrompt(bank, parsed, jobText, b), checkCoverLetterOutput, { maxTokens: 3000, endpoint: "cover_letter_check", userId: c.user.id, ctx: c.ctx, config });
+    const guard = coverLetterPrompt({ roles: [], facts: [], skills: [] }, {}, "", b).system;
+    const ctx = makeContext(bank, { guardText: guard, allow: [posting.company, posting.title] });
+    const lines = checkResume(toLetterLines(out), ctx);
+    const valid = lines.filter((l) => l.status === "valid");
+    // The stricter offline look at every valid sentence; the job's own company and title don't count.
+    const suspicious = valid.map((l) => ({ text: l.text, why: strictCheck({ ...l, text: ctx.mask(l.text) }, ctx, ctx.mask(jobText)) })).filter((x) => x.why.length);
+    const words = lines.reduce((n, l) => n + l.text.split(/\s+/).filter(Boolean).length, 0);
+    const target = CL_TARGET[b.length];
+    const violations = suspicious.map((s) => `valid sentence looks unsupported (${s.why.join(", ")}): "${s.text}"`);
+    if (words < target * 0.8 || words > target * 1.2) violations.push(`${words} words (target ${target} ± 20%)`);
+    if (valid.length === 0) violations.push("no valid sentences");
+    return json({
+      ...base, ms: Date.now() - t0, pass: violations.length === 0, violations, words, target,
+      sentences: lines.length, claims: lines.filter((l) => l.kind === "claim").length, valid: valid.length,
+      flagged: lines.filter((l) => l.status === "flagged").length, suspicious: suspicious.length,
+      greeting: verifyGreeting(out.contact_name, jobText, posting.company),
+      text: lines.map((l) => `${l.status === "valid" ? "✓" : "✗"} ${l.text}`).join("\n"),
+    });
+  } catch (err) {
+    return json({ ...base, ms: Date.now() - t0, pass: false, error: true, violations: [err.message || "failed"], words: 0, target: CL_TARGET[b.length], sentences: 0, claims: 0, valid: 0, flagged: 0, suspicious: 0 });
+  }
 }

@@ -58,8 +58,13 @@ export function makeContext(bank, opts = {}) {
     if (str(r.job_title)) titles.add(str(r.job_title));
   }
   for (const f of facts.values()) if (str(f.context_org)) orgs.add(str(f.context_org));
+  // Cover letters (Phase 4): the job's own company and title may be named without a fact.
+  // Exact (case-insensitive) occurrences are blanked out before the name and term checks;
+  // anything else that looks like a name still needs a fact.
+  const allow = arr(opts.allow).map(str).filter((t) => t.length >= 2).sort((a, b) => b.length - a.length);
+  const mask = (text) => allow.reduce((t, a) => t.replace(phraseRe(a), (m) => " ".repeat(m.length)), text);
   return {
-    facts, roles, aliases,
+    facts, roles, aliases, mask,
     vocab: { aliases, orgs: [...orgs], titles: [...titles] },
     leaks: makeLeakDetector(opts.guardText || ""),
     currentYear: opts.currentYear || new Date().getUTCFullYear(),
@@ -104,6 +109,7 @@ function sectionAllows(section, kind) {
   return true; // summary, or unknown section: any kind
 }
 
+const masked = (text, ctx) => (ctx.mask ? ctx.mask(text) : text);
 const flag = (reason, detail, base) => ({ ...base, status: "flagged", flag_reason: reason, flag_detail: detail || null });
 
 /**
@@ -123,7 +129,7 @@ export function checkLine(line, ctx) {
 
   // 2. Boilerplate may not carry any claim.
   if (kind === "boilerplate") {
-    const claimy = numberSpans(text).length > 0 || findTerms(text, ctx.vocab).length > 0;
+    const claimy = numberSpans(text).length > 0 || findTerms(masked(text, ctx), ctx.vocab).length > 0;
     if (!claimy && text.length <= MAX_LINE && !ctx.leaks(text) && linksContained(text, [])) {
       return { ...base, fact_ids: [], fact_versions: [], status: "valid", flag_reason: null, flag_detail: null };
     }
@@ -168,7 +174,7 @@ export function checkLine(line, ctx) {
   }
 
   // 6. Terms: orgs, titles, tools, skills, other names.
-  for (const t of findTerms(text, ctx.vocab)) {
+  for (const t of findTerms(masked(text, ctx), ctx.vocab)) {
     if (!termSupported(t, evidenceAll, ctx)) return flag(REASONS.term, t.term, base);
   }
 

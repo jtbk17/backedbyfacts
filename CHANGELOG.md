@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-02 — Phase 4: cover letters
+
+- **Write a cover letter** from a tailored resume's page or a tracker card: choose a tone (concise, warm, formal) and a length (about 150 or 250 words).
+- Written only from your confirmed facts plus the job's company and title. Every sentence is checked like a resume line; a general sentence that slips in a claim ("I have 5 years of SEO experience") is flagged, and so is any other company's name.
+- The greeting uses a contact name only if it appears word for word in the job ad; otherwise "Dear Hiring Manager,". You can edit it.
+- Same tools as resume lines: see the facts behind a sentence, edit, link a fact, use your wording, remove, keep anyway. Regenerate with another tone or length.
+- Download PDF or Word, or copy the text; all blocked until every flagged sentence is handled. Downloading links the letter to the job's tracker card.
+- 5 cover letters a day, separate from tailoring. Included in "Download my data" and deleted with your account. Privacy policy updated.
+- Admin: a "Cover letter check" with real AI and made-up people, and cover letters in the Users card.
+
 ## 2026-12-01 — Google Analytics loads after the page
 
 - Google's analytics script now loads once the page has finished loading, so it doesn't slow the page's text and pictures. Consent settings and events are kept until it arrives. Visitors who leave within about a second may not be counted.

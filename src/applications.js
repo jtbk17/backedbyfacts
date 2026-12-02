@@ -36,7 +36,7 @@ function optionalUrl(v) {
 
 export function appView(r) {
   return {
-    id: r.id, job_posting_id: r.job_posting_id ?? null, resume_id: r.resume_id ?? null,
+    id: r.id, job_posting_id: r.job_posting_id ?? null, resume_id: r.resume_id ?? null, cover_letter_id: r.cover_letter_id ?? null,
     title: r.title, company: r.company, url: r.url ?? null, status: r.status,
     applied_at: r.applied_at ?? null, status_updated_at: r.status_updated_at, notes: r.notes,
     outcome: r.outcome ?? null, outcome_prompt_sent_at: r.outcome_prompt_sent_at ?? null,
@@ -93,20 +93,22 @@ export async function addApplication(env, ctx, userId, body) {
  * After a resume is downloaded (Phase 3 R1.2): create the application for its
  * job posting (status saved), or point the existing one at this resume.
  */
-export async function upsertFromExport(env, ctx, userId, posting, resumeId) {
+export async function upsertFromExport(env, ctx, userId, posting, docId, column = "resume_id") {
   if (!posting || !posting.id) return null;
+  // Phase 4: a cover letter download links the card's cover_letter_id instead.
+  const col = column === "cover_letter_id" ? "cover_letter_id" : "resume_id";
   const existing = await env.DB.prepare("SELECT id FROM applications WHERE user_id = ? AND job_posting_id = ?").bind(userId, posting.id).first();
   if (existing) {
-    await env.DB.prepare("UPDATE applications SET resume_id = ? WHERE id = ? AND user_id = ?").bind(resumeId, existing.id, userId).run();
+    await env.DB.prepare(`UPDATE applications SET ${col} = ? WHERE id = ? AND user_id = ?`).bind(docId, existing.id, userId).run();
     return existing.id;
   }
   const at = nowIso();
   const id = newId();
   // ON CONFLICT: a second download racing this one updates instead of failing (unique index).
-  await env.DB.prepare(`INSERT INTO applications (id, user_id, job_posting_id, resume_id, title, company, url, status, status_updated_at, source, created_at)
+  await env.DB.prepare(`INSERT INTO applications (id, user_id, job_posting_id, ${col}, title, company, url, status, status_updated_at, source, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, 'saved', ?, 'export', ?)
-    ON CONFLICT(user_id, job_posting_id) WHERE job_posting_id IS NOT NULL DO UPDATE SET resume_id = excluded.resume_id`)
-    .bind(id, userId, posting.id, resumeId, posting.title || "", posting.company || "", posting.url || null, at, at).run();
+    ON CONFLICT(user_id, job_posting_id) WHERE job_posting_id IS NOT NULL DO UPDATE SET ${col} = excluded.${col}`)
+    .bind(id, userId, posting.id, docId, posting.title || "", posting.company || "", posting.url || null, at, at).run();
   logEvent(env, ctx, userId, "application_created", { source: "export", status: "saved" });
   return id;
 }

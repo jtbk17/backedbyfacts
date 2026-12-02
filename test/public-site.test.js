@@ -270,7 +270,7 @@ describe("AT-P.6 app events to GA4", () => {
     expect(await sendAppEvent(gaEnv, req(OK), null, "resume_created", f)).toBe(true);
     expect(f.calls).toEqual([{ url: "https://www.google-analytics.com/mp/collect?measurement_id=G-TEST123&api_secret=s3cret",
       body: { client_id: "123456789.1700000000", events: [{ name: "resume_created", params: { engagement_time_msec: 1 } }] } }]);
-    expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "import_completed", "resume_created", "resume_downloaded"]);
+    expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "import_completed", "resume_created", "resume_downloaded", "cover_letter_created"]); // each one listed in the privacy policy
   });
 
   it("not sent: declined, no _ga cookie (e.g. Europe before Accept), unknown event, GA not configured", async () => {
