@@ -8,4 +8,5 @@
 - [x] 6. Tracker link (cover_letter_id on export), data export, account and job deletion
 - [x] 7. Screens: write screen (tone, length), letter page with line tools, greeting edit, regenerate, delete; PDF, Word, copy (public/app.js, public/export.js)
 - [x] 8. Events, GA4 event name, admin feature-use row, admin "Cover letter check"; privacy policy
-- [ ] 9. Owner: approve the database change and deploy; then run the admin "Cover letter check" (AT-4.2, AT-4.4) and spot-check the tones of 5 letters
+- [x] 9a. Database change applied and deployed (2026-12-02)
+- [ ] 9b. Owner: run the admin "Cover letter check" (AT-4.2, AT-4.4) and spot-check the tones of 5 letters
