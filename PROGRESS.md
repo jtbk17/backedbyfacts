@@ -2,6 +2,8 @@
 
 ## Status (2026-12-02)
 
+- **GA4 measurement — live 2026-12-02:** new app event `tailor_started`; app events carry GA's session id; staff devices (cookie `bbf_internal`, set by the admin page or `/?bbf_internal=on`) send `traffic_type=internal`. **Waiting on the owner in GA4:** mark key events (sign_up, import_completed, tailor_started, resume_created, resume_downloaded, optionally cover_letter_created); define internal traffic (traffic_type `internal` + IP backup) and switch the Internal traffic data filter from Testing to Active; check US desktop sessions for bots (Cloudflare Bot Fight Mode if needed).
+
 - **Phase 4 (cover letters) — live 2026-12-02** (migration 0009 applied to the live database and deployed at the owner's request) (spec `.kiro/specs/phase-4-cover-letters/`, D1 resume page + tracker card, D2 5 a day, D3 PDF + Word + copy, D4 contact name verified against the ad). Unit 410, e2e 32, UAT 0 issues. **Owner after deploy:** run the admin "Cover letter check" and spot-check tones.
 
 - **PageSpeed work — live 2026-12-02** (owner's PageSpeed Insights API key saved as the user environment variable `PSI_API_KEY`, never printed). WebP images in 480 / 960 / full sizes with srcset (`node scripts/make-webp.mjs` after any image change), blog cards offer only the 480 thumbnail, first blog picture prioritised, site script deferred, Google Analytics loads after the page load event, images and /vendor cached 1 day, checker reserves its space. Mobile performance: home 100 (×3), blog 96–100, templates 94–100, how it works 100, checker 100; desktop 99–100; accessibility, best practices and SEO 100 on every page.
