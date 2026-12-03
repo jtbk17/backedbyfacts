@@ -1,5 +1,5 @@
-// Public website script (home, how it works, guides, FAQ, privacy). Never
-// loaded by the app at /app.
+// Shared analytics and consent script. Loaded on the public website (home,
+// how it works, guides, FAQ, privacy) AND on the app at /app.
 //  1. Old links: "/#/tailor" (before the app moved) → "/app#/tailor".
 //  2. Google Analytics 4 with Consent Mode v2: on unless the visitor declines;
 //     in the EEA, UK and Switzerland off until they accept (declined or
@@ -10,6 +10,21 @@
 //  3. The cookie banner and the "Cookie settings" link.
 //  4. The sticky "Get started free" button.
 //  5. cta_click events for links into the app (see docs/analytics/README.md).
+//
+// Two persistent per-browser switches (independent of each other):
+//
+//  bbf_internal=1 (cookie, 1 year)  — marks owner/staff devices so their hits
+//    are tagged traffic_type=internal and removed by GA4's Internal Traffic
+//    filter. Set via the Admin page, /?bbf_internal=on, or /?bbf_internal=off
+//    to clear. Stays on until explicitly cleared.
+//
+//  bbf_debug=1 (cookie, 1 day) — marks a browser for GA4 DebugView. Adds
+//    &debug_mode=1 to the GA script URL (the only reliable way; dataLayer
+//    replay of debug_mode:true is not honoured by the GA4 loader). Set via
+//    /?bbf_debug=on and /?bbf_debug=off to clear. Also applied to server-side
+//    Measurement Protocol events by src/analytics.js (which reads the cookie).
+//    If the Internal Traffic filter is Active, switch it to Testing first or
+//    debug hits will be filtered before they reach DebugView.
 (function () {
   if (location.pathname === "/" && location.hash.indexOf("#/") === 0) {
     location.replace("/app" + location.hash);
@@ -60,19 +75,33 @@
   var debug = /(?:^|;\s*)bbf_debug=1/.test(document.cookie);
   if (id) {
     gtag("js", new Date());
-    // debug_mode is left out entirely unless debugging (GA treats any value as "on").
     var cfg = {};
     if (internal) cfg.traffic_type = "internal";
-    if (debug) cfg.debug_mode = true;
+    // /app: server-side events (POST /api/pv) handle all hash-route page_views.
+    // Suppress the automatic page_view here to avoid a duplicate for the /app
+    // shell URL. Marketing pages send their own page_view as normal.
+    if (location.pathname === "/app" || location.pathname.startsWith("/app/")) {
+      cfg.send_page_view = false;
+    }
+    // debug_mode is NOT set here: putting it in the config object is unreliable
+    // because the GA script has not loaded yet and the dataLayer replay does not
+    // honour debug_mode. Instead it is appended to the script URL below, which
+    // is processed at loader initialisation and reliably adds _dbg=1 to every
+    // hit. See the bbf_debug switch comment at the top of this file.
     gtag("config", id, cfg);
-    // Google's script (about 180 KB) loads only after the page has finished loading, so it
-    // never competes with the page's own text and pictures (PageSpeed). Consent settings,
-    // the page view and any clicks wait in dataLayer and are sent when it arrives. A visitor
-    // who leaves within a second or so may not be counted.
+    // Google's script (~180 KB) loads only after the page has finished loading,
+    // so it never competes with the page's own text and pictures (PageSpeed).
+    // Consent settings, the page view and any clicks wait in dataLayer and are
+    // sent when it arrives. A visitor who leaves within a second or so may not
+    // be counted.
     var loadGa = function () {
       var s = document.createElement("script");
       s.async = true;
-      s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+      // Appending &debug_mode=1 to the script URL is the only method that
+      // reliably sets _dbg=1 on every g/collect request and shows hits in
+      // GA4 DebugView. It must be on the URL — the config object approach
+      // above does not work when the script is loaded after the config call.
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + id + (debug ? "&debug_mode=1" : "");
       document.head.appendChild(s);
     };
     if (document.readyState === "complete") setTimeout(loadGa, 0);

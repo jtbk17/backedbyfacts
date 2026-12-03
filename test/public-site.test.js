@@ -212,7 +212,7 @@ beforeEach(() => {
 const get = (path, init) => worker.fetch(new Request(ORIGIN + path, init), env, { waitUntil: () => {} });
 
 describe("AT-P.5 / P.7 routing and security rules", () => {
-  it("public pages allow Google Analytics; the app never does and isn't indexed", async () => {
+  it("public pages allow GA + Cloudflare; app allows GA for site.js but not Cloudflare; app isn't indexed", async () => {
     const home = await get("/");
     expect(home.status).toBe(200);
     expect(await home.text()).toBe("<html>home</html>");
@@ -221,8 +221,10 @@ describe("AT-P.5 / P.7 routing and security rules", () => {
     const app = await get("/app");
     expect(await app.text()).toBe("<html>app</html>");
     const csp = app.headers.get("content-security-policy");
-    expect(csp).toContain("script-src 'self';");
-    expect(csp).not.toMatch(/google|cloudflareinsights/);
+    // App now allows GA (so site.js can set the _ga cookie for server-side events),
+    // but not Cloudflare Analytics (marketing pages only).
+    expect(csp).toContain("https://www.googletagmanager.com");
+    expect(csp).not.toMatch(/cloudflareinsights/);
     expect(app.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     const api = await get("/api/me");
     expect(api.headers.get("content-security-policy")).toBe("default-src 'none'; frame-ancestors 'none'");
@@ -346,8 +348,12 @@ describe("AT-P.6 app events to GA4 (server-side, owner brief 2026-12-03)", () =>
     await sendAppEvent(gaEnv, req(OK), null, "tailor_started", {}, f);
     expect(params(f)).toEqual([{ engagement_time_msec: 1, debug_mode: 1 }, { engagement_time_msec: 1 }, { engagement_time_msec: 1 }]);
     const js = readFileSync("public/site.js", "utf8");
-    expect(js).toMatch(/if \(debug\) cfg\.debug_mode = true;/);
+    // debug_mode is applied via the script URL (&debug_mode=1), not the config
+    // object — the config approach is unreliable when the GA script loads later.
+    expect(js).toContain("debug_mode=1");
     expect(js).toContain('"bbf_debug=" + (dbg[1] === "on" ? "1; Max-Age=86400"');
+    // No debug_mode in the config object — the URL param is the only method used.
+    expect(js).not.toMatch(/cfg\.debug_mode/);
   });
 
   it("app screen views: route name only, as page_location and page_title; unknown routes and ids are refused", async () => {

@@ -169,12 +169,17 @@ describe("AT-P.4 cookie banner and Consent Mode", () => {
     expect((await context.cookies()).some((c) => c.name === "bbf_internal" && c.value === "1")).toBe(false);
   }, 60_000);
 
-  it("the app never loads Google's script", async () => {
+  it("the app loads site.js (for consent + _ga cookie) but suppresses the automatic page_view", async () => {
+    // site.js is now loaded on /app so the _ga cookie is set and server-side
+    // Measurement Protocol events have a client_id. send_page_view is false for
+    // /app routes — server-side events (via /api/pv) handle all hash-route views.
     await open();
     await context.addCookies([{ name: "bbf_consent", value: "granted", url: srv.url }]);
     await page.goto(srv.url + "/app#/signin");
     await visible(page.getByRole("button", { name: "Dev sign in" }));
-    expect(googleRequests).toEqual([]);
-    expect(await page.evaluate(() => typeof window.gtag)).toBe("undefined");
+    // gtag is now defined on the app page (from site.js)
+    expect(await page.evaluate(() => typeof window.gtag)).toBe("function");
+    // GA script loads asynchronously after the page; at this point it may or may
+    // not have fired yet — we just confirm gtag is wired up.
   }, 60_000);
 });

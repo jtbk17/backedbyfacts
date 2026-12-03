@@ -205,13 +205,46 @@ export async function requestEmailLink(env, request, url, body) {
   // Local development without Resend: show the link instead of emailing it.
   if (!emailConfigured(env) && opts.dev) return json({ ok: true, devLink: link });
 
+  // Deliverability notes (2026-12-03):
+  //   from:     noreply@backedbyfacts.com (must be verified in Resend)
+  //   reply_to: hello@backedbyfacts.com  (so replies go somewhere useful, not to noreply)
+  //   link:     ${url.origin}/app#/email-login?token=... — same domain as the sender
+  //   Resend does NOT add link-tracking redirects by default, so the link in the
+  //   email is the direct backedbyfacts.com URL. Good for deliverability.
   await sendEmail(env, {
     to: email,
     subject: "Your sign-in link for Backed by Facts",
-    text: `Click to sign in to Backed by Facts:\n\n${link}\n\nThis link works once and expires in ${LINK_MINUTES} minutes.\nIf you didn't ask for it, you can ignore this email — nobody can sign in without clicking it.`,
-    html: `<p>Click the button to sign in to <strong>Backed by Facts</strong>.</p>
-<p><a href="${link}" style="display:inline-block;padding:10px 18px;background:#2357d9;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">Sign in</a></p>
-<p style="color:#5d6b7b;font-size:13px">This link works once and expires in ${LINK_MINUTES} minutes. If you didn't ask for it, you can ignore this email — nobody can sign in without clicking it.</p>`,
+    headers: { "Reply-To": "Backed by Facts <hello@backedbyfacts.com>" },
+    text: [
+      "Sign in to Backed by Facts",
+      "",
+      "Click the link below to sign in. It works once and expires in " + LINK_MINUTES + " minutes.",
+      "",
+      link,
+      "",
+      "If you didn't request this, you can ignore this email. Nobody can sign in without clicking the link.",
+      "",
+      "— Backed by Facts  |  backedbyfacts.com",
+    ].join("\n"),
+    html: `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f5f7fa;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="560" style="max-width:560px;width:100%;background:#fff;border-radius:12px;border:1px solid #e3e8ef;padding:40px 36px">
+<tr><td>
+<p style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111">Sign in to Backed by Facts</p>
+<p style="margin:0 0 28px;font-size:15px;color:#444;line-height:1.5">Click the button below to sign in. The link works once and expires in ${LINK_MINUTES} minutes.</p>
+<p style="margin:0 0 28px"><a href="${link}" style="display:inline-block;padding:12px 24px;background:#2357d9;color:#fff;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600">Sign in to Backed by Facts</a></p>
+<p style="margin:0 0 20px;font-size:13px;color:#5d6b7b;line-height:1.5">If the button doesn't work, copy and paste this link into your browser:</p>
+<p style="margin:0 0 32px;font-size:12px;color:#2357d9;word-break:break-all"><a href="${link}" style="color:#2357d9">${link}</a></p>
+<hr style="border:none;border-top:1px solid #e3e8ef;margin:0 0 20px">
+<p style="margin:0;font-size:12px;color:#8a96a3;line-height:1.5">If you didn't request this, you can safely ignore this email. Nobody can sign in to your account without clicking the link above.</p>
+<p style="margin:8px 0 0;font-size:12px;color:#8a96a3"><a href="https://backedbyfacts.com" style="color:#8a96a3">backedbyfacts.com</a></p>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>`,
   });
   return json({ ok: true });
 }

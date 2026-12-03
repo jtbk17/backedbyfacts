@@ -49,15 +49,20 @@ const COMMON_HEADERS = {
   "cross-origin-opener-policy": "same-origin",
   "cross-origin-resource-policy": "same-origin",
 };
-const PAGE_CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
+// API routes — no content served, so nothing is allowed.
 const API_CSP = "default-src 'none'; frame-ancestors 'none'";
-// Public website pages only (never /app): also allows Google Analytics 4.
+// GA4 (Measurement Protocol events come from the server, not the browser; gtag
+// is loaded for the _ga cookie and consent signal — no second config call).
 const GA_HOSTS = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
-// Cloudflare Web Analytics (owner decision 2026-11-30): Cloudflare adds its cookie-free visitor
-// counter to website pages. Allowed on public pages only; the app keeps its strict policy.
+// Cloudflare Web Analytics: cookie-free visitor counter on public pages only.
 const CF_ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com";
 const CF_ANALYTICS_BEACON = "https://cloudflareinsights.com";
+// /app: same GA allowlist as public pages so site.js can load gtag and set the
+// _ga cookie (required for server-side Measurement Protocol events). Cloudflare
+// Analytics is not needed on the app page so it stays out.
+const APP_CSP =
+  `default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
+// Public website pages (marketing, blog, guides) — also allows Cloudflare Analytics.
 const PUBLIC_CSP =
   `default-src 'self'; script-src 'self' https://www.googletagmanager.com ${CF_ANALYTICS_SCRIPT}; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS} ${CF_ANALYTICS_BEACON}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
 
@@ -494,7 +499,7 @@ export default {
 };
 
 // ---------------------------------------------------------------- pages
-//   /app                      → the app (strict PAGE_CSP, noindex)
+//   /app                      → the app (APP_CSP allows GA for server-side events, noindex)
 //   /, /how-it-works, /faq, /guides, /guides/x, /privacy → public pages (PUBLIC_CSP, GA4 allowed)
 //   /file.ext                 → static file
 //   /x/ → /x, /x.html → /x, /index.html → /   (one address per page, 301)
@@ -511,14 +516,14 @@ async function servePage(request, env, url) {
   if (path.length > 1 && path.endsWith("/")) return redirect(url, path.replace(/\/+$/, ""));
 
   if (path === "/app") {
-    const res = withSecurityHeaders(await assetAt(env, url, "/app/index.html"), url, PAGE_CSP);
+    const res = withSecurityHeaders(await assetAt(env, url, "/app/index.html"), url, APP_CSP);
     res.headers.set("x-robots-tag", "noindex, nofollow");
     return res;
   }
   if (/\.[a-z0-9]+$/i.test(path)) {
     const res = await env.ASSETS.fetch(request);
     if (res.status === 404) return notFoundPage(env, url);
-    const out = withSecurityHeaders(res, url, PAGE_CSP);
+    const out = withSecurityHeaders(res, url, APP_CSP);
     // Images and third-party libraries rarely change: let browsers keep them for a day
     // instead of re-checking on every page (PageSpeed). Pages, CSS and our scripts still
     // re-check every time, so updates show straight away.
