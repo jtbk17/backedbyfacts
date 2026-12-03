@@ -499,7 +499,11 @@ describe("Task 4 (3 Dec 2026): JSON-LD", () => {
     const site = build();
     const [, art, crumbs] = ld(site, "/blog/cv-vs-resume");
     expect(art["@type"]).toBe("Article");
-    expect(art).toMatchObject({ url: "https://backedbyfacts.com/blog/cv-vs-resume", mainEntityOfPage: "https://backedbyfacts.com/blog/cv-vs-resume", datePublished: "2026-11-29" });
+    expect(art).toMatchObject({ url: "https://backedbyfacts.com/blog/cv-vs-resume", mainEntityOfPage: "https://backedbyfacts.com/blog/cv-vs-resume", datePublished: "2026-11-29T09:00:00+08:00" });
+    expect(art.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T09:00:00\+08:00$/);
+    // Same day as the visible dates.
+    const html = build().pages.find((p) => p.path === "/blog/cv-vs-resume").html;
+    expect(html).toContain(`Updated <time datetime="${art.dateModified.slice(0, 10)}">`);
     expect(art.headline).toBeTruthy();
     expect(art.image).toBe("https://backedbyfacts.com/img/blog/cv-vs-resume.png");
     expect(crumbs["@type"]).toBe("BreadcrumbList");

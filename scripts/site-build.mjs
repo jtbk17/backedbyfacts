@@ -143,6 +143,13 @@ const faqPage = (entries) => ({ "@context": "https://schema.org", "@type": "FAQP
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 /** "2026-11-30" → "30 November 2026" (UK style); anything else is shown as given. */
+/**
+ * "2026-11-29" → "2026-11-29T09:00:00+08:00" for Article JSON-LD (owner request 2026-12-03):
+ * the same date as the visible one, at a fixed 09:00 Singapore time (posts only record
+ * the day). Anything not a plain date is returned unchanged.
+ */
+export const sgTime = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? `${d}T09:00:00+08:00` : String(d));
+
 export const longDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d)); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : String(d); };
 
 const breadcrumbs = (origin, items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -298,7 +305,7 @@ export function buildSite({ files, layout, config, today, images = null }) {
       const published = g.published, modified = g.modified;
       const cover = coverOf(g);
       const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: m.h1 || m.title, description: m.description, url: origin + g.path,
-        datePublished: published, dateModified: modified, author: { "@type": "Organization", name: config.name, url: `${origin}/` },
+        datePublished: sgTime(published), dateModified: sgTime(modified), author: { "@type": "Organization", name: config.name, url: `${origin}/` },
         publisher: { "@type": "Organization", "@id": orgId, name: config.name, logo: { "@type": "ImageObject", url: origin + "/icon-512.png" } },
         mainEntityOfPage: origin + g.path, image: origin + cover, ...(tagsOf(g).length ? { keywords: tagsOf(g).join(", ") } : {}) },
         breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [m.h1 || m.title, g.path]])];
