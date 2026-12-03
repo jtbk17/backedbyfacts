@@ -1,6 +1,8 @@
 # Progress
 
-## Status (2026-12-02)
+## Status (2026-12-03)
+
+- **Owner brief 2026-12-03 (Tasks 1–5) — committed, not yet deployed:** (1) GA4 events renamed and extended (`resume_started` once per person, `jd_added`, `tailor_completed`, `resume_downloaded` format, `sign_up`/`login` method, app screen `page_view`, website `cta_click` and `ats_check_completed`), privacy policy updated in the same release, `?bbf_debug=on` for DebugView; (2) /ats-resume-template is the primary ATS template page; (3) blog byline, First published / Updated dates, "How we checked this", in-article CTA; (4) JSON-LD: Organization on every page, Article on posts, FAQPage on /faq, /ats-resume-template and /ats-resume-checker; (5) home title "Free AI Resume Builder for Singapore Jobs | Backed by Facts". 432 unit + 34 browser tests pass; UAT 0 issues. **After deploy, owner in GA4:** mark the new key events once each has fired (resume_started, jd_added, tailor_started, tailor_completed, resume_downloaded, sign_up, ats_check_completed) and unmark import_completed / resume_created; Rich Results Test on the changed pages.
 
 - **GA4 measurement — live 2026-12-02:** new app event `tailor_started`; app events carry GA's session id; staff devices (cookie `bbf_internal`, set by the admin page or `/?bbf_internal=on`) send `traffic_type=internal`. **Waiting on the owner in GA4:** mark key events (sign_up, import_completed, tailor_started, resume_created, resume_downloaded, optionally cover_letter_created); define internal traffic (traffic_type `internal` + IP backup) and switch the Internal traffic data filter from Testing to Active; check US desktop sessions for bots (Cloudflare Bot Fight Mode if needed).
 

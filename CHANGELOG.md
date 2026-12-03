@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03 — Clearer measurement, blog trust signals, structured data
+
+- **GA4 events:** `import_completed` is now `resume_started` (sent once per person: first import or first fact added by hand), `resume_created` is now `tailor_completed` (with how long it took and a match-score range), `ats_check_run` is now `ats_check_completed`. New: `jd_added`, `login`, app screen views, `cta_click` on the website, and the download format. Only fixed values and ranges are sent; nothing is sent without consent. Privacy policy updated (last updated 3 December 2026). Staff can check events in GA4 DebugView with `?bbf_debug=on`.
+- **ATS template page:** /ats-resume-template is now the full guide to the template (what's in it, what makes it ATS-friendly, do and don't, filling it in for Singapore jobs, questions); the blog guide links to it.
+- **Blog:** each post shows "By the Backed by Facts team", when it was first published and last updated, a "How we checked this" note on posts that cite official sources, and its own call to action after the first section.
+- **Structured data:** Organization on every page; posts marked up as Article with breadcrumbs; FAQ markup on /faq, /ats-resume-template and /ats-resume-checker, using the questions as written on the page.
+- **Home page title:** "Free AI Resume Builder for Singapore Jobs | Backed by Facts".
+
 ## 2026-12-02 — Better product measurement in GA4
 
 - New app event: *started tailoring a resume* (`tailor_started`), so GA4 can show tailor started → completed → downloaded.
