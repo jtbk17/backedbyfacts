@@ -509,3 +509,12 @@ describe("Task 4 (3 Dec 2026): JSON-LD", () => {
     expect(ld(s2, "/blog/q").find((x) => x["@type"] === "FAQPage").mainEntity).toEqual([{ "@type": "Question", name: "Is it free?", acceptedAnswer: { "@type": "Answer", text: "Yes." } }]);
   });
 });
+
+describe("Task 5 (3 Dec 2026): home title", () => {
+  it("leads with the main search term and Singapore, within 60 characters; the note comment isn't published", () => {
+    const html = build().pages.find((p) => p.path === "/").html;
+    expect(html).toContain("<title>Free AI Resume Builder for Singapore Jobs | Backed by Facts</title>");
+    expect("Free AI Resume Builder for Singapore Jobs | Backed by Facts".length).toBeLessThanOrEqual(60);
+    expect(html).not.toContain("2026-12-03: home title changed");
+  });
+});

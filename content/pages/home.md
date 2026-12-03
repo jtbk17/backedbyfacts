@@ -1,5 +1,5 @@
 ---
-title: Free AI Resume Builder, ATS-Friendly | Backed by Facts
+title: Free AI Resume Builder for Singapore Jobs | Backed by Facts
 description: Free AI resume builder for Singapore jobs. Create an ATS-friendly resume (CV) tailored to each job, with every line checked against your real experience.
 h1: The free AI resume builder that never makes things up
 lead: Create an ATS-friendly resume (or CV) tailored to every job you apply for. Paste a job ad from MyCareersFuture, LinkedIn or any company site, and every line is checked against what you've actually done.
@@ -12,6 +12,8 @@ hero_caption: Tap any line to see the fact behind it. Anything that isn't backed
 path: /
 schema: home
 ---
+<!-- 2026-12-03: home title changed from "Free AI Resume Builder, ATS-Friendly | Backed by Facts" to "Free AI Resume Builder for Singapore Jobs | Backed by Facts" (owner brief, Task 5): leads with the main search term and the market. -->
+
 
 ## How to tailor your resume to a job description in 3 steps
 
