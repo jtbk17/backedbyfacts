@@ -2,7 +2,7 @@
 title: Privacy Policy | Backed by Facts
 description: What Backed by Facts stores, why, who helps us process it, how website analytics work, and how you can see or delete your data.
 h1: Privacy policy
-lead: Last updated: 2 December 2026
+lead: Last updated: 3 December 2026
 path: /privacy
 ---
 
@@ -53,7 +53,8 @@ On the **website** pages (not the app), we use **Google Analytics 4** to underst
 - **If you decline** (or, in Europe, until you accept), no analytics cookies are stored, and Google receives only anonymous, cookie-free signals (for example "a page was viewed") that it uses to estimate visitor numbers. You can change your choice at any time with **Cookie settings** at the bottom of every website page.
 - You can also block analytics with your browser's settings or an ad blocker; the site works the same.
 - **What Google Analytics receives when analytics cookies are on:** the pages you view, how you arrived (for example a search engine or a link), your approximate location (country or city), device and browser type, and a random ID stored in a cookie (`_ga`) so repeat visits can be counted. We don't send your name, email or anything you type.
-- **In the app**, no Google code runs. If analytics cookies are on for you (you didn't decline, and in Europe you accepted), our server tells Google Analytics only that one of these things happened: *signed up*, *signed in*, *imported a resume*, *started tailoring a resume*, *created a tailored resume*, *downloaded a resume*, *created a cover letter*. It sends the event name, the random `_ga` ID and Google's session number from its own `_ga_` cookie (so the event counts as part of the same visit), and nothing else: no facts, resumes, job ads, names or email addresses.
+- **In the app**, no Google code runs. Instead, our server tells Google Analytics which app screens you open (by the screen's name only, such as "tailor" or "tracker") and when one of these things happens: signing up or in (and whether by email link or Google), starting a resume (upload, paste or from scratch), adding a job ad (pasted or from a link), starting and finishing a tailored resume (how long it took and a match-score range such as "40–69"), downloading a resume (PDF or Word), creating a cover letter. It sends these, the random `_ga` ID, Google's session number from its own `_ga_` cookie (so it counts as part of the same visit) and a fixed technical value Google needs to count the visit as active, and nothing else: no facts, resumes, job ads, names, email addresses or account IDs.
+- **This follows your choice on the website:** analytics is on by default, with a **Decline** option, and off until you accept if you're in Europe, the UK or Switzerland. If you decline, our server sends nothing from then on. You can change your choice at any time with **Cookie settings** at the bottom of every website page.
 - Google Signals and advertising features are turned off. Analytics data is kept for 14 months.
 - Your choice is remembered in a cookie called `bbf_consent` for a year.
 - Our own team's devices carry a cookie called `bbf_internal`, so our own visits can be left out of the statistics. Visitors never get it unless they use the staff link.
