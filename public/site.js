@@ -9,6 +9,7 @@
 //     declined.
 //  3. The cookie banner and the "Cookie settings" link.
 //  4. The sticky "Get started free" button.
+//  5. cta_click events for links into the app (see docs/analytics/README.md).
 (function () {
   if (location.pathname === "/" && location.hash.indexOf("#/") === 0) {
     location.replace("/app" + location.hash);
@@ -82,7 +83,16 @@
       new IntersectionObserver(function (es) { footSeen = es[0].isIntersecting; sync(); }).observe(foot);
     }
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-consent],[data-cookie-settings],[data-event]") : null;
+      // cta_click: any link into the app. Text, where it is on the page, and the page;
+      // never anything the visitor typed. Only sent if GA is set up (consent rules above).
+      var cta = e.target.closest ? e.target.closest("a[href]") : null;
+      if (cta && id && /^\/app(?:[#?/]|$)/.test(cta.getAttribute("href"))) {
+        var where = cta.closest("[data-cta-location]");
+        var loc = where ? where.getAttribute("data-cta-location")
+          : cta.closest(".hero") ? "hero" : cta.closest(".site-top") ? "header" : cta.closest(".site-footer") ? "footer" : "body";
+        gtag("event", "cta_click", { cta_text: (cta.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100), cta_location: loc, page_path: location.pathname });
+      }
+      var t = e.target.closest ? e.target.closest("[data-consent],[data-cookie-settings]") : null;
       if (!t) return;
       if (t.hasAttribute("data-consent")) {
         var v = t.getAttribute("data-consent") === "granted" ? "granted" : "denied";
@@ -91,8 +101,6 @@
         if (banner) banner.hidden = true;
       } else if (t.hasAttribute("data-cookie-settings")) {
         if (banner) { banner.hidden = false; var b = banner.querySelector("button"); if (b) b.focus(); }
-      } else if (id) {
-        gtag("event", t.getAttribute("data-event"));
       }
     });
   });

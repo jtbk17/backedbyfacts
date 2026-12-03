@@ -135,6 +135,25 @@ describe("AT-P.4 cookie banner and Consent Mode", () => {
     await noSideScroll();
   }, 60_000);
 
+  it("cta_click: links into the app report their text, where they are, and the page", async () => {
+    await open();
+    await page.goto(srv.url + "/blog/cv-vs-resume");
+    await page.getByRole("button", { name: "Decline" }).click();
+    // Stay on the page after each click so the event can be read.
+    await page.evaluate(() => window.addEventListener("click", (e) => e.preventDefault()));
+    const ctas = () => page.evaluate(() => (window.dataLayer || []).filter((a) => a && a[0] === "event" && a[1] === "cta_click").map((a) => a[2]));
+    await page.locator(".site-top").getByRole("link", { name: "Get started free" }).click();
+    await page.locator(".site-footer").getByRole("link", { name: "Get started free" }).click();
+    await page.locator("article a[data-cta-location='closing']").click();
+    expect(await ctas()).toEqual([
+      { cta_text: "Get started free", cta_location: "header", page_path: "/blog/cv-vs-resume" },
+      { cta_text: "Get started free", cta_location: "footer", page_path: "/blog/cv-vs-resume" },
+      expect.objectContaining({ cta_location: "closing", page_path: "/blog/cv-vs-resume" }),
+    ]);
+    // No old event names left.
+    expect(await page.evaluate(() => (window.dataLayer || []).some((a) => a && a[0] === "event" && /get_started_click|sign_in_click|sticky_cta_click/.test(a[1])))).toBe(false);
+  }, 60_000);
+
   it("staff link marks this browser as internal traffic for GA4, and unmarks it", async () => {
     await open();
     const gaConfig = () => page.evaluate(() => (window.dataLayer || []).filter((a) => a && a[0] === "config").map((a) => a[2]));

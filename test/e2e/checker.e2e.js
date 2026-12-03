@@ -81,6 +81,10 @@ describe("ATS checker in the browser", () => {
     expect(await match.locator(".chip-ok").allTextContents()).toEqual(["MS Excel", "SQL"]);
     expect(await match.locator(".chip-miss").allTextContents()).toEqual(["Power BI"]);
     expect(await match.textContent()).toMatch(/Only add a skill if you really have it/);
+    // GA4: one ats_check_completed with a bucket, never any text.
+    const ev = await page.evaluate(() => (window.dataLayer || []).filter((x) => x && x[0] === "event").map((x) => [x[1], x[2]]));
+    expect(ev.filter((x) => x[0] === "ats_check_completed")).toEqual([["ats_check_completed", { score_bucket: expect.stringMatching(/^(0-39|40-69|70-100)$/), mode: "paste", job_ad: true }]]);
+    expect(JSON.stringify(ev)).not.toMatch(/Jane|Excel|Lion City/);
     expect(requests.filter((r) => r.method !== "GET")).toEqual([]);
     expect(await page.getByRole("link", { name: "Build it free →" }).getAttribute("href")).toBe("/app");
   }, 60_000);

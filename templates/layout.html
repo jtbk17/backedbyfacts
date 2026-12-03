@@ -43,8 +43,8 @@
 {{navBlog}}
 <a href="/faq"{{navFaq}}>FAQ</a>
 </nav>
-<a href="/app#/signin" class="btn btn-sm btn-outline site-signin" data-event="sign_in_click">Sign in</a>
-<a href="/app" class="btn btn-sm btn-primary site-cta" data-event="get_started_click">Get started free</a>
+<a href="/app#/signin" class="btn btn-sm btn-outline site-signin" data-cta-location="header">Sign in</a>
+<a href="/app" class="btn btn-sm btn-primary site-cta" data-cta-location="header">Get started free</a>
 </header>
 <main id="main" class="view prose site-main">
 {{body}}
@@ -54,13 +54,13 @@
 <div class="footer-about">
 <a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24">Backed by Facts</a>
 <p>The free AI resume tailor for job seekers in Singapore. Every line is backed by your real experience.</p>
-<a href="/app" class="btn btn-sm btn-primary" data-event="get_started_click">Get started free</a>
+<a href="/app" class="btn btn-sm btn-primary" data-cta-location="footer">Get started free</a>
 </div>
 <nav class="footer-col" aria-label="Product">
 <p class="footer-head">Product</p>
 <a href="/how-it-works">How it works</a>
 <a href="/faq">FAQ</a>
-<a href="/app#/signin">Sign in</a>
+<a href="/app#/signin" data-cta-location="footer">Sign in</a>
 </nav>
 <nav class="footer-col" aria-label="Resources">
 <p class="footer-head">Resources</p>
@@ -83,6 +83,6 @@
 <p>We use Google Analytics cookies to see which pages help people. They're on unless you decline (in Europe, only if you accept), and they never see your facts or resumes. <a href="/privacy#website-analytics">Details</a></p>
 <div class="consent-actions"><button type="button" class="btn btn-sm" data-consent="denied">Decline</button><button type="button" class="btn btn-primary btn-sm" data-consent="granted">Accept</button></div>
 </div>
-<a href="/app" class="btn btn-primary sticky-cta" data-event="sticky_cta_click" hidden>Get started free <span aria-hidden="true">→</span></a>
+<a href="/app" class="btn btn-primary sticky-cta" data-cta-location="sticky" hidden>Get started free <span aria-hidden="true">→</span></a>
 </body>
 </html>

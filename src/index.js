@@ -25,7 +25,7 @@ import * as tl from "./tailoring.js";
 import * as store from "./resumes.js";
 import * as cl from "./cover-letters.js";
 import { readJobLink } from "./joblink.js";
-import { sendAppEvent, sendAuthEvent } from "./analytics.js";
+import { sendAppEvent, sendAuthEvent, sendAppPageView, scoreBucket } from "./analytics.js";
 import * as apps from "./applications.js";
 import { runOutcomePrompts, answerByToken, unsubscribeByToken, setEmailReminders } from "./outcomes.js";
 import { splitTitle } from "../public/shared/quality.js";
@@ -72,10 +72,24 @@ function withSecurityHeaders(res, url, csp) {
 // ---------------------------------------------------------------- routes
 
 /** Successful sign-ins also tell GA4 "sign_up" or "login" (only with consent; see analytics.js). */
-async function tracked(res, env, request, ctx) {
-  if (res && res.status < 400) await sendAuthEvent(env, request, ctx, res);
+async function tracked(res, env, request, ctx, method) {
+  if (res && res.status < 400) await sendAuthEvent(env, request, ctx, res, method);
   return res;
 }
+
+/**
+ * resume_started (owner brief 2026-12-03): exactly once per person, on whichever
+ * comes first: an import (source upload / paste) or the first fact added by hand
+ * (source scratch). The activity log remembers that it happened.
+ */
+async function resumeStarted(c, source) {
+  const done = await c.env.DB.prepare("SELECT 1 FROM events WHERE user_id = ? AND name = 'resume_started' LIMIT 1").bind(c.user.id).first();
+  if (done) return;
+  await c.env.DB.prepare("INSERT INTO events (user_id, name, properties, created_at) VALUES (?, 'resume_started', ?, ?)")
+    .bind(c.user.id, JSON.stringify({ source }), new Date().toISOString()).run();
+  sendAppEvent(c.env, c.request, c.ctx, "resume_started", { source });
+}
+const importSource = (body) => (body && body.source === "upload" ? "upload" : "paste");
 
 const routes = [];
 // crossSite: the route may be called from other sites (only the one-click
@@ -99,10 +113,16 @@ function match(method, pathname) {
 // --- auth (public)
 route("GET", "/api/auth/options", ({ env, url }) => json(authOptions(env, url)), { auth: false });
 route("GET", "/api/auth/google", ({ env, url }) => googleStart(env, url), { auth: false });
-route("GET", "/api/auth/callback", async ({ env, request, url, ctx }) => tracked(await googleCallback(env, request, url), env, request, ctx), { auth: false });
-route("POST", "/api/auth/dev", async ({ env, request, url, body, ctx }) => tracked(await devLogin(env, url, body), env, request, ctx), { auth: false });
+route("GET", "/api/auth/callback", async ({ env, request, url, ctx }) => tracked(await googleCallback(env, request, url), env, request, ctx, "google"), { auth: false });
+route("POST", "/api/auth/dev", async ({ env, request, url, body, ctx }) => tracked(await devLogin(env, url, body), env, request, ctx, "dev"), { auth: false });
 route("POST", "/api/auth/email", ({ env, request, url, body }) => requestEmailLink(env, request, url, body), { auth: false });
-route("POST", "/api/auth/email/verify", async ({ env, request, body, ctx }) => tracked(await verifyEmailLink(env, body), env, request, ctx), { auth: false });
+route("POST", "/api/auth/email/verify", async ({ env, request, body, ctx }) => tracked(await verifyEmailLink(env, body), env, request, ctx, "email_link"), { auth: false });
+// A page view for an app screen (the app is one page with #/ screens). Only the
+// screen's name is accepted; GA4 gets it only with consent (see analytics.js).
+route("POST", "/api/pv", ({ env, request, body, ctx }) => {
+  sendAppPageView(env, request, ctx, body && body.route);
+  return json({ ok: true });
+}, { auth: false });
 route("POST", "/api/auth/logout", ({ env, request }) => logout(env, request), { auth: false });
 
 // --- account
@@ -177,9 +197,12 @@ route("DELETE", "/api/roles/:id", async ({ env, user, params }) => { await db.de
 route("POST", "/api/education", async ({ env, user, body }) => json({ id: await db.addEducation(env.DB, user.id, body) }));
 route("PUT", "/api/education/:id", async ({ env, user, body, params }) => { await db.updateEducation(env.DB, user.id, params.id, body); return json({ ok: true }); });
 route("DELETE", "/api/education/:id", async ({ env, user, params }) => { await db.deleteEducation(env.DB, user.id, params.id); return json({ ok: true }); });
-route("POST", "/api/facts", async ({ env, user, body, ctx }) => {
+route("POST", "/api/facts", async (c) => {
+  const { env, user, body, ctx } = c;
   const id = await db.addFact(env.DB, user.id, body);
-  logEvent(env, ctx, user.id, "fact_added", { source: body && ["interview", "gap_prompt"].includes(body.source) ? body.source : "manual" });
+  const source = body && ["interview", "gap_prompt"].includes(body.source) ? body.source : "manual";
+  logEvent(env, ctx, user.id, "fact_added", { source });
+  if (source !== "gap_prompt") await resumeStarted(c, "scratch"); // Add fact or the mini interview
   return json({ id });
 });
 route("PUT", "/api/facts/:id", async ({ env, user, body, params }) => json({ ok: true, version: await db.updateFact(env.DB, user.id, params.id, body) }));
@@ -207,7 +230,7 @@ route("POST", "/api/import", async (c) => {
   logEvent(env, c.ctx, user.id, "import_completed", {
     source, facts: saved.added, skipped: saved.skipped, dropped: leftOut.length, roles: saved.rolesAdded, duration_ms: Date.now() - started,
   });
-  sendAppEvent(env, c.request, c.ctx, "import_completed");
+  await resumeStarted(c, importSource(body));
   return json({ source, added: saved.added, skipped: saved.skipped, leftOut, reviewCount: saved.reviewCount });
 });
 
@@ -230,7 +253,7 @@ route("POST", "/api/import/csv", async (c) => {
   };
   const saved = await fb.importIntoBank(env.DB, user.id, v, { source: "csv_import" });
   logEvent(env, c.ctx, user.id, "import_completed", { source: "csv_import", facts: saved.added, skipped: saved.skipped, dropped: saved.tooLong.length, roles: saved.rolesAdded });
-  sendAppEvent(env, c.request, c.ctx, "import_completed");
+  await resumeStarted(c, "upload"); // the CSV template counts as an upload
   return json({ source: "csv_import", added: saved.added, skipped: saved.skipped, leftOut: saved.tooLong, reviewCount: saved.reviewCount });
 });
 
@@ -293,7 +316,11 @@ route("GET", "/api/applications", async ({ env, user }) => {
     prompts: list.filter((a) => apps.isPromptDue(a, now)).map((a) => a.id),
     followups: list.filter((a) => apps.isFollowupDue(a, now)).map((a) => a.id) });
 });
-route("POST", "/api/applications", async ({ env, user, body, ctx }) => json(await apps.addApplication(env, ctx, user.id, body)));
+route("POST", "/api/applications", async (c) => {
+  const a = await apps.addApplication(c.env, c.ctx, c.user.id, c.body);
+  if (a.job_posting_id) sendAppEvent(c.env, c.request, c.ctx, "jd_added", { jd_source: "paste" }); // hand-added job with its job ad
+  return json(a);
+});
 route("PUT", "/api/applications/:id", async ({ env, user, body, params, ctx }) => json(await apps.updateApplication(env, ctx, user.id, params.id, body)));
 route("DELETE", "/api/applications/:id", async ({ env, user, params }) => { await apps.deleteApplication(env.DB, user.id, params.id); return json({ ok: true }); });
 route("POST", "/api/applications/:id/outcome", async ({ env, user, body, params, ctx }) => json(await apps.recordOutcome(env, ctx, user.id, params.id, body && body.answer)));
@@ -332,10 +359,13 @@ route("POST", "/api/job-link", async ({ env, user, body, ctx }) => {
 
 // --- Phase 2: saved, checked resumes
 route("POST", "/api/resumes", async (c) => {
+  const started = Date.now();
   sendAppEvent(c.env, c.request, c.ctx, "tailor_started");
   const id = await tl.createTailored(c, c.body);
-  sendAppEvent(c.env, c.request, c.ctx, "resume_created");
-  return json(await tl.getView(c.env, c.user.id, id));
+  sendAppEvent(c.env, c.request, c.ctx, "jd_added", { jd_source: c.body && c.body.jd_source === "url" ? "url" : "paste" });
+  const view = await tl.getView(c.env, c.user.id, id);
+  sendAppEvent(c.env, c.request, c.ctx, "tailor_completed", { duration_ms: Date.now() - started, match_score_bucket: scoreBucket(view.resume.match_score) });
+  return json(view);
 });
 route("GET", "/api/resumes", async ({ env, user }) => json({ resumes: await store.listResumes(env.DB, user.id) }));
 
@@ -368,14 +398,17 @@ route("DELETE", "/api/postings/:id", async ({ env, user, params }) => {
   return json({ ok: true });
 });
 route("POST", "/api/resumes/:id/regenerate", async (c) => {
+  const started = Date.now();
+  sendAppEvent(c.env, c.request, c.ctx, "tailor_started");
   const id = await tl.regenerate(c, c.params.id);
-  sendAppEvent(c.env, c.request, c.ctx, "resume_created");
-  return json(await tl.getView(c.env, c.user.id, id));
+  const view = await tl.getView(c.env, c.user.id, id);
+  sendAppEvent(c.env, c.request, c.ctx, "tailor_completed", { duration_ms: Date.now() - started, match_score_bucket: scoreBucket(view.resume.match_score) });
+  return json(view);
 });
 route("POST", "/api/resumes/:id/recheck", async ({ env, user, params }) => json(await tl.recheck(env, user.id, params.id)));
 route("POST", "/api/resumes/:id/export", async (c) => {
   const view = await tl.exportCheck(c, c.params.id, c.body);
-  sendAppEvent(c.env, c.request, c.ctx, "resume_downloaded");
+  sendAppEvent(c.env, c.request, c.ctx, "resume_downloaded", { format: c.body && c.body.format === "docx" ? "docx" : "pdf" });
   return json(view);
 });
 route("PUT", "/api/resumes/:id/lines/:lineId", async ({ env, user, params, body }) => json(await tl.updateLine(env, user.id, params.id, params.lineId, body)));

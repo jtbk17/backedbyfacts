@@ -154,16 +154,30 @@ async function render() {
   const [name = "", ...rest] = location.hash.replace(/^#\/?/, "").split("?")[0].split("/");
   const param = rest.map(decodeURIComponent).join("/");
   // The email-login page must run even when signed in (e.g. switching accounts).
-  if (name === "email-login") return showView(EmailLogin);
+  if (name === "email-login") return showView(EmailLogin, "email-login");
   // Email answer and unsubscribe links work signed in or out.
-  if (name === "outcome") return showView(Outcome);
-  if (name === "unsubscribe") return showView(Unsubscribe);
+  if (name === "outcome") return showView(Outcome, "outcome");
+  if (name === "unsubscribe") return showView(Unsubscribe, "unsubscribe");
   if (!state.me && name !== "signin") return go("signin");
   if (state.me && (!routes[name] || name === "signin")) return go(home());
   return showView(() => routes[name](param), name);
 }
 
+/**
+ * A page view for this app screen: only its name goes to our server, which passes
+ * it to GA4 when the visitor's consent allows (no Google code runs in the app).
+ * Counted once per screen change, not on redraws.
+ */
+let lastScreen = null;
+function trackScreen(name) {
+  const key = location.hash.split("?")[0];
+  if (!name || key === lastScreen) return;
+  lastScreen = key;
+  fetch("/api/pv", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ route: name }), keepalive: true, credentials: "same-origin" }).catch(() => {});
+}
+
 async function showView(viewFn, name = "") {
+  trackScreen(name);
   $("#nav").hidden = !state.me;
   document.querySelectorAll("#nav [data-route]").forEach((a) =>
     a.classList.toggle("active", a.dataset.route === name || (name === "resume" && a.dataset.route === "tailor") || (name === "cover-letter" && a.dataset.route === "tracker") || ((name === "review" || name === "onboarding") && a.dataset.route === "bank")));
@@ -297,7 +311,7 @@ async function Onboarding() {
     btn.disabled = true;
     st.busy("Reading your resume… this can take up to a minute.");
     try {
-      await finishImport(await api("POST", "/api/import", { text: ta.value }));
+      await finishImport(await api("POST", "/api/import", { text: ta.value, source: fromFile ? "upload" : "paste" })); // analytics: where the text came from
     } catch (err) {
       btn.disabled = false;
       st.set("error", err.message);
@@ -308,7 +322,8 @@ async function Onboarding() {
   //   PDF / Word (.docx) / .txt → text goes into the box to check, then Extract
   //   our CSV template          → straight to review (no AI)
   //   any other CSV             → readable text in the box
-  const setText = (t) => { ta.value = t; ta.dispatchEvent(new Event("input")); };
+  let fromFile = false; // the text came from an uploaded file (analytics: resume_started source)
+  const setText = (t) => { ta.value = t; fromFile = true; ta.dispatchEvent(new Event("input")); };
   async function handleFile(file) {
     if (!file) return;
     const kind = fileKind(file.name, file.type);
@@ -1057,7 +1072,7 @@ async function Tailor(postingId) {
     st.busy(stages[0]);
     const timer = setInterval(() => { n = Math.min(n + 1, stages.length - 1); st.busy(stages[n]); }, 4000);
     try {
-      const v = await api("POST", "/api/resumes", { jobDescription: ta.value, title: title.value, company: company.value, url: fromUrl || undefined, posting_id: tracked ? tracked.id : undefined });
+      const v = await api("POST", "/api/resumes", { jobDescription: ta.value, title: title.value, company: company.value, url: fromUrl || undefined, posting_id: tracked ? tracked.id : undefined, jd_source: fromUrl ? "url" : "paste" });
       state.job = "";
       go(`resume/${v.resume.id}`);
     } catch (err) { btn.disabled = false; st.set("error", err.message); } finally { clearInterval(timer); }

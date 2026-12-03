@@ -5,7 +5,7 @@ import { buildSite, frontMatter, faqEntries, longDate } from "../scripts/site-bu
 import worker from "../src/index.js";
 import { createD1 } from "./d1-shim.js";
 import { clearConfigCache } from "../src/config.js";
-import { sendAppEvent, sendAuthEvent, consentedClientId, ALLOWED_EVENTS } from "../src/analytics.js";
+import { sendAppEvent, sendAuthEvent, sendAppPageView, scoreBucket, consentedClientId, ALLOWED_EVENTS } from "../src/analytics.js";
 
 const layout = readFileSync(new URL("../templates/layout.html", import.meta.url), "utf8");
 const config = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8"));
@@ -111,7 +111,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     for (const label of ["Product", "Resources", "Company"]) expect(home).toContain(`<p class="footer-head">${label}</p>`);
     expect(home).toMatch(/<nav class="footer-col" aria-label="Resources">[\s\S]*<a href="\/blog">Blog<\/a>/);
     expect(page(build(pageFiles()), "/faq").html).not.toMatch(/footer-col[^]*href="\/blog"/);
-    expect(home).toContain('class="btn btn-primary sticky-cta" data-event="sticky_cta_click" hidden>');
+    expect(home).toContain('class="btn btn-primary sticky-cta" data-cta-location="sticky" hidden>');
     // No posts yet → no Blog link and no empty /blog page.
     expect(build(pageFiles()).pages.some((p) => p.path === "/blog")).toBe(false);
     expect(page(build(pageFiles()), "/").html).not.toContain('href="/blog"');
@@ -259,43 +259,73 @@ describe("AT-P.5 / P.7 routing and security rules", () => {
 
 // ---------------------------------------------------------------- server-side app events (AT-P.6)
 
-describe("AT-P.6 app events to GA4", () => {
+describe("AT-P.6 app events to GA4 (server-side, owner brief 2026-12-03)", () => {
   const gaEnv = { GA_MEASUREMENT_ID: "G-TEST123", GA_API_SECRET: "s3cret" };
-  const req = (cookie) => new Request(ORIGIN + "/api/x", { headers: cookie ? { cookie } : {} });
+  const req = (cookie, country) => {
+    const r = new Request(ORIGIN + "/api/x", { headers: cookie ? { cookie } : {} });
+    if (country) Object.defineProperty(r, "cf", { value: { country } });
+    return r;
+  };
   const fake = () => { const calls = []; const f = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return new Response(null, { status: 204 }); }; f.calls = calls; return f; };
   const OK = "bbf_consent=granted; _ga=GA1.1.123456789.1700000000";
+  const params = (f) => f.calls.map((c) => c.body.events[0].params);
 
-  it("sends only an allowed event name and the anonymous GA id", async () => {
+  it("sends an allowed event with its checked parameters and the anonymous GA id; the event list is fixed", async () => {
     const f = fake();
-    expect(await sendAppEvent(gaEnv, req(OK), null, "resume_created", f)).toBe(true);
+    expect(await sendAppEvent(gaEnv, req(OK), null, "tailor_completed", { duration_ms: 8123, match_score_bucket: "70-100" }, f)).toBe(true);
     expect(f.calls).toEqual([{ url: "https://www.google-analytics.com/mp/collect?measurement_id=G-TEST123&api_secret=s3cret",
-      body: { client_id: "123456789.1700000000", events: [{ name: "resume_created", params: { engagement_time_msec: 1 } }] } }]);
-    expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "import_completed", "tailor_started", "resume_created", "resume_downloaded", "cover_letter_created"]); // each one listed in the privacy policy
+      body: { client_id: "123456789.1700000000", events: [{ name: "tailor_completed", params: { duration_ms: 8123, match_score_bucket: "70-100", engagement_time_msec: 1 } }] } }]);
+    expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "resume_started", "jd_added", "tailor_started", "tailor_completed", "resume_downloaded", "cover_letter_created", "page_view"]);
   });
 
-  it("not sent: declined, no _ga cookie (e.g. Europe before Accept), unknown event, GA not configured", async () => {
+  it("only enum and bucket values get through; anything else (text, names, emails, ids) is dropped", async () => {
+    const f = fake();
+    await sendAppEvent(gaEnv, req(OK), null, "resume_started", { source: "scratch", text: "Jane Tan, jane@example.com" }, f);
+    await sendAppEvent(gaEnv, req(OK), null, "resume_started", { source: "my resume.pdf" }, f);
+    await sendAppEvent(gaEnv, req(OK), null, "jd_added", { jd_source: "url", job: "Data Analyst at Kopi Co" }, f);
+    await sendAppEvent(gaEnv, req(OK), null, "tailor_completed", { duration_ms: -5, match_score_bucket: "71" }, f);
+    await sendAppEvent(gaEnv, req(OK), null, "resume_downloaded", { format: "docx", resume_id: "abc" }, f);
+    await sendAppEvent(gaEnv, req(OK), null, "sign_up", { method: "email_link", email: "x@y.z" }, f);
+    expect(params(f)).toEqual([
+      { source: "scratch", engagement_time_msec: 1 },
+      { engagement_time_msec: 1 },
+      { jd_source: "url", engagement_time_msec: 1 },
+      { engagement_time_msec: 1 },
+      { format: "docx", engagement_time_msec: 1 },
+      { method: "email_link", engagement_time_msec: 1 },
+    ]);
+    expect(JSON.stringify(f.calls)).not.toMatch(/Jane|example\.com|Kopi|abc|resume\.pdf/);
+  });
+
+  it("not sent: declined, no _ga cookie, unknown event, GA not configured", async () => {
     const f = fake();
     for (const [e, cookie, name] of [
       [gaEnv, "bbf_consent=denied; _ga=GA1.1.1.2", "login"], [gaEnv, "bbf_consent=granted", "login"], [gaEnv, "", "login"],
-      [gaEnv, OK, "fact_added"], [{ GA_MEASUREMENT_ID: "G-X" }, OK, "login"], [{}, OK, "login"],
-    ]) expect(await sendAppEvent(e, req(cookie), null, name, f)).toBe(false);
+      [gaEnv, OK, "fact_added"], [gaEnv, OK, "resume_created"], [gaEnv, OK, "import_completed"],
+      [{ GA_MEASUREMENT_ID: "G-X" }, OK, "login"], [{}, OK, "login"],
+    ]) expect(await sendAppEvent(e, req(cookie), null, name, {}, f)).toBe(false);
     expect(f.calls).toHaveLength(0);
     expect(consentedClientId(req("bbf_consent=granted; _ga=evil"))).toBe(null);
   });
 
-  it("no choice yet but Google set _ga (analytics on by default outside Europe) → sent; declined → never", async () => {
+  it("consent: on by default outside Europe; in the EEA/UK/Switzerland only after Accept; Decline stops it everywhere", async () => {
     const f = fake();
-    expect(await sendAppEvent(gaEnv, req("_ga=GA1.1.42.1700000000"), null, "login", f)).toBe(true);
-    expect(f.calls[0].body.client_id).toBe("42.1700000000");
-    expect(consentedClientId(req("bbf_consent=denied; _ga=GA1.1.42.1700000000"))).toBe(null);
+    const ga = "_ga=GA1.1.42.1700000000";
+    expect(await sendAppEvent(gaEnv, req(ga, "SG"), null, "login", {}, f)).toBe(true);
+    expect(await sendAppEvent(gaEnv, req(ga, "DE"), null, "login", {}, f)).toBe(false); // no Accept yet
+    expect(await sendAppEvent(gaEnv, req(ga, "GB"), null, "login", {}, f)).toBe(false);
+    expect(await sendAppEvent(gaEnv, req(`bbf_consent=granted; ${ga}`, "DE"), null, "login", {}, f)).toBe(true);
+    expect(await sendAppEvent(gaEnv, req(`bbf_consent=denied; ${ga}`, "SG"), null, "login", {}, f)).toBe(false);
+    expect(f.calls).toHaveLength(2);
+    expect(consentedClientId(req(ga, "FR"))).toBe(null); // the GA cookie isn't even read
   });
 
   it("ties the event to the visitor's GA session (both cookie formats), so GA4 can credit the visit's source", async () => {
     const f = fake();
-    await sendAppEvent(gaEnv, req(`${OK}; _ga_TEST123=GS1.1.1700000123.3.1.1700000200.0.0.0`), null, "sign_up", f);
-    await sendAppEvent(gaEnv, req(`${OK}; _ga_TEST123=GS2.1.s1700000456$o3$g1$t1700000500$j0$l0$h0`), null, "sign_up", f);
-    await sendAppEvent(gaEnv, req(`${OK}; _ga_OTHER=GS1.1.999.1.1.1.0.0.0; _ga_TEST123=junk`), null, "sign_up", f);
-    expect(f.calls.map((c) => c.body.events[0].params)).toEqual([
+    await sendAppEvent(gaEnv, req(`${OK}; _ga_TEST123=GS1.1.1700000123.3.1.1700000200.0.0.0`), null, "tailor_started", {}, f);
+    await sendAppEvent(gaEnv, req(`${OK}; _ga_TEST123=GS2.1.s1700000456$o3$g1$t1700000500$j0$l0$h0`), null, "tailor_started", {}, f);
+    await sendAppEvent(gaEnv, req(`${OK}; _ga_OTHER=GS1.1.999.1.1.1.0.0.0; _ga_TEST123=junk`), null, "tailor_started", {}, f);
+    expect(params(f)).toEqual([
       { engagement_time_msec: 1, session_id: "1700000123" },
       { engagement_time_msec: 1, session_id: "1700000456" },
       { engagement_time_msec: 1 }, // another property's cookie or a malformed one is ignored
@@ -304,27 +334,38 @@ describe("AT-P.6 app events to GA4", () => {
 
   it("staff devices (bbf_internal cookie) are marked internal so GA4's internal-traffic filter drops them", async () => {
     const f = fake();
-    await sendAppEvent(gaEnv, req(`${OK}; bbf_internal=1`), null, "resume_created", f);
-    await sendAppEvent(gaEnv, req(`${OK}; bbf_internal=0`), null, "resume_created", f);
-    expect(f.calls[0].body.events[0].params).toEqual({ engagement_time_msec: 1, traffic_type: "internal" });
-    expect(f.calls[1].body.events[0].params).toEqual({ engagement_time_msec: 1 });
+    await sendAppEvent(gaEnv, req(`${OK}; bbf_internal=1`), null, "tailor_started", {}, f);
+    await sendAppEvent(gaEnv, req(`${OK}; bbf_internal=0`), null, "tailor_started", {}, f);
+    expect(params(f)).toEqual([{ engagement_time_msec: 1, traffic_type: "internal" }, { engagement_time_msec: 1 }]);
+  });
+
+  it("app screen views: route name only, as page_location and page_title; unknown routes and ids are refused", async () => {
+    const f = fake();
+    expect(await sendAppPageView(gaEnv, req(OK), null, "tailor", f)).toBe(true);
+    for (const bad of ["resume/123e4567", "jane@example.com", "", "https://evil.example"]) expect(await sendAppPageView(gaEnv, req(OK), null, bad, f)).toBe(false);
+    expect(f.calls).toHaveLength(1);
+    expect(f.calls[0].body.events[0]).toEqual({ name: "page_view", params: { page_location: "https://backedbyfacts.com/app#/tailor", page_title: "/app#/tailor", engagement_time_msec: 1 } });
+  });
+
+  it("match score buckets", () => {
+    expect([null, 0, 39, 40, 69, 70, 100].map(scoreBucket)).toEqual(["none", "0-39", "0-39", "40-69", "40-69", "70-100", "70-100"]);
   });
 
   it("a failing GA call never breaks anything", async () => {
     const boom = async () => { throw new Error("down"); };
-    expect(await sendAppEvent(gaEnv, req(OK), null, "login", boom)).toBe(false);
+    expect(await sendAppEvent(gaEnv, req(OK), null, "login", {}, boom)).toBe(false);
   });
 
-  it("sign_up on the first sign-in, login afterwards", async () => {
+  it("sign_up on the first sign-in, login afterwards, with the method", async () => {
     Object.assign(env, gaEnv);
     const signIn = () => worker.fetch(new Request("http://localhost:8787/api/auth/dev", { method: "POST", headers: { origin: "http://localhost:8787", "content-type": "application/json" }, body: JSON.stringify({ email: "new@example.com" }) }), env, {});
     const r1 = await signIn();
     const f = fake();
-    expect(await sendAuthEvent(env, req(OK), null, r1, f)).toBe(true);
+    expect(await sendAuthEvent(env, req(OK), null, r1, "email_link", f)).toBe(true);
     await new Promise((r) => setTimeout(r, 5));
     const r2 = await signIn();
-    expect(await sendAuthEvent(env, req(OK), null, r2, f)).toBe(true);
-    expect(f.calls.map((c) => c.body.events[0].name)).toEqual(["sign_up", "login"]);
+    expect(await sendAuthEvent(env, req(OK), null, r2, "google", f)).toBe(true);
+    expect(f.calls.map((c) => [c.body.events[0].name, c.body.events[0].params.method])).toEqual([["sign_up", "email_link"], ["login", "google"]]);
     expect(JSON.stringify(f.calls)).not.toMatch(/new@example\.com|u_/);
   });
 });

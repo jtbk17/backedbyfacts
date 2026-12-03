@@ -75,6 +75,18 @@ function makeMarked() {
   return marked;
 }
 
+/**
+ * Analytics (cta_click): links into the app inside a page's text say where they
+ * are. The last one is the page's "closing" call to action; the others are "body".
+ * A link that already says where it is keeps its own value.
+ */
+export function markCtas(html) {
+  const re = /<a href="\/app(?:[#?/][^"]*)?"(?![^>]*data-cta-location)/g;
+  const all = [...html.matchAll(re)];
+  let i = 0;
+  return html.replace(re, (m) => `${m} data-cta-location="${++i === all.length ? "closing" : "body"}"`);
+}
+
 const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 
 /** FAQPage entries from "## Question" headings and the text under each. */
@@ -114,7 +126,7 @@ export function buildSite({ files, layout, config, today, images = null }) {
       const isGuide = f.name.startsWith("blog/");
       const slug = f.name.replace(/^.*\//, "").replace(/\.md$/, "");
       const path = isGuide ? `/blog/${slugify(slug)}` : (meta.path || `/${slugify(slug)}`);
-      const html = marked.parse(body.replace(/<!--[\s\S]*?-->/g, ""));
+      const html = markCtas(marked.parse(body.replace(/<!--[\s\S]*?-->/g, "")));
       return { meta, html, isGuide, path };
     });
   // Front-matter fields are shown as plain text: a Markdown link there would show its brackets.
@@ -176,7 +188,7 @@ export function buildSite({ files, layout, config, today, images = null }) {
       ? `<figure class="hero-shot">${pic(m.hero_image, ` alt="${escapeHtml(m.hero_alt || "")}" width="${Number(m.hero_width) || 728}" height="${Number(m.hero_height) || 756}" fetchpriority="high" decoding="async"`, { sizes: "(min-width: 900px) 520px, calc(100vw - 32px)" })}${m.hero_caption ? `<figcaption class="muted small">${escapeHtml(m.hero_caption)}</figcaption>` : ""}</figure>`
       : "";
     const hero = m.schema === "home"
-      ? `<section class="hero"><div class="hero-text"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="hero-cta"><a class="btn btn-primary btn-lg" href="/app" data-event="get_started_click">Get started free</a> <a class="btn btn-lg" href="/how-it-works">How it works</a></p>${m.hero_note ? `<p class="muted small">${escapeHtml(m.hero_note)}</p>` : ""}</div>${heroImg}</section>`
+      ? `<section class="hero"><div class="hero-text"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="hero-cta"><a class="btn btn-primary btn-lg" href="/app" data-cta-location="hero">Get started free</a> <a class="btn btn-lg" href="/how-it-works">How it works</a></p>${m.hero_note ? `<p class="muted small">${escapeHtml(m.hero_note)}</p>` : ""}</div>${heroImg}</section>`
       : `<header class="page-head"><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}</header>`;
     // "widget: ats-checker" puts the free checker above the page text (script: public/checker.js).
     const widget = m.widget === "ats-checker"

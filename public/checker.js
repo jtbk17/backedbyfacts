@@ -58,7 +58,9 @@ function mount(root) {
     const r = readabilityChecks(source.text, { kind: source.kind, twoColumn });
     const adText = ad.value.trim();
     const match = adText ? jobMatch(adText, source.text) : null;
-    track("ats_check_run", { mode: pasted ? "paste" : "file", job_ad: Boolean(adText) });
+    // Fired once the results are ready. score_bucket = share of checks passed (not shown to the visitor).
+    const pct = r.total ? Math.round((100 * r.passed) / r.total) : 0;
+    track("ats_check_completed", { score_bucket: pct < 40 ? "0-39" : pct < 70 ? "40-69" : "70-100", mode: pasted ? "paste" : "file", job_ad: Boolean(adText) });
 
     const failing = r.total - r.passed;
     const order = { fail: 0, warn: 1, pass: 2 };
@@ -85,7 +87,7 @@ function mount(root) {
         h("p", { class: "muted small" }, "We check the tools and skills we recognise (about 190, from Excel to Kubernetes). We don't judge soft skills, years of experience or duties.")) : null,
       h("div", { class: "checker-cta card" },
         h("p", {}, h("strong", {}, "Want a version tailored to this job?"), " Backed by Facts builds a resume for each job from your real experience, and checks every line against what you've actually done."),
-        h("a", { class: "btn btn-primary", href: "/app", onclick: () => track("ats_check_signup_click", {}) }, "Build it free →")),
+        h("a", { class: "btn btn-primary", href: "/app", "data-cta-location": "body" }, "Build it free →")),
     );
     out.querySelector("#results").focus();
   });
