@@ -50,9 +50,21 @@
     document.cookie = "bbf_internal=" + (flag[1] === "on" ? "1; Max-Age=31536000" : "0; Max-Age=0") + "; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
   }
   var internal = /(?:^|;\s*)bbf_internal=1/.test(document.cookie);
+  // GA4 DebugView (owner brief 2026-12-03): /?bbf_debug=on marks this browser for one day,
+  // so its website events (and its app events, sent by our server) show in DebugView.
+  // /?bbf_debug=off unmarks it. Other visitors are never in debug mode.
+  var dbg = /[?&]bbf_debug=(on|off)(?:&|$)/.exec(location.search);
+  if (dbg) {
+    document.cookie = "bbf_debug=" + (dbg[1] === "on" ? "1; Max-Age=86400" : "0; Max-Age=0") + "; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+  }
+  var debug = /(?:^|;\s*)bbf_debug=1/.test(document.cookie);
   if (id) {
     gtag("js", new Date());
-    gtag("config", id, internal ? { traffic_type: "internal" } : {});
+    // debug_mode is left out entirely unless debugging (GA treats any value as "on").
+    var cfg = {};
+    if (internal) cfg.traffic_type = "internal";
+    if (debug) cfg.debug_mode = true;
+    gtag("config", id, cfg);
     // Google's script (about 180 KB) loads only after the page has finished loading, so it
     // never competes with the page's own text and pictures (PageSpeed). Consent settings,
     // the page view and any clicks wait in dataLayer and are sent when it arrives. A visitor

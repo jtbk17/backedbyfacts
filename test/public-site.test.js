@@ -339,6 +339,17 @@ describe("AT-P.6 app events to GA4 (server-side, owner brief 2026-12-03)", () =>
     expect(params(f)).toEqual([{ engagement_time_msec: 1, traffic_type: "internal" }, { engagement_time_msec: 1 }]);
   });
 
+  it("DebugView: only a browser marked with bbf_debug=1 sends debug_mode; the website script sets it only then", async () => {
+    const f = fake();
+    await sendAppEvent(gaEnv, req(`${OK}; bbf_debug=1`), null, "tailor_started", {}, f);
+    await sendAppEvent(gaEnv, req(`${OK}; bbf_debug=0`), null, "tailor_started", {}, f);
+    await sendAppEvent(gaEnv, req(OK), null, "tailor_started", {}, f);
+    expect(params(f)).toEqual([{ engagement_time_msec: 1, debug_mode: 1 }, { engagement_time_msec: 1 }, { engagement_time_msec: 1 }]);
+    const js = readFileSync("public/site.js", "utf8");
+    expect(js).toMatch(/if \(debug\) cfg\.debug_mode = true;/);
+    expect(js).toContain('"bbf_debug=" + (dbg[1] === "on" ? "1; Max-Age=86400"');
+  });
+
   it("app screen views: route name only, as page_location and page_title; unknown routes and ids are refused", async () => {
     const f = fake();
     expect(await sendAppPageView(gaEnv, req(OK), null, "tailor", f)).toBe(true);

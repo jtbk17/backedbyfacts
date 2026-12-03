@@ -96,6 +96,9 @@ export function gaSessionId(request, measurementId) {
 }
 
 const isInternal = (request) => cookieMap(request.headers.get("cookie")).bbf_internal === "1";
+// A browser marked with /?bbf_debug=on (cookie bbf_debug=1, one day) sends debug_mode, so
+// its events show in GA4 DebugView. Never set for anyone else.
+const isDebug = (request) => cookieMap(request.headers.get("cookie")).bbf_debug === "1";
 
 /** Keep only the event's allowed parameters with allowed values. */
 export function cleanParams(name, params = {}) {
@@ -109,10 +112,11 @@ export function cleanParams(name, params = {}) {
 }
 
 /** The full Measurement Protocol body for one event (also used by scripts/validate-mp.mjs). */
-export function mpBody(clientId, name, params, { sessionId = null, internal = false } = {}) {
+export function mpBody(clientId, name, params, { sessionId = null, internal = false, debug = false } = {}) {
   const p = { ...cleanParams(name, params), engagement_time_msec: 1 };
   if (sessionId) p.session_id = sessionId;
   if (internal) p.traffic_type = "internal";
+  if (debug) p.debug_mode = 1;
   return { client_id: clientId, events: [{ name, params: p }] };
 }
 
@@ -127,7 +131,7 @@ export function sendAppEvent(env, request, ctx, name, params = {}, fetchImpl = f
   if (!env.GA_MEASUREMENT_ID || !env.GA_API_SECRET) return Promise.resolve(false);
   const clientId = consentedClientId(request);
   if (!clientId) return Promise.resolve(false);
-  const body = mpBody(clientId, name, params, { sessionId: gaSessionId(request, env.GA_MEASUREMENT_ID), internal: isInternal(request) });
+  const body = mpBody(clientId, name, params, { sessionId: gaSessionId(request, env.GA_MEASUREMENT_ID), internal: isInternal(request), debug: isDebug(request) });
   if (env.GA_DEBUG_LOG === "1") console.log("[ga4]", name, JSON.stringify(body.events[0].params));
   const debug = env.GA_MP_DEBUG === "1";
   const url = `${debug ? MP_DEBUG_URL : MP_URL}?measurement_id=${encodeURIComponent(env.GA_MEASUREMENT_ID)}&api_secret=${encodeURIComponent(env.GA_API_SECRET)}`;

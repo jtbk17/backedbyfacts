@@ -50,4 +50,4 @@ No resume text, facts, job ad text, names, email addresses, phone numbers, or us
 - `node scripts/validate-mp.mjs`: sends a sample of every server-side event to GA4's validation endpoint (`/debug/mp/collect`), using the same code the Worker uses. Google records nothing.
 - `GA_DEBUG_LOG=1` (Worker variable): logs each server-side event's name and parameters (no personal data).
 - `GA_MP_DEBUG=1` (Worker variable): sends server-side events to the validation endpoint instead of GA4 and logs Google's verdict. Use this in a test deployment only.
-- DebugView: see the steps in the latest release notes. GA4's DebugView shows website events with `debug_mode`; server-side events show in **Realtime**.
+- DebugView: `?bbf_debug=on` on any website page marks that browser for one day (cookie `bbf_debug=1`; `?bbf_debug=off` clears it). Its website events get `debug_mode` from gtag, and its app events get `debug_mode: 1` from our server, so both show in GA4 **Admin → DebugView**. Nobody else is ever in debug mode. Set the internal-traffic filter to **Testing** while you check; if it's **Active**, a browser also marked `bbf_internal` is filtered out.
