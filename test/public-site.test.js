@@ -420,3 +420,45 @@ describe("PageSpeed fixes", () => {
     expect(layout).toContain('<script src="/site.js" defer></script>');
   });
 });
+
+describe("Task 3 (3 Dec 2026): blog CTAs, bylines, dates, sources", () => {
+  const post = (path) => build().pages.find((p) => p.path === path).html;
+  it("every post has its own call to action after the first section, marked as a body CTA", () => {
+    for (const f of realFiles().filter((x) => x.name.startsWith("blog/") && !x.name.includes("/_"))) {
+      const m = frontMatter(f.text).meta;
+      expect(m.cta, f.name).toBeTruthy();
+      const html = post(`/blog/${f.name.slice(5, -3)}`);
+      const at = html.indexOf('<aside class="post-cta">');
+      expect(at, f.name).toBeGreaterThan(0);
+      expect(html.slice(at, at + 400)).toContain('<a href="/app" data-cta-location="body">');
+      // After the first section: exactly one <h2> in the article before it.
+      const article = html.slice(html.indexOf('<article class="card site-article">'), at);
+      expect((article.match(/<h2[\s>]/g) || []).length, f.name).toBe(1);
+    }
+  });
+
+  it("byline from the site setting, both dates, author as the Organization in JSON-LD", () => {
+    const html = post("/blog/cv-vs-resume");
+    expect(html).toMatch(/<span class="byline">By the Backed by Facts team<\/span> · First published <time datetime="2026-11-29">29 November 2026<\/time> · Updated <time datetime="\d{4}-\d{2}-\d{2}">/);
+    expect(html).toContain('"author":{"@type":"Organization","name":"Backed by Facts","url":"https://backedbyfacts.com/"}');
+    // Without git dates (as here), Updated falls back to the post's "updated" field, never before First published.
+    const g = (date, updated) => ({ name: "blog/x.md", text: `---\ntitle: X title for a test post here\ndescription: About X, a guide for job seekers in Singapore with practical steps.\ndate: ${date}\nupdated: ${updated}\n---\n## A\n\nText` });
+    const site = build([...pageFiles(), g("2026-11-20", "2026-11-10")]);
+    expect(site.pages.find((p) => p.path === "/blog/x").html).toContain('Updated <time datetime="2026-11-20">');
+  });
+
+  it("git dates: Updated is the last commit that changed the text; front-matter-only edits don't count", () => {
+    const f = { name: "blog/y.md", dates: { created: "2026-11-01", updated: "2026-11-15" },
+      text: "---\ntitle: Y title for a test post here\ndescription: About Y, a guide for job seekers in Singapore with practical steps.\n---\n## A\n\nText" };
+    const html = build([...pageFiles(), f]).pages.find((p) => p.path === "/blog/y").html;
+    expect(html).toContain('First published <time datetime="2026-11-01">1 November 2026</time> · Updated <time datetime="2026-11-15">15 November 2026</time>');
+  });
+
+  it("\"How we checked this\" only on posts that cite outside sources, linking each source once", () => {
+    const fmt = post("/blog/resume-format-singapore");
+    expect(fmt).toMatch(/<p class="how-checked small"><strong>How we checked this:<\/strong>[^<]*: <a href="https:\/\/www\.tal\.sg[^"]*"[^>]*>TAFEP<\/a>/);
+    expect(fmt).toMatch(/>PDPC<\/a>/);
+    expect(fmt).toMatch(/>Ministry of Manpower<\/a>/);
+    expect(post("/blog/cv-vs-resume")).not.toContain("how-checked");
+  });
+});

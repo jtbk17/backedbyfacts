@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Resume format, Job applications
+cta: Whatever the job ad calls it, Backed by Facts builds a CV or resume tailored to that job from your real experience.
+cta_link: Build yours free →
 ---
 
 **The short answer:** in Singapore, "CV" and "resume" usually mean the same thing: a one- or two-page summary of your experience, education and skills, tailored to the job. They differ mainly in academia, research and some international applications, where a CV is a longer, complete record of your career.

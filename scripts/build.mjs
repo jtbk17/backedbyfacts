@@ -10,7 +10,30 @@
 import { build } from "esbuild";
 import { rmSync, mkdirSync, cpSync, readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
-import { buildSite } from "./site-build.mjs";
+import { execFileSync } from "node:child_process";
+import { buildSite, frontMatter } from "./site-build.mjs";
+
+/**
+ * A blog post's dates from git (owner brief 2026-12-03): created = when the file
+ * was first committed; updated = the last commit that changed the post's TEXT
+ * (front-matter-only edits, like adding a call to action, don't count), or today
+ * if the text has uncommitted changes. null without git.
+ */
+function gitPostDates(file) {
+  try {
+    const run = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    const log = run("log", "--format=%H %cs", "--", file).trim().split("\n").filter(Boolean).map((l) => l.split(" "));
+    if (!log.length) return null;
+    const bodyAt = (hash) => { try { return frontMatter(run("show", `${hash}:${file}`)).body.trim(); } catch { return null; } };
+    const now = frontMatter(readFileSync(file, "utf8")).body.trim();
+    if (now !== bodyAt(log[0][0])) return { created: log.at(-1)[1], updated: new Date().toISOString().slice(0, 10) };
+    let updated = log.at(-1)[1];
+    for (let i = 0; i < log.length - 1; i++) {
+      if (bodyAt(log[i][0]) !== bodyAt(log[i + 1][0])) { updated = log[i][1]; break; }
+    }
+    return { created: log.at(-1)[1], updated };
+  } catch { return null; }
+}
 
 const year = new Date().getFullYear();
 const banner = `/*! Backed by Facts © ${year}. All rights reserved. Unauthorized copying or redistribution is prohibited. */`;
@@ -81,7 +104,11 @@ writeFileSync("dist/app/index.html", appHtml);
 const files = [];
 for (const dir of ["pages", "blog"]) {
   if (!existsSync(`content/${dir}`)) continue;
-  for (const name of readdirSync(`content/${dir}`)) if (name.endsWith(".md")) files.push({ name: `${dir}/${name}`, text: readFileSync(`content/${dir}/${name}`, "utf8") });
+  for (const name of readdirSync(`content/${dir}`)) {
+    if (!name.endsWith(".md")) continue;
+    const path = `content/${dir}/${name}`;
+    files.push({ name: `${dir}/${name}`, text: readFileSync(path, "utf8"), dates: dir === "blog" && !name.startsWith("_") ? gitPostDates(path) : null });
+  }
 }
 // Widths of the WebP images (for each page's srcset): "-480" / "-960" in the name, else the PNG's width.
 const images = new Map();

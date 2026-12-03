@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Job applications, Career change
+cta: Backed by Facts writes a cover letter for a specific job from your real experience, and checks every sentence against your facts.
+cta_link: Write yours free →
 ---
 
 Plenty of job seekers in Singapore never write a cover letter. Many online applications don't ask for one, and recruiters are busy.

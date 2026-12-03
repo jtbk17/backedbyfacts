@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: ATS, Resume format
+cta: Backed by Facts builds a single-column, ATS-friendly resume for each job from your real experience, with every line checked against what you've done.
+cta_link: Build yours free →
 ---
 
 "Make sure your resume is ATS-friendly." If you've looked for a job in Singapore recently, someone has probably told you this. Fewer people explain what it actually means.

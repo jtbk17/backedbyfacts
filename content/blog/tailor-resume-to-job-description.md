@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Resume writing, Job applications, ATS
+cta: Backed by Facts does these steps with you: paste a job ad, and it picks your most relevant experience and checks every line.
+cta_link: Tailor yours free →
 ---
 
 You've probably heard you should tailor your resume for every job. You've probably also heard advice that sounds a lot like "copy the keywords from the job ad into your resume".

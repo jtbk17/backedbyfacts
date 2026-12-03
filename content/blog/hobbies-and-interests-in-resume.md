@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
+cta: Keep your experience, CCAs and interests in one place, and Backed by Facts picks what's relevant for each job you apply to.
+cta_link: Try it free →
 ---
 
 **The short answer:** add hobbies and interests only if you have space to spare and they say something useful about you, such as a skill, commitment, or leadership the rest of your resume doesn't show. Keep them to one line at the bottom, be specific, and only list things you actually do. If your resume is already full of relevant experience, leave them out.

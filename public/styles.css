@@ -736,3 +736,10 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 .cover-letter .cl-para { margin: 0 0 0.9rem; padding: 0; list-style: none; }
 .cover-letter .cl-para .line { display: block; }
 .copy-box textarea { width: 100%; box-sizing: border-box; font: inherit; }
+/* Blog posts: byline, dates, source note, in-body call to action (Task 3, 3 Dec 2026) */
+.post-meta { margin: 0.25rem 0; }
+.how-checked { margin: 0.25rem 0 0.5rem; color: var(--muted); }
+.how-checked a { color: var(--accent); }
+.site-article .post-cta { margin: 1.25rem 0; padding: 0.85rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--bg); }
+.site-article .post-cta p { margin: 0; }
+.site-article .post-cta a { font-weight: 700; white-space: nowrap; }

@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
+cta: Turn your internships, projects and CCAs into a resume tailored to each job, with every line checked against what you've actually done.
+cta_link: Start free →
 ---
 
 Writing your first proper resume is strange. You've spent years doing things. Modules, internships, a CCA you actually cared about, maybe NS. And now you have to squeeze it all onto one page that a stranger will skim in under a minute.

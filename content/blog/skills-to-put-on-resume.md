@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Resume writing, ATS
+cta: Backed by Facts shows which of a job's skills your experience backs up, and never adds one you don't have.
+cta_link: See your match free →
 ---
 
 **The short answer:** put the skills the job ad asks for that you really have, using the ad's own wording. List hard skills (tools, software, languages, certifications) in a short skills section, and show soft skills through your experience bullets instead of listing them. Every skill you list should appear somewhere in your experience too.

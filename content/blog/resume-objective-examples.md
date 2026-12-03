@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Resume writing, Fresh graduates, Career change
+cta: Backed by Facts writes the opening lines for each job from your real experience, and flags anything it can't back up.
+cta_link: Try it free →
 ---
 
 **The short answer:** a resume objective (or career objective) is one or two lines saying what role you want and what you bring to it. Use one when you have little directly relevant experience, such as for an internship, a scholarship, your first job or a career change. If you have relevant work experience, a [resume summary](/blog/resume-summary-examples) is usually stronger.

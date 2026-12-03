@@ -75,6 +75,33 @@ function makeMarked() {
   return marked;
 }
 
+// Names for the official sources posts link to (anything else shows its web address).
+const SOURCE_NAMES = { "www.pdpc.gov.sg": "PDPC", "pdpc.gov.sg": "PDPC", "www.tal.sg": "TAFEP", "tal.sg": "TAFEP", "www.mom.gov.sg": "Ministry of Manpower", "mom.gov.sg": "Ministry of Manpower" };
+
+/**
+ * "How we checked this" (owner brief 2026-12-03): one line linking the outside sources a
+ * post cites, only for posts that cite any. `checked` (front matter) can say more.
+ */
+export function howChecked(html, checked) {
+  const seen = new Map();
+  for (const [, href] of html.matchAll(/<a href="(https?:\/\/[^"]+)"[^>]*rel="noopener"/g)) {
+    const host = new URL(href.replace(/&amp;/g, "&")).host;
+    if (!seen.has(host)) seen.set(host, href);
+  }
+  if (!seen.size) return "";
+  const links = [...seen].map(([host, href]) => `<a href="${href}" rel="noopener" target="_blank">${escapeHtml(SOURCE_NAMES[host] || host)}</a>`).join(", ");
+  return `<p class="how-checked small"><strong>How we checked this:</strong> ${escapeHtml(checked || "the rules and figures in this post come from the official sources it links to")}: ${links}.</p>`;
+}
+
+/** The post's own call to action, placed after its first section (data-cta-location="body"). */
+export function withPostCta(html, m) {
+  if (!m.cta) return html;
+  const cta = `<aside class="post-cta"><p>${escapeHtml(m.cta)} <a href="/app" data-cta-location="body">${escapeHtml(m.cta_link || "Try it free →")}</a></p></aside>\n`;
+  const heads = [...html.matchAll(/<h2[\s>]/g)];
+  const at = heads.length >= 2 ? heads[1].index : html.length;
+  return html.slice(0, at) + cta + html.slice(at);
+}
+
 /**
  * Analytics (cta_click): links into the app inside a page's text say where they
  * are. The last one is the page's "closing" call to action; the others are "body".
@@ -127,7 +154,7 @@ export function buildSite({ files, layout, config, today, images = null }) {
       const slug = f.name.replace(/^.*\//, "").replace(/\.md$/, "");
       const path = isGuide ? `/blog/${slugify(slug)}` : (meta.path || `/${slugify(slug)}`);
       const html = markCtas(marked.parse(body.replace(/<!--[\s\S]*?-->/g, "")));
-      return { meta, html, isGuide, path };
+      return { meta, html, isGuide, path, dates: f.dates || null };
     });
   // Front-matter fields are shown as plain text: a Markdown link there would show its brackets.
   for (const d of docs) {
@@ -142,6 +169,14 @@ export function buildSite({ files, layout, config, today, images = null }) {
     }
   }
   const guides = docs.filter((d) => d.isGuide).sort((a, b) => String(b.meta.date || "").localeCompare(String(a.meta.date || "")));
+  // Post dates (owner brief 2026-12-03): first published = the post's date (or when git
+  // first saw it); updated = the last git commit that changed its text, else the "updated"
+  // field. Never earlier than first published.
+  for (const g of guides) {
+    g.published = g.meta.date || (g.dates && g.dates.created) || today;
+    const upd = (g.dates && g.dates.updated) || g.meta.updated || g.published;
+    g.modified = upd > g.published ? upd : g.published;
+  }
   const HOME_POSTS = 3; // how many of the newest posts the home page shows
 
   const render = ({ path, title, description, ogTitle, body, ld = [], robots = "index, follow", ogType = "website", ogImage = "/og.png", ogImageAlt = "Backed by Facts: tailor your resume to any job, every line backed by facts" }) => {
@@ -198,13 +233,13 @@ export function buildSite({ files, layout, config, today, images = null }) {
     const homePosts = m.schema === "home" ? guides.slice(0, HOME_POSTS) : [];
     const latest = homePosts.length
       ? `\n<section class="card home-posts" aria-labelledby="latest-posts"><div class="home-posts-head"><h2 id="latest-posts">Latest resume tips</h2><a href="/blog">All articles →</a></div><ul class="post-grid">${homePosts.map((g) => {
-          const when = g.meta.updated || g.meta.date || today;
+          const when = g.modified;
           return `<li><a class="post-tile" href="${g.path}">${pic(`/img/blog/${g.path.split("/").pop()}.png`, ` alt="" width="1200" height="630" loading="lazy" decoding="async"`, { thumb: true, sizes: "(min-width: 760px) 260px, calc(100vw - 64px)" })}<strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong><span class="muted small">${escapeHtml(g.meta.description)}</span><span class="muted small"><time datetime="${escapeHtml(when)}">${escapeHtml(longDate(when))}</time></span></a></li>`;
         }).join("")}</ul></section>`
       : "";
     add(d.path, render({ path: d.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, robots: m.robots || "index, follow",
       body: `${hero}\n${widget}<article class="card site-article">${d.html}</article>${latest}` }),
-      [m.updated || today, ...homePosts.map((g) => g.meta.updated || g.meta.date || today)].sort().at(-1));
+      [m.updated || today, ...homePosts.map((g) => g.modified)].sort().at(-1));
   }
 
   // ---- blog: index, tag pages, posts. Tags come from "tags: A, B" in each post.
@@ -228,7 +263,7 @@ export function buildSite({ files, layout, config, today, images = null }) {
     add("/blog", render({ path: "/blog", title: `Resume and Job Search Tips (Singapore) | ${config.name}`, description: "Practical, honest advice on resumes and job applications in Singapore: formats, fresh graduate resumes, ATS, and tailoring your resume to each job.",
       ld: [breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"]])],
       body: `<header class="page-head"><h1>Blog</h1><p class="lead">Practical, honest advice on resumes and job hunting in Singapore.</p>${tagNav}</header>\n<section class="card"><ul class="guide-list">${guides.map(card).join("\n")}</ul></section>` }),
-      guides.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1));
+      guides.map((g) => g.modified).sort().at(-1));
     for (const t of allTags) {
       const posts = guides.filter((g) => tagsOf(g).includes(t));
       const path = tagPath(t);
@@ -237,20 +272,20 @@ export function buildSite({ files, layout, config, today, images = null }) {
         robots: "noindex, follow",
         ld: [breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [t, path]])],
         body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(t)}</h1><p class="lead">${posts.length} article${posts.length === 1 ? "" : "s"} about ${escapeHtml(t.toLowerCase())} for job seekers in Singapore.</p>${tagNav}</header>\n<section class="card"><ul class="guide-list">${posts.map(card).join("\n")}</ul></section>` }),
-        posts.map((g) => g.meta.updated || g.meta.date || today).sort().at(-1), false);
+        posts.map((g) => g.modified).sort().at(-1), false);
     }
     for (const g of guides) {
       const m = g.meta;
-      const published = m.date || today, modified = m.updated || published;
+      const published = g.published, modified = g.modified;
       const cover = coverOf(g);
       const ld = [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: m.h1 || m.title, description: m.description,
-        datePublished: published, dateModified: modified, author: { "@type": "Organization", name: m.author || config.name },
+        datePublished: published, dateModified: modified, author: { "@type": "Organization", name: config.name, url: `${origin}/` },
         publisher: { "@type": "Organization", name: config.name, logo: { "@type": "ImageObject", url: origin + "/icon-512.png" } },
         mainEntityOfPage: origin + g.path, image: origin + cover, ...(tagsOf(g).length ? { keywords: tagsOf(g).join(", ") } : {}) },
         breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [m.h1 || m.title, g.path]])];
       add(g.path, render({ path: g.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, ogType: "article",
         ogImage: cover, ogImageAlt: m.h1 || m.title,
-        body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="muted small">Updated <time datetime="${escapeHtml(modified)}">${escapeHtml(longDate(modified))}</time></p>${tagLinks(g)}</header>\n<figure class="post-cover">${pic(cover, ` alt="" width="1200" height="630" fetchpriority="high" decoding="async"`, { sizes: "(min-width: 900px) 860px, calc(100vw - 32px)" })}</figure>\n<article class="card site-article">${g.html}</article>` }), modified);
+        body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="post-meta muted small"><span class="byline">${escapeHtml(config.byline || `By the ${config.name} team`)}</span> · First published <time datetime="${escapeHtml(published)}">${escapeHtml(longDate(published))}</time> · Updated <time datetime="${escapeHtml(modified)}">${escapeHtml(longDate(modified))}</time></p>${howChecked(g.html, m.checked)}${tagLinks(g)}</header>\n<figure class="post-cover">${pic(cover, ` alt="" width="1200" height="630" fetchpriority="high" decoding="async"`, { sizes: "(min-width: 900px) 860px, calc(100vw - 32px)" })}</figure>\n<article class="card site-article">${withPostCta(g.html, m)}</article>` }), modified);
     }
   }
 

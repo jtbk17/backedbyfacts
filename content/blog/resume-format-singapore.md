@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Resume format
+cta: Backed by Facts downloads your resume in this format: one column, no photo or NRIC, tailored to each job.
+cta_link: Build yours free →
 ---
 
 **The short answer:** for most Singapore jobs, use a one- or two-page **reverse-chronological** resume (latest job first) in a single column, with a clear font at 10 to 11 points and standard headings. Leave off your photo, NRIC number, age and marital status. Fresh graduates should aim for one page.

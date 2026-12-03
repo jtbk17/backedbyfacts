@@ -7,6 +7,8 @@ date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Resume writing, Career change
+cta: Get a summary written for each job from your own facts, with every number and tool checked against what you've done.
+cta_link: Try it free →
 ---
 
 **The short answer:** a good resume summary (or professional summary, or CV summary) is two or three lines that say what you do, how long you've done it, and your strongest relevant result. It sits right under your name and contact details. Skip personality adjectives; give evidence instead.
