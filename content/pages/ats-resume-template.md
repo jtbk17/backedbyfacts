@@ -14,33 +14,80 @@ parent: /resume-templates
 
 ![ATS-friendly resume template, page 1: name, contact line, then Summary, Experience, Projects, Certifications, Education and Skills in one column](/img/templates/ats-resume-template.png "760x680")
 
-Every line in the template tells you what goes there. Replace the guidance with your own details, delete what you don't need, and save it as a PDF when you're done.
+Every line in the template tells you what goes there. Replace the guidance with your own details, delete what you don't need, and save it as a PDF when you're done. It's free, with no sign-up and no watermark.
 
-Want a different layout? See all our [free resume templates](/resume-templates): one-page, fresh graduate and career change versions too.
+## What's in the template
 
-## Why this template is ATS-friendly
+The sections come in the order most Singapore employers expect for someone with work experience:
 
-An applicant tracking system (ATS) reads the text of your resume and sorts it into fields: name, contact details, job titles, dates, skills. Fancy layouts can confuse it. This template avoids the usual problems:
+1. **Name and contact line:** city, mobile number, email and LinkedIn on one line.
+2. **Summary:** two lines about who you are and your strongest result.
+3. **Experience:** each job with its title, company and dates, then bullets.
+4. **Projects:** work outside your main jobs that's relevant to the role.
+5. **Certifications:** with the issuing body and year.
+6. **Education:** degree or diploma, institution and year.
+7. **Skills:** tools and languages, grouped if you have many.
 
-- **One column.** Two-column designs can come out jumbled when the text is pulled out.
-- **Standard headings.** Summary, Experience, Projects, Education, Skills. The words an ATS expects.
-- **Real text only.** No icons, logos, photos, charts or skill bars, and no text hidden inside images.
-- **No tables or text boxes.** They often get skipped or scrambled.
-- **Common fonts.** Arial in Word, Helvetica in the PDF. Nothing that needs installing.
-- **Dates on the same line as the job.** Easy for both software and people to match up.
+Want a different order or length? Our other [free resume templates](/resume-templates) include a one-page version, a fresh graduate version with education first, and a career change version.
 
-A quick check you can do on any resume: open the PDF, select all the text and paste it into a plain text editor. If it comes out in the right order, an ATS can read it too. Or run it through our [free ATS resume checker](/ats-resume-checker), which also checks headings, dates and contact details.
+## What makes a resume template ATS-friendly
 
-## How to fill it in
+An applicant tracking system (ATS) is the software many employers use to collect and sort applications. It pulls the text out of your file and sorts it into fields: name, contact details, job titles, dates, skills. A recruiter then searches those fields. If the text comes out jumbled or incomplete, the recruiter may never see the parts that matter.
 
-1. **Header.** Your name, then one line: Singapore, mobile number, email, LinkedIn. No photo, NRIC or date of birth. Our guide to the [Singapore resume format](/blog/resume-format-singapore) explains why.
-2. **Summary.** Two lines with your strongest, most relevant result. Skip the adjectives.
-3. **Experience.** Most recent job first. Three to six bullets each, starting with a verb and ending with a real result.
-4. **Projects and certifications.** Only the ones that matter for the job.
-5. **Education.** Degree or diploma, institution, year. Fresh graduates can move this above Experience.
-6. **Skills.** Tools and languages you could actually use from day one.
+A template is ATS-friendly when its layout survives that step. This one is built that way:
 
-If you're a fresh graduate, our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) walks through each section with examples. And for real-looking finished resumes, see our [resume examples for Singapore jobs](/resume-examples).
+- **One column.** Text in two side-by-side columns is often read straight across, mixing the columns together. Here everything runs top to bottom.
+- **Standard headings.** Summary, Experience, Projects, Certifications, Education, Skills: the words tracking systems look for. Creative headings ("My journey") can leave a section unrecognised.
+- **Real text only.** No icons, logos, photos, charts or skill bars, and no words inside images. Software can't read a picture of text.
+- **No tables or text boxes.** Content inside them is sometimes skipped or scrambled.
+- **Common fonts.** Arial in the Word file, Helvetica in the PDF, so nothing needs installing and characters come out as themselves.
+- **Contact details in the page itself,** not in Word's header area, which some systems ignore.
+- **Dates on the same line as the job,** in a plain format such as "Jan 2023 – Present", so software and people can match them up.
+
+For more on how these systems work, including what they don't do, read our guide to [what an ATS-friendly resume is and how applicant tracking systems read it](/blog/ats-friendly-resume).
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep the single column and the standard headings | Add a sidebar for skills or contact details |
+| Write skills as plain words: "Excel, SQL, Tableau" | Use skill bars, star ratings or percentages |
+| Use the job ad's wording where it's true for you | Copy keywords you can't back up, or hide them in white text |
+| Save as PDF from Word or Google Docs | Scan or photograph a printed resume |
+| Name the file clearly: Firstname_Lastname_Resume.pdf | Send "resume final v3.docx" |
+| Keep it to one or two pages | Add a cover page or a photo |
+
+## How to fill it in for Singapore jobs
+
+1. **Header.** Your name, then one line with "Singapore", your mobile number (with +65 if you're applying from abroad), a professional email and your LinkedIn URL. Leave out your photo, NRIC number, date of birth, age, race, religion and marital status. Our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore) explains why, with official sources.
+2. **Summary.** Two lines with your strongest, most relevant result for this job. Skip adjectives such as "hardworking" and "passionate"; show it instead. See our [resume summary examples](/blog/resume-summary-examples).
+3. **Experience.** Most recent job first. Three to six bullets for recent roles, each starting with a verb and ending with a real result: what changed, by how much, for whom. Older or less relevant jobs can have one line.
+4. **Projects and certifications.** Only the ones that matter for this job. For certifications, add the issuing body and year, for example a SkillsFuture course or a professional certificate.
+5. **Education.** Degree or diploma, institution and year. Include local qualifications as they're usually written, such as a Diploma from a polytechnic or your A-Level results if you're a recent graduate. Fresh graduates can move Education above Experience; our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how.
+6. **Skills.** Tools and languages you could use from day one, with an honest level for languages (for example "Mandarin (fluent)"). Every skill you list should show up in a bullet above it. Our guide to [skills to put on a resume](/blog/skills-to-put-on-resume) has examples by field.
+
+Then **tailor it for each job**: reorder your bullets so the most relevant come first, and use the job ad's words where they describe what you've really done. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) walks through it.
+
+## Check it before you send it
+
+Open your finished PDF, select all the text and paste it into a plain text editor. If it comes out in the right order, with nothing missing, software can read it too. Or run it through our [free ATS resume checker](/ats-resume-checker), which checks the text, headings, dates, contact details and layout on your own device.
+
+## Questions
+
+**Will this template get my resume past every ATS?**
+No template can promise that. There are many tracking systems, and each employer sets theirs up differently. What this template does is avoid the layout problems that commonly stop software reading a resume. What gets you shortlisted is still what you write in it.
+
+**Word or PDF?**
+Edit the Word file, then send a PDF unless the employer asks for Word. A PDF looks the same on every screen. If an application form only accepts .doc or .docx, send the Word version.
+
+**Can I use it in Google Docs or Pages?**
+Yes. Upload the Word file to Google Drive and open it with Google Docs, or open it in Pages on a Mac. Check the fonts and spacing after converting, then download it as PDF.
+
+**How long should my resume be?**
+One page for fresh graduates and most people with a few years' experience; up to two pages if you have more relevant experience to show. Cut older roles to a line before adding a second page.
+
+**Is it really free?**
+Yes. No sign-up, no email address, no watermark.
 
 ## Want it tailored to each job, automatically?
 

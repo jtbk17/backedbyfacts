@@ -15,7 +15,7 @@ The standard layout for most jobs: summary, experience, projects, certifications
 ![ATS-friendly resume template, page 1](/img/templates/ats-resume-template.png "760x680")
 
 - [Download Word (.docx)](/downloads/ats-resume-template.docx) · [Download PDF](/downloads/ats-resume-template.pdf)
-- More about it: [why this template is ATS-friendly](/ats-resume-template)
+- More about it: [the free ATS resume template, and how to fill it in](/ats-resume-template)
 
 ## One-page resume template
 
@@ -45,7 +45,7 @@ A hybrid layout: relevant projects and training first, then your work history, s
 
 ## What all four have in common
 
-- **One column** and **standard headings**, so the text comes out in the right order when software reads it.
+- **One column** and **standard headings**, so the text comes out in the right order when software reads it. Read more about [how applicant tracking systems read resumes](/blog/ats-friendly-resume).
 - **Real text only:** no photos, icons, charts or skill bars.
 - **Singapore conventions:** no photo, NRIC, date of birth or marital status. Our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore) explains why, with links to the official guidance.
 - **Common fonts:** Arial in Word, Helvetica in the PDF.

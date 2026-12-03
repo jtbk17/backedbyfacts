@@ -108,9 +108,9 @@ Here's a structure that works for most roles in Singapore:
 
 Fresh graduates often move Education above Experience. Everyone should leave off a photo, NRIC, date of birth and marital status; our [Singapore resume format guide](/blog/resume-format-singapore) explains why.
 
-## Free ATS resume template
+## Start from a layout that already works
 
-Rather than starting from a blank page, you can [download our free ATS-friendly resume template](/ats-resume-template) in Word or PDF. It's a clean, single-column layout with guidance on every line. You can also browse [resume examples for Singapore jobs](/resume-examples) to see how finished resumes look.
+You don't need to build this format from scratch. Our [free ATS resume template in Word and PDF](/ats-resume-template) is a single-column layout with guidance on every line, or pick from our [free resume templates](/resume-templates) for one-page, fresh graduate and career change versions. You can also browse [resume examples for Singapore jobs](/resume-examples) to see how finished resumes look.
 
 ## ATS-friendly resume checklist
 
