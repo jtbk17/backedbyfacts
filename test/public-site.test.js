@@ -94,11 +94,11 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(faq.mainEntity[0]).toMatchObject({ "@type": "Question", name: "Is Backed by Facts free?", acceptedAnswer: { "@type": "Answer" } });
   });
 
-  it("blog posts: published with BlogPosting data, listed on /blog and in the nav and sitemap, newest first", () => {
+  it("blog posts: published with Article data, listed on /blog and in the nav and sitemap, newest first", () => {
     const g = (slug, date, extra = "") => ({ name: `blog/${slug}.md`, text: `---\ntitle: ${slug} title\ndescription: About ${slug}, a guide for job seekers in Singapore with practical steps.\ndate: ${date}\n---\n## Hello\n\nText ${extra}` });
     const site = build([...pageFiles(), g("older-guide", "2026-11-01"), g("newer-guide", "2026-11-05")]);
     expect(page(site, "/blog").html.indexOf("newer-guide")).toBeLessThan(page(site, "/blog").html.indexOf("older-guide"));
-    expect(page(site, "/blog/newer-guide").html).toContain('"@type":"BlogPosting"');
+    expect(page(site, "/blog/newer-guide").html).toContain('"@type":"Article"');
     expect(page(site, "/").html).toContain('<a href="/blog">Blog</a>');
     expect(site.sitemap).toContain("https://backedbyfacts.com/blog/older-guide</loc><lastmod>2026-11-01");
     // Home shows the newest posts automatically (at most 3), newest first, and its lastmod follows them.
@@ -460,5 +460,52 @@ describe("Task 3 (3 Dec 2026): blog CTAs, bylines, dates, sources", () => {
     expect(fmt).toMatch(/>PDPC<\/a>/);
     expect(fmt).toMatch(/>Ministry of Manpower<\/a>/);
     expect(post("/blog/cv-vs-resume")).not.toContain("how-checked");
+  });
+});
+
+describe("Task 4 (3 Dec 2026): JSON-LD", () => {
+  const ld = (site, path) => [...site.pages.find((p) => p.path === path).html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const types = (site, path) => ld(site, path).map((x) => x["@type"]);
+
+  it("Organization (one, with an @id) on every page, including the 404", () => {
+    const site = build();
+    for (const p of site.pages) {
+      const orgs = ld(site, p.path).filter((x) => x["@type"] === "Organization");
+      expect(orgs.length, p.path).toBe(1);
+      expect(orgs[0]).toMatchObject({ "@id": "https://backedbyfacts.com/#organization", name: "Backed by Facts", url: "https://backedbyfacts.com/" });
+    }
+    expect(site.notFound).toContain('"@type":"Organization"');
+  });
+
+  it("home: Organization, WebSite and WebApplication, both pointing to the Organization", () => {
+    const home = ld(build(), "/");
+    expect(home.map((x) => x["@type"])).toEqual(["Organization", "WebSite", "WebApplication"]);
+    expect(home[1].publisher).toEqual({ "@id": "https://backedbyfacts.com/#organization" });
+    expect(home[2].provider).toEqual({ "@id": "https://backedbyfacts.com/#organization" });
+  });
+
+  it("each post: Article + BreadcrumbList with real values", () => {
+    const site = build();
+    const [, art, crumbs] = ld(site, "/blog/cv-vs-resume");
+    expect(art["@type"]).toBe("Article");
+    expect(art).toMatchObject({ url: "https://backedbyfacts.com/blog/cv-vs-resume", mainEntityOfPage: "https://backedbyfacts.com/blog/cv-vs-resume", datePublished: "2026-11-29" });
+    expect(art.headline).toBeTruthy();
+    expect(art.image).toBe("https://backedbyfacts.com/img/blog/cv-vs-resume.png");
+    expect(crumbs["@type"]).toBe("BreadcrumbList");
+    expect(crumbs.itemListElement.at(-1).item).toBe("https://backedbyfacts.com/blog/cv-vs-resume");
+  });
+
+  it("FAQPage from a page's own Questions section, word for word; none on pages without one", () => {
+    const site = build();
+    const faq = ld(site, "/ats-resume-template").find((x) => x["@type"] === "FAQPage");
+    expect(faq.mainEntity.map((q) => q.name)).toEqual(["Will this template get my resume past every ATS?", "Word or PDF?", "Can I use it in Google Docs or Pages?", "How long should my resume be?", "Is it really free?"]);
+    expect(faq.mainEntity[4].acceptedAnswer.text).toBe("Yes. No sign-up, no email address, no watermark.");
+    expect(ld(site, "/ats-resume-checker").find((x) => x["@type"] === "FAQPage").mainEntity[0].name).toBe("Is it really free?");
+    expect(types(site, "/privacy")).not.toContain("FAQPage");
+    expect(types(site, "/blog/cv-vs-resume")).not.toContain("FAQPage");
+    // A post with a Questions section gets FAQPage too.
+    const post = { name: "blog/q.md", text: "---\ntitle: Q title for a test post here\ndescription: About Q, a guide for job seekers in Singapore with practical steps.\ndate: 2026-11-01\n---\n## A\n\nText\n\n## Questions\n\n**Is it free?** Yes.\n\n**Not a question** no.\n" };
+    const s2 = build([...pageFiles(), post]);
+    expect(ld(s2, "/blog/q").find((x) => x["@type"] === "FAQPage").mainEntity).toEqual([{ "@type": "Question", name: "Is it free?", acceptedAnswer: { "@type": "Answer", text: "Yes." } }]);
   });
 });

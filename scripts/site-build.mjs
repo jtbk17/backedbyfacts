@@ -125,6 +125,22 @@ export function faqEntries(html) {
   return out.filter((e) => e.q && e.a);
 }
 
+/**
+ * FAQPage entries from a "## Questions" (or "## Frequently asked questions") section
+ * where each paragraph starts with a bold question: "**Is it free?** Yes, ...".
+ * Only the questions and answers written on the page (owner brief 2026-12-03).
+ */
+export function qaEntries(html) {
+  const sec = /<h2[^>]*>\s*(?:Questions|Frequently asked questions|FAQ)\s*<\/h2>([\s\S]*?)(?=<h2|$)/i.exec(html);
+  if (!sec) return [];
+  return [...sec[1].matchAll(/<p><strong>([^<]*\?)<\/strong>([\s\S]*?)<\/p>/g)]
+    .map(([, q, a]) => ({ q: plain(q), a: plain(a) }))
+    .filter((e) => e.q && e.a);
+}
+
+const faqPage = (entries) => ({ "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: entries.map((e) => ({ "@type": "Question", name: e.q, acceptedAnswer: { "@type": "Answer", text: e.a } })) });
+
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 /** "2026-11-30" → "30 November 2026" (UK style); anything else is shown as given. */
 export const longDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d)); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : String(d); };
@@ -179,6 +195,10 @@ export function buildSite({ files, layout, config, today, images = null }) {
   }
   const HOME_POSTS = 3; // how many of the newest posts the home page shows
 
+  // Organization on every page (owner brief 2026-12-03); other data points to it by @id.
+  const orgId = origin + "/#organization";
+  const organization = { "@context": "https://schema.org", "@type": "Organization", "@id": orgId, name: config.name, url: origin + "/",
+    logo: origin + "/icon-512.png", email: config.contactEmail, areaServed: "SG" };
   const render = ({ path, title, description, ogTitle, body, ld = [], robots = "index, follow", ogType = "website", ogImage = "/og.png", ogImageAlt = "Backed by Facts: tailor your resume to any job, every line backed by facts" }) => {
     const canonical = origin + (path === "/" ? "/" : path);
     const vars = {
@@ -186,7 +206,7 @@ export function buildSite({ files, layout, config, today, images = null }) {
       ogType, siteName: escapeHtml(config.name), ogTitle: escapeHtml(ogTitle || title), origin: escapeHtml(origin),
       ogImage: escapeHtml(origin + ogImage), ogImageAlt: escapeHtml(ogImageAlt),
       gaId: escapeHtml(config.gaMeasurementId || ""), contact: escapeHtml(config.contactEmail), year,
-      jsonld: ld.map(jsonLd).join("\n"), body,
+      jsonld: [organization, ...ld].map(jsonLd).join("\n"), body,
       navHow: path === "/how-it-works" ? ' aria-current="page"' : "",
       navFaq: path === "/faq" ? ' aria-current="page"' : "",
       navTemplates: path === "/resume-templates" || path === "/ats-resume-template" ? ' aria-current="page"' : "",
@@ -204,21 +224,20 @@ export function buildSite({ files, layout, config, today, images = null }) {
     const m = d.meta;
     const ld = [];
     if (m.schema === "home") {
-      ld.push({ "@context": "https://schema.org", "@type": "Organization", name: config.name, url: origin + "/", logo: origin + "/icon-512.png", email: config.contactEmail, areaServed: "SG" });
-      ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: config.name, url: origin + "/", inLanguage: "en-SG" });
+      ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: config.name, url: origin + "/", inLanguage: "en-SG", publisher: { "@id": orgId } });
       ld.push({ "@context": "https://schema.org", "@type": "WebApplication", name: config.name, url: origin + "/app",
         applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)", inLanguage: "en-SG",
         description: m.description, image: origin + "/img/resume-demo.png",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "SGD" },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "SGD" }, provider: { "@id": orgId },
         featureList: ["Tailors your resume to a job description with AI", "Checks every line against your own facts", "Job match score and gap finder", "ATS-friendly PDF and Word downloads"] });
     } else {
       // "parent: /resume-templates" puts the page under its hub in the breadcrumb.
       const parent = m.parent && docs.find((x) => !x.isGuide && x.path === m.parent);
       ld.push(breadcrumbs(origin, [["Home", "/"], ...(parent ? [[parent.meta.h1 || parent.meta.title, parent.path]] : []), [m.h1 || m.title, d.path]]));
     }
-    if (m.schema === "faq") {
-      ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqEntries(d.html).map((e) => ({ "@type": "Question", name: e.q, acceptedAnswer: { "@type": "Answer", text: e.a } })) });
-    }
+    // FAQPage: /faq from its "## Question" headings; any other page from a "## Questions" section.
+    const qa = m.schema === "faq" ? faqEntries(d.html) : qaEntries(d.html);
+    if (qa.length) ld.push(faqPage(qa));
     const heroImg = m.hero_image
       ? `<figure class="hero-shot">${pic(m.hero_image, ` alt="${escapeHtml(m.hero_alt || "")}" width="${Number(m.hero_width) || 728}" height="${Number(m.hero_height) || 756}" fetchpriority="high" decoding="async"`, { sizes: "(min-width: 900px) 520px, calc(100vw - 32px)" })}${m.hero_caption ? `<figcaption class="muted small">${escapeHtml(m.hero_caption)}</figcaption>` : ""}</figure>`
       : "";
@@ -278,11 +297,13 @@ export function buildSite({ files, layout, config, today, images = null }) {
       const m = g.meta;
       const published = g.published, modified = g.modified;
       const cover = coverOf(g);
-      const ld = [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: m.h1 || m.title, description: m.description,
+      const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: m.h1 || m.title, description: m.description, url: origin + g.path,
         datePublished: published, dateModified: modified, author: { "@type": "Organization", name: config.name, url: `${origin}/` },
-        publisher: { "@type": "Organization", name: config.name, logo: { "@type": "ImageObject", url: origin + "/icon-512.png" } },
+        publisher: { "@type": "Organization", "@id": orgId, name: config.name, logo: { "@type": "ImageObject", url: origin + "/icon-512.png" } },
         mainEntityOfPage: origin + g.path, image: origin + cover, ...(tagsOf(g).length ? { keywords: tagsOf(g).join(", ") } : {}) },
         breadcrumbs(origin, [["Home", "/"], ["Blog", "/blog"], [m.h1 || m.title, g.path]])];
+      const postQa = qaEntries(g.html);
+      if (postQa.length) ld.push(faqPage(postQa));
       add(g.path, render({ path: g.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, ogType: "article",
         ogImage: cover, ogImageAlt: m.h1 || m.title,
         body: `<header class="page-head"><p class="small"><a href="/blog">← Blog</a></p><h1>${escapeHtml(m.h1 || m.title)}</h1>${m.lead ? `<p class="lead">${escapeHtml(m.lead)}</p>` : ""}<p class="post-meta muted small"><span class="byline">${escapeHtml(config.byline || `By the ${config.name} team`)}</span> · First published <time datetime="${escapeHtml(published)}">${escapeHtml(longDate(published))}</time> · Updated <time datetime="${escapeHtml(modified)}">${escapeHtml(longDate(modified))}</time></p>${howChecked(g.html, m.checked)}${tagLinks(g)}</header>\n<figure class="post-cover">${pic(cover, ` alt="" width="1200" height="630" fetchpriority="high" decoding="async"`, { sizes: "(min-width: 900px) 860px, calc(100vw - 32px)" })}</figure>\n<article class="card site-article">${withPostCta(g.html, m)}</article>` }), modified);
