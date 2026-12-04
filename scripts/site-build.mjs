@@ -40,7 +40,14 @@ export function frontMatter(src) {
   const meta = {};
   for (const line of m[1].split("\n")) {
     const kv = /^([A-Za-z0-9_]+):\s*(.*)$/.exec(line);
-    if (kv) meta[kv[1].toLowerCase()] = kv[2].trim();
+    if (kv) {
+      let val = kv[2].trim();
+      // Strip surrounding quotes that Decap CMS adds for values with special chars
+      if (val.length >= 2 && ((val[0] === '"' && val.at(-1) === '"') || (val[0] === "'" && val.at(-1) === "'"))) {
+        val = val.slice(1, -1);
+      }
+      meta[kv[1].toLowerCase()] = val;
+    }
   }
   return { meta, body: m[2] };
 }

@@ -42,6 +42,9 @@ migrations_dir = "migrations"
 # Paste your Google OAuth Client ID here (not secret). The client SECRET goes
 # in with: npx wrangler secret put GOOGLE_CLIENT_SECRET
 GOOGLE_CLIENT_ID = "117407233988-7jovspnmbhb8mur4s55ig034so5q2qdc.apps.googleusercontent.com"
+# GitHub OAuth App Client ID for the CMS admin (/admin). The client SECRET goes
+# in with: npx wrangler secret put GITHUB_OAUTH_CLIENT_SECRET
+GITHUB_OAUTH_CLIENT_ID = ""
 AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 # Google Analytics 4 Measurement ID (not secret; also in site.config.json for the
 # public pages). The app's server-side events also need the GA_API_SECRET secret.

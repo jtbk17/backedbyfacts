@@ -65,6 +65,9 @@ const APP_CSP =
 // Public website pages (marketing, blog, guides) — also allows Cloudflare Analytics.
 const PUBLIC_CSP =
   `default-src 'self'; script-src 'self' https://www.googletagmanager.com ${CF_ANALYTICS_SCRIPT}; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS} ${CF_ANALYTICS_BEACON}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
+// /admin: Decap CMS loaded from CDN; needs GitHub API access to read/write content.
+const ADMIN_CSP =
+  `default-src 'self'; script-src 'self' https://unpkg.com 'unsafe-eval'; style-src 'self' https://unpkg.com 'unsafe-inline'; img-src 'self' data: blob: https://*.githubusercontent.com; connect-src 'self' https://api.github.com https://uploads.github.com https://objects.githubusercontent.com; frame-ancestors 'none'; base-uri 'none'; object-src 'none'`;
 
 function withSecurityHeaders(res, url, csp) {
   const out = new Response(res.body, res);
@@ -95,6 +98,47 @@ async function resumeStarted(c, source) {
   sendAppEvent(c.env, c.request, c.ctx, "resume_started", { source });
 }
 const importSource = (body) => (body && body.source === "upload" ? "upload" : "paste");
+
+// ---------------------------------------------------------------- CMS OAuth (GitHub backend for Decap CMS at /admin/)
+
+function handleOAuthAuth(url, env) {
+  const params = new URLSearchParams({
+    client_id: env.GITHUB_OAUTH_CLIENT_ID || "",
+    redirect_uri: `${url.origin}/admin/oauth/callback`,
+    scope: "repo,user",
+    state: crypto.randomUUID(),
+  });
+  return Response.redirect(`https://github.com/login/oauth/authorize?${params}`, 302);
+}
+
+async function handleOAuthCallback(url, env) {
+  const code = url.searchParams.get("code");
+  if (!code) return new Response("Missing code", { status: 400 });
+  let token = null;
+  try {
+    const r = await fetch("https://github.com/login/oauth/access_token", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ client_id: env.GITHUB_OAUTH_CLIENT_ID, client_secret: env.GITHUB_OAUTH_CLIENT_SECRET, code }),
+    });
+    const d = await r.json();
+    token = d.access_token || null;
+  } catch {}
+  const payload = token
+    ? `success:${JSON.stringify({ token, provider: "github" })}`
+    : `error:${JSON.stringify({ message: "Token exchange failed" })}`;
+  const msg = `authorization:github:${payload}`;
+  const html = `<!doctype html><html><body><script>(function(){var m=${JSON.stringify(msg)};if(window.opener){window.opener.postMessage(m,location.origin);window.close();}else document.body.textContent="Authentication complete. Close this window.";})();<\/script></body></html>`;
+  return new Response(html, {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "x-robots-tag": "noindex, nofollow",
+      "content-security-policy": "default-src 'none'; script-src 'unsafe-inline'",
+      "cross-origin-opener-policy": "same-origin",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
 
 const routes = [];
 // crossSite: the route may be called from other sites (only the one-click
@@ -494,6 +538,8 @@ export default {
       }
       return withSecurityHeaders(res, url, API_CSP);
     }
+    if (url.pathname === "/admin/oauth/auth") return handleOAuthAuth(url, env);
+    if (url.pathname === "/admin/oauth/callback") return handleOAuthCallback(url, env);
     return servePage(request, env, url);
   },
 };
@@ -519,6 +565,14 @@ async function servePage(request, env, url) {
     const res = withSecurityHeaders(await assetAt(env, url, "/app/index.html"), url, APP_CSP);
     res.headers.set("x-robots-tag", "noindex, nofollow");
     return res;
+  }
+  if (path === "/admin" || path.startsWith("/admin/")) {
+    const file = /\.[a-z0-9]+$/i.test(path) ? path : `${path}/index.html`;
+    const res = await assetAt(env, url, file);
+    if (res.status === 404) return notFoundPage(env, url);
+    const out = withSecurityHeaders(res, url, ADMIN_CSP);
+    out.headers.set("x-robots-tag", "noindex, nofollow");
+    return out;
   }
   if (/\.[a-z0-9]+$/i.test(path)) {
     const res = await env.ASSETS.fetch(request);

@@ -91,6 +91,8 @@ if (existsSync("public/img")) cpSync("public/img", "dist/img", { recursive: true
 if (existsSync("public/downloads")) cpSync("public/downloads", "dist/downloads", { recursive: true });
 // Third-party libraries (docx export, PDF.js, pdf-lib) are copied as-is.
 cpSync("public/vendor", "dist/vendor", { recursive: true });
+// CMS admin (Decap CMS): index.html + config.yml served at /admin/.
+if (existsSync("public/admin")) cpSync("public/admin", "dist/admin", { recursive: true });
 
 // The app lives at /app (not indexed by search engines).
 const appHtml = readFileSync("public/index.html", "utf8")
