@@ -88,8 +88,8 @@ collections:
       - {label: Meta description, name: description, widget: string}
       - {label: "Page heading (H1)", name: h1, widget: string, required: false, hint: "Leave blank to use the Title"}
       - {label: Lead paragraph, name: lead, widget: string, required: false}
-      - {label: Publish date, name: date, widget: date, format: "YYYY-MM-DD", date_format: "DD MMM YYYY"}
-      - {label: Updated date, name: updated, widget: date, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", required: false}
+      - {label: Publish date, name: date, widget: datetime, type: date, format: "YYYY-MM-DD"}
+      - {label: Updated date, name: updated, widget: datetime, type: date, format: "YYYY-MM-DD", required: false}
       - {label: Author, name: author, widget: string, default: "Backed by Facts"}
       - {label: "Tags (comma-separated)", name: tags, widget: string, required: false, hint: "e.g. Resume writing, ATS, Fresh graduates"}
       - {label: CTA text, name: cta, widget: string, required: false}
