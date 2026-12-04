@@ -14,8 +14,8 @@
   try {
     var bc = new BroadcastChannel("decap-oauth");
     bc.onmessage = function(e) {
-      window.postMessage(e.data, location.origin);
-      bc.close();
+      // dispatchEvent is synchronous — fires before Decap CMS's popup-closed timer
+      window.dispatchEvent(new MessageEvent("message", { data: e.data, origin: location.origin }));
     };
   } catch(e) {}
 })();

@@ -135,7 +135,7 @@ async function handleOAuthCallback(url, env) {
   var m=${JSON.stringify(msg)};
   if(window.opener){window.opener.postMessage(m,location.origin);window.close();return;}
   try{var bc=new BroadcastChannel("decap-oauth");bc.postMessage(m);bc.close();}catch(e){}
-  setTimeout(function(){window.close();},200);
+  setTimeout(function(){window.close();},1500);
 })();<\/script></body></html>`;
   return new Response(html, {
     headers: {
