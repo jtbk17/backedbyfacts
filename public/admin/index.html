@@ -7,6 +7,19 @@
 <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<script>
+// GitHub's COOP header severs window.opener in the popup. This listener receives
+// the token via BroadcastChannel and re-dispatches it so Decap CMS picks it up.
+(function(){
+  try {
+    var bc = new BroadcastChannel("decap-oauth");
+    bc.onmessage = function(e) {
+      window.postMessage(e.data, location.origin);
+      bc.close();
+    };
+  } catch(e) {}
+})();
+</script>
 <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 <script>
 CMS.init({ config: {

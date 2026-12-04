@@ -128,13 +128,20 @@ async function handleOAuthCallback(url, env) {
     ? `success:${JSON.stringify({ token, provider: "github" })}`
     : `error:${JSON.stringify({ message: "Token exchange failed" })}`;
   const msg = `authorization:github:${payload}`;
-  const html = `<!doctype html><html><body><script>(function(){var m=${JSON.stringify(msg)};if(window.opener){window.opener.postMessage(m,location.origin);window.close();}else document.body.textContent="Authentication complete. Close this window.";})();<\/script></body></html>`;
+  // GitHub sets COOP: same-origin on its own pages, which severs window.opener when
+  // the popup passes through github.com. Use BroadcastChannel so the admin page
+  // receives the token without needing window.opener.
+  const html = `<!doctype html><html><body><script>(function(){
+  var m=${JSON.stringify(msg)};
+  if(window.opener){window.opener.postMessage(m,location.origin);window.close();return;}
+  try{var bc=new BroadcastChannel("decap-oauth");bc.postMessage(m);bc.close();}catch(e){}
+  setTimeout(function(){window.close();},200);
+})();<\/script></body></html>`;
   return new Response(html, {
     headers: {
       "content-type": "text/html; charset=utf-8",
       "x-robots-tag": "noindex, nofollow",
       "content-security-policy": "default-src 'none'; script-src 'unsafe-inline'",
-      "cross-origin-opener-policy": "same-origin",
       "x-content-type-options": "nosniff",
     },
   });
