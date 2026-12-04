@@ -18,11 +18,12 @@
 //    filter. Set via the Admin page, /?bbf_internal=on, or /?bbf_internal=off
 //    to clear. Stays on until explicitly cleared.
 //
-//  bbf_debug=1 (cookie, 1 day) — marks a browser for GA4 DebugView. Adds
-//    &debug_mode=1 to the GA script URL (the only reliable way; dataLayer
-//    replay of debug_mode:true is not honoured by the GA4 loader). Set via
-//    /?bbf_debug=on and /?bbf_debug=off to clear. Also applied to server-side
-//    Measurement Protocol events by src/analytics.js (which reads the cookie).
+//  bbf_debug=1 (cookie, 1 day) — marks a browser for GA4 DebugView so every
+//    g/collect hit carries _dbg=1. Set via /?bbf_debug=on; clear with
+//    /?bbf_debug=off. Three methods are used together to cover all replay paths:
+//    gtag("set",{debug_mode:true}) globally before the config, debug_mode:true
+//    in the config object, and &debug_mode=1 on the script URL. Also applied to
+//    server-side Measurement Protocol events by src/analytics.js.
 //    If the Internal Traffic filter is Active, switch it to Testing first or
 //    debug hits will be filtered before they reach DebugView.
 (function () {
@@ -75,19 +76,24 @@
   var debug = /(?:^|;\s*)bbf_debug=1/.test(document.cookie);
   if (id) {
     gtag("js", new Date());
+    // For DebugView, debug_mode must be set in THREE places so it survives every
+    // replay path. (a) gtag("set") sets it globally *before* any config fires —
+    // this ensures the page_view the config fires inherits debug_mode even if the
+    // GTM-linked Google Tag container later processes its own config without it.
+    // (b) debug_mode in the config object is the documented approach and covers
+    // the initial page_view directly. (c) &debug_mode=1 on the script URL covers
+    // any events fired during script initialisation before the dataLayer is
+    // replayed.  All three are set only when bbf_debug=1; none when it isn't.
+    if (debug) gtag("set", { debug_mode: true });
     var cfg = {};
-    if (internal) cfg.traffic_type = "internal";
+    if (internal && !debug) cfg.traffic_type = "internal";
+    if (debug) cfg.debug_mode = true;
     // /app: server-side events (POST /api/pv) handle all hash-route page_views.
     // Suppress the automatic page_view here to avoid a duplicate for the /app
     // shell URL. Marketing pages send their own page_view as normal.
     if (location.pathname === "/app" || location.pathname.startsWith("/app/")) {
       cfg.send_page_view = false;
     }
-    // debug_mode is NOT set here: putting it in the config object is unreliable
-    // because the GA script has not loaded yet and the dataLayer replay does not
-    // honour debug_mode. Instead it is appended to the script URL below, which
-    // is processed at loader initialisation and reliably adds _dbg=1 to every
-    // hit. See the bbf_debug switch comment at the top of this file.
     gtag("config", id, cfg);
     // Google's script (~180 KB) loads only after the page has finished loading,
     // so it never competes with the page's own text and pictures (PageSpeed).
@@ -97,10 +103,6 @@
     var loadGa = function () {
       var s = document.createElement("script");
       s.async = true;
-      // Appending &debug_mode=1 to the script URL is the only method that
-      // reliably sets _dbg=1 on every g/collect request and shows hits in
-      // GA4 DebugView. It must be on the URL — the config object approach
-      // above does not work when the script is loaded after the config call.
       s.src = "https://www.googletagmanager.com/gtag/js?id=" + id + (debug ? "&debug_mode=1" : "");
       document.head.appendChild(s);
     };
