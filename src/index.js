@@ -67,7 +67,7 @@ const PUBLIC_CSP =
   `default-src 'self'; script-src 'self' https://www.googletagmanager.com ${CF_ANALYTICS_SCRIPT}; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS} ${CF_ANALYTICS_BEACON}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
 // /admin: Decap CMS loaded from CDN; needs GitHub API access to read/write content.
 const ADMIN_CSP =
-  `default-src 'self'; script-src 'self' https://unpkg.com 'unsafe-eval'; style-src 'self' https://unpkg.com 'unsafe-inline'; img-src 'self' data: blob: https://*.githubusercontent.com; connect-src 'self' https://api.github.com https://uploads.github.com https://objects.githubusercontent.com; frame-ancestors 'none'; base-uri 'none'; object-src 'none'`;
+  `default-src 'self'; script-src 'self' https://unpkg.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' https://unpkg.com 'unsafe-inline'; img-src 'self' data: blob: https://*.githubusercontent.com; connect-src 'self' https://api.github.com https://uploads.github.com https://objects.githubusercontent.com; frame-ancestors 'none'; base-uri 'none'; object-src 'none'`;
 
 function withSecurityHeaders(res, url, csp) {
   const out = new Response(res.body, res);
