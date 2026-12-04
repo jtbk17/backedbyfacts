@@ -1,5 +1,5 @@
 ---
-title: Resume Objective Examples: When to Use One
+title: "Resume Objective Examples: When to Use One"
 description: When a resume objective makes sense (internships, scholarships, first jobs, career changes), when a summary is better, and examples for each case.
 h1: Resume objective examples
 lead: A resume objective says what you're aiming for. It's useful in a few situations, and a summary is better in most others. Here's how to tell, with examples.

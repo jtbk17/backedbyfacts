@@ -1,7 +1,7 @@
 ---
-title: CV vs Resume: What's the Difference? (Singapore)
-description: In Singapore, a CV and a resume usually mean the same thing: a 1 to 2 page summary of your experience. When they differ, and what to send.
-h1: CV vs resume: what is the difference?
+title: "CV vs Resume: What's the Difference? (Singapore)"
+description: "In Singapore, a CV and a resume usually mean the same thing: a 1 to 2 page summary of your experience. When they differ, and what to send."
+h1: "CV vs resume: what is the difference?"
 lead: Two words, one document, most of the time. Here's when a CV and a resume really are different, and what a Singapore employer means when a job ad asks for a "CV".
 date: 2026-11-29
 updated: 2026-11-29

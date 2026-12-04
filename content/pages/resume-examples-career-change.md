@@ -1,6 +1,6 @@
 ---
 title: Career Change Resume Example (Mid-Career Switch)
-description: Career change resume examples for Singapore: teacher to data analyst, hospitality to customer success, with a hybrid layout and honest transferable skills.
+description: "Career change resume examples for Singapore: teacher to data analyst, hospitality to customer success, with a hybrid layout and honest transferable skills."
 h1: Career change resume example
 lead: Two career change resumes with a hybrid layout that puts your relevant projects and training first, and an honest way to show what carries over from your old field.
 path: /resume-examples/career-change

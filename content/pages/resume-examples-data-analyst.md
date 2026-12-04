@@ -1,6 +1,6 @@
 ---
 title: Data Analyst Resume Example (Entry Level) | Singapore
-description: Entry-level data analyst resume examples for Singapore: a fresh graduate and a career switcher, with notes on tools, portfolio projects and results to show.
+description: "Entry-level data analyst resume examples for Singapore: a fresh graduate and a career switcher, with notes on tools, portfolio projects and results to show."
 h1: Data analyst resume example
 lead: Two entry-level data analyst resumes, one from a fresh graduate and one from a career switcher, with notes on which tools, projects and results to put first.
 path: /resume-examples/data-analyst

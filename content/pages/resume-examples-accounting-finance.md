@@ -1,6 +1,6 @@
 ---
 title: Accounting & Finance Resume Examples (Singapore)
-description: Accounting and finance resume examples for Singapore: accounts executive, financial analyst and audit associate, with tips on qualifications and software.
+description: "Accounting and finance resume examples for Singapore: accounts executive, financial analyst and audit associate, with tips on qualifications and software."
 h1: Accounting and finance resume examples
 lead: Three accounting and finance resumes, an accounts executive, a financial analyst and an audit associate, with notes on qualifications, the standards you work with, and results to show.
 path: /resume-examples/accounting-finance

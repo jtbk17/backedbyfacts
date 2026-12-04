@@ -1,6 +1,6 @@
 ---
 title: Resume Examples for Singapore Jobs | Backed by Facts
-description: Professional, ATS-friendly resume examples for Singapore jobs: software, engineering, data, marketing, accounting and career change, with notes on each.
+description: "Professional, ATS-friendly resume examples for Singapore jobs: software, engineering, data, marketing, accounting and career change, with notes on each."
 h1: Resume examples for Singapore jobs
 lead: Professional, ATS-friendly resume examples for common roles in Singapore, from fresh graduates to career switchers, each with notes on what makes it work.
 path: /resume-examples

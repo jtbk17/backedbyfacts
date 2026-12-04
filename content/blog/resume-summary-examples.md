@@ -1,6 +1,6 @@
 ---
 title: Professional Resume Summary Examples (and How to Write One)
-description: Resume summary examples for every career stage: fresh graduate, early career, experienced, manager, career switcher and returning to work, with a formula.
+description: "Resume summary examples for every career stage: fresh graduate, early career, experienced, manager, career switcher and returning to work, with a formula."
 h1: Resume summary examples
 lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. Here's a simple formula, and examples for each stage of your career.
 date: 2026-11-29

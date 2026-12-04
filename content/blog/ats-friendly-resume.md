@@ -1,7 +1,7 @@
 ---
 title: What Is an ATS-Friendly Resume? Format & Checklist
 description: What an ATS-friendly resume is, how applicant tracking systems read it, the right format, common myths, and a checklist. A practical guide for Singapore.
-h1: ATS-friendly resume: what it means and the right format
+h1: "ATS-friendly resume: what it means and the right format"
 lead: Applicant tracking systems read your resume before a person does. Here's what they actually look for, which formatting trips them up, and how to make sure yours gets through cleanly.
 date: 2026-11-29
 updated: 2026-11-29

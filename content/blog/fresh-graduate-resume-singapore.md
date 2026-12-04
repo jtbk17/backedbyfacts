@@ -1,7 +1,7 @@
 ---
-title: Fresh Graduate Resume in Singapore: Guide & Example
+title: "Fresh Graduate Resume in Singapore: Guide & Example"
 description: How to write a one-page fresh graduate resume in Singapore using internships, projects, CCAs and NS, plus tips for university and scholarship applications.
-h1: Fresh graduate resume in Singapore: a step-by-step guide
+h1: "Fresh graduate resume in Singapore: a step-by-step guide"
 lead: You have more to put on a resume than you think. Here's how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
 date: 2026-11-29
 updated: 2026-12-04

@@ -1,6 +1,6 @@
 ---
 title: Marketing Resume Examples (Digital Marketing)
-description: Digital marketing resume examples for Singapore jobs: a performance marketer and a content and social marketer, with notes on which results and tools to show.
+description: "Digital marketing resume examples for Singapore jobs: a performance marketer and a content and social marketer, with notes on which results and tools to show."
 h1: Marketing resume examples
 lead: Two digital marketing resumes, one focused on SEO and paid ads, one on content and social media, with notes on the numbers and tools that hiring managers look for.
 path: /resume-examples/marketing

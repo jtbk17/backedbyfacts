@@ -1,5 +1,5 @@
 ---
-title: Hobbies and Interests on a Resume: What to Include
+title: "Hobbies and Interests on a Resume: What to Include"
 description: When to put hobbies and interests on your resume, which ones help, what to leave out, and how to word them, with examples for Singapore job seekers.
 h1: Hobbies and interests on a resume
 lead: A short interests line can help a thin resume or start an interview conversation. It can also waste space. Here's when to include one, what to write, and what to leave out.

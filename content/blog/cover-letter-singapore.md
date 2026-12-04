@@ -1,6 +1,6 @@
 ---
 title: Cover Letter Examples for Job Applications (Singapore)
-description: Cover letter examples for job applications in Singapore: a full sample, plus fresh graduate, career change and email versions, with a simple structure.
+description: "Cover letter examples for job applications in Singapore: a full sample, plus fresh graduate, career change and email versions, with a simple structure."
 h1: How to write a cover letter in Singapore, with examples
 lead: Many applications in Singapore don't ask for a cover letter. When one is asked for, or when you have a story your resume can't tell, a short, specific letter can tip the balance. Here's how to write one.
 date: 2026-11-29

@@ -1,6 +1,6 @@
 ---
-title: Skills to Put on a Resume: Examples for Singapore Jobs
-description: Which skills to put on your resume: hard and soft skill examples by field, how to show soft skills, how to format the skills section, and what to leave out.
+title: "Skills to Put on a Resume: Examples for Singapore Jobs"
+description: "Which skills to put on your resume: hard and soft skill examples by field, how to show soft skills, how to format the skills section, and what to leave out."
 h1: Skills to put on a resume
 lead: The best skills to put on your resume are the ones the job asks for and you can actually back up. Here's how to choose them, with examples by field and a simple way to format the section.
 date: 2026-11-29

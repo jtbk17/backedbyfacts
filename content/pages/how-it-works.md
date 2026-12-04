@@ -1,6 +1,6 @@
 ---
 title: How Our AI Resume Tailor Works | Backed by Facts
-description: See how Backed by Facts tailors your resume to a job description: import your resume, paste the job ad, and every line is checked against your real experience.
+description: "See how Backed by Facts tailors your resume to a job description: import your resume, paste the job ad, and every line is checked against your real experience."
 h1: How the AI resume tailor works
 lead: A tailored resume in a few minutes, where every line can be traced back to something you really did.
 path: /how-it-works

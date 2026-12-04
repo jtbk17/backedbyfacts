@@ -1,13 +1,13 @@
 ---
-title: Resume Format: Best Format, Fonts & Layout (Singapore)
-description: The best resume format for Singapore jobs: reverse-chronological layout, fonts and sizes, length, and what to leave off (photo, NRIC, age), with sources.
+title: "Resume Format: Best Format, Fonts & Layout (Singapore)"
+description: "The best resume format for Singapore jobs: reverse-chronological layout, fonts and sizes, length, and what to leave off (photo, NRIC, age), with sources."
 h1: The best resume format for Singapore jobs
 lead: Which layout to use, which fonts and sizes, how long it should be, and what to leave off. With links to the official guidance behind the photo, NRIC and age advice.
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
 tags: Resume format
-cta: Backed by Facts downloads your resume in this format: one column, no photo or NRIC, tailored to each job.
+cta: "Backed by Facts downloads your resume in this format: one column, no photo or NRIC, tailored to each job."
 cta_link: Build yours free →
 ---
 
