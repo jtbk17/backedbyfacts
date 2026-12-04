@@ -114,6 +114,25 @@
     var banner = document.querySelector(".consent");
     if (banner && id && !choice) banner.hidden = false;
 
+    // Mobile nav toggle
+    var menuBtn = document.querySelector(".menu-toggle");
+    var siteNav = document.getElementById("site-nav");
+    if (menuBtn && siteNav) {
+      menuBtn.addEventListener("click", function () {
+        var open = siteNav.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+      document.addEventListener("click", function (e) {
+        if (!siteNav.classList.contains("is-open")) return;
+        if (!menuBtn.contains(e.target) && !siteNav.contains(e.target)) {
+          siteNav.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Open menu");
+        }
+      });
+    }
+
     // Sticky "Get started free": shown once the header's own button has scrolled
     // out of view, hidden again over the footer (which has its own button).
     var sticky = document.querySelector(".sticky-cta");

@@ -36,12 +36,16 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar site-top">
 <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Backed by Facts</a>
-<nav class="site-links" aria-label="Site">
+<button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<nav id="site-nav" class="site-links" aria-label="Site">
 <a href="/how-it-works"{{navHow}}>How it works</a>
 <a href="/resume-templates"{{navTemplates}}>Templates</a>
 <a href="/resume-examples"{{navExamples}}>Examples</a>
 {{navBlog}}
 <a href="/faq"{{navFaq}}>FAQ</a>
+<a href="/app#/signin" class="site-nav-signin" data-cta-location="header">Sign in</a>
 </nav>
 <a href="/app#/signin" class="btn btn-sm btn-outline site-signin" data-cta-location="header">Sign in</a>
 <a href="/app" class="btn btn-sm btn-primary site-cta" data-cta-location="header">Get started free</a>
@@ -80,7 +84,7 @@
 <div class="footer-bottom"><span>© {{year}} Backed by Facts</span><span>Made in Singapore</span></div>
 </footer>
 <div class="consent" role="dialog" aria-label="Cookies" aria-live="polite" hidden>
-<p>We use Google Analytics cookies to see which pages help people. They're on unless you decline (in Europe, only if you accept), and they never see your facts or resumes. <a href="/privacy#website-analytics">Details</a></p>
+<p>We use Google Analytics to see which pages help visitors. <a href="/privacy#website-analytics">Details</a></p>
 <div class="consent-actions"><button type="button" class="btn btn-sm" data-consent="denied">Decline</button><button type="button" class="btn btn-primary btn-sm" data-consent="granted">Accept</button></div>
 </div>
 <a href="/app" class="btn btn-primary sticky-cta" data-cta-location="sticky" hidden>Get started free <span aria-hidden="true">→</span></a>
