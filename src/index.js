@@ -66,6 +66,49 @@ const APP_CSP =
 const PUBLIC_CSP =
   `default-src 'self'; script-src 'self' https://www.googletagmanager.com ${CF_ANALYTICS_SCRIPT}; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS} ${CF_ANALYTICS_BEACON}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
 // /admin: Decap CMS loaded from CDN; needs GitHub API access to read/write content.
+const ADMIN_CMS_CONFIG = `\
+backend:
+  name: github
+  repo: jtbk17/backedbyfacts
+  branch: main
+  base_url: https://backedbyfacts.com
+  auth_endpoint: /admin/oauth/auth
+
+media_folder: public/img/blog
+public_folder: /img/blog
+
+collections:
+  - name: blog
+    label: Blog posts
+    folder: content/blog
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Meta description, name: description, widget: string}
+      - {label: "Page heading (H1)", name: h1, widget: string, required: false, hint: "Leave blank to use the Title"}
+      - {label: Lead paragraph, name: lead, widget: string, required: false}
+      - {label: Publish date, name: date, widget: date, format: "YYYY-MM-DD", date_format: "DD MMM YYYY"}
+      - {label: Updated date, name: updated, widget: date, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", required: false}
+      - {label: Author, name: author, widget: string, default: "Backed by Facts"}
+      - {label: "Tags (comma-separated)", name: tags, widget: string, required: false, hint: "e.g. Resume writing, ATS, Fresh graduates"}
+      - {label: CTA text, name: cta, widget: string, required: false}
+      - {label: CTA link text, name: cta_link, widget: string, required: false}
+      - {label: Body, name: body, widget: markdown}
+  - name: pages
+    label: Pages
+    folder: content/pages
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Meta description, name: description, widget: string}
+      - {label: "Page heading (H1)", name: h1, widget: string, required: false, hint: "Leave blank to use the Title"}
+      - {label: Lead paragraph, name: lead, widget: string, required: false}
+      - {label: URL path, name: path, widget: string, hint: "e.g. /how-it-works"}
+      - {label: Parent path, name: parent, widget: string, required: false, hint: "e.g. /resume-examples"}
+      - {label: Body, name: body, widget: markdown}
+`;
 const ADMIN_CSP =
   `default-src 'self'; script-src 'self' https://unpkg.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' https://unpkg.com 'unsafe-inline'; img-src 'self' data: blob: https://*.githubusercontent.com; connect-src 'self' https://api.github.com https://uploads.github.com https://objects.githubusercontent.com; frame-ancestors 'none'; base-uri 'none'; object-src 'none'`;
 
@@ -553,6 +596,7 @@ export default {
     }
     if (url.pathname === "/admin/oauth/auth") return handleOAuthAuth(url, env);
     if (url.pathname === "/admin/oauth/callback") return handleOAuthCallback(url, env);
+    if (url.pathname === "/admin/config.yml") return new Response(ADMIN_CMS_CONFIG, { headers: { "content-type": "text/yaml; charset=utf-8", "x-robots-tag": "noindex, nofollow" } });
     return servePage(request, env, url);
   },
 };
