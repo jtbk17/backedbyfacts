@@ -71,8 +71,6 @@ backend:
   name: github
   repo: jtbk17/backedbyfacts
   branch: main
-  base_url: https://backedbyfacts.com
-  auth_endpoint: /admin/oauth/auth
 
 media_folder: public/img/blog
 public_folder: /img/blog
