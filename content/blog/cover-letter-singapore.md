@@ -4,7 +4,7 @@ description: Cover letter examples for job applications in Singapore: a full sam
 h1: How to write a cover letter in Singapore, with examples
 lead: Many applications in Singapore don't ask for a cover letter. When one is asked for, or when you have a story your resume can't tell, a short, specific letter can tip the balance. Here's how to write one.
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-04
 author: Backed by Facts
 tags: Job applications, Career change
 cta: Backed by Facts writes a cover letter for a specific job from your real experience, and checks every sentence against your facts.
@@ -13,7 +13,7 @@ cta_link: Write yours free →
 
 Plenty of job seekers in Singapore never write a cover letter. Many online applications don't ask for one, and recruiters are busy.
 
-So is it worth the effort? Sometimes very much so. Sometimes not at all. This guide covers both, and gives you a structure and an example for when you do need one.
+So is it worth the effort? Sometimes very much so. Sometimes not at all. This guide covers both, and gives you a structure and cover letter examples for a job application—from an experienced hire to a fresh graduate—for when you do need one.
 
 ## Do you need a cover letter?
 
@@ -78,9 +78,9 @@ Why it works:
 
 ## More cover letter examples
 
-Three more samples for common situations. Names and companies are made up; adapt the structure, not the words.
+Four samples for common situations. All names and companies are made up; adapt the structure, not the words.
 
-### Fresh graduate
+### Example: fresh graduate (data analyst)
 
 > Dear Hiring Manager,
 >
@@ -95,7 +95,7 @@ Three more samples for common situations. Names and companies are made up; adapt
 > Yours sincerely,
 > Alicia Lim
 
-### Career change
+### Example: career change (hospitality to customer success)
 
 > Dear Mr Lim,
 >
@@ -110,7 +110,29 @@ Three more samples for common situations. Names and companies are made up; adapt
 > Yours sincerely,
 > Marcus Lim
 
-### Short email application
+### Example: experienced hire (finance executive)
+
+> Dear Ms Phua,
+>
+> I'd like to apply for the Senior Finance Executive role at Meridian Holdings. I have five years in management accounting, most recently building the monthly forecast model used by four country teams at a regional distributor.
+>
+> Two areas feel especially relevant. First, I cut our monthly close cycle from eight working days to five by automating data pulls from our ERP into the consolidation template—similar to the reporting improvements your job ad describes. Second, I prepare variance reports for the regional finance director each month, so I am used to presenting numbers quickly and fielding questions from senior stakeholders.
+>
+> I am drawn to Meridian Holdings because your finance team supports both a Singapore entity and regional subsidiaries. That is the kind of multi-entity environment I want to grow in.
+>
+> Thank you for your time. I would welcome a conversation at your convenience.
+>
+> Yours sincerely,
+> Rachel Tan
+
+Why it works:
+
+- **The opening names a specific achievement** (the forecast model, four country teams) rather than years of experience alone.
+- **Both evidence paragraphs connect to the job ad.** The reporting overhaul is explicitly linked to the ad's language; stakeholder communication is mentioned because the role is senior.
+- **The company paragraph is specific.** A multi-entity structure is not generic—another employer might not share it.
+- **No real company names.** Meridian Holdings and all other employers in these examples are made up.
+
+### Example: short email application (operations role)
 
 When you apply by email, the email itself can be the cover letter. Keep it shorter:
 

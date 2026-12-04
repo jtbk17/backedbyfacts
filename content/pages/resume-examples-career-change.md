@@ -68,6 +68,18 @@ Singapore · +65 9XXX XXXX · marcus.lim@example.com
 
 **Skills.** Customer communication, issue tracking, staff training, Excel
 
+## Resume summary for a career change
+
+A career change summary has one job: make it clear in two lines what you're applying for and why you're a credible candidate despite a different background. Name the new field first, then the experience that transfers most directly.
+
+> Former secondary school teacher moving into instructional design. Eight years building structured lessons and assessments, plus an instructional design certificate completed this year. Looking for roles creating learning content for adult professionals.
+
+> Finance executive with six years in financial planning and analysis, moving into human resources. Hands-on involvement in annual headcount reviews and performance cycles across two companies. Completing IHRP-CP this year.
+
+Both name the destination in the first line, ground the crossover in something specific, and are honest about what is still new ("completing this year"). Neither overstates the old role to sound like the new field.
+
+For full career change resumes using the hybrid layout, see the two examples above.
+
 ## How to write a career change resume
 
 - **Name the new field in your summary.** A recruiter should know in one line what you're applying for and why you're credible.

@@ -4,7 +4,7 @@ description: Resume summary examples for every career stage: fresh graduate, ear
 h1: Resume summary examples
 lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. Here's a simple formula, and examples for each stage of your career.
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-04
 author: Backed by Facts
 tags: Resume writing, Career change
 cta: Get a summary written for each job from your own facts, with every number and tool checked against what you've done.
@@ -62,6 +62,44 @@ All names and companies are made up.
 ### Returning to work
 
 > Marketing executive returning after a three-year career break. Five years of experience in email and social campaigns before the break, and recently completed a Google Analytics 4 course to update my skills.
+
+## Resume summary for experienced professionals
+
+If you have five or more years in a field, your summary should do three things your earlier ones didn't: show progression, name the scope of your most recent role, and lead with a concrete result rather than a job title.
+
+> Human Resources manager with seven years in recruitment and employee relations for a mid-sized manufacturer. Built a structured interview process that improved consistency across hiring teams. IHRP-CP certified.
+
+> Property executive with four years managing a portfolio of 18 commercial strata units. Maintained full occupancy across the portfolio for two consecutive years and drafted all tenancy and lease renewal agreements.
+
+Both examples open with the role and years, say what kind of environment (manufacturer, commercial property), and close with a concrete result. Neither claims anything that couldn't be backed up in an interview.
+
+## How to write a career summary
+
+A career summary (also called a professional summary or CV summary) is a short paragraph at the top of your resume. The goal is to give a recruiter one clear reason to keep reading, using real evidence instead of personality adjectives.
+
+The clearest way to write one is to start with a weak draft and tighten it step by step.
+
+**Before:**
+> Experienced marketing professional with strong communication skills and a passion for brand storytelling. Dedicated team player who thrives in fast-paced environments.
+
+This tells the reader nothing specific. Any applicant from any industry could have written it.
+
+**After:**
+> Digital marketing manager with five years in e-commerce. Led a team of four to launch a loyalty programme that increased repeat purchases. Comfortable managing agencies, media budgets and analytics in equal measure.
+
+The rewrite names the industry, the team size, the kind of result, and the mix of work—all things that match a specific job ad.
+
+---
+
+**Before:**
+> Accountant with extensive experience in financial reporting and stakeholder management, known for delivering results and adding value.
+
+**After:**
+> Financial controller with eight years in corporate reporting for a regional distributor. Consolidated accounts across three entities, led the annual audit process, and cut the month-end close from ten days to seven.
+
+The same structure: specific role, context, two or three things the person actually does, one result.
+
+If you are writing for a specific job, check the job ad before you finalise your summary. The words the employer uses ("stakeholder reporting", "process improvement", "cross-functional teams") are worth using in your summary—where they are true for you.
 
 ## Summary vs objective
 

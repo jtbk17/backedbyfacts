@@ -4,7 +4,7 @@ description: How to write a one-page fresh graduate resume in Singapore using in
 h1: Fresh graduate resume in Singapore: a step-by-step guide
 lead: You have more to put on a resume than you think. Here's how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-04
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
 cta: Turn your internships, projects and CCAs into a resume tailored to each job, with every line checked against what you've actually done.
@@ -136,7 +136,7 @@ If the job asks for Power BI and you've only used Tableau, don't write Power BI.
 
 There's more on this in [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description).
 
-## Resumes for university and scholarship applications
+## Scholarship resume example: university and programme applications
 
 Some of you are reading this before your degree, not after it: applying for a university place, a scholarship, or a programme that asks for a resume or CV. The same principles apply, with a different emphasis.
 
@@ -153,6 +153,26 @@ A short example of a scholarship-style section:
 > - Volunteer tutor: teach mathematics to 2 lower-secondary students every week for a year
 
 For a simple objective line that suits these applications, see our [resume objective examples](/blog/resume-objective-examples). The [fresh graduate resume template](/resume-templates) puts education first and works for these applications too.
+
+## Your resume right after graduation
+
+The moment you graduate, three things on your resume need a quick update.
+
+**Change "expected graduation" to your actual date.** Write the month and year: "June 2026". Remove any "expected" in brackets.
+
+**Switch your email address.** Your school email may stop working after graduation. If you haven't set up a personal one, do that now and use it on every application.
+
+**Move "in progress" items to "complete".** Any course or certification you finished during your studies is now done. Update the phrasing.
+
+Everything else stays. Your internships, projects and CCAs are still your strongest material. Keep them exactly where they are.
+
+### If you're still searching a few months after graduation
+
+A short gap between graduation and your first job is common. If you've been doing something useful in that time—a short course, a freelance project, temp work, volunteering—add it to the relevant section. A line is enough:
+
+> *Freelance content writing, 2 clients, Jul – Oct 2026*
+
+If you haven't done anything specific, leave the gap blank. If an interviewer asks, "I was focused on my job search" is a straight answer. Don't invent activity that didn't happen.
 
 ## A sample layout
 

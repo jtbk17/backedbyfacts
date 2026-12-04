@@ -4,7 +4,7 @@ description: When a resume objective makes sense (internships, scholarships, fir
 h1: Resume objective examples
 lead: A resume objective says what you're aiming for. It's useful in a few situations, and a summary is better in most others. Here's how to tell, with examples.
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-04
 author: Backed by Facts
 tags: Resume writing, Fresh graduates, Career change
 cta: Backed by Facts writes the opening lines for each job from your real experience, and flags anything it can't back up.
@@ -60,6 +60,25 @@ All names are made up.
 ### Part-time or contract work
 
 > Final-year polytechnic student looking for part-time retail work on weekends. Two years of weekend experience at a bubble tea shop, including handling cash and training new staff.
+
+## Career objective for a job application
+
+A job application objective is slightly different from an internship or scholarship one. By the time you are applying for a full-time role, you usually have something to show—a qualification, a project, some relevant experience—so the objective should lead with that, not only state what you want.
+
+Keep it to two sentences: the first names the role and what you bring, the second gives one specific thing that makes you a credible candidate.
+
+Three examples that work for most industries:
+
+> **Executive-level, any field**
+> Graduate with an accountancy degree and a completed internship at a mid-sized audit firm, applying for roles in accounting or audit. Bring hands-on experience testing receivables and fixed assets across three client engagements.
+
+> **Pivoting industries, some experience**
+> Sales executive with four years in retail, now applying for business development roles in professional services. Bring experience managing a pipeline of clients, writing proposals and presenting to decision-makers.
+
+> **Re-entering the workforce**
+> Experienced HR executive returning to full-time work after a career break, looking for a generalist role in a mid-sized company. Recently completed an updated employment law course and have kept my IHRP certification active.
+
+Each objective names the role, the evidence, and one line that makes the application credible. None of them mentions growth, passion or career challenges. For career-stage examples, see the sections above. If you already have relevant work experience in the field you're applying to, a [resume summary](/blog/resume-summary-examples) is usually a stronger opener.
 
 ## Where it goes
 

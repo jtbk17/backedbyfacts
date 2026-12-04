@@ -81,6 +81,33 @@ Singapore · +65 9XXX XXXX · daniel.lee@example.com
 
 **Skills.** SFRS, audit sampling, Excel
 
+## Example 4: bank teller / branch customer service officer
+
+**Priya Nair**\
+Singapore · +65 9XXX XXXX · priya.nair@example.com
+
+**Summary.** Customer service officer at a retail bank branch with two years of experience handling daily teller transactions and account enquiries. Accurate in cash management and comfortable with basic KYC procedures and product referrals.
+
+**Experience**
+
+*Customer Service Officer (Teller), Riverview Retail Bank, 2024 – Present*
+
+- Process cash deposits, withdrawals and fund transfers at the counter for walk-in customers
+- Conduct daily cash balancing at shift end and maintain accurate transaction records
+- Carry out basic KYC checks for new account openings under branch supervision
+- Refer customers to the appropriate team for loans, cards and investment products
+
+*Retail Sales Associate, Harbourfront Electronics, 2022 – 2024*
+
+- Assisted customers on the shop floor and processed transactions on the POS system
+- Trained two new staff members on the POS and returns procedure
+
+**Education.** Diploma in Banking and Finance, Temasek Polytechnic, 2022
+
+**Skills.** Cash handling, customer service, KYC basics, MS Office
+
+**Why it works:** The title covers both names Singapore employers use for this role. The summary gives scope without invented statistics. Cash accuracy and KYC checks are the two things any branch manager reads for first. The earlier retail role shows existing customer-facing experience—a natural step into branch banking.
+
 ## Tips for accounting and finance resumes
 
 - **Put your qualification where it's seen.** ACCA, a degree in accountancy, or the Singapore CA Qualification belongs in your summary and under Certifications. If you're part-way through, say which papers or modules you've completed.

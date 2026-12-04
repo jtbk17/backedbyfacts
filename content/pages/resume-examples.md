@@ -21,6 +21,17 @@ Every person and company in these examples is made up. The format, level of deta
 | [Accounting and finance](/resume-examples/accounting-finance) | Accounts executive, financial analyst, audit associate |
 | [Career change](/resume-examples/career-change) | Teacher to data analyst, hospitality to customer success; hybrid layout |
 
+## Entry-level resume examples
+
+Starting out or still building your first years of experience? These pages include examples written for early-career candidates.
+
+- [Data analyst](/resume-examples/data-analyst) — includes a fresh graduate example built around internship projects and tools, with no prior full-time experience.
+- [Software engineer](/resume-examples/software-engineer) — includes a junior example with a portfolio and GitHub links.
+- [Accounting and finance](/resume-examples/accounting-finance) — includes an audit associate example straight out of a business or accountancy degree.
+- [Career change](/resume-examples/career-change) — useful if you have a degree in an unrelated field and are applying for your first role in a new one.
+
+For a step-by-step guide on writing a resume from scratch, see the [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore).
+
 ## Operations executive (logistics)
 
 **Siti Rahman**\
