@@ -134,8 +134,14 @@ async function handleOAuthCallback(url, env) {
   const html = `<!doctype html><html><body><script>(function(){
   var m=${JSON.stringify(msg)};
   if(window.opener){window.opener.postMessage(m,location.origin);window.close();return;}
-  try{var bc=new BroadcastChannel("decap-oauth");bc.postMessage(m);bc.close();}catch(e){}
-  setTimeout(function(){window.close();},1500);
+  try{
+    var bc=new BroadcastChannel("decap-oauth");
+    var done=false;
+    bc.onmessage=function(e){if(e.data==="decap-oauth:ack"&&!done){done=true;bc.close();window.close();}};
+    bc.postMessage(m);
+    // Fallback: close after 10 s if admin page never acks
+    setTimeout(function(){if(!done){done=true;bc.close();window.close();}},10000);
+  }catch(e){setTimeout(function(){window.close();},1500);}
 })();<\/script></body></html>`;
   return new Response(html, {
     headers: {

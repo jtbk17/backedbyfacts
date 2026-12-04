@@ -14,8 +14,11 @@
   try {
     var bc = new BroadcastChannel("decap-oauth");
     bc.onmessage = function(e) {
+      if (e.data === "decap-oauth:ack") return;
       // dispatchEvent is synchronous — fires before Decap CMS's popup-closed timer
       window.dispatchEvent(new MessageEvent("message", { data: e.data, origin: location.origin }));
+      // Tell the popup the message was received so it can close
+      bc.postMessage("decap-oauth:ack");
     };
   } catch(e) {}
 })();
