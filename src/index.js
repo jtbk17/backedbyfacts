@@ -171,20 +171,13 @@ async function handleOAuthCallback(url, env) {
     ? `success:${JSON.stringify({ token, provider: "github" })}`
     : `error:${JSON.stringify({ message: "Token exchange failed" })}`;
   const msg = `authorization:github:${payload}`;
-  // GitHub sets COOP: same-origin on its own pages, which severs window.opener when
-  // the popup passes through github.com. Use BroadcastChannel so the admin page
-  // receives the token without needing window.opener.
+  // GitHub sets COOP: same-origin, permanently severing window.opener once the popup
+  // passes through github.com. Write the token to localStorage instead; the admin
+  // page picks it up via a 'storage' event (fires cross-window for same-origin writes).
   const html = `<!doctype html><html><body><script>(function(){
   var m=${JSON.stringify(msg)};
-  if(window.opener){window.opener.postMessage(m,location.origin);window.close();return;}
-  try{
-    var bc=new BroadcastChannel("decap-oauth");
-    var done=false;
-    bc.onmessage=function(e){if(e.data==="decap-oauth:ack"&&!done){done=true;bc.close();window.close();}};
-    bc.postMessage(m);
-    // Fallback: close after 10 s if admin page never acks
-    setTimeout(function(){if(!done){done=true;bc.close();window.close();}},10000);
-  }catch(e){setTimeout(function(){window.close();},1500);}
+  try{localStorage.setItem('sveltia-cms-auth-token',m);}catch(e){}
+  window.close();
 })();<\/script></body></html>`;
   return new Response(html, {
     headers: {

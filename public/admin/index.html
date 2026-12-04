@@ -7,6 +7,46 @@
 <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<script>
+// Relay the GitHub OAuth token from the popup back to Sveltia CMS.
+// window.opener is severed when the popup passes through GitHub (COOP: same-origin),
+// so the popup writes the token to localStorage and we forward it here via the
+// 'storage' event (fires cross-window for same-origin writes).
+(function () {
+  var authPopup = null;
+  var sveltiaHandler = null;
+
+  // 1. Intercept window.open to capture the popup reference.
+  var _origOpen = window.open;
+  window.open = function (url) {
+    var w = _origOpen.apply(window, arguments);
+    if (typeof url === 'string' && url.indexOf('/admin/oauth/auth') !== -1) {
+      authPopup = w;
+      // 2. The very next message listener Sveltia registers (with an AbortController
+      //    signal) is its auth handler. Capture it and restore the original.
+      var _origAdd = window.addEventListener;
+      window.addEventListener = function (type, handler, opts) {
+        if (type === 'message' && opts && opts.signal) {
+          sveltiaHandler = handler;
+          window.addEventListener = _origAdd;
+        }
+        return _origAdd.apply(window, arguments);
+      };
+    }
+    return w;
+  };
+
+  // 3. When the popup writes the token, forward it to Sveltia's captured handler.
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'sveltia-cms-auth-token' || !e.newValue) return;
+    var msg = e.newValue;
+    try { localStorage.removeItem('sveltia-cms-auth-token'); } catch (_) {}
+    if (sveltiaHandler && authPopup) {
+      sveltiaHandler({ source: authPopup, origin: location.origin, data: msg });
+    }
+  });
+})();
+</script>
 <script type="module" src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
 </body>
 </html>
