@@ -72,7 +72,7 @@ You have more skills than you think. Look at:
 - **CCAs, volunteering and NS:** organising events, managing a budget, leading a team, training others.
 - **Courses you've taken on your own:** online certificates, or SkillsFuture courses with a certificate you can name.
 
-Then back each skill up with a line from one of those experiences. Our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how.
+Then back each skill up with a line from one of those experiences. Our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how. For activities, clubs and CCAs, see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume).
 
 ## How to format your skills section
 
@@ -98,4 +98,4 @@ Example:
 
 The strongest skills sections aren't the longest. They're the ones where every skill listed is proved somewhere else on the page.
 
-That's how [Backed by Facts](/how-it-works) builds your resume: it compares the job ad with your real experience, shows which required skills you've backed up and which you haven't, and never adds a skill you don't have a fact for. [Try it free](/app).
+That's how [the resume tailor works](/how-it-works): it compares the job ad with your real experience, shows which required skills you've backed up and which you haven't, and never adds a skill you don't have a fact for. [Try it free](/app).

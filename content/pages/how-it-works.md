@@ -18,7 +18,7 @@ Your **fact bank** is a list of short, true statements about your work: "Built 6
 
 ## 2. Paste a job
 
-Paste the job ad, or a link from MyCareersFuture or most company career pages. The app reads what the job asks for: must-have skills, nice-to-haves and the main duties.
+Paste the job ad, or a link from MyCareersFuture or most company career pages. The app reads what the job asks for: must-have skills, nice-to-haves and the main duties. See our guide on [how to tailor your resume to a job description](/blog/tailor-resume-to-job-description) for the method the app uses.
 
 ![The Tailor to a job screen with a job ad pasted in](/img/how-job.png "728x768")
 
@@ -31,7 +31,7 @@ The AI picks your most relevant facts and rewords them for the job. Then **our o
 - **years** must fall within the dates of that job;
 - one line can't **mix two employers'** achievements.
 
-A line that passes is marked as backed by your facts. A line that doesn't is **highlighted with the reason**, and you decide: edit it, link the right fact, use your original wording, remove it, or keep it anyway.
+A line that passes is marked as backed by your facts. A line that doesn't is **highlighted with the reason**, and you decide: edit it, link the right fact, use your original wording, remove it, or keep it anyway. More on editing: [edit your resume online](/edit-resume-online).
 
 ![A tailored resume in the app, with one line opened to show the fact behind it](/img/resume-demo.png "728x756")
 
@@ -48,12 +48,12 @@ You get a **job match** score based on how many of the job's requirements your f
 
 ## 5. Download
 
-Download a clean, single-column **PDF or Word** file in a Classic or Compact layout. It's easy for applicant tracking systems (ATS) to read and has no photo, NRIC or date of birth. Downloads wait until every flagged line has been handled.
+Download a clean, single-column **PDF or Word** file in a Classic or Compact layout. It's easy for applicant tracking systems (ATS) to read and has no photo, NRIC or date of birth. Downloads wait until every flagged line has been handled. Want to check a resume you already have? Try the [ATS resume checker](/ats-resume-checker). If you'd rather start from a file, our [resume format PDF or Word](/resume-templates) templates are free.
 
 ![The download bar: Classic layout, and the PDF and Word buttons locked while 1 line needs attention](/img/how-download.png "728x177")
 
 ## Your data
 
-Your facts and resumes are private to you. They're never used to train AI models, and you can download or delete everything from your account page. [Read the privacy policy](/privacy).
+Your facts and resumes are private to you. They're never used to train AI models, and you can download or delete everything from your account page. [Read the privacy policy](/privacy) or see the [frequently asked questions](/faq).
 
 [Get started free →](/app)

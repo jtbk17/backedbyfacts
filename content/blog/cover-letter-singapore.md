@@ -95,6 +95,8 @@ Four samples for common situations. All names and companies are made up; adapt t
 > Yours sincerely,
 > Alicia Lim
 
+More on writing a [fresh graduate resume in Singapore](/blog/fresh-graduate-resume-singapore), including internships, projects and CCAs.
+
 ### Example: career change (hospitality to customer success)
 
 > Dear Mr Lim,
@@ -163,8 +165,8 @@ If you know the hiring manager's name, use it: "Dear Ms Tan" or "Dear Mr Lim". I
 
 ## Format and sending
 
-- Use the same font and header as your resume so they look like a set.
-- Save it as a PDF unless the employer asks for Word.
+- Use the same font and header as your resume so they look like a set. See our [Singapore resume format guide](/blog/resume-format-singapore) for fonts and layout.
+- Save it as a PDF unless the employer asks for Word. If you need a clean layout, start from one of our [printable resume templates](/resume-templates).
 - Name the file clearly: *Marcus_Ong_Cover_Letter.pdf*.
 - If you're applying by email, the cover letter can be the email itself, with your resume attached.
 

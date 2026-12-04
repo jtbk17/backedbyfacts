@@ -151,7 +151,7 @@ A simple test: open your PDF, select all the text, and paste it into a plain tex
 
 One "master" resume is a good start. But the resumes that get interviews are usually tailored: they lead with the experience that matches the job and use the same words the job ad uses, where those words are true for you.
 
-That doesn't mean rewriting from scratch every time, and it never means inventing skills. We've written a separate guide on [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description). For more on getting past screening software, see our guide to the [ATS-friendly resume](/blog/ats-friendly-resume), and for finished examples, our [resume examples for Singapore jobs](/resume-examples).
+That doesn't mean rewriting from scratch every time, and it never means inventing skills. We've written a separate guide on [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description). For more on getting past screening software, see our guide to the [ATS-friendly resume](/blog/ats-friendly-resume), and for finished examples, our [resume examples for Singapore jobs](/resume-examples). Or if you already have a resume to adjust, [edit it online](/edit-resume-online) without reformatting the original file.
 
 ## A quick checklist before you send it
 

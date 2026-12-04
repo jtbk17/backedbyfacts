@@ -43,7 +43,7 @@ Download your resume as a Word (.docx) or PDF file, free. Both are single-column
 - **Choose from dozens of designs.** There are two layouts, both built to be read reliably by screening software.
 - **Write cover letters.** That's not available yet; for now, see our [cover letter examples](/blog/cover-letter-singapore).
 
-If you'd rather edit a template by hand in Word or Google Docs, download one of our [free resume templates](/resume-templates) instead.
+If you'd rather edit a template by hand in Word or Google Docs, download one of our [resume templates in Word and PDF](/resume-templates) instead.
 
 ## Your data
 

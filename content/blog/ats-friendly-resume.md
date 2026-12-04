@@ -112,7 +112,7 @@ Fresh graduates often move Education above Experience. Everyone should leave off
 
 ## Start from a layout that already works
 
-You don't need to build this format from scratch. Our [free ATS resume template in Word and PDF](/ats-resume-template) is a single-column layout with guidance on every line, or pick from our [free resume templates](/resume-templates) for one-page, fresh graduate and career change versions. You can also browse [resume examples for Singapore jobs](/resume-examples) to see how finished resumes look.
+You don't need to build this format from scratch. Our [free ATS resume template in Word and PDF](/ats-resume-template) is a single-column layout with guidance on every line, or pick from our [free resume templates](/resume-templates) for one-page, fresh graduate and career change versions. You can also browse [resume examples for Singapore jobs](/resume-examples) to see how finished resumes look. For common questions about ATS checkers and resume tailoring, see the [resume and ATS FAQ](/faq).
 
 ## ATS-friendly resume checklist
 

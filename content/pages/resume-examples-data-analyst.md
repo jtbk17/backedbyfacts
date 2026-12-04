@@ -81,5 +81,7 @@ Singapore · +65 9XXX XXXX · grace.teo@example.com
 - [Software engineer resume examples](/resume-examples/software-engineer)
 - [Career change resume example](/resume-examples/career-change)
 - [Marketing resume examples](/resume-examples/marketing), for marketing analytics roles
+- [Accounting and finance resume examples](/resume-examples/accounting-finance)
+- [Engineering resume examples](/resume-examples/engineer): civil, mechanical and electrical
 
-Starting out? Read our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore), get a [free resume template](/resume-templates), or build a tailored resume for each job with [Backed by Facts](/app), free.
+Starting out? Read our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore), get a [printable resume template](/resume-templates), or build a tailored resume for each job with [Backed by Facts](/app), free.

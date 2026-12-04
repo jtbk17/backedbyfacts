@@ -74,6 +74,6 @@ For students and fresh graduates, CCAs and leadership roles often deserve their 
 
 ## Make it true
 
-Only list interests you really have. An interviewer who shares your "hobby" will find out in one question. That's the same rule we use for everything else in [Backed by Facts](/how-it-works): every line on your resume should be something you can back up.
+Only list interests you really have. An interviewer who shares your "hobby" will find out in one question. That's the same rule as [how Backed by Facts works](/how-it-works): every line on your resume should be something you can back up.
 
 Want a layout with a place for interests and activities? The [fresh graduate resume template](/resume-templates) puts projects and CCAs right after your experience. Or [build your resume free](/app) from your real experience.

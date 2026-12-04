@@ -122,4 +122,4 @@ Singapore · +65 9XXX XXXX · priya.nair@example.com
 - [Data analyst resume examples](/resume-examples/data-analyst)
 - [Career change resume example](/resume-examples/career-change)
 
-Get the layout from our [free resume templates](/resume-templates), or build a tailored resume for each job with [Backed by Facts](/app), free.
+Get the layout from our [printable resume templates](/resume-templates), or build a tailored resume for each job with [Backed by Facts](/app), free.

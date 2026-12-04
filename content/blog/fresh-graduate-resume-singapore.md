@@ -56,7 +56,7 @@ A good summary tells the reader what you are and what you're aiming for, using e
 **Better:**
 > Business Analytics graduate (NUS) with two data internships. Built Tableau dashboards used by 14 outlet managers and automated a weekly stock report in Python.
 
-The second one is still short. But it gives a recruiter a reason to keep reading.
+The second one is still short. But it gives a recruiter a reason to keep reading. For more examples and a simple formula, see our [resume summary examples](/blog/resume-summary-examples).
 
 ## Step 4: Education goes near the top
 

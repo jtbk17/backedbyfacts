@@ -66,6 +66,7 @@ For almost every job in Singapore: a resume, even if the ad says "CV". Keep it t
 - Start from a free [ATS-friendly resume template](/ats-resume-template)
 - See finished [resume examples for Singapore jobs](/resume-examples)
 - Learn how to [tailor your resume to a job description](/blog/tailor-resume-to-job-description)
+- Write a strong opening with our [resume summary examples](/blog/resume-summary-examples)
 
 ---
 

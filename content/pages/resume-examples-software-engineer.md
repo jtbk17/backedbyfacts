@@ -84,5 +84,6 @@ Singapore · +65 9XXX XXXX · priya.nair@example.com
 - [Data analyst resume examples](/resume-examples/data-analyst), for data roles
 - [Engineering resume examples](/resume-examples/engineer): civil, mechanical and electrical
 - [Career change resume example](/resume-examples/career-change), if you're moving into tech
+- [Accounting and finance resume examples](/resume-examples/accounting-finance)
 
-Want the layout as a file? Use one of our [free resume templates](/resume-templates). Or build a tailored version for each job from your real experience with [Backed by Facts](/app), free.
+Want the layout as a file? Use one of our [printable resume templates](/resume-templates). Or build a tailored version for each job from your real experience with [Backed by Facts](/app), free.

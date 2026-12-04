@@ -25,7 +25,7 @@ A recruiter reading resumes for a busy role doesn't read each one closely. They 
 
 Many employers also use an applicant tracking system (ATS) to search and filter applications. These systems are better at matching wording than at understanding meaning. If the job ad says "stakeholder management" and your resume says "worked with department heads", a person might connect the two. A keyword search might not.
 
-So tailoring does two things. It puts your most relevant experience where people look first, and it describes that experience in the words the employer is using.
+So tailoring does two things. It puts your most relevant experience where people look first, and it describes that experience in the words the employer is using. For the basics of an [ATS-friendly resume format](/blog/ats-friendly-resume), see our separate guide.
 
 ## Step 1: Read the job ad properly
 
@@ -59,7 +59,7 @@ Before changing a single word, move things around.
 - Within each role, put the bullets that match the job first. Recruiters read the first two or three bullets of a role. Often that's all they read.
 - Move skills the job asks for to the start of your skills list.
 
-Reordering alone often makes a resume feel noticeably more relevant, and it involves zero risk of overstating anything.
+Reordering alone often makes a resume feel noticeably more relevant, and it involves zero risk of overstating anything. If your summary needs updating to match the new order, see our [resume summary examples](/blog/resume-summary-examples) for a simple formula.
 
 ## Step 4: Reword using the employer's language, where it's true
 
@@ -109,7 +109,7 @@ What you shouldn't do is add the keyword anyway. "Familiar with Python" on a res
 
 Tailoring often means *removing* things. That retail job from four years ago may not need three bullets for a data analyst role. One line, or none, might be better. Every line that doesn't relate to this job is a line that pushes down something that does.
 
-Keep your resume to one page if you're early in your career, two at most for most roles.
+Keep your resume to one page if you're early in your career, two at most for most roles. If you need a clean layout to work from, download a [resume template PDF](/resume-templates).
 
 ## Step 7: Check it like a stranger would
 
@@ -119,6 +119,8 @@ Before you send it, read the resume next to the job ad.
 - Does every bullet describe something you really did?
 - Is every number, tool and job title accurate?
 - Could you talk about any line for two minutes in an interview?
+
+You can also [check which of a job ad's skills your resume shows](/ats-resume-checker) using our free ATS checker—useful once you've completed the other steps.
 
 If a line fails that last test, fix it or cut it.
 
@@ -139,7 +141,7 @@ That last point is the one people get wrong. "Led HubSpot email campaigns" would
 
 ## How long should tailoring take?
 
-Once you have a solid master resume, tailoring for a single job usually takes 15 to 30 minutes by hand. Most of that time goes into steps 1 and 2: reading the ad carefully and matching requirements to evidence. That's time well spent. It's also good preparation for the interview.
+Once you have a solid master resume, tailoring for a single job usually takes 15 to 30 minutes by hand. Most of that time goes into steps 1 and 2: reading the ad carefully and matching requirements to evidence. That's time well spent. It's also good preparation for the interview. If you have an existing resume to work from, [edit it online](/edit-resume-online) without reformatting the original file. To have the app do the matching and checking, see [how Backed by Facts tailors a resume without inventing anything](/how-it-works).
 
 ## The short version
 

@@ -86,7 +86,7 @@ The objective sits right under your name and contact details, where a summary wo
 
 ## Make the rest of the resume back it up
 
-An objective sets up a promise; the rest of the page has to keep it. If your objective mentions a project or a skill, make sure it appears below with detail. For layout ideas, see our [resume examples](/resume-examples) and [free resume templates](/resume-templates).
+An objective sets up a promise; the rest of the page has to keep it. If your objective mentions a project or a skill, make sure it appears below with detail. For layout ideas, see our [resume examples](/resume-examples) and [free resume templates](/resume-templates). For the interests and activities section, see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume).
 
 ---
 

@@ -80,5 +80,6 @@ Singapore · +65 9XXX XXXX · nurul.aisyah@example.com
 - [Data analyst resume examples](/resume-examples/data-analyst), for marketing analytics roles
 - [Career change resume example](/resume-examples/career-change)
 - [Accounting and finance resume examples](/resume-examples/accounting-finance)
+- [Engineering resume examples](/resume-examples/engineer): civil, mechanical and electrical
 
-Get the layout from our [free resume templates](/resume-templates), write a matching [cover letter](/blog/cover-letter-singapore), or build a tailored resume for each job with [Backed by Facts](/app), free.
+Get the layout from our [resume templates in Word and PDF](/resume-templates), write a matching [cover letter](/blog/cover-letter-singapore), or build a tailored resume for each job with [Backed by Facts](/app), free.

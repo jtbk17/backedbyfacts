@@ -73,6 +73,7 @@ Use these as a guide, not as text to copy. The strongest resume is built from wh
 - Write a strong opening with our [resume summary examples](/blog/resume-summary-examples)
 - Read the [best resume format for Singapore jobs](/blog/resume-format-singapore)
 - Starting out? Follow the [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore)
+- Browse all our [resume guides and articles](/blog)
 
 Or let Backed by Facts do the heavy lifting: import your resume once, paste a job ad, and get a tailored, ATS-friendly resume, with every line checked against what you've actually done.
 

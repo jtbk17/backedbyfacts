@@ -95,5 +95,7 @@ More on layouts: the hybrid format is compared with the others in our guide to t
 - [Data analyst resume examples](/resume-examples/data-analyst)
 - [Software engineer resume examples](/resume-examples/software-engineer)
 - [Marketing resume examples](/resume-examples/marketing)
+- [Accounting and finance resume examples](/resume-examples/accounting-finance)
+- [Engineering resume examples](/resume-examples/engineer): civil, mechanical and electrical
 
 Download the [career change resume template](/resume-templates) (Word and PDF), or build a tailored resume for each job with [Backed by Facts](/app), free.
