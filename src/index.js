@@ -71,6 +71,8 @@ backend:
   name: github
   repo: jtbk17/backedbyfacts
   branch: main
+  base_url: https://backedbyfacts.com
+  auth_endpoint: /admin/oauth/auth
 
 media_folder: public/img/blog
 public_folder: /img/blog
@@ -626,6 +628,10 @@ async function servePage(request, env, url) {
     const res = await assetAt(env, url, file);
     if (res.status === 404) return notFoundPage(env, url);
     const out = withSecurityHeaders(res, url, ADMIN_CSP);
+    // OAuth popup needs window.opener to relay the token; same-origin-allow-popups
+    // preserves opener for popups this page opens while still blocking cross-origin
+    // pages from interacting with this window (identical to same-origin in that respect).
+    out.headers.set("cross-origin-opener-policy", "same-origin-allow-popups");
     out.headers.set("x-robots-tag", "noindex, nofollow");
     return out;
   }
