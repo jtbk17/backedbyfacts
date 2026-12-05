@@ -1,5 +1,5 @@
 ---
-title: "Resume Tailor FAQ: Free, Private, ATS-Ready"
+title: FAQ: AI Resume Tailor for Singapore Jobs | Backed by Facts
 description: Is Backed by Facts free? Will the AI make things up? Is it ATS-friendly and private? Answers to common questions about tailoring your resume for Singapore jobs.
 h1: Frequently asked questions
 path: /faq
