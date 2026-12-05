@@ -171,7 +171,7 @@ const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj
  * @param today   "YYYY-MM-DD" (lastmod fallback)
  * @returns { pages: [{ path, file, html, lastmod, inSitemap }], sitemap, robots, notFound }
  */
-export function buildSite({ files, layout, config, today, images = null }) {
+export function buildSite({ files, layout, config, today, images = null, layoutDate = null }) {
   IMAGES = images instanceof Map ? images : null;
   const marked = makeMarked();
   const origin = config.origin.replace(/\/$/, "");
@@ -232,7 +232,8 @@ export function buildSite({ files, layout, config, today, images = null }) {
   };
 
   const pages = [];
-  const add = (path, html, lastmod, inSitemap = true) => pages.push({ path, file: path === "/" ? "index.html" : `${path.slice(1)}/index.html`, html, lastmod, inSitemap });
+  const floor = (d) => layoutDate && d ? (d < layoutDate ? layoutDate : d) : d || layoutDate || null;
+  const add = (path, html, lastmod, inSitemap = true) => pages.push({ path, file: path === "/" ? "index.html" : `${path.slice(1)}/index.html`, html, lastmod: floor(lastmod), inSitemap });
 
   for (const d of docs.filter((x) => !x.isGuide)) {
     const m = d.meta;

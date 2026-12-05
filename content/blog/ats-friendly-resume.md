@@ -4,7 +4,7 @@ description: What an ATS-friendly resume is, how applicant tracking systems read
 h1: "ATS-friendly resume: what it means and the right format"
 lead: Applicant tracking systems read your resume before a person does. Here's what they actually look for, which formatting trips them up, and how to make sure yours gets through cleanly.
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-05
 author: Backed by Facts
 tags: ATS, Resume format
 cta: Backed by Facts builds a single-column, ATS-friendly resume for each job from your real experience, with every line checked against what you've done.

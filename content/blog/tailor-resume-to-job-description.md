@@ -4,7 +4,7 @@ description: "A practical method for tailoring your resume to each job descripti
 h1: How to tailor your resume to a job description (without making things up)
 lead: Tailored resumes get more interviews. But there's a line between tailoring and fiction, and it's easy to cross. Here's a method that stays on the right side of it.
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-05
 author: Backed by Facts
 tags: Resume writing, Job applications, ATS
 cta: "Backed by Facts does these steps with you: paste a job ad, and it picks your most relevant experience and checks every line."
@@ -101,7 +101,7 @@ For each gap, you have three honest options:
 
 1. **Look again.** Sometimes you do have relevant experience and just didn't think of it. That analytics module you took. The spreadsheet tool you built during your internship. If it's real, add it.
 2. **Show the closest real thing.** If the ad wants Power BI and you've used Tableau, show your Tableau work. Visualisation skills transfer, and a good interviewer knows it.
-3. **Leave it out.** If you've never done it, don't claim it. Mention in the interview or cover letter that you're keen to learn it, if that's true.
+3. **Leave it out.** If you've never done it, don't claim it. Mention in the interview or [cover letter](/blog/cover-letter-singapore) that you're keen to learn it, if that's true.
 
 What you shouldn't do is add the keyword anyway. "Familiar with Python" on a resume from someone who's never written Python is the kind of thing that ends interviews early.
 

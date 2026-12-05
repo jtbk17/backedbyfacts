@@ -4,7 +4,7 @@ description: How to write a one-page fresh graduate resume in Singapore using in
 h1: "Fresh graduate resume in Singapore: a step-by-step guide"
 lead: You have more to put on a resume than you think. Here's how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
 date: 2026-11-29
-updated: 2026-12-04
+updated: 2026-12-05
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
 cta: Turn your internships, projects and CCAs into a resume tailored to each job, with every line checked against what you've actually done.
@@ -138,7 +138,7 @@ There's more on this in [how to tailor your resume to a job description without 
 
 ## Scholarship resume example: university and programme applications
 
-Some of you are reading this before your degree, not after it: applying for a university place, a scholarship, or a programme that asks for a resume or CV. The same principles apply, with a different emphasis.
+Some of you are reading this before your degree, not after it: applying for a university place, a scholarship, or a programme that asks for a resume or CV (for the difference, see [CV vs resume: what is the difference](/blog/cv-vs-resume)). The same principles apply, with a different emphasis.
 
 - **Lead with education and achievements.** Your school, results so far, and any academic awards or competitions go near the top.
 - **Show leadership and initiative.** CCA leadership, projects you started, events you organised. Say what you did and what came of it, as you would for a job.

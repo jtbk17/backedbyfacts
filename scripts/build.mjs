@@ -122,12 +122,22 @@ for (const f of existsSync("public/img") ? walkImg("public/img") : []) {
   const width = sized ? Number(sized[1]) : existsSync(png) ? readFileSync(png).readUInt32BE(16) : null;
   if (width) images.set(f.slice("public".length), width);
 }
+// Last git-commit date for a file (not comparing content — just when it changed).
+function gitFileDate(file) {
+  try {
+    const run = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    return run("log", "--format=%cs", "-1", "--", file).trim() || null;
+  } catch { return null; }
+}
+
 const site = buildSite({
   images,
   files,
   layout: readFileSync("templates/layout.html", "utf8"),
   config: JSON.parse(readFileSync("site.config.json", "utf8")),
   today: new Date().toISOString().slice(0, 10),
+  // When the shared layout changes (nav/footer link lists), every page's lastmod moves.
+  layoutDate: gitFileDate("templates/layout.html"),
 });
 for (const p of site.pages) {
   mkdirSync(dirname(`dist/${p.file}`), { recursive: true });

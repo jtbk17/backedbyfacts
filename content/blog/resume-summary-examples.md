@@ -4,7 +4,7 @@ description: "Resume summary examples for every career stage: fresh graduate, ea
 h1: Resume summary examples
 lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. Here's a simple formula, and examples for each stage of your career.
 date: 2026-11-29
-updated: 2026-12-04
+updated: 2026-12-05
 author: Backed by Facts
 tags: Resume writing, Career change
 cta: Get a summary written for each job from your own facts, with every number and tool checked against what you've done.
@@ -109,7 +109,7 @@ A **summary** describes what you've done. An **objective** says what you're aimi
 
 The best summary changes slightly for each application. Lead with the result that matters most for that job, and use the job ad's words where they're true for you. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) shows how to do that without stretching the truth.
 
-For summaries in context, see our [resume examples by role](/resume-examples).
+For summaries in context, see our [resume examples by role](/resume-examples). For which tools and skills to list in full on your resume, see [skills to put on a resume](/blog/skills-to-put-on-resume).
 
 ---
 

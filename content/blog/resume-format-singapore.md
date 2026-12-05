@@ -4,7 +4,7 @@ description: "The best resume format for Singapore jobs: reverse-chronological l
 h1: The best resume format for Singapore jobs
 lead: Which layout to use, which fonts and sizes, how long it should be, and what to leave off. With links to the official guidance behind the photo, NRIC and age advice.
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-05
 author: Backed by Facts
 tags: Resume format
 cta: "Backed by Facts downloads your resume in this format: one column, no photo or NRIC, tailored to each job."
@@ -38,7 +38,7 @@ There are three common layouts. Most Singapore employers expect the first.
 | **Skills-based (functional)** | Grouped by skill, with a short job list at the end | Rarely the best choice | Many recruiters find it hard to tell what you did where, and some read it as hiding something |
 | **Hybrid (combination)** | A short skills or projects section first, then reverse-chronological experience | Career switchers, and fresh graduates with strong projects | Keep the skills section short and back it with real examples |
 
-If you're not sure, use reverse-chronological. If you're changing careers, the hybrid lets you lead with relevant projects or training without hiding your work history. Our [career change and other resume examples](/resume-examples) show both.
+If you're not sure, use reverse-chronological. If you're changing careers, the hybrid lets you lead with relevant projects or training without hiding your work history. Our [career change and other resume examples](/resume-examples) show both. If you're unsure whether a Singapore employer expects a CV or a resume, see [CV vs resume: what is the difference](/blog/cv-vs-resume).
 
 ## What to include
 
@@ -74,7 +74,7 @@ Once you have a few years of work behind you, education moves below experience a
 
 A short list of tools and skills that matter for the job: software, languages (spoken and programming), certifications. Group them if the list gets long.
 
-Be honest here. If you list Python, expect to be asked about Python.
+Be honest here. If you list Python, expect to be asked about Python. For what to include and how to group them, see [skills to put on a resume](/blog/skills-to-put-on-resume).
 
 ### National Service, if it helps
 
@@ -151,7 +151,7 @@ A simple test: open your PDF, select all the text, and paste it into a plain tex
 
 One "master" resume is a good start. But the resumes that get interviews are usually tailored: they lead with the experience that matches the job and use the same words the job ad uses, where those words are true for you.
 
-That doesn't mean rewriting from scratch every time, and it never means inventing skills. We've written a separate guide on [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description). For more on getting past screening software, see our guide to the [ATS-friendly resume](/blog/ats-friendly-resume), and for finished examples, our [resume examples for Singapore jobs](/resume-examples). Or if you already have a resume to adjust, [edit it online](/edit-resume-online) without reformatting the original file.
+That doesn't mean rewriting from scratch every time, and it never means inventing skills. We've written a separate guide on [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description). For more on getting past screening software, see our guide to the [ATS-friendly resume](/blog/ats-friendly-resume), and for finished examples, our [resume examples for Singapore jobs](/resume-examples). Or if you already have a resume to adjust, [edit it online](/edit-resume-online) without reformatting the original file. If the application also asks for a cover letter, see our [cover letter examples for Singapore jobs](/blog/cover-letter-singapore).
 
 ## A quick checklist before you send it
 
