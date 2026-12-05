@@ -109,7 +109,7 @@ for (const dir of ["pages", "blog"]) {
   for (const name of readdirSync(`content/${dir}`)) {
     if (!name.endsWith(".md")) continue;
     const path = `content/${dir}/${name}`;
-    files.push({ name: `${dir}/${name}`, text: readFileSync(path, "utf8"), dates: dir === "blog" && !name.startsWith("_") ? gitPostDates(path) : null });
+    files.push({ name: `${dir}/${name}`, text: readFileSync(path, "utf8"), dates: !name.startsWith("_") ? gitPostDates(path) : null });
   }
 }
 // Widths of the WebP images (for each page's srcset): "-480" / "-960" in the name, else the PNG's width.

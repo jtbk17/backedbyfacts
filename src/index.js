@@ -638,6 +638,9 @@ async function servePage(request, env, url) {
     // instead of re-checking on every page (PageSpeed). Pages, CSS and our scripts still
     // re-check every time, so updates show straight away.
     if (res.status === 200 && /^\/(img|vendor)\//.test(path)) out.headers.set("cache-control", "public, max-age=86400");
+    // Google indexed the download files; noindex tells it to drop them without blocking crawling
+    // (the crawl is needed so Google can see the noindex directive itself).
+    if (path.startsWith("/downloads/")) out.headers.set("x-robots-tag", "noindex");
     return out;
   }
   const res = await assetAt(env, url, path === "/" ? "/index.html" : `${path}/index.html`);

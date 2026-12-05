@@ -43,7 +43,7 @@ An applicant tracking system (ATS) is the software many employers use to collect
 
 ## If something needs fixing
 
-- Start from a single-column layout with standard headings: our [free resume templates](/resume-templates) are built that way, in Word and PDF.
+- Start from a single-column layout with standard headings: our [free ATS resume template](/ats-resume-template) is built that way, in Word and PDF.
 - Check the [best resume format for Singapore jobs](/blog/resume-format-singapore) for what to include and what to leave out.
 - For missing skills, only add the ones you really have, and show them in a bullet: see [skills to put on a resume](/blog/skills-to-put-on-resume).
 

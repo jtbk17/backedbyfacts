@@ -213,14 +213,14 @@ export function buildSite({ files, layout, config, today, images = null }) {
   const orgId = origin + "/#organization";
   const organization = { "@context": "https://schema.org", "@type": "Organization", "@id": orgId, name: config.name, url: origin + "/",
     logo: origin + "/icon-512.png", email: config.contactEmail, areaServed: "SG" };
-  const render = ({ path, title, description, ogTitle, body, ld = [], robots = "index, follow", ogType = "website", ogImage = "/og.png", ogImageAlt = "Backed by Facts: tailor your resume to any job, every line backed by facts" }) => {
+  const render = ({ path, title, description, ogTitle, body, ld = [], robots = "index, follow", ogType = "website", ogImage = "/og.png", ogImageAlt = "Backed by Facts: tailor your resume to any job, every line backed by facts", noOrgSchema = false }) => {
     const canonical = origin + (path === "/" ? "/" : path);
     const vars = {
       title: escapeHtml(title), description: escapeHtml(description), canonical: escapeHtml(canonical), robots,
       ogType, siteName: escapeHtml(config.name), ogTitle: escapeHtml(ogTitle || title), origin: escapeHtml(origin),
       ogImage: escapeHtml(origin + ogImage), ogImageAlt: escapeHtml(ogImageAlt),
       gaId: escapeHtml(config.gaMeasurementId || ""), contact: escapeHtml(config.contactEmail), year,
-      jsonld: [organization, ...ld].map(jsonLd).join("\n"), body,
+      jsonld: (noOrgSchema ? ld : [organization, ...ld]).map(jsonLd).join("\n"), body,
       navHow: path === "/how-it-works" ? ' aria-current="page"' : "",
       navFaq: path === "/faq" ? ' aria-current="page"' : "",
       navTemplates: path === "/resume-templates" || path === "/ats-resume-template" ? ' aria-current="page"' : "",
@@ -238,7 +238,12 @@ export function buildSite({ files, layout, config, today, images = null }) {
     const m = d.meta;
     const ld = [];
     if (m.schema === "home") {
-      ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: config.name, url: origin + "/", inLanguage: "en-SG", publisher: { "@id": orgId } });
+      // One @graph block: Organization + WebSite. sameAs populated once social profiles are known.
+      ld.push({ "@context": "https://schema.org", "@graph": [
+        { "@type": "Organization", "@id": orgId, name: config.name, url: origin + "/",
+          logo: origin + "/icon-512.png", email: config.contactEmail, sameAs: [] },
+        { "@type": "WebSite", name: config.name, url: origin + "/", inLanguage: "en-SG", publisher: { "@id": orgId } },
+      ]});
       ld.push({ "@context": "https://schema.org", "@type": "WebApplication", name: config.name, url: origin + "/app",
         applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)", inLanguage: "en-SG",
         description: m.description, image: origin + "/img/resume-demo.png",
@@ -271,8 +276,9 @@ export function buildSite({ files, layout, config, today, images = null }) {
         }).join("")}</ul></section>`
       : "";
     add(d.path, render({ path: d.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, robots: m.robots || "index, follow",
+      noOrgSchema: m.schema === "home",
       body: `${hero}\n${widget}<article class="card site-article">${d.html}</article>${latest}` }),
-      [m.updated || today, ...homePosts.map((g) => g.modified)].sort().at(-1));
+      [d.dates?.updated || m.updated, ...homePosts.map((g) => g.modified)].filter(Boolean).sort().at(-1) ?? null);
   }
 
   // ---- blog: index, tag pages, posts. Tags come from "tags: A, B" in each post.
@@ -328,7 +334,7 @@ export function buildSite({ files, layout, config, today, images = null }) {
     body: `<header class="page-head"><h1>Page not found</h1><p class="lead">That page doesn't exist, or it has moved.</p></header><section class="card"><p><a href="/">Home</a> · <a href="/how-it-works">How it works</a> · <a href="/faq">FAQ</a> · <a href="/app">Open the app</a></p></section>` });
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.inSitemap)
-    .map((p) => `  <url><loc>${escapeHtml(origin + (p.path === "/" ? "/" : p.path))}</loc><lastmod>${escapeHtml(p.lastmod)}</lastmod></url>`).join("\n")}\n</urlset>\n`;
+    .map((p) => `  <url><loc>${escapeHtml(origin + (p.path === "/" ? "/" : p.path))}</loc>${p.lastmod ? `<lastmod>${escapeHtml(p.lastmod)}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   // /app isn't blocked here: it carries a noindex tag, which Google has to crawl to see.
   const robots = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
   return { pages, sitemap, robots, notFound };

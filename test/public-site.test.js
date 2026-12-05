@@ -12,7 +12,7 @@ const config = JSON.parse(readFileSync(new URL("../site.config.json", import.met
 const realFiles = () => ["pages", "blog"].flatMap((d) => readdirSync(new URL(`../content/${d}/`, import.meta.url)).filter((n) => n.endsWith(".md"))
   .map((n) => ({ name: `${d}/${n}`, text: readFileSync(new URL(`../content/${d}/${n}`, import.meta.url), "utf8") })));
 const pageFiles = () => realFiles().filter((f) => f.name.startsWith("pages/"));
-const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-11-29" });
+const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-12-05" });
 const page = (site, path) => site.pages.find((p) => p.path === path);
 
 describe("AT-P.1 pages, sitemap, robots", () => {
@@ -80,9 +80,15 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     const site = build();
     const ld = (p) => [...p.html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const home = ld(page(site, "/"));
-    expect(home.map((x) => x["@type"])).toEqual(["Organization", "WebSite", "WebApplication"]);
-    expect(home[2].offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "SGD" });
-    expect(home[0].logo).toBe("https://backedbyfacts.com/icon-512.png");
+    const graph = home.find((x) => x["@graph"]);
+    expect(graph).toBeTruthy();
+    expect(graph["@graph"].map((x) => x["@type"])).toEqual(["Organization", "WebSite"]);
+    const org = graph["@graph"].find((x) => x["@type"] === "Organization");
+    expect(org.logo).toBe("https://backedbyfacts.com/icon-512.png");
+    expect(org.sameAs).toEqual([]);
+    const app = home.find((x) => x["@type"] === "WebApplication");
+    expect(app).toBeTruthy();
+    expect(app.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "SGD" });
     // Inner pages get breadcrumbs
     const crumbs = ld(page(site, "/how-it-works")).find((x) => x["@type"] === "BreadcrumbList");
     expect(crumbs.itemListElement.map((i) => i.item)).toEqual(["https://backedbyfacts.com/", "https://backedbyfacts.com/how-it-works"]);
@@ -348,12 +354,14 @@ describe("AT-P.6 app events to GA4 (server-side, owner brief 2026-12-03)", () =>
     await sendAppEvent(gaEnv, req(OK), null, "tailor_started", {}, f);
     expect(params(f)).toEqual([{ engagement_time_msec: 1, debug_mode: 1 }, { engagement_time_msec: 1 }, { engagement_time_msec: 1 }]);
     const js = readFileSync("public/site.js", "utf8");
-    // debug_mode is applied via the script URL (&debug_mode=1), not the config
-    // object — the config approach is unreliable when the GA script loads later.
-    expect(js).toContain("debug_mode=1");
+    // Three methods used together (see site.js comment):
+    // 1. gtag("set", {debug_mode: true}) before the config
+    // 2. debug_mode: true in the config object
+    // 3. &debug_mode=1 on the script URL
+    expect(js).toContain('gtag("set", { debug_mode: true })');
+    expect(js).toContain("cfg.debug_mode = true");
+    expect(js).toContain("&debug_mode=1");
     expect(js).toContain('"bbf_debug=" + (dbg[1] === "on" ? "1; Max-Age=86400"');
-    // No debug_mode in the config object — the URL param is the only method used.
-    expect(js).not.toMatch(/cfg\.debug_mode/);
   });
 
   it("app screen views: route name only, as page_location and page_title; unknown routes and ids are refused", async () => {
@@ -397,7 +405,7 @@ describe("PageSpeed fixes", () => {
       const sized = /-(480|960)\.webp$/.exec(f);
       images.set(f.slice("../public".length), sized ? Number(sized[1]) : readFileSync(new URL(f.replace(/\.webp$/, ".png"), import.meta.url)).readUInt32BE(16));
     }
-    const site = buildSite({ files: realFiles(), layout, config, today: "2026-11-29", images });
+    const site = buildSite({ files: realFiles(), layout, config, today: "2026-12-05", images });
     const missing = [];
     let pictures = 0;
     for (const p of site.pages) {
@@ -487,7 +495,9 @@ describe("Task 4 (3 Dec 2026): JSON-LD", () => {
   it("Organization (one, with an @id) on every page, including the 404", () => {
     const site = build();
     for (const p of site.pages) {
-      const orgs = ld(site, p.path).filter((x) => x["@type"] === "Organization");
+      const blocks = ld(site, p.path);
+      // Homepage: Organization lives inside @graph; all other pages: standalone
+      const orgs = blocks.flatMap((x) => x["@graph"] ? x["@graph"].filter((n) => n["@type"] === "Organization") : x["@type"] === "Organization" ? [x] : []);
       expect(orgs.length, p.path).toBe(1);
       expect(orgs[0]).toMatchObject({ "@id": "https://backedbyfacts.com/#organization", name: "Backed by Facts", url: "https://backedbyfacts.com/" });
     }
@@ -496,9 +506,15 @@ describe("Task 4 (3 Dec 2026): JSON-LD", () => {
 
   it("home: Organization, WebSite and WebApplication, both pointing to the Organization", () => {
     const home = ld(build(), "/");
-    expect(home.map((x) => x["@type"])).toEqual(["Organization", "WebSite", "WebApplication"]);
-    expect(home[1].publisher).toEqual({ "@id": "https://backedbyfacts.com/#organization" });
-    expect(home[2].provider).toEqual({ "@id": "https://backedbyfacts.com/#organization" });
+    // Homepage uses one @graph block (Organization + WebSite) + a standalone WebApplication
+    const graph = home.find((x) => x["@graph"]);
+    expect(graph).toBeTruthy();
+    expect(graph["@graph"].map((x) => x["@type"])).toEqual(["Organization", "WebSite"]);
+    const site = graph["@graph"].find((x) => x["@type"] === "WebSite");
+    expect(site.publisher).toEqual({ "@id": "https://backedbyfacts.com/#organization" });
+    const app = home.find((x) => x["@type"] === "WebApplication");
+    expect(app).toBeTruthy();
+    expect(app.provider).toEqual({ "@id": "https://backedbyfacts.com/#organization" });
   });
 
   it("each post: Article + BreadcrumbList with real values", () => {
