@@ -171,7 +171,7 @@ const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj
  * @param today   "YYYY-MM-DD" (lastmod fallback)
  * @returns { pages: [{ path, file, html, lastmod, inSitemap }], sitemap, robots, notFound }
  */
-export function buildSite({ files, layout, config, today, images = null, layoutDate = null }) {
+export function buildSite({ files, layout, config, today, images = null }) {
   IMAGES = images instanceof Map ? images : null;
   const marked = makeMarked();
   const origin = config.origin.replace(/\/$/, "");
@@ -204,7 +204,7 @@ export function buildSite({ files, layout, config, today, images = null, layoutD
   // field. Never earlier than first published.
   for (const g of guides) {
     g.published = g.meta.date || (g.dates && g.dates.created) || today;
-    const upd = (g.dates && g.dates.updated) || g.meta.updated || g.published;
+    const upd = [g.dates && g.dates.updated, g.meta.updated].filter(Boolean).sort().at(-1) || g.published;
     g.modified = upd > g.published ? upd : g.published;
   }
   const HOME_POSTS = 3; // how many of the newest posts the home page shows
@@ -232,8 +232,7 @@ export function buildSite({ files, layout, config, today, images = null, layoutD
   };
 
   const pages = [];
-  const floor = (d) => layoutDate && d ? (d < layoutDate ? layoutDate : d) : d || layoutDate || null;
-  const add = (path, html, lastmod, inSitemap = true) => pages.push({ path, file: path === "/" ? "index.html" : `${path.slice(1)}/index.html`, html, lastmod: floor(lastmod), inSitemap });
+  const add = (path, html, lastmod, inSitemap = true) => pages.push({ path, file: path === "/" ? "index.html" : `${path.slice(1)}/index.html`, html, lastmod, inSitemap });
 
   for (const d of docs.filter((x) => !x.isGuide)) {
     const m = d.meta;
@@ -279,7 +278,7 @@ export function buildSite({ files, layout, config, today, images = null, layoutD
     add(d.path, render({ path: d.path, title: m.title, description: m.description, ogTitle: m.h1 || m.title, ld, robots: m.robots || "index, follow",
       noOrgSchema: m.schema === "home",
       body: `${hero}\n${widget}<article class="card site-article">${d.html}</article>${latest}` }),
-      [d.dates?.updated || m.updated, ...homePosts.map((g) => g.modified)].filter(Boolean).sort().at(-1) ?? null);
+      [d.dates?.updated, m.updated, ...homePosts.map((g) => g.modified)].filter(Boolean).sort().at(-1) ?? null);
   }
 
   // ---- blog: index, tag pages, posts. Tags come from "tags: A, B" in each post.
