@@ -283,7 +283,7 @@ describe("AT-P.6 app events to GA4 (server-side, owner brief 2026-12-03)", () =>
     expect(await sendAppEvent(gaEnv, req(OK), null, "tailor_completed", { duration_ms: 8123, match_score_bucket: "70-100" }, f)).toBe(true);
     expect(f.calls).toEqual([{ url: "https://www.google-analytics.com/mp/collect?measurement_id=G-TEST123&api_secret=s3cret",
       body: { client_id: "123456789.1700000000", events: [{ name: "tailor_completed", params: { duration_ms: 8123, match_score_bucket: "70-100", engagement_time_msec: 1 } }] } }]);
-    expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "resume_started", "jd_added", "tailor_started", "tailor_completed", "resume_downloaded", "cover_letter_created", "page_view"]);
+    expect(ALLOWED_EVENTS).toEqual(["sign_up", "login", "resume_started", "jd_added", "tailor_started", "tailor_completed", "resume_downloaded", "cover_letter_created", "ats_check_completed", "file_download", "page_view"]);
   });
 
   it("only enum and bucket values get through; anything else (text, names, emails, ids) is dropped", async () => {
@@ -309,7 +309,7 @@ describe("AT-P.6 app events to GA4 (server-side, owner brief 2026-12-03)", () =>
     const f = fake();
     for (const [e, cookie, name] of [
       [gaEnv, "bbf_consent=denied; _ga=GA1.1.1.2", "login"], [gaEnv, "bbf_consent=granted", "login"], [gaEnv, "", "login"],
-      [gaEnv, OK, "fact_added"], [gaEnv, OK, "resume_created"], [gaEnv, OK, "import_completed"],
+      [gaEnv, OK, "fact_added"], [gaEnv, OK, "resume_created"], [gaEnv, OK, "ats_check_run"],
       [{ GA_MEASUREMENT_ID: "G-X" }, OK, "login"], [{}, OK, "login"],
     ]) expect(await sendAppEvent(e, req(cookie), null, name, {}, f)).toBe(false);
     expect(f.calls).toHaveLength(0);

@@ -243,7 +243,7 @@ describe("POST /api/import (fake AI)", () => {
     aiReplies.push(EXTRACTION);
     await call(c, "POST", "/api/import", { text: RESUME });
     expect(events("import_started")).toEqual([{ source: "resume_import" }]);
-    const [done] = events("import_completed");
+    const [done] = events("resume_started");
     expect(done).toMatchObject({ source: "resume_import", facts: 3, skipped: 0, dropped: 0, roles: 2 });
     expect(JSON.stringify(rows("SELECT properties FROM events"))).not.toMatch(/dashboards|Jane|Acme/);
   });

@@ -45,6 +45,8 @@ export const EVENTS = {
   tailor_completed: { duration_ms: wholeMs, match_score_bucket: oneOf("0-39", "40-69", "70-100", "none") },
   resume_downloaded: { format: oneOf("pdf", "docx") },
   cover_letter_created: {},
+  ats_check_completed: { score_bucket: oneOf("0-39", "40-69", "70-100"), mode: oneOf("paste", "file"), job_ad: (v) => (typeof v === "boolean" ? v : undefined) },
+  file_download: { format: oneOf("pdf", "docx") },
   // Built by sendAppPageView from APP_ROUTES only; anything else is dropped.
   page_view: {
     page_location: (v) => (/^https?:\/\/[a-z0-9.:-]+\/app#\/([a-z-]+)$/i.test(String(v)) && APP_ROUTES.includes(String(v).split("#/")[1]) ? v : undefined),
