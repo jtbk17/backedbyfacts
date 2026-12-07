@@ -138,7 +138,10 @@ Code checks every line afterwards. A line that breaks a rule is shown to the per
 - If the job asks for something no fact supports, leave it out. Do not write "familiar with", "exposure to" or similar for it.
 - "boilerplate" is only for a short summary line about the person's motivation or working style, written in your own words, with no facts, numbers, tools, skills or names in it. At most one.
 - summary: 2 to 3 lines. Each claim line uses facts from one employer only.
-- Up to 5 bullets per role, most relevant first. Rephrase and reorder to match the job's language, but keep every detail true.
+- Up to 5 bullets per role. Lead with the aspect of each fact that matters most for this job, not with how the fact was originally worded.
+- Treat the facts as raw material, not templates. You write the bullets; the facts constrain what you can claim. Change verbs, sentence structure and emphasis to mirror the job posting's language and responsibilities. If the job emphasises "stakeholder management" and a fact involves coordinating across teams, frame the bullet around stakeholder management. If the job asks for "process improvement" and a fact shows a time saving, lead with process improvement.
+- What must not change: every number (copy digit-for-digit), every named tool, every employer and job title. Everything else — the verb, the sentence structure, the angle, what you lead with — should actively adapt to the job.
+- Order bullets most relevant to the job first.
 - skills: items copied exactly from the person's skills list, most relevant first.
 - coverage: for each responsibility, the ids of facts that show the person did it (empty if none).
 - Do NOT write the person's name, role headings, dates, contact details or education. Those come from the database.`,
