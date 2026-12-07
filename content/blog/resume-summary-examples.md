@@ -1,17 +1,17 @@
 ---
-title: Professional Resume Summary Examples (and How to Write One)
-description: "Resume summary examples for every career stage: fresh graduate, early career, experienced, manager, career switcher and returning to work, with a formula."
+title: "Resume Summary Examples for Singapore Jobs (2026)"
+description: "10 resume summary examples grouped by career stage — fresh grad, mid-career and career switcher — with a formula, Singapore context and FAQ answers."
 h1: Resume summary examples
 lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. Here's a simple formula, and examples for each stage of your career.
 date: 2026-11-29
-updated: 2026-12-05
+updated: 2026-12-07
 author: Backed by Facts
 tags: Resume writing, Career change
 cta: Get a summary written for each job from your own facts, with every number and tool checked against what you've done.
 cta_link: Try it free →
 ---
 
-**The short answer:** a good resume summary (or professional summary, or CV summary) is two or three lines that say what you do, how long you've done it, and your strongest relevant result. It sits right under your name and contact details. Skip personality adjectives; give evidence instead.
+A good resume summary is two or three lines that say what you do, how long you've done it, and your strongest relevant result. It sits right under your name and contact details. Keep it under 60 words, skip personality adjectives, and give evidence instead. Write a fresh one for each application, using the words the job ad uses.
 
 ## A simple formula
 
@@ -25,43 +25,51 @@ What to leave out:
 - **What you want from the job,** unless it explains a switch. The summary is about what you bring.
 - **Anything you can't back up** in the rest of the resume or in an interview.
 
-## Examples by career stage
+## 10 resume summary examples
 
-All names and companies are made up.
+All names and companies are made up. Singapore roles and credentials used for context.
 
 ### Fresh graduate
 
 > Business Analytics graduate (NUS) with a data internship. Built Tableau dashboards used by 14 outlet managers and automated a weekly stock report in Python, saving about 3 hours a week.
 
-> Mechanical engineering graduate with a year-long internship in building services. Supported air-conditioning load calculations for 2 office projects and prepared drawings in AutoCAD.
+> Mechanical engineering graduate from NTU with a year-long internship in building services. Supported air-conditioning load calculations for two office projects and prepared drawings in AutoCAD.
 
-### Early career (1 to 4 years)
+> Diploma in Hospitality Management (TP) with six months of part-time work in a 200-room CBD hotel. Handled front-desk operations, trained two new part-timers on the PMS, and maintained a 4.7 guest satisfaction score.
+
+### Mid-career (3 to 8 years)
 
 > Digital marketing executive with three years in retail e-commerce. Grew organic traffic by about 35% in a year and manage an $8,000 monthly paid social budget across 3 product lines.
 
 > Accounts executive with three years handling full sets of accounts and GST filing for 25 SME clients in Xero. ACCA qualified.
 
-### Experienced (5+ years)
-
 > Backend engineer with five years building Python and Go services for e-commerce. Led the move of order processing to an event-driven design, cutting failed orders during sales events from about 2% to under 0.5%.
 
 > Operations executive with six years in last-mile logistics. Cut late deliveries by 18% by re-planning routes, and trained six new coordinators on SAP.
 
-### Manager or team lead
-
-> Customer service manager leading a team of 12 across two shifts. Cut the average response time to customer emails from 2 days to 6 hours and introduced a weekly quality review.
-
 > Project manager with eight years delivering building projects up to $20M. Kept the last three projects within 5% of budget and led weekly coordination with consultants and subcontractors.
 
-### Career switcher
+### Career switch
 
 > Former mathematics teacher moving into data analytics. Completed a data bootcamp, analysed 50,000 taxi trips in Python and SQL, and used data for years to track student progress.
 
 > Hotel front office supervisor moving into customer success. Seven years handling guest issues, training staff and working with booking systems, plus a customer success course and volunteer support work.
 
-### Returning to work
+## What makes a great summary for a resume?
 
-> Marketing executive returning after a three-year career break. Five years of experience in email and social campaigns before the break, and recently completed a Google Analytics 4 course to update my skills.
+A great summary does three things: it names your role and experience level, it gives one concrete result, and it uses the words the job ad uses — where they're true for you. The result is what separates a memorable summary from a generic one.
+
+What it doesn't do: list personality traits, repeat your job title without context, or describe what you want from the employer.
+
+## How long should a resume summary be?
+
+Two to three sentences, or 30 to 60 words. If you need four sentences to cover the key points, that's fine. If you're at five or more, cut the weakest line. Recruiters in Singapore spend about 10 seconds on a first read — the summary is your one-line pitch before they look at anything else.
+
+## What should I leave out?
+
+Leave out anything that could apply to any candidate from any industry. "Strong communication skills", "passionate about growth", "results-driven team player" — these say nothing because anyone can claim them.
+
+Also leave out what you want from the job unless it explains something, like a career switch. The summary should be about what you bring, not what you're looking for.
 
 ## Resume summary for experienced professionals
 
@@ -109,7 +117,7 @@ A **summary** describes what you've done. An **objective** says what you're aimi
 
 The best summary changes slightly for each application. Lead with the result that matters most for that job, and use the job ad's words where they're true for you. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) shows how to do that without stretching the truth.
 
-For summaries in context, see our [resume examples by role](/resume-examples). For which tools and skills to list in full on your resume, see [skills to put on a resume](/blog/skills-to-put-on-resume).
+For fresh graduates writing their first summary, see our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore). For which tools and skills to list in full on your resume, see [skills to put on a resume](/blog/skills-to-put-on-resume). For summaries in context, see our [resume examples by role](/resume-examples).
 
 ---
 

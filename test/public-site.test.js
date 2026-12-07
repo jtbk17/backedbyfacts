@@ -12,7 +12,7 @@ const config = JSON.parse(readFileSync(new URL("../site.config.json", import.met
 const realFiles = () => ["pages", "blog"].flatMap((d) => readdirSync(new URL(`../content/${d}/`, import.meta.url)).filter((n) => n.endsWith(".md"))
   .map((n) => ({ name: `${d}/${n}`, text: readFileSync(new URL(`../content/${d}/${n}`, import.meta.url), "utf8") })));
 const pageFiles = () => realFiles().filter((f) => f.name.startsWith("pages/"));
-const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-12-05" });
+const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-12-07" });
 const page = (site, path) => site.pages.find((p) => p.path === path);
 
 describe("AT-P.1 pages, sitemap, robots", () => {
@@ -405,7 +405,7 @@ describe("PageSpeed fixes", () => {
       const sized = /-(480|960)\.webp$/.exec(f);
       images.set(f.slice("../public".length), sized ? Number(sized[1]) : readFileSync(new URL(f.replace(/\.webp$/, ".png"), import.meta.url)).readUInt32BE(16));
     }
-    const site = buildSite({ files: realFiles(), layout, config, today: "2026-12-05", images });
+    const site = buildSite({ files: realFiles(), layout, config, today: "2026-12-07", images });
     const missing = [];
     let pictures = 0;
     for (const p of site.pages) {

@@ -327,7 +327,7 @@ route("POST", "/api/import", async (c) => {
   const checked = validateImport(restoreContacts(raw, hidden.values), resume);
   const saved = await fb.importIntoBank(env.DB, user.id, checked, { source, header: fb.headerFromContacts(hidden.values) });
   const leftOut = [...checked.leftOut, ...saved.tooLong];
-  logEvent(env, c.ctx, user.id, "resume_started", {
+  logEvent(env, c.ctx, user.id, "import_completed", {
     source, facts: saved.added, skipped: saved.skipped, dropped: leftOut.length, roles: saved.rolesAdded, duration_ms: Date.now() - started,
   });
   await resumeStarted(c, importSource(body));
@@ -352,7 +352,7 @@ route("POST", "/api/import/csv", async (c) => {
     skills: (Array.isArray(b.skills) ? b.skills : []).filter((x) => typeof x === "string"),
   };
   const saved = await fb.importIntoBank(env.DB, user.id, v, { source: "csv_import" });
-  logEvent(env, c.ctx, user.id, "resume_started", { source: "csv_import", facts: saved.added, skipped: saved.skipped, dropped: saved.tooLong.length, roles: saved.rolesAdded });
+  logEvent(env, c.ctx, user.id, "import_completed", { source: "csv_import", facts: saved.added, skipped: saved.skipped, dropped: saved.tooLong.length, roles: saved.rolesAdded });
   await resumeStarted(c, "upload"); // the CSV template counts as an upload
   return json({ source: "csv_import", added: saved.added, skipped: saved.skipped, leftOut: saved.tooLong, reviewCount: saved.reviewCount });
 });

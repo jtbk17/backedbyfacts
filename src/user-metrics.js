@@ -10,7 +10,7 @@ const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).t
 
 /** Actions shown under "Feature use (last 30 days)", in display order. */
 export const FEATURE_EVENTS = [
-  ["resume_started", "Started a resume"],
+  ["import_completed", "Imported a resume"],
   ["fact_added", "Added a fact by hand"],
   ["tailor_completed", "Tailored a resume"],
   ["job_link_read", "Pasted a job link"],
