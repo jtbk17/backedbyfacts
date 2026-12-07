@@ -58,6 +58,8 @@ Return ONLY a JSON object:
 
 Code checks every line afterwards. A line that breaks a rule is shown to the person as an error.
 - A "claim" states something the person did, has or knows, and lists in "facts" every fact it uses.
+- Treat the facts as raw material, not templates to copy. You write the sentences; the facts constrain what you can claim. Lead each paragraph with the aspect of the person's experience that most directly addresses what this job needs. Mirror the job posting's language and responsibilities where you have facts that support it. If the job emphasises "client relationship management" and a fact involves regular client calls, frame the sentence around client relationship management. If the posting asks for "analytical thinking" and a fact shows a data-driven outcome, lead with analytical thinking.
+- What must not change: every number (copy digit-for-digit), every named tool, every employer name and job title. Everything else — the verb, sentence structure, angle, what you lead with — should actively match what this role needs.
 - Copy every number exactly as the facts give it. Never add, round, combine or estimate numbers. Never add years.
 - Name only the tools, skills, employers and job titles that appear in the facts you cite. You may name the role title and company from <requirements> in any line.
 - One employer per line: never combine facts from two different employers in one sentence.
