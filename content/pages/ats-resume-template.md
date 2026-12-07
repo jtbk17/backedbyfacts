@@ -1,6 +1,6 @@
 ---
-title: Free ATS Resume Template (Word & PDF) | Backed by Facts
-description: Download a free ATS-friendly resume template in Word and PDF. A clean, single-column format that applicant tracking systems can read, made for Singapore jobs.
+title: "Free ATS Resume Template | Singapore 2026"
+description: "Free ATS-friendly resume template for Singapore jobs — download in Word and PDF, single-column format that applicant tracking systems can read. No sign-up."
 h1: Free ATS-friendly resume template
 lead: A clean, single-column resume template that applicant tracking systems can read without trouble. Free to download in Word and PDF, no sign-up needed.
 path: /ats-resume-template

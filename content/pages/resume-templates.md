@@ -1,6 +1,6 @@
 ---
-title: Free Resume Templates (Word & PDF) | Backed by Facts
-description: "Free resume templates in Word and PDF: ATS-friendly, one-page, fresh graduate and career change layouts. Single column, no sign-up, made for Singapore jobs."
+title: "Free Resume Templates for Singapore Jobs, 2026"
+description: "Free resume templates in Word and PDF for Singapore jobs — ATS-friendly, single-column layouts for fresh graduates, mid-career and career changers. No sign-up."
 h1: Free resume templates
 lead: Four free resume templates in Word and PDF, each a clean single-column layout that applicant tracking systems can read. Pick the one that fits where you are in your career.
 path: /resume-templates
