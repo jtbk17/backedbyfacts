@@ -24,7 +24,7 @@ We want to be the tool that solves this. Enter your experience once, as facts yo
 
 Tailoring stops being a chore, so you can do it for every application, not just the ones you care most about. See [how it works](/how-it-works).
 
-<!-- Founder story: replace this paragraph with two or three sentences on who started Backed by Facts and why. A specific, true story works better than a polished one. -->
+I built Backed by Facts after going through the job search myself and realising that tailoring your resume properly for each role takes close to an hour per application. My background is in SEO — matching content to what people are looking for — and the same principle applies here: use the employer's language, back it with real experience, and put the most relevant parts first. Most people know this. Almost nobody does it for every application, because it doesn't scale. That's the problem this is built to solve.
 
 ## Tailored, never invented
 
