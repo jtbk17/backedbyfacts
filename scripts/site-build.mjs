@@ -241,7 +241,7 @@ export function buildSite({ files, layout, config, today, images = null }) {
       // One @graph block: Organization + WebSite. sameAs populated once social profiles are known.
       ld.push({ "@context": "https://schema.org", "@graph": [
         { "@type": "Organization", "@id": orgId, name: config.name, url: origin + "/",
-          logo: origin + "/icon-512.png", email: config.contactEmail, sameAs: [] },
+          logo: origin + "/icon-512.png", email: config.contactEmail, sameAs: ["https://www.linkedin.com/company/backedbyfacts", "https://www.instagram.com/backedbyfactssg/"] },
         { "@type": "WebSite", name: config.name, url: origin + "/", inLanguage: "en-SG", publisher: { "@id": orgId } },
       ]});
       ld.push({ "@context": "https://schema.org", "@type": "WebApplication", name: config.name, url: origin + "/app",
