@@ -1,6 +1,6 @@
 ---
-title: "Best Hobbies for a Resume | Singapore 2026"
-description: "The best hobbies to put on your resume in Singapore, with sections for freshers, common picks for men, what to avoid, and specific examples."
+title: Best Hobbies for a Resume | Singapore 2026
+description: The best hobbies to put on your resume in Singapore, with sections for freshers, common picks for men, what to avoid, and specific examples.
 h1: Best hobbies and interests for a resume
 lead: A short interests line can help a thin resume or start an interview conversation. It can also waste space. Here's what to list, what to skip, and how to word it.
 date: 2026-11-29
@@ -26,7 +26,7 @@ The best hobbies are specific and show something an employer values. These tend 
 
 Whatever you list, make it specific. Specific details make an interest believable and give an interviewer something to ask about.
 
-## Best hobbies for freshers
+## Best hobbies for fresh graduates
 
 If your work history is thin, hobbies and CCAs carry more weight. These are strong choices for fresh graduates and students in Singapore:
 
@@ -70,7 +70,7 @@ The same rule applies to everyone: only list it if you can talk about it.
 ## Examples: vague vs specific
 
 | Vague | Specific |
-|---|---|
+| --- | --- |
 | Sports | Football: vice-captain of my hall team; organised a 12-team inter-hall tournament |
 | Volunteering | Volunteer tutor: weekly maths tutoring for 2 secondary school students (2023 – present) |
 | Reading | Book club: run a monthly book club of 8 members at my community centre |
@@ -88,6 +88,6 @@ Put hobbies at the bottom of your resume, after Skills and Education. Use a plai
 
 Skills like software and languages belong in your Skills section instead. See [skills to put on a resume](/blog/skills-to-put-on-resume) for what goes there.
 
----
+***
 
-*Backed by Facts keeps your experience, CCAs and interests in one place and picks what's relevant for each job you apply to. [Try it free](/app).*
+_Backed by Facts keeps your experience, CCAs and interests in one place and picks what's relevant for each job you apply to._ [_Try it free_](/app)*.*
