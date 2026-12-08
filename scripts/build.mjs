@@ -86,7 +86,7 @@ await build({
   logLevel: "warning",
 });
 
-for (const f of ["favicon.svg", "favicon.ico", "resume-template.csv", "og.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "logo-light.svg", "logo-dark.svg", "icon-light.svg", "icon-dark.svg", "icon-tile.svg"]) if (existsSync(`public/${f}`)) cpSync(`public/${f}`, `dist/${f}`);
+for (const f of ["favicon.svg", "favicon.ico", "favicon-32.png", "resume-template.csv", "og.png", "preview.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "logo-light.svg", "logo-dark.svg", "logo-light@2x.png", "logo-dark@2x.png", "icon-light.svg", "icon-dark.svg", "icon-tile.svg"]) if (existsSync(`public/${f}`)) cpSync(`public/${f}`, `dist/${f}`);
 if (existsSync("public/img")) cpSync("public/img", "dist/img", { recursive: true });
 if (existsSync("public/downloads")) cpSync("public/downloads", "dist/downloads", { recursive: true });
 // Third-party libraries (docx export, PDF.js, pdf-lib) are copied as-is.
