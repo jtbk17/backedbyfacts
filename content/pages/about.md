@@ -18,13 +18,11 @@ Everyone knows they should [tailor their resume to each job description](/blog/t
 
 Do that for twenty applications and it becomes a second job. So most people send the same resume everywhere and hope for the best.
 
-## Why we built Backed by Facts
+## Why I built Backed by Facts
 
-We want to be the tool that solves this. Enter your experience once, as facts you confirm. Then paste any job description and Backed by Facts builds a resume for that job: it picks your most relevant experience and words it in the language of the role.
+I built Backed by Facts after going through the job search myself and realising that tailoring your resume properly for each role takes close to an hour per application. My background is in SEO — matching content to what people are looking for — and the same principle applies here: use the employer's language, back it with real experience, and put the most relevant parts first.
 
-Tailoring stops being a chore, so you can do it for every application, not just the ones you care most about. See [how it works](/how-it-works).
-
-I built Backed by Facts after going through the job search myself and realising that tailoring your resume properly for each role takes close to an hour per application. My background is in SEO — matching content to what people are looking for — and the same principle applies here: use the employer's language, back it with real experience, and put the most relevant parts first. Most people know this. Almost nobody does it for every application, because it doesn't scale. That's the problem this is built to solve.
+Enter your experience once, as facts you confirm. Then paste any job description and Backed by Facts builds a resume for that job: it picks your most relevant experience and words it in the language of the role. Tailoring stops being a chore, so you can do it for every application, not just the ones you care most about. See [how it works](/how-it-works).
 
 ## Tailored, never invented
 

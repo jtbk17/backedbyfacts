@@ -1,7 +1,7 @@
 ---
-title: Free AI Resume Builder for Singapore Jobs | Backed by Facts
-description: Free AI resume builder for Singapore jobs. Create an ATS-friendly resume (CV) tailored to each job, with every line checked against your real experience.
-h1: The free AI resume builder that never makes things up
+title: AI Resume Tailor for Singapore Jobs | Backed by Facts
+description: AI resume tailor for Singapore jobs. Create an ATS-friendly resume (CV) tailored to each job, with every line checked against your real experience.
+h1: The AI resume builder that never makes things up
 lead: Create an ATS-friendly resume (or CV) tailored to every job you apply for. Paste a job ad from MyCareersFuture, LinkedIn or any company site, and every line is checked against what you've actually done.
 hero_note: Free while we launch. No credit card. Built for job seekers in Singapore.
 hero_image: /img/resume-demo.png
@@ -24,9 +24,9 @@ updated: 2026-12-05
 
 [See how it works in detail →](/how-it-works)
 
-## Build your resume online for free
+## Build your resume online
 
-Create your resume (or CV, as many job ads in Singapore call it) online for free, then reuse it for every application. Import the resume you already have, or build one from scratch by adding your experience as short facts. From there you can make a new, tailored version for each job in a few minutes, and edit any line before you download it as Word or PDF ([edit resume online](/edit-resume-online)).
+Create your resume (or CV, as many job ads in Singapore call it) online, then reuse it for every application. Import the resume you already have, or build one from scratch by adding your experience as short facts. From there you can make a new, tailored version for each job in a few minutes, and edit any line before you download it as Word or PDF ([edit resume online](/edit-resume-online)).
 
 Need inspiration first? Browse our [resume examples for Singapore jobs](/resume-examples), or start from one of our [free resume templates](/resume-templates). Not sure whether you need a CV or a resume? [Here's the difference](/blog/cv-vs-resume).
 
@@ -73,8 +73,8 @@ Want to check a resume you already have? Try our [free ATS resume checker](/ats-
 - **Career switchers** who need to show how their real experience fits a new field, without stretching the truth.
 - **Anyone applying to many jobs** on MyCareersFuture, LinkedIn, JobStreet or company sites, who wants a tailored resume for each application in minutes, not hours.
 
-## Free, private, and yours
+## Private, and yours
 
 Backed by Facts is free while we launch: no credit card and no trial that runs out. Your facts and resumes are visible only to you, never sold and never used to train AI models, and you can download or delete everything at any time. [Read the privacy policy](/privacy) or the [FAQ](/faq).
 
-[Tailor your resume free →](/app)
+[Tailor your resume →](/app)
