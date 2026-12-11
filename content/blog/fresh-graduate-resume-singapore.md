@@ -91,6 +91,8 @@ Working in F&B or retail teaches you things employers value: handling difficult 
 
 > Trained four new part-timers on the POS system and closing procedures at a 60-seat café.
 
+For formatting and more bullet examples, see [how to list part-time jobs on your resume](/blog/part-time-job-on-resume).
+
 ### National Service
 
 If you served, NS is real work experience. Treat it like a job: your rank and vocation, the dates, and one to three bullets about responsibilities or achievements. Leading a section, managing stores, planning exercises and handling logistics all translate well to civilian roles.

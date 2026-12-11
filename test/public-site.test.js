@@ -85,7 +85,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(graph["@graph"].map((x) => x["@type"])).toEqual(["Organization", "WebSite"]);
     const org = graph["@graph"].find((x) => x["@type"] === "Organization");
     expect(org.logo).toBe("https://backedbyfacts.com/icon-512.png");
-    expect(org.sameAs).toEqual([]);
+    expect(org.sameAs).toEqual(["https://www.linkedin.com/company/backedbyfacts", "https://www.instagram.com/backedbyfactssg/"]);
     const app = home.find((x) => x["@type"] === "WebApplication");
     expect(app).toBeTruthy();
     expect(app.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "SGD" });
@@ -107,10 +107,14 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(page(site, "/blog/newer-guide").html).toContain('"@type":"Article"');
     expect(page(site, "/").html).toContain('<a href="/blog">Blog</a>');
     expect(site.sitemap).toContain("https://backedbyfacts.com/blog/older-guide</loc><lastmod>2026-11-01");
-    // Home shows the newest posts automatically (at most 3), newest first, and its lastmod follows them.
-    const many = build([...pageFiles(), ...["01", "02", "03", "04"].map((d) => g(`post-${d}`, `2026-11-${d}`))]);
+    // Without home_posts, home shows the newest posts automatically (at most 3), newest first.
+    const unpinned = pageFiles().map((f) => (f.name === "pages/home.md" ? { ...f, text: f.text.replace(/^home_posts:.*\n/m, "") } : f));
+    const many = build([...unpinned, ...["01", "02", "03", "04"].map((d) => g(`post-${d}`, `2026-11-${d}`))]);
     const tiles = [...page(many, "/").html.matchAll(/class="post-tile" href="([^"]+)"/g)].map((x) => x[1]);
     expect(tiles).toEqual(["/blog/post-04", "/blog/post-03", "/blog/post-02"]);
+    // With home_posts set (the real home page), it shows exactly the pinned posts, in that order.
+    const pinned = [...page(build(), "/").html.matchAll(/class="post-tile" href="([^"]+)"/g)].map((x) => x[1]);
+    expect(pinned).toEqual(["/blog/resume-summary-examples", "/blog/hobbies-and-interests-in-resume"]);
     expect(page(build(pageFiles()), "/").html).not.toContain("home-posts");
     // Footer: grouped links, the blog link only when there are posts, sticky sign-up button present.
     const home = page(site, "/").html;
@@ -550,8 +554,8 @@ describe("Task 4 (3 Dec 2026): JSON-LD", () => {
 describe("Task 5 (3 Dec 2026): home title", () => {
   it("leads with the main search term and Singapore, within 60 characters; the note comment isn't published", () => {
     const html = build().pages.find((p) => p.path === "/").html;
-    expect(html).toContain("<title>Free AI Resume Builder for Singapore Jobs | Backed by Facts</title>");
-    expect("Free AI Resume Builder for Singapore Jobs | Backed by Facts".length).toBeLessThanOrEqual(60);
+    expect(html).toContain("<title>AI Resume Tailor for Singapore Jobs | Backed by Facts</title>");
+    expect("AI Resume Tailor for Singapore Jobs | Backed by Facts".length).toBeLessThanOrEqual(60);
     expect(html).not.toContain("2026-12-03: home title changed");
   });
 });

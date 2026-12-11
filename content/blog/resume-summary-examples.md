@@ -37,7 +37,7 @@ All names and companies are made up. Singapore roles and credentials used for co
 
 > Diploma in Hospitality Management (TP) with six months of part-time work in a 200-room CBD hotel. Handled front-desk operations, trained two new part-timers on the PMS, and maintained a 4.7 guest satisfaction score.
 
-### Mid-career (3 to 8 years)
+### Experienced (3 to 8 years)
 
 > Digital marketing executive with three years in retail e-commerce. Grew organic traffic by about 35% in a year and manage an $8,000 monthly paid social budget across 3 product lines.
 
@@ -122,6 +122,8 @@ If you have five or more years in a field, your summary should do three things y
 > Property executive with four years managing a portfolio of 18 commercial strata units. Maintained full occupancy across the portfolio for two consecutive years and drafted all tenancy and lease renewal agreements.
 
 Both examples open with the role and years, say what kind of environment (manufacturer, commercial property), and close with a concrete result. Neither claims anything that couldn't be backed up in an interview.
+
+If you're 40 or older, our [mid-career resume guide](/blog/mid-career-resume-singapore) covers the rest of the page.
 
 ## How to write a career summary
 

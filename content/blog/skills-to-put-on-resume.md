@@ -46,7 +46,7 @@ These are common examples, not a list to copy. Pick the ones that are true for y
 - Retail, F&B and hospitality: POS systems, cash handling, stock control, food safety, customer service, reservations systems.
 - Languages: English, Mandarin, Malay, Tamil or others, with an honest level (native, fluent, conversational, basic).
 
-For more on how skills look in a finished resume, see our [resume examples](/resume-examples) for software, engineering, data, marketing, accounting and career changers.
+For more on how skills look in a finished resume, see our [resume examples](/resume-examples) for software, engineering, data, marketing, accounting and career changers. The [software engineer](/resume-examples/software-engineer) and [marketing](/resume-examples/marketing) examples show a full skills section.
 
 ## How to show soft skills (instead of listing them)
 
@@ -68,7 +68,7 @@ If the job ad names a soft skill, such as "strong stakeholder management", it's 
 You have more skills than you think. Look at:
 
 - Your course: software, lab techniques, research methods and languages you used in modules and your final-year project.
-- Internships and part-time work: POS systems, customer service, stock-taking, social media, data entry.
+- Internships and part-time work: POS systems, customer service, stock-taking, social media, data entry. See [how to list part-time jobs on your resume](/blog/part-time-job-on-resume).
 - CCAs, volunteering and NS: organising events, managing a budget, leading a team, training others.
 - Courses you've taken on your own: online certificates, or SkillsFuture courses with a certificate you can name.
 

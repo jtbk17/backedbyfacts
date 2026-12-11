@@ -2,7 +2,7 @@
 title: "Mid-Career Resume Tips for Singapore: Mature Workers (40+)"
 description: "Resume tips for mature workers in Singapore at 40, 50 or 60: what to leave off, how much history to show, and how to handle re-employment and contract roles."
 h1: Mid-career resume tips for Singapore (40+)
-lead: What to keep, what to cut, and how to make 20 years of experience read as evidence rather than age. With links to the official guidance on age, re-employment and SkillsFuture.
+lead: What to keep, what to cut, and how to make 20 years of experience read as evidence rather than age. For older workers and mature candidates in Singapore, with links to the official guidance on age, re-employment and SkillsFuture.
 date: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Career change

@@ -126,7 +126,7 @@ If a line fails that last test, fix it or cut it.
 
 ## A worked example
 
-Say the job is a marketing executive role asking for SEO, Google Analytics and Meta Ads, with HubSpot as a nice-to-have.
+Say the job is a marketing executive role asking for SEO, Google Analytics and Meta Ads, with HubSpot as a nice-to-have. (For a full resume in this field, see the [marketing resume example](/resume-examples/marketing).)
 
 Your experience includes an SEO content plan that grew organic traffic by about 35%, Google Analytics dashboards for campaign reporting, a monthly Meta Ads budget, and email campaigns in Mailchimp. You've never used HubSpot.
 

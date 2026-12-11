@@ -64,6 +64,8 @@ Each bullet should be something you actually did, ideally with a result. "Handle
 
 Numbers help. But only real ones. If you don't know the exact figure, leave it out or say "about". Inflated numbers are easy to spot in an interview, and awkward to defend.
 
+With 20 years or more behind you, you don't need to list every job. Our [mid-career resume guide](/blog/mid-career-resume-singapore) covers how much history to show.
+
 ### Education
 
 Degree or diploma, institution, and year of graduation. If you're early in your career, you can add your GPA or honours classification if it's strong. Write it exactly the way your university or polytechnic awards it.

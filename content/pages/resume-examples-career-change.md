@@ -78,7 +78,7 @@ A career change summary has one job: make it clear in two lines what you're appl
 
 Both name the destination in the first line, ground the crossover in something specific, and are honest about what is still new ("completing this year"). Neither overstates the old role to sound like the new field.
 
-For full career change resumes using the hybrid layout, see the two examples above.
+For full career change resumes using the hybrid layout, see the two examples above. For more career changer summaries, including teacher to L&D and finance to data analytics, see [resume summary examples for career changers](/blog/resume-summary-examples#resume-summary-examples-for-career-changers).
 
 ## How to write a career change resume
 

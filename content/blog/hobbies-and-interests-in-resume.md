@@ -36,7 +36,7 @@ If your work history is thin, hobbies and CCAs carry more weight. These are stro
 - Side projects with output: a website, a GitHub repo with working code, a YouTube channel with real subscribers, a business you ran even briefly.
 - NS activities that translate, such as handling logistics, leading a section or training new recruits.
 
-For fresh graduates, CCAs with a bullet or two often deserve their own section, not just a one-liner under Interests. See our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) for how to structure the whole page.
+For fresh graduates, CCAs with a bullet or two often deserve their own section, not just a one-liner under Interests. See our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) for how to structure the whole page. Part-time work belongs under experience, not hobbies: see [how to list part-time jobs on your resume](/blog/part-time-job-on-resume).
 
 ## Best hobbies for men
 
