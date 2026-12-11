@@ -13,7 +13,7 @@ cta_link: Build yours free →
 
 "Make sure your resume is ATS-friendly." If you've looked for a job in Singapore recently, someone has probably told you this. Fewer people explain what it actually means.
 
-It's less mysterious than it sounds. And once you understand what the software is doing, most of the advice falls into place.
+It's less mysterious than it sounds. And once you understand what the software is doing, most of the advice falls into place. If you just want a layout that already works, download our free [ATS resume template](/ats-resume-template) in Word or PDF, then read on for why it's built that way.
 
 ## What is an ATS?
 

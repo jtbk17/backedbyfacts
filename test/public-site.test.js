@@ -178,7 +178,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     const site = build();
     const crumbs = [...page(site, "/ats-resume-template").html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
       .map((m) => JSON.parse(m[1])).find((x) => x["@type"] === "BreadcrumbList");
-    expect(crumbs.itemListElement.map((i) => i.name)).toEqual(["Home", "Free resume templates", "Free ATS-friendly resume template"]);
+    expect(crumbs.itemListElement.map((i) => i.name)).toEqual(["Home", "Free resume templates", "Free ATS resume template (Word and PDF)"]);
   });
 
   it("refuses a blog post dated after the build day", () => {

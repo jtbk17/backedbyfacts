@@ -1,7 +1,7 @@
 ---
-title: "Free ATS Resume Template | Singapore 2026"
+title: "Free ATS Resume Template (Word and PDF) | Singapore"
 description: "Free ATS-friendly resume template for Singapore jobs. Download it in Word and PDF: a single-column format that applicant tracking systems can read. No sign-up."
-h1: Free ATS-friendly resume template
+h1: Free ATS resume template (Word and PDF)
 lead: A clean, single-column resume template that applicant tracking systems can read without trouble. Free to download in Word and PDF, no sign-up needed.
 path: /ats-resume-template
 parent: /resume-templates
@@ -30,6 +30,50 @@ The sections come in the order most Singapore employers expect for someone with 
 
 Want a different order or length? Our other [free resume templates](/resume-templates) include a one-page version, a fresh graduate version with education first, and a career change version.
 
+## ATS resume template example, filled in
+
+This is the same template with a made-up marketing executive's details in place of the guidance. The name, companies and figures are invented.
+
+> Tan Mei Ling
+> Singapore · +65 9XXX XXXX · meiling.tan@example.com · linkedin.com/in/meilingtan
+>
+> Summary
+> Marketing executive with four years in B2B software. Ran the webinar and email programme that brought in about a third of new sales leads in 2025, and manage a $5,000 monthly ad budget.
+>
+> Experience
+> Marketing Executive · Example Software Pte Ltd · Mar 2023 – Present
+> - Planned and ran 10 webinars a year, averaging 180 sign-ups each.
+> - Rebuilt the email nurture sequence in HubSpot, lifting the open rate from 21% to 34%.
+> - Manage paid search and LinkedIn ads with a $5,000 monthly budget.
+>
+> Marketing Assistant · Example Retail Group · Jul 2021 – Feb 2023
+> - Ran social media for 3 brands and grew combined Instagram followers from 8,000 to 15,000.
+>
+> Projects
+> Customer case studies: interviewed 6 clients and wrote case studies the sales team now sends with proposals.
+>
+> Certifications
+> Google Analytics Certification · Google · 2024
+>
+> Education
+> Bachelor of Business Management, Example University · 2021
+>
+> Skills
+> Tools: HubSpot, Google Analytics, Canva, Excel
+> Languages: English, Mandarin
+
+Notice what the layout does for her. The summary gives a recruiter her role, years and one result in two lines. Each job keeps its title, company and dates on one line, so software can match them up. Every tool in Skills also appears in a bullet above it, which is where a recruiter searching for "HubSpot" will look for proof.
+
+## Which version do you need?
+
+This template suits most people with some work experience. If that isn't you, start from a version built for your situation:
+
+- Still studying or just graduated: the [ATS resume template for fresh graduates](/resume-templates#fresh-graduate-resume-template) puts education first, then internships, part-time work, NS, projects and CCAs.
+- A few years in, and you want one page: the [one-page resume template](/resume-templates#one-page-resume-template) fits three jobs on a page.
+- Moving into a new field: the [career change resume template](/resume-templates#career-change-resume-template) puts relevant projects and training before your work history.
+
+All of them use the same single-column, ATS-friendly layout.
+
 ## What makes a resume template ATS-friendly
 
 An applicant tracking system (ATS) is the software many employers use to collect and sort applications. It pulls the text out of your file and sorts it into fields: name, contact details, job titles, dates, skills. A recruiter then searches those fields. If the text comes out jumbled or incomplete, the recruiter may never see the parts that matter.
@@ -44,7 +88,7 @@ A template is ATS-friendly when its layout survives that step. This one is built
 - Contact details in the page itself, not in Word's header area, which some systems ignore.
 - Dates on the same line as the job, in a plain format such as "Jan 2023 – Present", so software and people can match them up.
 
-For more on how these systems work, including what they don't do, read our guide to [what an ATS-friendly resume is and how applicant tracking systems read it](/blog/ats-friendly-resume).
+For more on how these systems work, including what they don't do, read our guide to [what an ATS resume is](/blog/ats-friendly-resume).
 
 ## Do and don't
 

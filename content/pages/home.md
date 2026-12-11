@@ -29,7 +29,7 @@ home_posts: resume-summary-examples, hobbies-and-interests-in-resume
 
 Create your resume (or CV, as many job ads in Singapore call it) online, then reuse it for every application. Import the resume you already have, or build one from scratch by adding your experience as short facts. From there you can make a new, tailored version for each job in a few minutes, and edit any line before you download it as Word or PDF ([edit resume online](/edit-resume-online)).
 
-Need inspiration first? Browse our [resume examples for Singapore jobs](/resume-examples), or start from one of our [free resume templates](/resume-templates). Not sure whether you need a CV or a resume? [Here's the difference](/blog/cv-vs-resume).
+Need inspiration first? Browse our [resume examples for Singapore jobs](/resume-examples), or start from our free [ATS resume template](/ats-resume-template) or one of our other [free resume templates](/resume-templates). Not sure whether you need a CV or a resume? [Here's the difference](/blog/cv-vs-resume).
 
 ## An AI resume builder that only uses what you've really done
 

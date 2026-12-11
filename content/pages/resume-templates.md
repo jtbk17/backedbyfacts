@@ -6,7 +6,7 @@ lead: Four free resume templates in Word and PDF, each a clean single-column lay
 path: /resume-templates
 ---
 
-All four are free to download, with no sign-up. Each line in the template tells you what to write there; replace it with your own details and save as a PDF when you're done. They open in Microsoft Word, Google Docs and Pages.
+All four are free to download, with no sign-up. Each line in the template tells you what to write there; replace it with your own details and save as a PDF when you're done. They open in Microsoft Word, Google Docs and Pages. Not sure which to pick? Start with the [ATS resume template](/ats-resume-template), which suits most people with some work experience.
 
 ## ATS-friendly resume template
 
