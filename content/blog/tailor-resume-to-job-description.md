@@ -2,7 +2,7 @@
 title: How to Tailor Your Resume to a Job Description (Honestly)
 description: "A practical method for tailoring your resume to each job description: read the ad, match your real experience, use the right words, and never invent skills."
 h1: How to tailor your resume to a job description (without making things up)
-lead: Tailored resumes get more interviews. But there's a line between tailoring and fiction, and it's easy to cross. Here's a method that stays on the right side of it.
+lead: Tailored resumes get more interviews. But there's a line between tailoring and fiction, and it's easy to cross. This method keeps you on the right side of it.
 date: 2026-11-29
 updated: 2026-12-05
 author: Backed by Facts
@@ -17,7 +17,7 @@ The first is good advice. The second can backfire badly.
 
 Tailoring works because it helps the reader see, quickly, that you've done what the job needs. It stops working the moment your resume claims something you can't back up. An applicant tracking system might not notice. The interviewer will.
 
-Here's a step-by-step method to tailor honestly, plus a worked example.
+Below is a step-by-step method to tailor honestly, with a worked example.
 
 ## Why tailoring matters
 
@@ -31,9 +31,9 @@ So tailoring does two things. It puts your most relevant experience where people
 
 Don't skim it. Print it or paste it somewhere and mark it up. You're looking for three things:
 
-- **Must-haves.** Usually under "Requirements". These are the skills, tools, qualifications or experience the employer considers essential.
-- **Nice-to-haves.** Often signalled by "preferred", "a plus", "an advantage" or "good to have".
-- **The actual work.** The responsibilities section tells you what you'd do day to day. This is where you find the language for your bullet points.
+- Must-haves. Usually under "Requirements". These are the skills, tools, qualifications or experience the employer considers essential.
+- Nice-to-haves. Often signalled by "preferred", "a plus", "an advantage" or "good to have".
+- The actual work. The responsibilities section tells you what you'd do day to day. This is where you find the language for your bullet points.
 
 Notice the specific words. "Data visualisation" or "dashboards"? "Clients" or "customers"? "Campaign performance" or "marketing analytics"? Small differences, but they matter for matching.
 
@@ -45,9 +45,9 @@ Write the answer down. A specific job, project or CCA, and what you did there.
 
 You'll end up with three groups:
 
-- **Clear matches.** You've done it, and you can point to where.
-- **Partial matches.** You've done something close. You used Tableau and the ad asks for Power BI. You managed a club budget, and the ad asks for budget management.
-- **Gaps.** You haven't done it.
+- Clear matches. You've done it, and you can point to where.
+- Partial matches. You've done something close. You used Tableau and the ad asks for Power BI. You managed a club budget, and the ad asks for budget management.
+- Gaps. You haven't done it.
 
 Be strict. A gap is a gap. You'll deal with those in step 5.
 
@@ -63,7 +63,7 @@ Reordering alone often makes a resume feel noticeably more relevant, and it invo
 
 ## Step 4: Reword using the employer's language, where it's true
 
-Now adjust your wording so it lines up with the ad. The rule is simple: **you can change the words, but not the facts.**
+Now adjust your wording so it lines up with the ad. The rule is simple: you can change the words, but not the facts.
 
 Here's an example. The job ad says:
 
@@ -99,9 +99,9 @@ Every job ad has some requirements you don't meet. That's normal. Employers writ
 
 For each gap, you have three honest options:
 
-1. **Look again.** Sometimes you do have relevant experience and just didn't think of it. That analytics module you took. The spreadsheet tool you built during your internship. If it's real, add it.
-2. **Show the closest real thing.** If the ad wants Power BI and you've used Tableau, show your Tableau work. Visualisation skills transfer, and a good interviewer knows it.
-3. **Leave it out.** If you've never done it, don't claim it. Mention in the interview or [cover letter](/blog/cover-letter-singapore) that you're keen to learn it, if that's true.
+1. Look again. Sometimes you do have relevant experience and just didn't think of it. That analytics module you took. The spreadsheet tool you built during your internship. If it's real, add it.
+2. Show the closest real thing. If the ad wants Power BI and you've used Tableau, show your Tableau work. Visualisation skills transfer, and a good interviewer knows it.
+3. Leave it out. If you've never done it, don't claim it. Mention in the interview or [cover letter](/blog/cover-letter-singapore) that you're keen to learn it, if that's true.
 
 What you shouldn't do is add the keyword anyway. "Familiar with Python" on a resume from someone who's never written Python is the kind of thing that ends interviews early.
 
@@ -120,13 +120,13 @@ Before you send it, read the resume next to the job ad.
 - Is every number, tool and job title accurate?
 - Could you talk about any line for two minutes in an interview?
 
-You can also [check which of a job ad's skills your resume shows](/ats-resume-checker) using our free ATS checker—useful once you've completed the other steps.
+You can also [check which of a job ad's skills your resume shows](/ats-resume-checker) using our free ATS checker once you've completed the other steps.
 
 If a line fails that last test, fix it or cut it.
 
 ## A worked example
 
-Say the job is a marketing executive role asking for **SEO, Google Analytics and Meta Ads**, with **HubSpot** as a nice-to-have.
+Say the job is a marketing executive role asking for SEO, Google Analytics and Meta Ads, with HubSpot as a nice-to-have.
 
 Your experience includes an SEO content plan that grew organic traffic by about 35%, Google Analytics dashboards for campaign reporting, a monthly Meta Ads budget, and email campaigns in Mailchimp. You've never used HubSpot.
 
@@ -135,7 +135,7 @@ A tailored resume would:
 - Lead your current role with the SEO result and the Meta Ads budget
 - Mention Google Analytics by name in the reporting bullet
 - Keep the Mailchimp email campaigns, because they show email marketing, even though the ad mentions HubSpot
-- **Not** mention HubSpot anywhere
+- Not mention HubSpot anywhere
 
 That last point is the one people get wrong. "Led HubSpot email campaigns" would match the keyword. It would also be false.
 

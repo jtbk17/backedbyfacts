@@ -7,7 +7,7 @@ path: /resume-examples/software-engineer
 parent: /resume-examples
 ---
 
-**The short answer:** a strong software engineer resume names the technologies you actually used, shows the scale of what you built (users, requests, data size, speed), and links to code where you can. One page is enough for most engineers with under five years of experience.
+The short answer: a strong software engineer resume names the technologies you actually used, shows the scale of what you built (users, requests, data size, speed), and links to code where you can. One page is enough for most engineers with under five years of experience.
 
 Every person and company below is made up. The level of detail is what works in real Singapore applications.
 
@@ -17,12 +17,12 @@ Every person and company below is made up. The level of detail is what works in 
 
 ## Example 1: junior software engineer
 
-**Daniel Tan**\
+Daniel Tan\
 Singapore · +65 9XXX XXXX · daniel.tan@example.com
 
-**Summary.** Software engineer building React and Node.js features for a payments dashboard used by 300 small businesses.
+Summary. Software engineer building React and Node.js features for a payments dashboard used by 300 small businesses.
 
-**Experience**
+Experience
 
 *Software Engineer, Tembusu Tech Pte Ltd, Jul 2023 – Present*
 
@@ -35,22 +35,22 @@ Singapore · +65 9XXX XXXX · daniel.tan@example.com
 
 - Fixed 25 bugs in a Java payments service and raised unit test coverage to 80%
 
-**Education.** BSc (Information Systems), Singapore Management University, 2023
+Education. BSc (Information Systems), Singapore Management University, 2023
 
-**Projects.** TypeScript app for booking campus study rooms (final-year project)
+Projects. TypeScript app for booking campus study rooms (final-year project)
 
-**Skills.** JavaScript, TypeScript, React, Node.js, Java, Git
+Skills. JavaScript, TypeScript, React, Node.js, Java, Git
 
-**Why it works:** the load-time bullet gives a before and after; every skill in the list shows up in the experience above it; the internship is cut to one strong line.
+Why it works: the load-time bullet gives a before and after; every skill in the list shows up in the experience above it; the internship is cut to one strong line.
 
 ## Example 2: mid-level backend engineer
 
-**Priya Nair**\
+Priya Nair\
 Singapore · +65 9XXX XXXX · priya.nair@example.com
 
-**Summary.** Backend engineer with five years building Python and Go services for e-commerce. Led the move of order processing to an event-driven design that handles peak sales without manual scaling.
+Summary. Backend engineer with five years building Python and Go services for e-commerce. Led the move of order processing to an event-driven design that handles peak sales without manual scaling.
 
-**Experience**
+Experience
 
 *Senior Software Engineer, Kampong Commerce Pte Ltd, Mar 2023 – Present*
 
@@ -64,20 +64,20 @@ Singapore · +65 9XXX XXXX · priya.nair@example.com
 - Built a Go service that tracks 40,000 parcels a day across 3 delivery partners
 - Added monitoring and alerts that cut the time to spot outages from hours to minutes
 
-**Education.** Bachelor of Engineering (Computer Engineering), Nanyang Technological University, 2019
+Education. Bachelor of Engineering (Computer Engineering), Nanyang Technological University, 2019
 
-**Skills.** Python, Go, PostgreSQL, Kafka, Docker, Kubernetes, AWS
+Skills. Python, Go, PostgreSQL, Kafka, Docker, Kubernetes, AWS
 
-**Why it works:** the summary names one big achievement, not a list of adjectives; leadership shows up as real numbers of people; "about 2%" stays honest about a rounded figure.
+Why it works: the summary names one big achievement, not a list of adjectives; leadership shows up as real numbers of people; "about 2%" stays honest about a rounded figure.
 
 ## Tips for software engineer resumes
 
-- **Lead with what you built and its scale.** Users, requests, records, latency, uptime. "Built a service" says little; "built a service that tracks 40,000 parcels a day" says a lot.
-- **Name the stack inside the bullets,** not only in a skills list. Recruiters and applicant tracking systems both look for tools in context.
-- **Keep the skills list honest.** If it's on your resume, expect a technical question about it. A tool you used once in a tutorial doesn't belong.
-- **Link to code if you can.** A GitHub or portfolio link in your contact line helps, especially for junior roles. Make sure what's there is something you're happy to discuss.
-- **Projects count,** especially for fresh graduates: say what you built, what you used, and who used it.
-- **Avoid skill-level bars and ratings.** "Python: 4 out of 5" means nothing to a reader, and software can't read it.
+- Lead with what you built and its scale. Users, requests, records, latency, uptime. "Built a service" says little; "built a service that tracks 40,000 parcels a day" says a lot.
+- Name the stack inside the bullets, not only in a skills list. Recruiters and applicant tracking systems both look for tools in context.
+- Keep the skills list honest. If it's on your resume, expect a technical question about it. A tool you used once in a tutorial doesn't belong.
+- Link to code if you can. A GitHub or portfolio link in your contact line helps, especially for junior roles. Make sure what's there is something you're happy to discuss.
+- Projects count, especially for fresh graduates: say what you built, what you used, and who used it.
+- Avoid skill-level bars and ratings. "Python: 4 out of 5" means nothing to a reader, and software can't read it.
 
 ## Related examples
 

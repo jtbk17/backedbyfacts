@@ -1,6 +1,6 @@
 ---
 title: "Free Resume Templates for Singapore Jobs, 2026"
-description: "Free resume templates in Word and PDF for Singapore jobs — ATS-friendly, single-column layouts for fresh graduates, mid-career and career changers. No sign-up."
+description: "Free resume templates in Word and PDF for Singapore jobs: ATS-friendly, single-column layouts for fresh graduates, mid-career and career changers. No sign-up."
 h1: Free resume templates
 lead: Four free resume templates in Word and PDF, each a clean single-column layout that applicant tracking systems can read. Pick the one that fits where you are in your career.
 path: /resume-templates
@@ -45,10 +45,10 @@ A hybrid layout: relevant projects and training first, then your work history, s
 
 ## What all four have in common
 
-- **One column** and **standard headings**, so the text comes out in the right order when software reads it. Read more about [how applicant tracking systems read resumes](/blog/ats-friendly-resume).
-- **Real text only:** no photos, icons, charts or skill bars.
-- **Singapore conventions:** no photo, NRIC, date of birth or marital status. Our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore) explains why, with links to the official guidance.
-- **Common fonts:** Arial in Word, Helvetica in the PDF.
+- One column and standard headings, so the text comes out in the right order when software reads it. Read more about [how applicant tracking systems read resumes](/blog/ats-friendly-resume).
+- Real text only: no photos, icons, charts or skill bars.
+- Singapore conventions: no photo, NRIC, date of birth or marital status. Our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore) explains why, with links to the official guidance.
+- Common fonts: Arial in Word, Helvetica in the PDF.
 
 Not sure what a recruiter means by "CV"? Here's [CV vs resume: what is the difference](/blog/cv-vs-resume).
 

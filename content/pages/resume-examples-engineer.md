@@ -7,7 +7,7 @@ path: /resume-examples/engineer
 parent: /resume-examples
 ---
 
-**The short answer:** an engineering resume should show the projects you worked on (type, size and your role), the codes, software and standards you used, and any professional registration or licence you hold. Results matter as much in engineering as anywhere: cost, time, safety and quality.
+The short answer: an engineering resume should show the projects you worked on (type, size and your role), the codes, software and standards you used, and any professional registration or licence you hold. Results matter as much in engineering as anywhere: cost, time, safety and quality.
 
 Every person and company below is made up. Each example is shortened to its most useful parts.
 
@@ -17,12 +17,12 @@ Every person and company below is made up. Each example is shortened to its most
 
 ## Civil engineer resume example
 
-**Ahmad Yusof**\
+Ahmad Yusof\
 Singapore · +65 9XXX XXXX · ahmad.yusof@example.com
 
-**Summary.** Civil engineer with six years on residential and infrastructure projects, from design to site supervision. Kept a $3M drainage upgrade within budget and on schedule.
+Summary. Civil engineer with six years on residential and infrastructure projects, from design to site supervision. Kept a $3M drainage upgrade within budget and on schedule.
 
-**Experience**
+Experience
 
 *Civil Engineer, Marina Build Pte Ltd, 2021 – Present*
 
@@ -35,18 +35,18 @@ Singapore · +65 9XXX XXXX · ahmad.yusof@example.com
 
 - Supervised daily works for a 12-storey residential block, from piling to handover
 
-**Education.** Bachelor of Engineering (Civil), National University of Singapore, 2018
+Education. Bachelor of Engineering (Civil), National University of Singapore, 2018
 
-**Skills.** AutoCAD, Revit, Microsoft Project · English, Malay
+Skills. AutoCAD, Revit, Microsoft Project · English, Malay
 
 ## Mechanical engineer resume example
 
-**Lim Wei Jie**\
+Lim Wei Jie\
 Singapore · +65 9XXX XXXX · weijie.lim@example.com
 
-**Summary.** Mechanical engineer designing air-conditioning and ventilation systems for commercial buildings. Redesigned a chilled-water layout that cut projected energy use for one building by about 12%.
+Summary. Mechanical engineer designing air-conditioning and ventilation systems for commercial buildings. Redesigned a chilled-water layout that cut projected energy use for one building by about 12%.
 
-**Experience**
+Experience
 
 *Mechanical Design Engineer, Kallang M&E Consultants, 2022 – Present*
 
@@ -58,18 +58,18 @@ Singapore · +65 9XXX XXXX · weijie.lim@example.com
 
 - Carried out maintenance checks on pumps and chillers across 3 factory sites
 
-**Education.** Bachelor of Engineering (Mechanical), Nanyang Technological University, 2020
+Education. Bachelor of Engineering (Mechanical), Nanyang Technological University, 2020
 
-**Skills.** SolidWorks, AutoCAD, HVAC load calculation
+Skills. SolidWorks, AutoCAD, HVAC load calculation
 
 ## Electrical engineer resume example
 
-**Rachel Koh**\
+Rachel Koh\
 Singapore · +65 9XXX XXXX · rachel.koh@example.com
 
-**Summary.** Electrical engineer with five years in building electrical systems, from design to testing and commissioning.
+Summary. Electrical engineer with five years in building electrical systems, from design to testing and commissioning.
 
-**Experience**
+Experience
 
 *Electrical Engineer, Changi Power Systems Pte Ltd, 2021 – Present*
 
@@ -81,17 +81,17 @@ Singapore · +65 9XXX XXXX · rachel.koh@example.com
 
 - Supported inspections and prepared test reports for building handovers
 
-**Education.** Diploma in Electrical Engineering, Singapore Polytechnic, 2016 · Bachelor of Engineering (Electrical), Singapore Institute of Technology, 2019
+Education. Diploma in Electrical Engineering, Singapore Polytechnic, 2016 · Bachelor of Engineering (Electrical), Singapore Institute of Technology, 2019
 
-**Skills.** AutoCAD, ETAP, electrical testing and commissioning
+Skills. AutoCAD, ETAP, electrical testing and commissioning
 
 ## Tips for engineering resumes
 
-- **Describe projects by type, size and your role.** "Worked on a residential project" says little. "Supervised a 12-storey residential block from piling to handover" says a lot.
-- **List registrations and licences you actually hold,** with the issuing body, under Certifications. In Singapore that might be professional engineer registration with the Professional Engineers Board, or a licence from the Energy Market Authority for electrical work. Leave out anything you're still working towards, or say "in progress" plainly.
-- **Show safety and compliance work.** Risk assessments, method statements and inspections matter to hiring managers in construction and plant roles.
-- **Name the software** (AutoCAD, Revit, SolidWorks, ETAP) inside your bullets, not only in a list.
-- **Use real numbers:** budget, schedule, number of buildings or sites, energy or cost savings, defects found. Say "about" or "projected" when that's what the number is.
+- Describe projects by type, size and your role. "Worked on a residential project" says little. "Supervised a 12-storey residential block from piling to handover" says a lot.
+- List registrations and licences you actually hold, with the issuing body, under Certifications. In Singapore that might be professional engineer registration with the Professional Engineers Board, or a licence from the Energy Market Authority for electrical work. Leave out anything you're still working towards, or say "in progress" plainly.
+- Show safety and compliance work. Risk assessments, method statements and inspections matter to hiring managers in construction and plant roles.
+- Name the software (AutoCAD, Revit, SolidWorks, ETAP) inside your bullets, not only in a list.
+- Use real numbers: budget, schedule, number of buildings or sites, energy or cost savings, defects found. Say "about" or "projected" when that's what the number is.
 
 ## Related examples
 

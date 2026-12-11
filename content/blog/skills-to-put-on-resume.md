@@ -2,7 +2,7 @@
 title: "Skills to Put on a Resume: Examples for Singapore Jobs"
 description: "Which skills to put on your resume: hard and soft skill examples by field, how to show soft skills, how to format the skills section, and what to leave out."
 h1: Skills to put on a resume
-lead: The best skills to put on your resume are the ones the job asks for and you can actually back up. Here's how to choose them, with examples by field and a simple way to format the section.
+lead: The best skills to put on your resume are the ones the job asks for and you can back up. This guide shows how to choose them, with examples by field and a way to format the section.
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
@@ -11,7 +11,7 @@ cta: Backed by Facts shows which of a job's skills your experience backs up, and
 cta_link: See your match free →
 ---
 
-**The short answer:** put the skills the job ad asks for that you really have, using the ad's own wording. List hard skills (tools, software, languages, certifications) in a short skills section, and show soft skills through your experience bullets instead of listing them. Every skill you list should appear somewhere in your experience too.
+The short answer: put the skills the job ad asks for that you really have, using the ad's own wording. List hard skills (tools, software, languages, certifications) in a short skills section, and show soft skills through your experience bullets instead of listing them. Every skill you list should appear somewhere in your experience too.
 
 ## Hard skills vs soft skills
 
@@ -26,25 +26,25 @@ Both matter. But a list of soft skills on its own ("excellent communicator, team
 
 ## How to choose which skills to put on your resume
 
-1. **Start with the job ad.** Pick out the tools, qualifications and skills it names, especially under "requirements" or "must have". Those are the skills this employer is looking for.
-2. **Keep only the ones you really have.** If you couldn't answer a question about it in an interview, leave it out.
-3. **Use the ad's wording.** If the ad says "Microsoft Excel" and you wrote "spreadsheets", change it. Applicant tracking systems and recruiters both look for the exact terms.
-4. **Back each one up.** For each skill you list, there should be a bullet in your experience, projects or education that shows you using it.
-5. **Change the list for each job.** A skills section written once and sent everywhere won't match most ads well. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) walks through this step by step.
+1. Start with the job ad. Pick out the tools, qualifications and skills it names, especially under "requirements" or "must have". Those are the skills this employer is looking for.
+2. Keep only the ones you really have. If you couldn't answer a question about it in an interview, leave it out.
+3. Use the ad's wording. If the ad says "Microsoft Excel" and you wrote "spreadsheets", change it. Applicant tracking systems and recruiters both look for the exact terms.
+4. Back each one up. For each skill you list, there should be a bullet in your experience, projects or education that shows you using it.
+5. Change the list for each job. A skills section written once and sent everywhere won't match most ads well. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) walks through this step by step.
 
 ## Hard skill examples by field
 
 These are common examples, not a list to copy. Pick the ones that are true for you and named in the job you're applying for.
 
-- **Office and admin:** Microsoft Excel (pivot tables, XLOOKUP), Word, PowerPoint, Google Workspace, scheduling, data entry, minute-taking.
-- **Data and analytics:** SQL, Python, Excel, Power BI, Tableau, Google Analytics, statistics, data cleaning.
-- **Marketing:** SEO, Google Ads, Meta Ads, Google Analytics 4, HubSpot, Mailchimp, Canva, copywriting, content planning.
-- **Accounting and finance:** Xero, SAP, QuickBooks, financial reporting, GST filing, accounts payable and receivable, reconciliation, budgeting.
-- **Software and IT:** the languages and frameworks you've used (for example JavaScript, React, Java), Git, cloud platforms, databases, testing, networking.
-- **Engineering:** AutoCAD, Revit, SolidWorks, project scheduling, site supervision, risk assessments, testing and commissioning.
-- **Healthcare:** patient assessment, medication administration, infection control, electronic medical records, Basic Cardiac Life Support (BCLS) if you hold a current certificate.
-- **Retail, F&B and hospitality:** POS systems, cash handling, stock control, food safety, customer service, reservations systems.
-- **Languages:** English, Mandarin, Malay, Tamil or others, with an honest level (native, fluent, conversational, basic).
+- Office and admin: Microsoft Excel (pivot tables, XLOOKUP), Word, PowerPoint, Google Workspace, scheduling, data entry, minute-taking.
+- Data and analytics: SQL, Python, Excel, Power BI, Tableau, Google Analytics, statistics, data cleaning.
+- Marketing: SEO, Google Ads, Meta Ads, Google Analytics 4, HubSpot, Mailchimp, Canva, copywriting, content planning.
+- Accounting and finance: Xero, SAP, QuickBooks, financial reporting, GST filing, accounts payable and receivable, reconciliation, budgeting.
+- Software and IT: the languages and frameworks you've used (for example JavaScript, React, Java), Git, cloud platforms, databases, testing, networking.
+- Engineering: AutoCAD, Revit, SolidWorks, project scheduling, site supervision, risk assessments, testing and commissioning.
+- Healthcare: patient assessment, medication administration, infection control, electronic medical records, Basic Cardiac Life Support (BCLS) if you hold a current certificate.
+- Retail, F&B and hospitality: POS systems, cash handling, stock control, food safety, customer service, reservations systems.
+- Languages: English, Mandarin, Malay, Tamil or others, with an honest level (native, fluent, conversational, basic).
 
 For more on how skills look in a finished resume, see our [resume examples](/resume-examples) for software, engineering, data, marketing, accounting and career changers.
 
@@ -67,32 +67,32 @@ If the job ad names a soft skill, such as "strong stakeholder management", it's 
 
 You have more skills than you think. Look at:
 
-- **Your course:** software, lab techniques, research methods and languages you used in modules and your final-year project.
-- **Internships and part-time work:** POS systems, customer service, stock-taking, social media, data entry.
-- **CCAs, volunteering and NS:** organising events, managing a budget, leading a team, training others.
-- **Courses you've taken on your own:** online certificates, or SkillsFuture courses with a certificate you can name.
+- Your course: software, lab techniques, research methods and languages you used in modules and your final-year project.
+- Internships and part-time work: POS systems, customer service, stock-taking, social media, data entry.
+- CCAs, volunteering and NS: organising events, managing a budget, leading a team, training others.
+- Courses you've taken on your own: online certificates, or SkillsFuture courses with a certificate you can name.
 
 Then back each skill up with a line from one of those experiences. Our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how. For activities, clubs and CCAs, see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume).
 
 ## How to format your skills section
 
-- **Use a plain heading:** "Skills". It's the word applicant tracking systems expect. See our guide to [ATS-friendly resumes](/blog/ats-friendly-resume).
-- **Group skills if you have many:** for example "Tools", "Languages" and "Certifications". One or two lines per group is enough.
-- **Keep it short:** roughly 6 to 12 skills that matter for this job, not every tool you've ever opened.
-- **No ratings, bars or stars.** "Excel: 4 out of 5" means nothing to a reader, and software usually can't read graphics.
-- **Be specific about computer skills.** Most employers assume basic Microsoft Office. "Excel (pivot tables, XLOOKUP, charts)" says much more.
-- **Put it after your experience** in most resumes. If you're changing careers, a skills-first (hybrid) layout can help; see the [career change resume example](/resume-examples/career-change).
+- Use a plain heading: "Skills". It's the word applicant tracking systems expect. See our guide to [ATS-friendly resumes](/blog/ats-friendly-resume).
+- Group skills if you have many: for example "Tools", "Languages" and "Certifications". One or two lines per group is enough.
+- Keep it short: roughly 6 to 12 skills that matter for this job, not every tool you've ever opened.
+- No ratings, bars or stars. "Excel: 4 out of 5" means nothing to a reader, and software usually can't read graphics.
+- Be specific about computer skills. Most employers assume basic Microsoft Office. "Excel (pivot tables, XLOOKUP, charts)" says much more.
+- Put it after your experience in most resumes. If you're changing careers, a skills-first (hybrid) layout can help; see the [career change resume example](/resume-examples/career-change).
 
 Example:
 
-**Skills.** Tools: Excel (pivot tables, XLOOKUP), SQL, Power BI, SAP · Languages: English (native), Mandarin (fluent) · Certifications: Google Data Analytics Certificate
+Skills. Tools: Excel (pivot tables, XLOOKUP), SQL, Power BI, SAP · Languages: English (native), Mandarin (fluent) · Certifications: Google Data Analytics Certificate
 
 ## What to leave out
 
-- **Skills you can't back up.** If it's on your resume, expect a question about it.
-- **Outdated or obvious tools,** such as "email" or "internet browsing", unless the ad asks for them.
-- **Vague adjectives on their own:** "hardworking", "detail-oriented", "motivated". Show these in your bullets instead.
-- **Skills unrelated to this job,** unless your resume has room to spare.
+- Skills you can't back up. If it's on your resume, expect a question about it.
+- Outdated or obvious tools, such as "email" or "internet browsing", unless the ad asks for them.
+- Vague adjectives on their own: "hardworking", "detail-oriented", "motivated". Show these in your bullets instead.
+- Skills unrelated to this job, unless your resume has room to spare.
 
 ## Make your skills match your experience
 

@@ -2,7 +2,7 @@
 title: "Fresh Graduate Resume in Singapore: Guide & Example"
 description: How to write a one-page fresh graduate resume in Singapore using internships, projects, CCAs and NS, plus tips for university and scholarship applications.
 h1: "Fresh graduate resume in Singapore: a step-by-step guide"
-lead: You have more to put on a resume than you think. Here's how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
+lead: You have more to put on a resume than you think. This guide shows how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
 date: 2026-11-29
 updated: 2026-12-05
 author: Backed by Facts
@@ -50,10 +50,10 @@ Leave off your photo, NRIC, date of birth and home address. We explain why in ou
 
 A good summary tells the reader what you are and what you're aiming for, using evidence rather than adjectives.
 
-**Weak:**
+Weak:
 > Motivated and passionate fresh graduate seeking a challenging role to grow my skills.
 
-**Better:**
+Better:
 > Business Analytics graduate (NUS) with two data internships. Built Tableau dashboards used by 14 outlet managers and automated a weekly stock report in Python.
 
 The second one is still short. But it gives a recruiter a reason to keep reading. For more examples and a simple formula, see our [resume summary examples](/blog/resume-summary-examples).
@@ -73,14 +73,14 @@ Skip your O-level or A-level results unless the employer asks for them.
 
 ## Step 5: Experience: internships, part-time work and NS
 
-This is where most fresh grad resumes fall flat. Here's the formula that works: **action + what you did + result**.
+This is where most fresh grad resumes fall flat. Use this formula: action + what you did + result.
 
 Take an internship bullet:
 
-**Before:**
+Before:
 > Responsible for data analysis and reporting.
 
-**After:**
+After:
 > Cleaned two years of point-of-sale data with SQL and built six Tableau dashboards tracking weekly sales for 14 outlets.
 
 Same internship. The second version shows the tools, the scale and the output.
@@ -101,7 +101,7 @@ For many fresh grads, projects are the strongest part of the resume. Pick the tw
 
 For each, say what the project was, what *you* did (not the whole team), and the result.
 
-> **Final-year project: HDB resale price prediction.** Built and compared three regression models in Python; the best one placed in the top 15% on a public Kaggle leaderboard.
+> Final-year project: HDB resale price prediction. Built and compared three regression models in Python; the best one placed in the top 15% on a public Kaggle leaderboard.
 
 If you worked in a group, it's fine to say so. Just make your own part clear.
 
@@ -117,14 +117,14 @@ If your CCA wasn't a leadership role but taught you something relevant, one line
 
 A short, honest list. Group it if that helps:
 
-- **Tools:** Excel, SQL, Tableau, Python
-- **Languages:** English, Mandarin
+- Tools: Excel, SQL, Tableau, Python
+- Languages: English, Mandarin
 
 Only list what you could use in your first week, or talk about confidently in an interview. If you did one online tutorial in R two years ago, leave R out.
 
 ## Step 9: Tailor it for each job
 
-Here's the part most people skip. A single generic resume sent to 50 jobs usually does worse than a tailored resume sent to 15.
+Most people skip this step. A single generic resume sent to 50 jobs usually does worse than a tailored resume sent to 15.
 
 Tailoring doesn't mean rewriting everything. It means:
 
@@ -140,15 +140,15 @@ There's more on this in [how to tailor your resume to a job description without 
 
 Some of you are reading this before your degree, not after it: applying for a university place, a scholarship, or a programme that asks for a resume or CV (for the difference, see [CV vs resume: what is the difference](/blog/cv-vs-resume)). The same principles apply, with a different emphasis.
 
-- **Lead with education and achievements.** Your school, results so far, and any academic awards or competitions go near the top.
-- **Show leadership and initiative.** CCA leadership, projects you started, events you organised. Say what you did and what came of it, as you would for a job.
-- **Include community involvement.** Volunteering, tutoring, mentoring. Scholarship panels often look for this, so describe it with the same specifics: how often, for whom, and what changed.
-- **Keep it to one page,** unless the application asks for more.
-- **Read the application's own instructions first.** Some scholarship and university forms ask for specific sections or a set format. Follow those over any general advice, including this.
+- Lead with education and achievements. Your school, results so far, and any academic awards or competitions go near the top.
+- Show leadership and initiative. CCA leadership, projects you started, events you organised. Say what you did and what came of it, as you would for a job.
+- Include community involvement. Volunteering, tutoring, mentoring. Scholarship panels often look for this, so describe it with the same specifics: how often, for whom, and what changed.
+- Keep it to one page, unless the application asks for more.
+- Read the application's own instructions first. Some scholarship and university forms ask for specific sections or a set format. Follow those over any general advice, including this.
 
 A short example of a scholarship-style section:
 
-> **Leadership and service**
+> Leadership and service
 > - Captain, school robotics team: led 8 members to the national finals
 > - Volunteer tutor: teach mathematics to 2 lower-secondary students every week for a year
 
@@ -158,17 +158,17 @@ For a simple objective line that suits these applications, see our [resume objec
 
 The moment you graduate, three things on your resume need a quick update.
 
-**Change "expected graduation" to your actual date.** Write the month and year: "June 2026". Remove any "expected" in brackets.
+Change "expected graduation" to your actual date. Write the month and year: "June 2026". Remove any "expected" in brackets.
 
-**Switch your email address.** Your school email may stop working after graduation. If you haven't set up a personal one, do that now and use it on every application.
+Switch your email address. Your school email may stop working after graduation. If you haven't set up a personal one, do that now and use it on every application.
 
-**Move "in progress" items to "complete".** Any course or certification you finished during your studies is now done. Update the phrasing.
+Move "in progress" items to "complete". Any course or certification you finished during your studies is now done. Update the phrasing.
 
 Everything else stays. Your internships, projects and CCAs are still your strongest material. Keep them exactly where they are.
 
 ### If you're still searching a few months after graduation
 
-A short gap between graduation and your first job is common. If you've been doing something useful in that time—a short course, a freelance project, temp work, volunteering—add it to the relevant section. A line is enough:
+A short gap between graduation and your first job is common. If you've been doing something useful in that time, such as a short course, a freelance project, temp work or volunteering, add it to the relevant section. A line is enough:
 
 > *Freelance content writing, 2 clients, Jul – Oct 2026*
 
@@ -178,23 +178,23 @@ If you haven't done anything specific, leave the gap blank. If an interviewer as
 
 Here's how a fresh grad resume might be laid out, top to bottom:
 
-1. **Name** and contact line
-2. **Summary:** two lines
-3. **Education:** degree, university, graduation date, GPA or honours
-4. **Experience:** internships, part-time work, NS (most recent first)
-5. **Projects:** two or three, most relevant first
-6. **Leadership and activities:** CCAs, volunteering, competitions
-7. **Skills:** tools and languages
+1. Name and contact line
+2. Summary: two lines
+3. Education: degree, university, graduation date, GPA or honours
+4. Experience: internships, part-time work, NS (most recent first)
+5. Projects: two or three, most relevant first
+6. Leadership and activities: CCAs, volunteering, competitions
+7. Skills: tools and languages
 
 One column, clear headings, saved as a PDF. That's it.
 
 ## Common mistakes to avoid
 
-- **Listing duties instead of results.** "In charge of social media" vs "Grew the club's Instagram from 400 to 1,100 followers in a semester".
-- **Exaggerating.** If a number isn't real, it will come up in an interview and cost you more than leaving it out.
-- **Including everything.** Every bullet should earn its place for *this* job.
-- **Fancy templates.** Two columns, icons and skill bars look nice but can confuse applicant tracking systems. Keep it plain.
-- **Typos.** Read it out loud. Then ask a friend to read it.
+- Listing duties instead of results. "In charge of social media" vs "Grew the club's Instagram from 400 to 1,100 followers in a semester".
+- Exaggerating. If a number isn't real, it will come up in an interview and cost you more than leaving it out.
+- Including everything. Every bullet should earn its place for *this* job.
+- Fancy templates. Two columns, icons and skill bars look nice but can confuse applicant tracking systems. Keep it plain.
+- Typos. Read it out loud. Then ask a friend to read it.
 
 ## You have more than you think
 

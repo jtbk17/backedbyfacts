@@ -2,7 +2,7 @@
 title: What Is an ATS-Friendly Resume? Format & Checklist
 description: What an ATS-friendly resume is, how applicant tracking systems read it, the right format, common myths, and a checklist. A practical guide for Singapore.
 h1: "ATS-friendly resume: what it means and the right format"
-lead: Applicant tracking systems read your resume before a person does. Here's what they actually look for, which formatting trips them up, and how to make sure yours gets through cleanly.
+lead: Applicant tracking systems read your resume before a person does. This guide covers what they look for, which formatting trips them up, and how to get yours through cleanly.
 date: 2026-11-29
 updated: 2026-12-05
 author: Backed by Facts
@@ -17,14 +17,14 @@ It's less mysterious than it sounds. And once you understand what the software i
 
 ## What is an ATS?
 
-ATS stands for **applicant tracking system**. It's the software many employers use to collect and manage job applications. When you apply through a company's careers page or a job portal, your resume very often lands in one of these systems first.
+ATS stands for applicant tracking system. It's the software many employers use to collect and manage job applications. When you apply through a company's careers page or a job portal, your resume very often lands in one of these systems first.
 
 An ATS does a few jobs:
 
-- **Stores** every application in one place.
-- **Reads** your resume and pulls out details such as your name, contact information, job titles, employers, dates, education and skills.
-- **Lets recruiters search and filter.** For example, everyone who mentions "SQL", or everyone with a marketing degree.
-- **Tracks** each candidate through the hiring stages.
+- Stores every application in one place.
+- Reads your resume and pulls out details such as your name, contact information, job titles, employers, dates, education and skills.
+- Lets recruiters search and filter. For example, everyone who mentions "SQL", or everyone with a marketing degree.
+- Tracks each candidate through the hiring stages.
 
 The important part for you is the second point. If the system can't read your resume properly, your experience may not show up when a recruiter searches for it.
 
@@ -34,7 +34,7 @@ Not usually in the way people fear. You may have seen a claim that 75% of resume
 
 What does happen is more ordinary. Recruiters search and sort applications inside the ATS. Some employers add screening questions (such as "Do you have a valid work pass?") that filter applicants automatically. And a resume the system can't parse well may appear with missing or jumbled information, which makes it easy to overlook.
 
-So "ATS-friendly" really means two things: **readable by software**, and **easy to find with the right search terms.**
+So "ATS-friendly" really means two things: readable by software, and easy to find with the right search terms.
 
 ## What makes a resume ATS-friendly
 
@@ -46,7 +46,7 @@ One column, top to bottom, avoids all of that.
 
 ### 2. Standard section headings
 
-Use the headings an ATS expects: **Summary**, **Experience** (or Work Experience), **Education**, **Skills**, **Projects**, **Certifications**. Creative headings like "My Journey" or "What I Bring" can confuse the system about which section is which.
+Use the headings an ATS expects: Summary, Experience (or Work Experience), Education, Skills, Projects, Certifications. Creative headings like "My Journey" or "What I Bring" can confuse the system about which section is which.
 
 ### 3. Real text, not images
 
@@ -58,7 +58,7 @@ Some systems skip text inside tables and text boxes, or read it in an odd order.
 
 ### 5. Common fonts and a sensible file
 
-Stick to widely available fonts such as Arial, Calibri or Helvetica. Save your resume as a **PDF or Word file**, whichever the job ad asks for. Both are fine for modern systems. Avoid uploading scans or photos of a printed resume.
+Stick to widely available fonts such as Arial, Calibri or Helvetica. Save your resume as a PDF or Word file, whichever the job ad asks for. Both are fine for modern systems. Avoid uploading scans or photos of a printed resume.
 
 ### 6. Dates in a consistent format
 
@@ -91,22 +91,22 @@ We go through this step by step in [how to tailor your resume to a job descripti
 
 You don't need special software for a basic check.
 
-1. **The copy-paste test.** Open your resume PDF, select all the text and paste it into a plain text editor such as Notepad. Does everything appear? Is it in the right order? Are the headings, dates and job titles where they should be? If yes, most ATS software will read it too.
-2. **Look for anything that isn't text.** Icons, images, charts, a photo. Replace them with words or remove them.
-3. **Check your headings.** Are they the standard ones listed above?
-4. **Compare with the job ad.** Do the main skills and duties the employer asked for appear in your resume, in their words, where they're true for you?
+1. The copy-paste test. Open your resume PDF, select all the text and paste it into a plain text editor such as Notepad. Does everything appear? Is it in the right order? Are the headings, dates and job titles where they should be? If yes, most ATS software will read it too.
+2. Look for anything that isn't text. Icons, images, charts, a photo. Replace them with words or remove them.
+3. Check your headings. Are they the standard ones listed above?
+4. Compare with the job ad. Do the main skills and duties the employer asked for appear in your resume, in their words, where they're true for you?
 
 ## An ATS-friendly resume format
 
 Here's a structure that works for most roles in Singapore:
 
-1. **Name and contact line:** Singapore, mobile, email, LinkedIn
-2. **Summary:** two lines, your strongest relevant result
-3. **Experience:** most recent first; job title, company and dates, then three to six bullets
-4. **Projects:** if relevant
-5. **Education:** degree or diploma, institution, year
-6. **Certifications:** if relevant
-7. **Skills:** tools and languages
+1. Name and contact line: Singapore, mobile, email, LinkedIn
+2. Summary: two lines, your strongest relevant result
+3. Experience: most recent first; job title, company and dates, then three to six bullets
+4. Projects: if relevant
+5. Education: degree or diploma, institution, year
+6. Certifications: if relevant
+7. Skills: tools and languages
 
 Fresh graduates often move Education above Experience. Everyone should leave off a photo, NRIC, date of birth and marital status; our [Singapore resume format guide](/blog/resume-format-singapore) explains why.
 
@@ -122,7 +122,7 @@ You don't need to build this format from scratch. Our [free ATS resume template 
 - Common font; saved as PDF or Word
 - Consistent dates, on the same line as each job
 - Contact details in the page body, not the document header
-- The employer's key terms used where they're true for you
+- The employer's own terms, used where they're true for you
 - Passes the copy-paste test
 
 ---

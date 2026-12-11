@@ -7,7 +7,7 @@ path: /resume-examples/marketing
 parent: /resume-examples
 ---
 
-**The short answer:** a digital marketing resume should show results you can stand behind (traffic, leads, sales, engagement), the budget and channels you managed, and the tools you used to measure them. Use real figures, and say "about" when a number is rounded.
+The short answer: a digital marketing resume should show results you can stand behind (traffic, leads, sales, engagement), the budget and channels you managed, and the tools you used to measure them. Use real figures, and say "about" when a number is rounded.
 
 Every person and company below is made up.
 
@@ -17,12 +17,12 @@ Every person and company below is made up.
 
 ## Example 1: digital marketing executive (SEO and paid ads)
 
-**Marcus Ong**\
+Marcus Ong\
 Singapore · +65 9XXX XXXX · marcus.ong@example.com
 
-**Summary.** Digital marketing executive with three years in retail e-commerce. Grew organic traffic by about 35% in a year and manages an $8,000 monthly paid social budget.
+Summary. Digital marketing executive with three years in retail e-commerce. Grew organic traffic by about 35% in a year and manages an $8,000 monthly paid social budget.
 
-**Experience**
+Experience
 
 *Digital Marketing Executive, Lion City Retail Pte Ltd, Mar 2022 – Present*
 
@@ -35,20 +35,20 @@ Singapore · +65 9XXX XXXX · marcus.ong@example.com
 
 - Designed social media posts in Canva for 4 client brands
 
-**Education.** Diploma in Business, Ngee Ann Polytechnic, 2021
+Education. Diploma in Business, Ngee Ann Polytechnic, 2021
 
-**Skills.** SEO, Google Analytics, Meta Ads, Mailchimp, Canva
+Skills. SEO, Google Analytics, Meta Ads, Mailchimp, Canva
 
-**Why it works:** the summary leads with the two results a marketing manager cares about most; the budget shows trust and scale; every tool listed is used in a bullet.
+Why it works: the summary leads with the two results a marketing manager cares about most; the budget shows trust and scale; every tool listed is used in a bullet.
 
 ## Example 2: content and social media marketer
 
-**Nurul Aisyah**\
+Nurul Aisyah\
 Singapore · +65 9XXX XXXX · nurul.aisyah@example.com
 
-**Summary.** Content marketer with four years writing and running social campaigns for lifestyle brands. Built a brand's Instagram from 2,000 to 18,000 followers in 18 months.
+Summary. Content marketer with four years writing and running social campaigns for lifestyle brands. Built a brand's Instagram from 2,000 to 18,000 followers in 18 months.
 
-**Experience**
+Experience
 
 *Content Marketing Executive, Peranakan Home Pte Ltd, 2022 – Present*
 
@@ -61,19 +61,19 @@ Singapore · +65 9XXX XXXX · nurul.aisyah@example.com
 
 - Scheduled and reported on posts for 6 client accounts
 
-**Education.** Bachelor of Arts (Communications), Singapore University of Social Sciences, 2020
+Education. Bachelor of Arts (Communications), Singapore University of Social Sciences, 2020
 
-**Skills.** Copywriting, content planning, Instagram, TikTok, Canva, Google Analytics
+Skills. Copywriting, content planning, Instagram, TikTok, Canva, Google Analytics
 
-**Why it works:** each result has a time frame; the blog bullet is specific about what "ranking" means; the summary gives one headline achievement instead of a list of traits.
+Why it works: each result has a time frame; the blog bullet is specific about what "ranking" means; the summary gives one headline achievement instead of a list of traits.
 
 ## Tips for marketing resumes
 
-- **Pick results you can explain.** For each number, be ready to say how you measured it and what you did to move it.
-- **Give context for the numbers:** a time frame ("in a year"), a starting point ("from 2,000"), and the budget behind it.
-- **Don't take sole credit for team results.** "Worked with the sales team on a promotion that sold out in 2 weeks" is honest and still strong.
-- **Show the channels and tools you used yourself.** SEO, paid social, email, analytics, design tools. Leave out platforms you've only read about.
-- **Match the job ad's language where it's true for you:** "performance marketing", "content strategy", "campaign reporting".
+- Pick results you can explain. For each number, be ready to say how you measured it and what you did to move it.
+- Give context for the numbers: a time frame ("in a year"), a starting point ("from 2,000"), and the budget behind it.
+- Don't take sole credit for team results. "Worked with the sales team on a promotion that sold out in 2 weeks" is honest and still strong.
+- Show the channels and tools you used yourself. SEO, paid social, email, analytics, design tools. Leave out platforms you've only read about.
+- Match the job ad's language where it's true for you: "performance marketing", "content strategy", "campaign reporting".
 
 ## Related examples
 

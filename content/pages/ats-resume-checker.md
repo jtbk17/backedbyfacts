@@ -11,13 +11,13 @@ widget: ats-checker
 
 **Can software read it?**
 
-- **Text:** whether real text can be pulled out of your file. A scanned or photographed resume usually can't be read.
-- **Contact details:** an email address and a phone number in the text, not hidden in an image or the page header.
-- **Section headings:** standard headings such as Experience, Education and Skills, which tracking systems look for.
-- **Dates:** job and study dates in a format software understands, like "Jan 2023 – Present".
-- **Layout (PDF):** whether your text sits in two columns side by side, which many systems read straight across and jumble.
-- **Length:** whether it's very short or very long for most roles.
-- **Personal details:** whether your NRIC number or date of birth is on it. Singapore resumes don't need them.
+- Text: whether real text can be pulled out of your file. A scanned or photographed resume usually can't be read.
+- Contact details: an email address and a phone number in the text, not hidden in an image or the page header.
+- Section headings: standard headings such as Experience, Education and Skills, which tracking systems look for.
+- Dates: job and study dates in a format software understands, like "Jan 2023 – Present".
+- Layout (PDF): whether your text sits in two columns side by side, which many systems read straight across and jumble.
+- Length: whether it's very short or very long for most roles.
+- Personal details: whether your NRIC number or date of birth is on it. Singapore resumes don't need them.
 
 **Does it show what the job asks for?** Paste a job ad and we'll list the tools and skills in it that we recognise, and which of them appear in your resume.
 
@@ -37,9 +37,9 @@ An applicant tracking system (ATS) is the software many employers use to collect
 
 ## What this checker can't tell you
 
-- **Whether you'll get an interview.** That depends on your experience, the other applicants and the people hiring.
-- **How a particular employer's system is set up.** We check for problems that are common across systems, not one product.
-- **Soft skills, years of experience or duties.** The job match only covers tools and skills we recognise (about 190, from Excel to Kubernetes, including common alternative names such as "MS Excel").
+- Whether you'll get an interview. That depends on your experience, the other applicants and the people hiring.
+- How a particular employer's system is set up. We check for problems that are common across systems, not one product.
+- Soft skills, years of experience or duties. The job match only covers tools and skills we recognise (about 190, from Excel to Kubernetes, including common alternative names such as "MS Excel").
 
 ## If something needs fixing
 
@@ -55,6 +55,6 @@ An applicant tracking system (ATS) is the software many employers use to collect
 
 **Do you keep my resume?** No. It never leaves your device, so there's nothing for us to keep.
 
-**What should I do after checking?** Fix anything marked, then tailor your resume for each job. [See how Backed by Facts works](/how-it-works): it picks your most relevant experience and checks every line against your facts—it's free.
+**What should I do after checking?** Fix anything marked, then tailor your resume for each job. [See how Backed by Facts works](/how-it-works): it picks your most relevant experience and checks every line against your facts. It's free.
 
 For answers to common questions, see our [resume and ATS FAQ](/faq).

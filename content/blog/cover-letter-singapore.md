@@ -2,7 +2,7 @@
 title: Cover Letter Examples for Job Applications (Singapore)
 description: "Cover letter examples for job applications in Singapore: a full sample, plus fresh graduate, career change and email versions, with a simple structure."
 h1: How to write a cover letter in Singapore, with examples
-lead: Many applications in Singapore don't ask for a cover letter. When one is asked for, or when you have a story your resume can't tell, a short, specific letter can tip the balance. Here's how to write one.
+lead: Many applications in Singapore don't ask for a cover letter. When one is asked for, or when you have a story your resume can't tell, a short, specific letter can tip the balance.
 date: 2026-11-29
 updated: 2026-12-04
 author: Backed by Facts
@@ -13,16 +13,16 @@ cta_link: Write yours free →
 
 Plenty of job seekers in Singapore never write a cover letter. Many online applications don't ask for one, and recruiters are busy.
 
-So is it worth the effort? Sometimes very much so. Sometimes not at all. This guide covers both, and gives you a structure and cover letter examples for a job application—from an experienced hire to a fresh graduate—for when you do need one.
+So is it worth the effort? Sometimes very much so. Sometimes not at all. This guide covers both, and gives you a structure and cover letter examples for an experienced hire, a fresh graduate and others, for when you do need one.
 
 ## Do you need a cover letter?
 
 Write one when:
 
-- **The job ad asks for it.** Skipping it can look careless.
-- **You're switching careers.** Your resume shows where you've been. A cover letter explains why your experience fits where you're going.
-- **There's something your resume can't explain:** a gap, a move back to Singapore, a reason you're drawn to this particular company.
-- **You're applying directly** to a hiring manager or a small company, where a person will definitely read it.
+- The job ad asks for it. Skipping it can look careless.
+- You're switching careers. Your resume shows where you've been. A cover letter explains why your experience fits where you're going.
+- There's something your resume can't explain: a gap, a move back to Singapore, a reason you're drawn to this particular company.
+- You're applying directly to a hiring manager or a small company, where a person will definitely read it.
 
 You can usually skip it when the application form has no place for one, or the role is high-volume and clearly screened by resume alone. A rushed, generic letter is worse than none.
 
@@ -71,10 +71,10 @@ Here's an example for a marketing executive role. The person and companies are m
 
 Why it works:
 
-- **The first paragraph does the selling.** Role, strongest result, and how it matches the job, in three sentences.
-- **The evidence is specific and honest.** "About 35%" because that's the real, rounded figure. No invented numbers.
-- **The company paragraph couldn't be pasted into another letter.** It mentions something real about the employer.
-- **It's short.** Around 230 words.
+- The first paragraph does the selling. Role, strongest result, and how it matches the job, in three sentences.
+- The evidence is specific and honest. "About 35%" because that's the real, rounded figure. No invented numbers.
+- The company paragraph couldn't be pasted into another letter. It mentions something real about the employer.
+- It's short. Around 230 words.
 
 ## More cover letter examples
 
@@ -118,7 +118,7 @@ More on writing a [fresh graduate resume in Singapore](/blog/fresh-graduate-resu
 >
 > I'd like to apply for the Senior Finance Executive role at Meridian Holdings. I have five years in management accounting, most recently building the monthly forecast model used by four country teams at a regional distributor.
 >
-> Two areas feel especially relevant. First, I cut our monthly close cycle from eight working days to five by automating data pulls from our ERP into the consolidation template—similar to the reporting improvements your job ad describes. Second, I prepare variance reports for the regional finance director each month, so I am used to presenting numbers quickly and fielding questions from senior stakeholders.
+> Two areas feel especially relevant. First, I cut our monthly close cycle from eight working days to five by automating data pulls from our ERP into the consolidation template, similar to the reporting improvements your job ad describes. Second, I prepare variance reports for the regional finance director each month, so I am used to presenting numbers quickly and fielding questions from senior stakeholders.
 >
 > I am drawn to Meridian Holdings because your finance team supports both a Singapore entity and regional subsidiaries. That is the kind of multi-entity environment I want to grow in.
 >
@@ -129,10 +129,10 @@ More on writing a [fresh graduate resume in Singapore](/blog/fresh-graduate-resu
 
 Why it works:
 
-- **The opening names a specific achievement** (the forecast model, four country teams) rather than years of experience alone.
-- **Both evidence paragraphs connect to the job ad.** The reporting overhaul is explicitly linked to the ad's language; stakeholder communication is mentioned because the role is senior.
-- **The company paragraph is specific.** A multi-entity structure is not generic—another employer might not share it.
-- **No real company names.** Meridian Holdings and all other employers in these examples are made up.
+- The opening names a specific achievement (the forecast model, four country teams) rather than years of experience alone.
+- Both evidence paragraphs connect to the job ad. The reporting overhaul is explicitly linked to the ad's language; stakeholder communication is mentioned because the role is senior.
+- The company paragraph is specific. It mentions the multi-entity structure, which another employer might not have.
+- No real company names. Meridian Holdings and all other employers in these examples are made up.
 
 ### Example: short email application (operations role)
 
@@ -152,12 +152,12 @@ When you apply by email, the email itself can be the cover letter. Keep it short
 
 ## Common mistakes
 
-- **Using the same letter for every job.** Hiring managers can tell. Tailor at least the opening and the company paragraph.
-- **Repeating your resume.** Add context instead: the why and the how.
-- **Talking only about what you want.** "This role will help me grow" matters to you. Focus on what you'll do for them.
-- **Claiming skills you don't have.** Whatever you claim in a cover letter, expect to be asked about in the interview. The same honesty rules apply as for your resume.
-- **Getting the name or company wrong.** It happens more than you'd think when copying from an old letter. Check twice.
-- **Being too long.** If it runs past one page, cut.
+- Using the same letter for every job. Hiring managers can tell. Tailor at least the opening and the company paragraph.
+- Repeating your resume. Add context instead: the why and the how.
+- Talking only about what you want. "This role will help me grow" matters to you. Focus on what you'll do for them.
+- Claiming skills you don't have. Whatever you claim in a cover letter, expect to be asked about in the interview. The same honesty rules apply as for your resume.
+- Getting the name or company wrong. It happens more than you'd think when copying from an old letter. Check twice.
+- Being too long. If it runs past one page, cut.
 
 ## Addressing the letter
 

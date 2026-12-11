@@ -1,6 +1,6 @@
 ---
 title: "Free ATS Resume Template | Singapore 2026"
-description: "Free ATS-friendly resume template for Singapore jobs — download in Word and PDF, single-column format that applicant tracking systems can read. No sign-up."
+description: "Free ATS-friendly resume template for Singapore jobs. Download it in Word and PDF: a single-column format that applicant tracking systems can read. No sign-up."
 h1: Free ATS-friendly resume template
 lead: A clean, single-column resume template that applicant tracking systems can read without trouble. Free to download in Word and PDF, no sign-up needed.
 path: /ats-resume-template
@@ -9,8 +9,8 @@ parent: /resume-templates
 
 ## Download the template
 
-- **[Download the Word template (.docx)](/downloads/ats-resume-template.docx)**: edit it in Microsoft Word, Google Docs or Pages.
-- **[Download the PDF version](/downloads/ats-resume-template.pdf)**: to see how the finished layout looks.
+- [Download the Word template (.docx)](/downloads/ats-resume-template.docx): edit it in Microsoft Word, Google Docs or Pages.
+- [Download the PDF version](/downloads/ats-resume-template.pdf): to see how the finished layout looks.
 
 ![ATS-friendly resume template, page 1: name, contact line, then Summary, Experience, Projects, Certifications, Education and Skills in one column](/img/templates/ats-resume-template.png "760x680")
 
@@ -20,13 +20,13 @@ Every line in the template tells you what goes there. Replace the guidance with 
 
 The sections come in the order most Singapore employers expect for someone with work experience:
 
-1. **Name and contact line:** city, mobile number, email and LinkedIn on one line.
-2. **Summary:** two lines about who you are and your strongest result.
-3. **Experience:** each job with its title, company and dates, then bullets.
-4. **Projects:** work outside your main jobs that's relevant to the role.
-5. **Certifications:** with the issuing body and year.
-6. **Education:** degree or diploma, institution and year.
-7. **Skills:** tools and languages, grouped if you have many.
+1. Name and contact line: city, mobile number, email and LinkedIn on one line.
+2. Summary: two lines about who you are and your strongest result.
+3. Experience: each job with its title, company and dates, then bullets.
+4. Projects: work outside your main jobs that's relevant to the role.
+5. Certifications: with the issuing body and year.
+6. Education: degree or diploma, institution and year.
+7. Skills: tools and languages, grouped if you have many.
 
 Want a different order or length? Our other [free resume templates](/resume-templates) include a one-page version, a fresh graduate version with education first, and a career change version.
 
@@ -36,13 +36,13 @@ An applicant tracking system (ATS) is the software many employers use to collect
 
 A template is ATS-friendly when its layout survives that step. This one is built that way:
 
-- **One column.** Text in two side-by-side columns is often read straight across, mixing the columns together. Here everything runs top to bottom.
-- **Standard headings.** Summary, Experience, Projects, Certifications, Education, Skills: the words tracking systems look for. Creative headings ("My journey") can leave a section unrecognised.
-- **Real text only.** No icons, logos, photos, charts or skill bars, and no words inside images. Software can't read a picture of text.
-- **No tables or text boxes.** Content inside them is sometimes skipped or scrambled.
-- **Common fonts.** Arial in the Word file, Helvetica in the PDF, so nothing needs installing and characters come out as themselves.
-- **Contact details in the page itself,** not in Word's header area, which some systems ignore.
-- **Dates on the same line as the job,** in a plain format such as "Jan 2023 – Present", so software and people can match them up.
+- One column. Text in two side-by-side columns is often read straight across, mixing the columns together. Here everything runs top to bottom.
+- Standard headings. Summary, Experience, Projects, Certifications, Education, Skills: the words tracking systems look for. Creative headings ("My journey") can leave a section unrecognised.
+- Real text only. No icons, logos, photos, charts or skill bars, and no words inside images. Software can't read a picture of text.
+- No tables or text boxes. Content inside them is sometimes skipped or scrambled.
+- Common fonts. Arial in the Word file, Helvetica in the PDF, so nothing needs installing and characters come out as themselves.
+- Contact details in the page itself, not in Word's header area, which some systems ignore.
+- Dates on the same line as the job, in a plain format such as "Jan 2023 – Present", so software and people can match them up.
 
 For more on how these systems work, including what they don't do, read our guide to [what an ATS-friendly resume is and how applicant tracking systems read it](/blog/ats-friendly-resume).
 
@@ -59,14 +59,14 @@ For more on how these systems work, including what they don't do, read our guide
 
 ## How to fill it in for Singapore jobs
 
-1. **Header.** Your name, then one line with "Singapore", your mobile number (with +65 if you're applying from abroad), a professional email and your LinkedIn URL. Leave out your photo, NRIC number, date of birth, age, race, religion and marital status. Our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore) explains why, with official sources.
-2. **Summary.** Two lines with your strongest, most relevant result for this job. Skip adjectives such as "hardworking" and "passionate"; show it instead. See our [resume summary examples](/blog/resume-summary-examples).
-3. **Experience.** Most recent job first. Three to six bullets for recent roles, each starting with a verb and ending with a real result: what changed, by how much, for whom. Older or less relevant jobs can have one line.
-4. **Projects and certifications.** Only the ones that matter for this job. For certifications, add the issuing body and year, for example a SkillsFuture course or a professional certificate.
-5. **Education.** Degree or diploma, institution and year. Include local qualifications as they're usually written, such as a Diploma from a polytechnic or your A-Level results if you're a recent graduate. Fresh graduates can move Education above Experience; our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how.
-6. **Skills.** Tools and languages you could use from day one, with an honest level for languages (for example "Mandarin (fluent)"). Every skill you list should show up in a bullet above it. Our guide to [skills to put on a resume](/blog/skills-to-put-on-resume) has examples by field.
+1. Header. Your name, then one line with "Singapore", your mobile number (with +65 if you're applying from abroad), a professional email and your LinkedIn URL. Leave out your photo, NRIC number, date of birth, age, race, religion and marital status. Our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore) explains why, with official sources.
+2. Summary. Two lines with your strongest, most relevant result for this job. Skip adjectives such as "hardworking" and "passionate"; show it instead. See our [resume summary examples](/blog/resume-summary-examples).
+3. Experience. Most recent job first. Three to six bullets for recent roles, each starting with a verb and ending with a real result: what changed, by how much, for whom. Older or less relevant jobs can have one line.
+4. Projects and certifications. Only the ones that matter for this job. For certifications, add the issuing body and year, for example a SkillsFuture course or a professional certificate.
+5. Education. Degree or diploma, institution and year. Include local qualifications as they're usually written, such as a Diploma from a polytechnic or your A-Level results if you're a recent graduate. Fresh graduates can move Education above Experience; our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how.
+6. Skills. Tools and languages you could use from day one, with an honest level for languages (for example "Mandarin (fluent)"). Every skill you list should show up in a bullet above it. Our guide to [skills to put on a resume](/blog/skills-to-put-on-resume) has examples by field.
 
-Then **tailor it for each job**: reorder your bullets so the most relevant come first, and use the job ad's words where they describe what you've really done. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) walks through it.
+Then tailor it for each job: reorder your bullets so the most relevant come first, and use the job ad's words where they describe what you've really done. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) walks through it.
 
 ## Check it before you send it
 

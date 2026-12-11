@@ -6,7 +6,7 @@ lead: Upload your resume, check what we read from it, then edit any line, tailor
 path: /edit-resume-online
 ---
 
-**The short answer:** upload your resume as a PDF or Word file, review the facts we read from it, and build an edited version that you can change line by line and download as Word or PDF. Downloading is free; tailoring a new version for a job is limited to 5 a day.
+The short answer: upload your resume as a PDF or Word file, review the facts we read from it, and build an edited version that you can change line by line and download as Word or PDF. Downloading is free; tailoring a new version for a job is limited to 5 a day.
 
 One thing to know up front: Backed by Facts doesn't change your original file in place. It reads your resume into a list of facts that you check, then builds new, clean versions from them. That's what lets every line be checked against what you've actually done.
 
@@ -28,10 +28,10 @@ Paste a job ad to get a version tailored to that job, then tap any line to edit 
 
 You can also:
 
-- **Move lines up or down** within a job
-- **Add a line** from a fact the AI left out
-- **Remove lines** and **edit your skills list**
-- **Switch layouts** between Classic and Compact
+- Move lines up or down within a job
+- Add a line from a fact the AI left out
+- Remove lines and edit your skills list
+- Switch layouts between Classic and Compact
 
 ## 4. Download as Word or PDF
 
@@ -39,9 +39,9 @@ Download your resume as a Word (.docx) or PDF file, free. Both are single-column
 
 ## What you can't do here (yet)
 
-- **Edit the original file's design.** You get a clean new layout, not your old template with changes.
-- **Choose from dozens of designs.** There are two layouts, both built to be read reliably by screening software.
-- **Write cover letters.** That's not available yet; for now, see our [cover letter examples](/blog/cover-letter-singapore).
+- Edit the original file's design. You get a clean new layout, not your old template with changes.
+- Choose from dozens of designs. There are two layouts, both built to be read reliably by screening software.
+- Write cover letters. That's not available yet; for now, see our [cover letter examples](/blog/cover-letter-singapore).
 
 If you'd rather edit a template by hand in Word or Google Docs, download one of our [resume templates in Word and PDF](/resume-templates) instead.
 

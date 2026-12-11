@@ -7,7 +7,7 @@ path: /resume-examples/career-change
 parent: /resume-examples
 ---
 
-**The short answer:** for a career switch, use a hybrid resume. Open with a summary that names the field you're moving into, then a section of relevant projects or training, then your work history with the achievements that use the skills the new field needs. Don't hide your old career, and don't stretch it to look like the new one.
+The short answer: for a career switch, use a hybrid resume. Open with a summary that names the field you're moving into, then a section of relevant projects or training, then your work history with the achievements that use the skills the new field needs. Don't hide your old career, and don't stretch it to look like the new one.
 
 Every person and company below is made up.
 
@@ -17,17 +17,17 @@ Every person and company below is made up.
 
 ## Example 1: teacher to data analyst
 
-**Grace Teo**\
+Grace Teo\
 Singapore · +65 9XXX XXXX · grace.teo@example.com
 
-**Summary.** Former mathematics teacher moving into data analytics. Completed a data bootcamp, analysed 50,000 taxi trips in Python and SQL, and used data for years to track student progress.
+Summary. Former mathematics teacher moving into data analytics. Completed a data bootcamp, analysed 50,000 taxi trips in Python and SQL, and used data for years to track student progress.
 
-**Projects**
+Projects
 
 - Bootcamp capstone: analysed 50,000 taxi trips in Python and SQL to find peak hours
 - Built a Power BI dashboard of school attendance trends
 
-**Experience**
+Experience
 
 *Mathematics Teacher, Bedok Secondary School, 2016 – 2024*
 
@@ -35,23 +35,23 @@ Singapore · +65 9XXX XXXX · grace.teo@example.com
 - Led a team of 4 teachers to redesign the Secondary 2 syllabus
 - Taught mathematics to about 120 students a year
 
-**Certifications.** Data Analytics Bootcamp certificate, 2024
+Certifications. Data Analytics Bootcamp certificate, 2024
 
-**Skills.** Python, SQL, Power BI, Excel
+Skills. Python, SQL, Power BI, Excel
 
 ## Example 2: hospitality supervisor to customer success
 
-**Marcus Lim**\
+Marcus Lim\
 Singapore · +65 9XXX XXXX · marcus.lim@example.com
 
-**Summary.** Hotel front office supervisor moving into customer success for software companies. Seven years of handling guest issues, training staff and working with booking systems.
+Summary. Hotel front office supervisor moving into customer success for software companies. Seven years of handling guest issues, training staff and working with booking systems.
 
-**Relevant experience and training**
+Relevant experience and training
 
 - Completed a customer success fundamentals course, 2025
 - Volunteered for 6 months as support for a local non-profit's booking app, answering about 30 user questions a week
 
-**Experience**
+Experience
 
 *Front Office Supervisor, Marina Bay Hotel Group, 2019 – 2025*
 
@@ -64,9 +64,9 @@ Singapore · +65 9XXX XXXX · marcus.lim@example.com
 
 - Answered guest enquiries by phone, email and in person
 
-**Education.** Diploma in Hospitality and Tourism Management, Temasek Polytechnic, 2017
+Education. Diploma in Hospitality and Tourism Management, Temasek Polytechnic, 2017
 
-**Skills.** Customer communication, issue tracking, staff training, Excel
+Skills. Customer communication, issue tracking, staff training, Excel
 
 ## Resume summary for a career change
 
@@ -82,11 +82,11 @@ For full career change resumes using the hybrid layout, see the two examples abo
 
 ## How to write a career change resume
 
-- **Name the new field in your summary.** A recruiter should know in one line what you're applying for and why you're credible.
-- **Put relevant projects and training first.** Courses, bootcamps, volunteer work and side projects are your strongest evidence for the new role.
-- **Choose old achievements that transfer.** Leading people, handling customers, analysing data, managing budgets. Describe them in plain terms the new field understands.
-- **Don't relabel your old job.** A teacher who used Excel isn't a "data analyst" in that role. Honest framing is more convincing than a stretched title, and it holds up in interviews.
-- **Expect questions about the switch.** Have a two-sentence answer for "why this change?" ready; your summary is a good starting point.
+- Name the new field in your summary. A recruiter should know in one line what you're applying for and why you're credible.
+- Put relevant projects and training first. Courses, bootcamps, volunteer work and side projects are your strongest evidence for the new role.
+- Choose old achievements that transfer. Leading people, handling customers, analysing data, managing budgets. Describe them in plain terms the new field understands.
+- Don't relabel your old job. A teacher who used Excel isn't a "data analyst" in that role. Honest framing is more convincing than a stretched title, and it holds up in interviews.
+- Expect questions about the switch. Have a two-sentence answer for "why this change?" ready; your summary is a good starting point.
 
 More on layouts: the hybrid format is compared with the others in our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore).
 

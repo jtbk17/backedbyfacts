@@ -1,8 +1,8 @@
 ---
 title: "Resume Summary Examples for Singapore Jobs (2026)"
-description: "10 resume summary examples grouped by career stage — fresh grad, mid-career and career switcher — with a formula, Singapore context and FAQ answers."
+description: "10 resume summary examples grouped by career stage (fresh grad, mid-career and career switcher), with a formula, Singapore context and FAQ answers."
 h1: Resume summary examples
-lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. Here's a simple formula, and examples for each stage of your career.
+lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. This guide gives a formula and examples for each stage of your career.
 date: 2026-11-29
 updated: 2026-12-07
 author: Backed by Facts
@@ -15,15 +15,15 @@ A good resume summary is two or three lines that say what you do, how long you'v
 
 ## A simple formula
 
-**[Your role or field] with [experience] in [area]. [One specific result, with a number if you have one]. [Optional: what you're looking for, or one more strength that fits the job].**
+[Your role or field] with [experience] in [area]. [One specific result, with a number if you have one]. [Optional: what you're looking for, or one more strength that fits the job].
 
 That's it. Most good summaries are 30 to 60 words.
 
 What to leave out:
 
-- **Adjectives anyone could claim:** "hardworking", "passionate", "results-driven", "team player".
-- **What you want from the job,** unless it explains a switch. The summary is about what you bring.
-- **Anything you can't back up** in the rest of the resume or in an interview.
+- Adjectives anyone could claim: "hardworking", "passionate", "results-driven", "team player".
+- What you want from the job, unless it explains a switch. The summary is about what you bring.
+- Anything you can't back up in the rest of the resume or in an interview.
 
 ## 10 resume summary examples
 
@@ -57,17 +57,17 @@ All names and companies are made up. Singapore roles and credentials used for co
 
 ## What makes a great summary for a resume?
 
-A great summary does three things: it names your role and experience level, it gives one concrete result, and it uses the words the job ad uses — where they're true for you. The result is what separates a memorable summary from a generic one.
+A great summary does three things: it names your role and experience level, it gives one concrete result, and it uses the words the job ad uses, where they're true for you. Of the three, the result does most to set a summary apart from a generic one.
 
 What it doesn't do: list personality traits, repeat your job title without context, or describe what you want from the employer.
 
 ## How long should a resume summary be?
 
-Two to three sentences, or 30 to 60 words. If you need four sentences to cover the key points, that's fine. If you're at five or more, cut the weakest line. Recruiters in Singapore spend about 10 seconds on a first read — the summary is your one-line pitch before they look at anything else.
+Two to three sentences, or 30 to 60 words. If you need four sentences to cover the main points, that's fine. If you're at five or more, cut the weakest line. Recruiters in Singapore spend about 10 seconds on a first read, so the summary is your one-line pitch before they look at anything else.
 
 ## What should I leave out?
 
-Leave out anything that could apply to any candidate from any industry. "Strong communication skills", "passionate about growth", "results-driven team player" — these say nothing because anyone can claim them.
+Leave out anything that could apply to any candidate from any industry. "Strong communication skills", "passionate about growth", "results-driven team player": these say nothing because anyone can claim them.
 
 Also leave out what you want from the job unless it explains something, like a career switch. The summary should be about what you bring, not what you're looking for.
 
@@ -87,31 +87,31 @@ A career summary (also called a professional summary or CV summary) is a short p
 
 The clearest way to write one is to start with a weak draft and tighten it step by step.
 
-**Before:**
+Before:
 > Experienced marketing professional with strong communication skills and a passion for brand storytelling. Dedicated team player who thrives in fast-paced environments.
 
 This tells the reader nothing specific. Any applicant from any industry could have written it.
 
-**After:**
+After:
 > Digital marketing manager with five years in e-commerce. Led a team of four to launch a loyalty programme that increased repeat purchases. Comfortable managing agencies, media budgets and analytics in equal measure.
 
-The rewrite names the industry, the team size, the kind of result, and the mix of work—all things that match a specific job ad.
+The rewrite names the industry, the team size, the kind of result, and the mix of work, all of which match a specific job ad.
 
 ---
 
-**Before:**
+Before:
 > Accountant with extensive experience in financial reporting and stakeholder management, known for delivering results and adding value.
 
-**After:**
+After:
 > Financial controller with eight years in corporate reporting for a regional distributor. Consolidated accounts across three entities, led the annual audit process, and cut the month-end close from ten days to seven.
 
 The same structure: specific role, context, two or three things the person actually does, one result.
 
-If you are writing for a specific job, check the job ad before you finalise your summary. The words the employer uses ("stakeholder reporting", "process improvement", "cross-functional teams") are worth using in your summary—where they are true for you.
+If you are writing for a specific job, check the job ad before you finalise your summary. The words the employer uses ("stakeholder reporting", "process improvement", "cross-functional teams") are worth using in your summary, where they are true for you.
 
 ## Summary vs objective
 
-A **summary** describes what you've done. An **objective** says what you're aiming for. Most people with some work experience should use a summary. An objective can make sense when you have little experience or are applying for something very specific, such as an internship or a scholarship. See our [resume objective examples](/blog/resume-objective-examples) for when and how to use one.
+A summary describes what you've done. An objective says what you're aiming for. Most people with some work experience should use a summary. An objective can make sense when you have little experience or are applying for something very specific, such as an internship or a scholarship. See our [resume objective examples](/blog/resume-objective-examples) for when and how to use one.
 
 ## Make it fit each job
 

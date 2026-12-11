@@ -2,7 +2,7 @@
 title: "CV vs Resume: What's the Difference? (Singapore)"
 description: "In Singapore, a CV and a resume usually mean the same thing: a 1 to 2 page summary of your experience. When they differ, and what to send."
 h1: "CV vs resume: what is the difference?"
-lead: Two words, one document, most of the time. Here's when a CV and a resume really are different, and what a Singapore employer means when a job ad asks for a "CV".
+lead: Two words, one document, most of the time. This guide explains when a CV and a resume are different, and what a Singapore employer means when a job ad asks for a "CV".
 date: 2026-11-29
 updated: 2026-11-29
 author: Backed by Facts
@@ -11,7 +11,7 @@ cta: Whatever the job ad calls it, Backed by Facts builds a CV or resume tailore
 cta_link: Build yours free →
 ---
 
-**The short answer:** in Singapore, "CV" and "resume" usually mean the same thing: a one- or two-page summary of your experience, education and skills, tailored to the job. They differ mainly in academia, research and some international applications, where a CV is a longer, complete record of your career.
+The short answer: in Singapore, "CV" and "resume" usually mean the same thing: a one- or two-page summary of your experience, education and skills, tailored to the job. They differ mainly in academia, research and some international applications, where a CV is a longer, complete record of your career.
 
 So if a Singapore job ad asks for your CV, a well-made resume is almost always what it wants.
 
@@ -19,11 +19,11 @@ So if a Singapore job ad asks for your CV, a well-made resume is almost always w
 
 | | Resume | CV (academic sense) |
 |---|---|---|
-| **Length** | 1 to 2 pages | As long as needed, often 3+ pages |
-| **Purpose** | Win an interview for one job | Give a complete record of an academic or research career |
-| **Content** | Selected, most relevant experience | Everything: publications, grants, teaching, conferences |
-| **Tailored to each job?** | Yes | Mostly the same each time |
-| **Where you'll see it** | Most private-sector and public-sector jobs | Universities, research institutes, some medical and scientific roles |
+| Length | 1 to 2 pages | As long as needed, often 3+ pages |
+| Purpose | Win an interview for one job | Give a complete record of an academic or research career |
+| Content | Selected, most relevant experience | Everything: publications, grants, teaching, conferences |
+| Tailored to each job? | Yes | Mostly the same each time |
+| Where you'll see it | Most private-sector and public-sector jobs | Universities, research institutes, some medical and scientific roles |
 
 "CV" is short for *curriculum vitae*, Latin for roughly "the course of one's life". That's a clue to the academic version: it's meant to be complete, not selective.
 
@@ -35,9 +35,9 @@ Singapore English largely follows British conventions, which is one reason "CV" 
 
 The main exceptions:
 
-- **Academic and research jobs** at universities and research institutes usually want a full academic CV, with publications, grants, teaching and conference talks.
-- **Some medical, scientific and senior specialist roles** may ask for a detailed CV, especially for registration or credentialing.
-- **Applications to employers in other countries** may follow local customs. In much of Europe, for example, a "CV" is the standard term and may follow a different layout.
+- Academic and research jobs at universities and research institutes usually want a full academic CV, with publications, grants, teaching and conference talks.
+- Some medical, scientific and senior specialist roles may ask for a detailed CV, especially for registration or credentialing.
+- Applications to employers in other countries may follow local customs. In much of Europe, for example, a "CV" is the standard term and may follow a different layout.
 
 If an ad is unclear, look at what else it asks for. A request for "a list of publications" or "full employment history" points to a long CV. Otherwise, send your resume.
 

@@ -2,7 +2,7 @@
 title: Best Hobbies for a Resume | Singapore 2026
 description: The best hobbies to put on your resume in Singapore, with sections for freshers, common picks for men, what to avoid, and specific examples.
 h1: Best hobbies and interests for a resume
-lead: A short interests line can help a thin resume or start an interview conversation. It can also waste space. Here's what to list, what to skip, and how to word it.
+lead: A short interests line can help a thin resume or start an interview conversation. It can also waste space. This guide covers what to list, what to skip, and how to word it.
 date: 2026-11-29
 updated: 2026-12-07
 author: Backed by Facts
@@ -17,12 +17,12 @@ Add hobbies and interests only if you have space and they show something the res
 
 The best hobbies are specific and show something an employer values. These tend to work well:
 
-- **Team sports with a role or result:** "Football: vice-captain of my hall team; organised a 12-team inter-hall tournament." A captaincy shows leadership; organising shows planning.
-- **Volunteering:** "Volunteer maths tutor: weekly sessions with 2 secondary school students since 2023." Shows commitment and subject knowledge.
-- **Building things:** apps, websites, videos, written guides. If you have a link, include it.
-- **Long-term fitness goals:** training for a marathon or triathlon shows discipline. Mentioning results ("completed 2 half marathons") is better than just naming the sport.
-- **Learning in your own time:** a language you're studying, a course you finished, an instrument you've played for years.
-- **Creative work with output:** photography for a club newsletter, design for a student magazine, writing published anywhere.
+- Team sports with a role or result: "Football: vice-captain of my hall team; organised a 12-team inter-hall tournament." A captaincy shows leadership; organising shows planning.
+- Volunteering: "Volunteer maths tutor: weekly sessions with 2 secondary school students since 2023." Shows commitment and subject knowledge.
+- Building things: apps, websites, videos, written guides. If you have a link, include it.
+- Long-term fitness goals: training for a marathon or triathlon shows discipline. Mentioning results ("completed 2 half marathons") is better than just naming the sport.
+- Learning in your own time: a language you're studying, a course you finished, an instrument you've played for years.
+- Creative work with output: photography for a club newsletter, design for a student magazine, writing published anywhere.
 
 Whatever you list, make it specific. Specific details make an interest believable and give an interviewer something to ask about.
 
@@ -30,42 +30,42 @@ Whatever you list, make it specific. Specific details make an interest believabl
 
 If your work history is thin, hobbies and CCAs carry more weight. These are strong choices for fresh graduates and students in Singapore:
 
-- **CCA leadership roles:** being captain, vice-captain, project director or treasurer shows the same skills as a job. Write it like a job: title, what you did, one result.
-- **Competitive or organised sport:** a university team, an inter-faculty competition, a placing in anything.
-- **Community or volunteer work:** tutoring, Willing Hearts, NCC, Red Cross, or anything you did regularly over at least six months.
-- **Side projects with output:** a website, a GitHub repo with working code, a YouTube channel with real subscribers, a business you ran even briefly.
-- **NS activities** that translate — handling logistics, leading a section, training new recruits.
+- CCA leadership roles: being captain, vice-captain, project director or treasurer shows the same skills as a job. Write it like a job: title, what you did, one result.
+- Competitive or organised sport: a university team, an inter-faculty competition, a placing in anything.
+- Community or volunteer work: tutoring, Willing Hearts, NCC, Red Cross, or anything you did regularly over at least six months.
+- Side projects with output: a website, a GitHub repo with working code, a YouTube channel with real subscribers, a business you ran even briefly.
+- NS activities that translate, such as handling logistics, leading a section or training new recruits.
 
 For fresh graduates, CCAs with a bullet or two often deserve their own section, not just a one-liner under Interests. See our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) for how to structure the whole page.
 
 ## Best hobbies for men
 
-There are no hobbies that are better or worse for men specifically — a recruiter cares whether the interest is genuine and well-described, not who listed it. That said, sports and technical hobbies appear on a lot of male candidates' resumes. Here's what makes them stand out rather than blend in.
+There are no hobbies that are better or worse for men specifically. A recruiter cares whether the interest is genuine and well-described, not who listed it. That said, sports and technical hobbies appear on a lot of male candidates' resumes. For each one, this is what makes it worth listing.
 
-**Sports:** don't just name the sport. Add a role ("captain", "goalkeeper") or a result ("completed Sundown Marathon 2025") or the commitment ("trained 4 times a week for 2 years"). "Football" on its own says nothing.
+Sports: don't just name the sport. Add a role ("captain", "goalkeeper") or a result ("completed Sundown Marathon 2025") or the commitment ("trained 4 times a week for 2 years"). "Football" on its own says nothing.
 
-**Gaming or esports:** relevant if you compete, stream, or contribute to a community. "Avid gamer" is not useful. "Competed in a university-level Valorant tournament" or "content creator with a small YouTube channel on [game]" is.
+Gaming or esports: relevant if you compete, stream, or contribute to a community. "Avid gamer" is not useful. "Competed in a university-level Valorant tournament" or "content creator with a small YouTube channel on [game]" is.
 
-**Technical hobbies:** coding projects, electronics, robotics, car mechanics, 3D printing. These are strong if you have something to show. Link to it or describe the project briefly.
+Technical hobbies: coding projects, electronics, robotics, car mechanics, 3D printing. These are strong if you have something to show. Link to it or describe the project briefly.
 
-**Gym and fitness:** "Gym" is too generic. "Powerlifting: competing at amateur level" or "Completed NAPFA Gold for the last 3 years" is specific enough to be interesting.
+Gym and fitness: "Gym" is too generic. "Powerlifting: competing at amateur level" or "Completed NAPFA Gold for the last 3 years" is specific enough to be interesting.
 
 The same rule applies to everyone: only list it if you can talk about it.
 
 ## What to avoid
 
-- **Passive interests:** "watching Netflix", "listening to music", "travelling" with no detail. These say nothing because they apply to almost everyone.
-- **Religion and politics.** Singapore's [Tripartite Guidelines on Fair Employment Practices](https://www.tal.sg/tafep/getting-started/fair/tripartite-guidelines) say employers should hire on merit. There's no need to volunteer personal beliefs on a resume.
-- **Risky or controversial pastimes,** unless they're directly relevant to the job.
-- **Anything you'd rather not discuss** with a stranger in an interview. If it's on your resume, expect a question about it.
-- **Interests you've abandoned.** If you haven't touched something in two or more years, it's not a current interest.
-- **Generic adjectives:** "passionate about cooking" is not an interest. "Cooked through a Peranakan recipe book and started a small food blog" is.
+- Passive interests: "watching Netflix", "listening to music", "travelling" with no detail. These say nothing because they apply to almost everyone.
+- Religion and politics. Singapore's [Tripartite Guidelines on Fair Employment Practices](https://www.tal.sg/tafep/getting-started/fair/tripartite-guidelines) say employers should hire on merit. There's no need to volunteer personal beliefs on a resume.
+- Risky or controversial pastimes, unless they're directly relevant to the job.
+- Anything you'd rather not discuss with a stranger in an interview. If it's on your resume, expect a question about it.
+- Interests you've abandoned. If you haven't touched something in two or more years, it's not a current interest.
+- Generic adjectives: "passionate about cooking" is not an interest. "Cooked through a Peranakan recipe book and started a small food blog" is.
 
 ## When to leave hobbies out entirely
 
 - Your resume is already a full page of relevant experience. Use that space for another result instead.
 - Every interest you have is too generic to be worth writing.
-- The role doesn't involve people, creativity, or character — a purely technical role may not need this section at all.
+- The role doesn't involve people, creativity, or character. A purely technical role may not need this section at all.
 
 ## Examples: vague vs specific
 
@@ -82,9 +82,9 @@ Every example on the right is something a person could be asked about, and each 
 
 ## How to format it
 
-Put hobbies at the bottom of your resume, after Skills and Education. Use a plain heading — **Interests** or **Activities** — which helps [applicant tracking systems](/blog/ats-friendly-resume) read your resume. One or two lines is enough:
+Put hobbies at the bottom of your resume, after Skills and Education. Use a plain heading, Interests or Activities, which helps [applicant tracking systems](/blog/ats-friendly-resume) read your resume. One or two lines is enough:
 
-**Interests.** Football (vice-captain, hall team); volunteer maths tutor (weekly since 2023); building small apps in Python.
+Interests. Football (vice-captain, hall team); volunteer maths tutor (weekly since 2023); building small apps in Python.
 
 Skills like software and languages belong in your Skills section instead. See [skills to put on a resume](/blog/skills-to-put-on-resume) for what goes there.
 
