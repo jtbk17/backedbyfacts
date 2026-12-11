@@ -1,17 +1,17 @@
 ---
-title: "Resume Format: Best Format, Fonts & Layout (Singapore)"
-description: "The best resume format for Singapore jobs: reverse-chronological layout, fonts and sizes, length, and what to leave off (photo, NRIC, age), with sources."
-h1: The best resume format for Singapore jobs
-lead: Which layout to use, which fonts and sizes, how long it should be, and what to leave off. With links to the official guidance behind the photo, NRIC and age advice.
+title: "How to Write a Resume in Singapore: Format & Layout"
+description: "How to write a resume for Singapore jobs, step by step: the best format, fonts and length, and what to leave off (photo, NRIC, age), with sources."
+h1: How to write a resume for Singapore jobs
+lead: The steps to write one, which layout to use, which fonts and sizes, how long it should be, and what to leave off. With links to the official guidance behind the photo, NRIC and age advice.
 date: 2026-11-29
-updated: 2026-12-05
+updated: 2026-12-11
 author: Backed by Facts
 tags: Resume format
 cta: "Backed by Facts downloads your resume in this format: one column, no photo or NRIC, tailored to each job."
 cta_link: Build yours free →
 ---
 
-The short answer: for most Singapore jobs, use a one- or two-page reverse-chronological resume (latest job first) in a single column, with a clear font at 10 to 11 points and standard headings. Leave off your photo, NRIC number, age and marital status. Fresh graduates should aim for one page.
+The short answer: to write a resume for most Singapore jobs, use a one- or two-page reverse-chronological resume (latest job first) in a single column, with a clear font at 10 to 11 points and standard headings. Leave off your photo, NRIC number, age and marital status. Fresh graduates should aim for one page.
 
 Ask five people how a Singapore resume should look and you'll get five answers. An uncle remembers attaching a passport photo. A friend swears by a two-column template full of icons. A recruiter on LinkedIn says one page, no exceptions.
 
@@ -25,6 +25,17 @@ The modern Singapore resume is simpler than most people think. It's short and pl
 - Layout: one column, clear headings, real text. No photos, no charts, no skill bars.
 - Include: name, phone, email, LinkedIn (optional), a short summary, experience, education, skills, and things like National Service or certifications where they help.
 - Leave out: photo, NRIC number, date of birth or age, race, religion, marital status, full home address, and salary details.
+
+## How to write a resume, step by step
+
+1. Read the job ad and note the skills, tools and duties it repeats. These decide what goes first.
+2. Pick the layout. Reverse-chronological (latest job first) suits almost everyone. The section below covers the other two.
+3. Put your name, mobile number and email at the top. Add a LinkedIn link if your profile is up to date.
+4. Write a two- or three-line summary: your role or field, your experience, and one result. Our [resume summary examples](/blog/resume-summary-examples) show how.
+5. List your experience, latest first. For each job, give the title, company and dates, then two to five bullets about what you did and what came of it.
+6. Add education, then skills, certifications and National Service where they help.
+7. Cut anything that doesn't support this job, and leave off the personal details covered below.
+8. Save it as a PDF, check the text copies out cleanly, and give the file a sensible name.
 
 Now the detail.
 
@@ -96,7 +107,7 @@ Some applicants add a line such as "Singapore Citizen" or "Singapore PR". It's n
 
 Photos used to be common on Singapore resumes. They aren't any more. TAFEP advises employers to remove photograph fields from application forms ([TAFEP](https://www.tal.sg/tafep/employment-practices/recruitment/preparing-job-application-forms)), and many recruiters would rather not see one. A photo adds nothing about whether you can do the job. It can also invite bias, conscious or not. And applicant tracking systems ignore images anyway.
 
-If an employer genuinely needs a photo, say for a front-of-house or modelling role, they'll ask for one.
+If an employer genuinely needs a photo, say for a front-of-house or modelling role, they'll ask for one. Our guide to [personal details on a Singapore resume](/blog/personal-details-on-resume-singapore) goes through every detail, including nationality and work pass status.
 
 ### Your NRIC number
 
@@ -168,6 +179,20 @@ That doesn't mean rewriting from scratch every time, and it never means inventin
 - Skills you can talk about in an interview
 - Text copies cleanly out of the PDF
 - A sensible file name
+
+## Questions
+
+**How do I write a resume with no experience?** Lead with education, then internships, school projects, CCAs and part-time work, written as bullets about what you did and what came of it. Keep it to one page. Our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) has a full example.
+
+**How long should a resume be in Singapore?** One page for fresh graduates and people with a few years of experience. Two pages is fine for most mid-career roles. Go beyond two only for academic CVs or very senior roles.
+
+**Should I put my photo on my resume in Singapore?** No, unless the employer asks for one. TAFEP advises employers to remove photo fields from application forms, and applicant tracking systems ignore images anyway.
+
+**Should my resume be a PDF or a Word file?** Either is widely accepted. Use PDF unless the job ad asks for Word, and check that the text copies out of the PDF in the right order.
+
+**What is the best resume format for Singapore jobs?** Reverse-chronological, in a single column, with standard headings: Summary, Experience, Education and Skills. Career switchers can use a hybrid format with a short projects or skills section first.
+
+**Do I need a different resume for each job?** Keep one master resume, then adjust the summary, the order of your bullets and the skills section for each job, using the job ad's words where they're true for you.
 
 ---
 

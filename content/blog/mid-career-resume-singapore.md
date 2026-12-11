@@ -4,6 +4,7 @@ description: "Resume tips for mature workers in Singapore at 40, 50 or 60: what 
 h1: Mid-career resume tips for Singapore (40+)
 lead: What to keep, what to cut, and how to make 20 years of experience read as evidence rather than age. For older workers and mature candidates in Singapore, with links to the official guidance on age, re-employment and SkillsFuture.
 date: 2026-12-11
+updated: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Career change
 cta: "Backed by Facts builds your resume from your real experience, picks the parts that match each job, and leaves your age off."
@@ -84,7 +85,7 @@ You don't need to mention any of this on a resume. If you were re-employed by th
 
 > *Senior Engineer (re-employed) · ABC Engineering Pte Ltd · 2023 to present*
 
-Contract and part-time work after a long full-time career is common. List it like any other role, with dates and one or two bullets. If you chose fewer hours, nothing on the page needs to explain that. It isn't a gap.
+Contract and part-time work after a long full-time career is common. List it like any other role, with dates and one or two bullets. If you chose fewer hours, nothing on the page needs to explain that. It isn't a gap. For agency and fixed-term roles, see [how to list contract jobs on your resume](/blog/contract-jobs-on-resume), and if your last role was cut, see [how to show a retrenchment on your resume](/blog/retrenched-resume-singapore).
 
 ## Tailor it to each job
 

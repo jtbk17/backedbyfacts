@@ -4,7 +4,7 @@ description: How to write a one-page fresh graduate resume in Singapore using in
 h1: "Fresh graduate resume in Singapore: a step-by-step guide"
 lead: You have more to put on a resume than you think. This guide shows how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
 date: 2026-11-29
-updated: 2026-12-05
+updated: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
 cta: Turn your internships, projects and CCAs into a resume tailored to each job, with every line checked against what you've actually done.
@@ -83,7 +83,7 @@ Before:
 After:
 > Cleaned two years of point-of-sale data with SQL and built six Tableau dashboards tracking weekly sales for 14 outlets.
 
-Same internship. The second version shows the tools, the scale and the output.
+Same internship. The second version shows the tools, the scale and the output. If you're still studying and applying for one, see our [internship resume guide](/blog/internship-resume-singapore).
 
 ### Part-time jobs count
 
@@ -113,7 +113,7 @@ Interviewers love CCA stories, because they show how you behave when nobody's pa
 
 > Organised a 300-participant inter-faculty sports day as logistics director; managed a $4,000 budget and a team of 12 volunteers.
 
-If your CCA wasn't a leadership role but taught you something relevant, one line is enough. Hobbies outside school can go in a short interests line; see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume) for what to include.
+If your CCA wasn't a leadership role but taught you something relevant, one line is enough. Our guide to [listing CCAs on your resume](/blog/cca-on-resume) has more before and after examples. Hobbies outside school can go in a short interests line; see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume) for what to include.
 
 ## Step 8: Skills
 

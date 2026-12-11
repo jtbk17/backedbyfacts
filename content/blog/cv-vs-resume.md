@@ -4,14 +4,14 @@ description: "In Singapore, a CV and a resume usually mean the same thing: a 1 t
 h1: "CV vs resume: what is the difference?"
 lead: Two words, one document, most of the time. This guide explains when a CV and a resume are different, and what a Singapore employer means when a job ad asks for a "CV".
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-11
 author: Backed by Facts
 tags: Resume format, Job applications
 cta: Whatever the job ad calls it, Backed by Facts builds a CV or resume tailored to that job from your real experience.
 cta_link: Build yours free →
 ---
 
-The short answer: in Singapore, "CV" and "resume" usually mean the same thing: a one- or two-page summary of your experience, education and skills, tailored to the job. They differ mainly in academia, research and some international applications, where a CV is a longer, complete record of your career.
+What is a CV vs a resume? Strictly, a resume is a short summary of your experience tailored to one job, and a CV (curriculum vitae) is a complete record of your career. In Singapore, though, "CV" and "resume" usually mean the same thing: a one- or two-page summary of your experience, education and skills, tailored to the job. The long version is mainly used in academia, research and some international applications.
 
 So if a Singapore job ad asks for your CV, a well-made resume is almost always what it wants.
 
@@ -67,6 +67,18 @@ For almost every job in Singapore: a resume, even if the ad says "CV". Keep it t
 - See finished [resume examples for Singapore jobs](/resume-examples)
 - Learn how to [tailor your resume to a job description](/blog/tailor-resume-to-job-description)
 - Write a strong opening with our [resume summary examples](/blog/resume-summary-examples)
+
+## Questions
+
+**Is a CV the same as a resume in Singapore?** For most jobs, yes. Singapore employers use both words for a one- or two-page document tailored to the job. The exceptions are academic, research and some medical roles, which may want a full academic CV.
+
+**What does CV stand for?** Curriculum vitae, Latin for roughly "the course of one's life". The plural is curricula vitae, though "CVs" is fine in everyday use.
+
+**How long should a CV be in Singapore?** The same as a resume: one page for fresh graduates, up to two pages for most experienced hires. Only a full academic CV runs longer.
+
+**Should I write "CV" or "resume" in my file name?** Either works. Match the word the job ad uses, for example *Mei_Ling_Tan_CV.pdf* if the ad asks for a CV.
+
+**Do I need a cover letter with my CV?** Only when the ad asks for one, or when you have something to explain that the CV can't, such as a career switch. Our [cover letter guide](/blog/cover-letter-singapore) covers when it's worth writing.
 
 ---
 

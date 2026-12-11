@@ -4,7 +4,7 @@ description: "Which skills to put on your resume: hard and soft skill examples b
 h1: Skills to put on a resume
 lead: The best skills to put on your resume are the ones the job asks for and you can back up. This guide shows how to choose them, with examples by field and a way to format the section.
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, ATS
 cta: Backed by Facts shows which of a job's skills your experience backs up, and never adds one you don't have.
@@ -72,7 +72,7 @@ You have more skills than you think. Look at:
 - CCAs, volunteering and NS: organising events, managing a budget, leading a team, training others.
 - Courses you've taken on your own: online certificates, or SkillsFuture courses with a certificate you can name.
 
-Then back each skill up with a line from one of those experiences. Our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how. For activities, clubs and CCAs, see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume).
+Then back each skill up with a line from one of those experiences. Our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how, and our list of [skills to put on a resume as a student](/blog/skills-for-student-resume) has examples by course. For CCAs, see [how to list CCAs on your resume](/blog/cca-on-resume).
 
 ## How to format your skills section
 

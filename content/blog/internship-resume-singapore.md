@@ -1,0 +1,119 @@
+---
+title: "Internship Resume for Poly and Uni Students (Singapore)"
+description: "How to write an internship resume as a poly or university student in Singapore: what to include with no work experience, example bullets and a sample layout."
+h1: How to write an internship resume in Singapore
+lead: No full-time job yet? That's expected. This guide shows poly and university students how to fill one page with modules, projects, CCAs and part-time work, and how to tailor it to each internship.
+date: 2026-12-11
+author: Backed by Facts
+tags: Resume writing, Fresh graduates
+cta: Add your projects, CCAs and part-time work once, and Backed by Facts tailors your resume to each internship you apply for.
+cta_link: Build yours free →
+---
+
+The short answer: an internship resume is one page, with education near the top, followed by projects, any work experience, CCAs and skills. Employers hiring interns don't expect a career. They want evidence that you can learn quickly, finish what you start and work with other people, and your coursework and activities can show all three.
+
+Most internship applications open months before the internship starts, and many students apply to several at once. The resume that works is short, specific and adjusted for each company. This guide covers what goes on it.
+
+## What employers look for in an intern
+
+An internship supervisor is taking a risk on someone with little track record. Your resume should answer three questions:
+
+- Can you do the basic work? Your course, relevant modules and tools answer this.
+- Do you finish things? Projects with an outcome answer this better than a list of skills.
+- Will you fit into a team? Group projects, CCAs and part-time jobs answer this.
+
+Grades help, but only if they're good. Include your GPA if it's 3.5 or above out of 4.0. Otherwise leave it off and let your projects do the work.
+
+## What to include, in order
+
+1. Header: your name, mobile number, school email or personal email, and a LinkedIn or portfolio link if you have one.
+2. Objective or summary (optional): two lines on your course, your year and the kind of internship you want. An objective is fine at this stage. See our [resume objective examples](/blog/resume-objective-examples).
+3. Education: your school, diploma or degree, expected graduation date, and any relevant modules, awards or scholarships.
+4. Projects: two or three, with what you built or found and how.
+5. Experience: part-time jobs, earlier internships, freelance work or NS.
+6. CCAs and leadership: roles with responsibility, not just membership.
+7. Skills: software, programming languages, languages you speak, and certifications.
+
+If you have strong work experience already, swap 4 and 5. Otherwise projects come first, because they show work closest to what an intern does.
+
+## Writing project bullets
+
+Treat a school project like a job. Name it, give the context, then say what you did and what came of it. All names and figures below are made up.
+
+> Data visualisation module project: Inventory dashboard for a school canteen · Jan 2026 to Apr 2026
+> Built a stock tracking dashboard in Excel and Power BI for 6 canteen stalls, cutting the weekly stock check from 2 hours to 30 minutes.
+
+> Marketing module group project · Sep 2025 to Nov 2025
+> Led a team of 4 to plan a social media campaign for a local café, and presented the plan to the café owner, who used two of our post ideas.
+
+Notice what these have: a tool or method, a number, and a result someone outside the classroom cared about. "Did a group project on marketing" has none of them.
+
+## Part-time work and NS
+
+Part-time jobs show that you turn up and can be trusted with customers, cash or stock, which is what an intern supervisor wants to know. Add "(Part-time)" to the job title and give one or two bullets. Our guide to [listing part-time jobs on your resume](/blog/part-time-job-on-resume) has examples for F&B, retail and tutoring.
+
+If you've completed National Service, list it like a job: rank, vocation, dates and one or two bullets about responsibilities you can talk about in an interview.
+
+## Tailor it to each internship
+
+An internship ad usually lists a handful of skills or tools. Read it, then:
+
+- Move the most relevant project to the top of the projects section.
+- Use the ad's words where they're true for you. If it says "data visualisation" and you built charts in Tableau, say "data visualisation in Tableau".
+- Cut bullets that don't support this role, so the page stays at one.
+
+Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) walks through it in more detail, without making anything up.
+
+## A sample layout
+
+> Tan Wei Jie
+> +65 9XXX XXXX · weijie.tan@email.com · linkedin.com/in/weijietan
+>
+> Objective
+> Year 2 Business Analytics student seeking a 6-month data or operations internship from March 2027.
+>
+> Education
+> Diploma in Business Analytics, Example Polytechnic · Expected 2028
+> Relevant modules: Data Visualisation, Statistics, Database Management
+>
+> Projects
+> Inventory dashboard for a school canteen · 2026
+>
+> Experience
+> Retail Assistant (Part-time) · Example Mart · 2025 to present
+>
+> CCAs
+> Treasurer, Photography Club · 2025 to 2026
+>
+> Skills
+> Excel, Power BI, SQL (basic), English, Mandarin
+
+The name, school and employer are made up. Keep the real version to one page, in a single column, so applicant tracking systems can read it. Our [free ATS resume template](/ats-resume-template) is already set up this way.
+
+## Common mistakes
+
+- Two pages. An intern resume should fit on one.
+- Listing every module. Pick three or four that match the role.
+- Skills with no evidence. If you list Python, a project should show it.
+- One resume for every company. A resume shaped to the ad shows you read it.
+- A photo, NRIC number or date of birth. None of these belong on a Singapore resume. Our [resume format guide](/blog/resume-format-singapore) explains why.
+
+If the application asks for a cover letter too, see our guide to [writing an internship cover letter](/blog/internship-cover-letter).
+
+## Questions
+
+**How do I write a resume for an internship with no experience?** Lead with education, then projects, CCAs and any part-time work. Write each one as a bullet that says what you did and what came of it, with a number where you have one. Employers hiring interns expect little work experience.
+
+**Should I include my GPA on an internship resume?** Include it if it's strong, roughly 3.5 or above out of 4.0, or if the application asks for it. Otherwise leave it off and let your projects and modules show your ability.
+
+**How long should an internship resume be?** One page. Supervisors read many applications at once, and a focused page is easier to scan than two half-empty ones.
+
+**Should I write an objective or a summary?** At this stage an objective is fine: one or two lines on your course, your year and the internship you want. Once you have work experience, switch to a summary.
+
+**Can I put school projects on my resume?** Yes. For students, projects are often the strongest evidence you have. Give each a name, dates and one or two bullets with the tools you used and the result.
+
+**What file format should I send?** PDF, unless the application asks for Word. Name it clearly, for example *Wei_Jie_Tan_Resume.pdf*.
+
+---
+
+*Backed by Facts builds an internship resume from your real projects and activities, tailored to each role, and checks every line against what you've actually done. [Try it free](/app).*

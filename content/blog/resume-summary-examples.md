@@ -13,6 +13,14 @@ cta_link: Try it free →
 
 A good resume summary is two or three lines that say what you do, how long you've done it, and your strongest relevant result. It sits right under your name and contact details. Keep it under 60 words, skip personality adjectives, and give evidence instead. Write a fresh one for each application, using the words the job ad uses.
 
+## What is a resume summary?
+
+A resume summary is a short paragraph, usually two or three sentences, at the top of your resume. It tells the recruiter what you do, how much experience you have and what you've achieved, before they read anything else. For most people with work experience, it has replaced the older "career objective", which described what you wanted rather than what you offer.
+
+## Personal summary, professional summary or profile?
+
+They are the same thing under different names. "Personal summary" and "personal profile" are common in British English, which Singapore largely follows. American templates tend to say "professional summary", and many simply say "Profile". Use whichever heading your template uses. What matters is what goes in it: your role, your experience and one result, not a list of personality traits.
+
 ## A simple formula
 
 [Your role or field] with [experience] in [area]. [One specific result, with a number if you have one]. [Optional: what you're looking for, or one more strength that fits the job].
@@ -160,6 +168,18 @@ A summary describes what you've done. An objective says what you're aiming for. 
 ## Make it fit each job
 
 The best summary changes slightly for each application. Lead with the result that matters most for that job, and use the job ad's words where they're true for you. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) shows how to do that without stretching the truth.
+
+## Questions
+
+**Do I need a summary on my resume?** It isn't required, but it helps. A recruiter skimming dozens of resumes reads the top lines first, and a specific summary tells them why to keep reading. If you have little experience, a short objective can do the same job.
+
+**Should a resume summary be written in first person?** Write it without "I". Drop the pronoun and start with your role: "Accounts executive with four years..." rather than "I am an accounts executive...". It reads faster, and it's the usual resume style.
+
+**Where does the summary go on a resume?** Directly under your name and contact details, above your experience. Give it a plain heading such as "Summary" or "Profile" so applicant tracking systems recognise it.
+
+**Can I use the same summary for every job?** You can start from one, but adjust it for each application. Lead with the result that matters most for that job, and use the job ad's words where they're true for you.
+
+**What is the difference between a resume summary and a cover letter?** The summary is two or three lines on your resume. A cover letter is a separate page of three or four paragraphs that explains why you want this job and how your experience fits it. Our [cover letter examples](/blog/cover-letter-singapore) cover when you need one.
 
 For fresh graduates writing their first summary, see our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore). For which tools and skills to list in full on your resume, see [skills to put on a resume](/blog/skills-to-put-on-resume). For summaries in context, see our [resume examples by role](/resume-examples).
 

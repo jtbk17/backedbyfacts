@@ -4,7 +4,7 @@ description: "Cover letter examples for job applications in Singapore: a full sa
 h1: How to write a cover letter in Singapore, with examples
 lead: Many applications in Singapore don't ask for a cover letter. When one is asked for, or when you have a story your resume can't tell, a short, specific letter can tip the balance.
 date: 2026-11-29
-updated: 2026-12-04
+updated: 2026-12-11
 author: Backed by Facts
 tags: Job applications, Career change
 cta: Backed by Facts writes a cover letter for a specific job from your real experience, and checks every sentence against your facts.
@@ -14,6 +14,10 @@ cta_link: Write yours free →
 Plenty of job seekers in Singapore never write a cover letter. Many online applications don't ask for one, and recruiters are busy.
 
 So is it worth the effort? Sometimes very much so. Sometimes not at all. This guide covers both, and gives you a structure and cover letter examples for an experienced hire, a fresh graduate and others, for when you do need one.
+
+## What is a cover letter?
+
+A cover letter is a short letter, usually three or four paragraphs, that you send with your resume when you apply for a job. It explains why you want this particular role and how your experience fits it. The resume lists what you've done. The cover letter connects it to this job, and is the place to explain things a resume can't, such as a career switch or a gap.
 
 ## Do you need a cover letter?
 
@@ -173,6 +177,20 @@ If you know the hiring manager's name, use it: "Dear Ms Tan" or "Dear Mr Lim". I
 ## Pair it with a tailored resume
 
 A good cover letter and a generic resume send mixed signals. The letter says "I'm a great fit for this job", and the resume doesn't show it. Tailor both. Our guide on [how to tailor your resume to a job description](/blog/tailor-resume-to-job-description) shows how, without making anything up.
+
+## Questions
+
+**Is a cover letter necessary in Singapore?** Not always. Many online applications don't ask for one. Write one when the ad asks for it, when you're switching careers, or when you're writing directly to a hiring manager.
+
+**What is the difference between a cover letter and a resume?** A resume is a one- or two-page summary of your experience, education and skills. A cover letter is a separate page in your own voice that explains why you want this job and how your experience fits it.
+
+**How do I start a cover letter?** Name the role you're applying for and give one specific reason you fit it in the first two sentences. Skip openers like "I am writing to apply for".
+
+**Can the cover letter be the email itself?** Yes. When you apply by email, write the letter in the body of the email and attach your resume as a PDF.
+
+**How long should a cover letter be?** Around 200 to 300 words, on one page. If it runs over a page, cut it.
+
+**Should I write a cover letter for an internship?** If the application asks for one, yes. Keep it shorter, and lead with your course, a relevant project and why you want this company. Our [internship cover letter guide](/blog/internship-cover-letter) has a full example.
 
 ---
 
