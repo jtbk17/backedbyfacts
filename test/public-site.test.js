@@ -12,13 +12,13 @@ const config = JSON.parse(readFileSync(new URL("../site.config.json", import.met
 const realFiles = () => ["pages", "blog"].flatMap((d) => readdirSync(new URL(`../content/${d}/`, import.meta.url)).filter((n) => n.endsWith(".md"))
   .map((n) => ({ name: `${d}/${n}`, text: readFileSync(new URL(`../content/${d}/${n}`, import.meta.url), "utf8") })));
 const pageFiles = () => realFiles().filter((f) => f.name.startsWith("pages/"));
-const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-12-07" });
+const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-12-11" });
 const page = (site, path) => site.pages.find((p) => p.path === path);
 
 describe("AT-P.1 pages, sitemap, robots", () => {
   it("every real page has its own title, description, canonical, OG tags; the template isn't published", () => {
     const site = build();
-    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/about", "/ats-resume-checker", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/hobbies-and-interests-in-resume", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/skills-to-put-on-resume", "/blog/tailor-resume-to-job-description", "/blog/tag/ats", "/blog/tag/career-change", "/blog/tag/fresh-graduates", "/blog/tag/job-applications", "/blog/tag/resume-format", "/blog/tag/resume-writing", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].sort());
+    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/about", "/ats-resume-checker", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/hobbies-and-interests-in-resume", "/blog/mid-career-resume-singapore", "/blog/part-time-job-on-resume", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/skills-to-put-on-resume", "/blog/tailor-resume-to-job-description", "/blog/tag/ats", "/blog/tag/career-change", "/blog/tag/fresh-graduates", "/blog/tag/job-applications", "/blog/tag/resume-format", "/blog/tag/resume-writing", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].sort());
     const titles = new Set();
     for (const p of site.pages) {
       const title = /<title>([^<]+)<\/title>/.exec(p.html)[1];
@@ -71,7 +71,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
   it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
     const site = build();
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    expect(locs).toEqual(["/", "/about", "/ats-resume-checker", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/hobbies-and-interests-in-resume", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/skills-to-put-on-resume", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p).sort());
+    expect(locs).toEqual(["/", "/about", "/ats-resume-checker", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/hobbies-and-interests-in-resume", "/blog/mid-career-resume-singapore", "/blog/part-time-job-on-resume", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/skills-to-put-on-resume", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/software-engineer", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p).sort());
     expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
     expect(site.notFound).toContain('<meta name="robots" content="noindex">');
   });
@@ -405,7 +405,7 @@ describe("PageSpeed fixes", () => {
       const sized = /-(480|960)\.webp$/.exec(f);
       images.set(f.slice("../public".length), sized ? Number(sized[1]) : readFileSync(new URL(f.replace(/\.webp$/, ".png"), import.meta.url)).readUInt32BE(16));
     }
-    const site = buildSite({ files: realFiles(), layout, config, today: "2026-12-07", images });
+    const site = buildSite({ files: realFiles(), layout, config, today: "2026-12-11", images });
     const missing = [];
     let pictures = 0;
     for (const p of site.pages) {

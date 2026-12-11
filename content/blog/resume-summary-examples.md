@@ -4,7 +4,7 @@ description: "10 resume summary examples grouped by career stage (fresh grad, mi
 h1: Resume summary examples
 lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. This guide gives a formula and examples for each stage of your career.
 date: 2026-11-29
-updated: 2026-12-07
+updated: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Career change
 cta: Get a summary written for each job from your own facts, with every number and tool checked against what you've done.
@@ -54,6 +54,48 @@ All names and companies are made up. Singapore roles and credentials used for co
 > Former mathematics teacher moving into data analytics. Completed a data bootcamp, analysed 50,000 taxi trips in Python and SQL, and used data for years to track student progress.
 
 > Hotel front office supervisor moving into customer success. Seven years handling guest issues, training staff and working with booking systems, plus a customer success course and volunteer support work.
+
+## Resume summary examples for career changers
+
+A career switch summary has one job: show the reader why your background fits the new role before they get to a work history full of job titles from another field. The summary explains why the switch makes sense.
+
+Use this formula:
+
+What you've done + one result or skill that carries over + the role you're moving into
+
+Keep it to 30 to 60 words, and leave out apologies and phrases like "looking for a new challenge". That line is about what you want. The summary should be about what you bring.
+
+### Teacher to training and learning & development
+
+> Secondary school teacher with eight years designing lessons and assessments for classes of 40. Built a department-wide onboarding programme for new teachers, now used for three intakes. Moving into corporate training, with an ACLP (Advanced Certificate in Learning and Performance) completed in 2026.
+
+### Finance to data analytics
+
+> Accounts executive with five years in month-end reporting for a logistics group. Automated a manual cost report in Excel and Power Query, saving about 2 days a month. Completed a SkillsFuture course in SQL and Python and now moving into a data analyst role.
+
+### Operations to product management
+
+> Operations lead with six years running fulfilment for an e-commerce marketplace. Worked with the engineering team on a new returns flow that cut processing time by a third, writing the requirements and testing each release. Moving into product management.
+
+### SAF regular to logistics or project management
+
+> Former SAF logistics officer with ten years planning supply and transport for units of up to 800. Ran the logistics plan for a 3-week overseas exercise across two locations. Moving into a civilian project or logistics manager role.
+
+Translate military terms into the words a civilian job ad uses. "Unit of 800" reads better than a unit name the reader won't know.
+
+### Hospitality to sales
+
+> F&B outlet manager with seven years running restaurants with up to 25 staff. Grew private event bookings by about 40% in a year by building relationships with corporate clients. Moving into B2B sales.
+
+### Freelancer returning to full-time
+
+> Freelance graphic designer with four years working with 30 SME clients on branding, packaging and social media. Managed every project from brief to final files, usually to tight deadlines. Looking to bring that range to an in-house design team.
+
+### What to put first, and what to play down
+
+Lead with the skills and results that carry over, not the job titles that don't. A recruiter for a training role cares that you designed and ran an onboarding programme, not that your title was "Teacher".
+
+Then match the words to the job ad where they're true for you. If the ad says "stakeholder management" and you spent years dealing with parents, principals and MOE, that's the phrase to use. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) covers how, and our [career change resume example](/resume-examples/career-change) shows a full resume built this way.
 
 ## What makes a great summary for a resume?
 
