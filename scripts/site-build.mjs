@@ -267,8 +267,12 @@ export function buildSite({ files, layout, config, today, images = null }) {
     const widget = m.widget === "ats-checker"
       ? `<section class="card checker" aria-label="ATS resume checker"><div id="ats-checker"><noscript><p>The checker runs in your browser and needs JavaScript turned on.</p></noscript><p class="muted">Loading the checker…</p></div></section>\n<script type="module" src="/checker.js"></script>\n`
       : "";
-    // Home: the newest posts, rebuilt from content/blog on every deploy (no hand edits).
-    const homePosts = m.schema === "home" ? guides.slice(0, HOME_POSTS) : [];
+    // Home: pinned slugs from home_posts front matter, or newest HOME_POSTS as fallback.
+    const homePosts = m.schema === "home"
+      ? (m.home_posts
+        ? String(m.home_posts).split(/\s*,\s*/).map((slug) => guides.find((g) => g.path.endsWith(`/${slug}`))).filter(Boolean)
+        : guides.slice(0, HOME_POSTS))
+      : [];
     const latest = homePosts.length
       ? `\n<section class="card home-posts" aria-labelledby="latest-posts"><div class="home-posts-head"><h2 id="latest-posts">Latest resume tips</h2><a href="/blog">All articles →</a></div><ul class="post-grid">${homePosts.map((g) => {
           const when = g.modified;

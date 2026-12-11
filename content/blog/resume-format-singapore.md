@@ -11,20 +11,20 @@ cta: "Backed by Facts downloads your resume in this format: one column, no photo
 cta_link: Build yours free →
 ---
 
-**The short answer:** for most Singapore jobs, use a one- or two-page **reverse-chronological** resume (latest job first) in a single column, with a clear font at 10 to 11 points and standard headings. Leave off your photo, NRIC number, age and marital status. Fresh graduates should aim for one page.
+The short answer: for most Singapore jobs, use a one- or two-page reverse-chronological resume (latest job first) in a single column, with a clear font at 10 to 11 points and standard headings. Leave off your photo, NRIC number, age and marital status. Fresh graduates should aim for one page.
 
 Ask five people how a Singapore resume should look and you'll get five answers. An uncle remembers attaching a passport photo. A friend swears by a two-column template full of icons. A recruiter on LinkedIn says one page, no exceptions.
 
 Most of that advice is out of date. Some of it was never right.
 
-The good news is that the modern Singapore resume is simpler than people think. It's short, it's plain, and it leaves out a surprising amount. Here's what goes in, what stays out, and the reasons behind each.
+The modern Singapore resume is simpler than most people think. It's short and plain, and it leaves out a surprising amount. This guide covers what goes in, what stays out, and why.
 
 ## The short version
 
-- **Length:** one page if you're a fresh graduate or have a few years of experience. Two pages is fine for most mid-career roles. Rarely more.
-- **Layout:** one column, clear headings, real text. No photos, no charts, no skill bars.
-- **Include:** name, phone, email, LinkedIn (optional), a short summary, experience, education, skills, and things like National Service or certifications where they help.
-- **Leave out:** photo, NRIC number, date of birth or age, race, religion, marital status, full home address, and salary details.
+- Length: one page if you're a fresh graduate or have a few years of experience. Two pages is fine for most mid-career roles. Rarely more.
+- Layout: one column, clear headings, real text. No photos, no charts, no skill bars.
+- Include: name, phone, email, LinkedIn (optional), a short summary, experience, education, skills, and things like National Service or certifications where they help.
+- Leave out: photo, NRIC number, date of birth or age, race, religion, marital status, full home address, and salary details.
 
 Now the detail.
 
@@ -34,9 +34,9 @@ There are three common layouts. Most Singapore employers expect the first.
 
 | Format | What it looks like | Best for | Watch out for |
 |---|---|---|---|
-| **Reverse-chronological** | Jobs listed newest first, each with dates and achievements | Almost everyone with some work history, including internships | Gaps show clearly, so be ready to explain them |
-| **Skills-based (functional)** | Grouped by skill, with a short job list at the end | Rarely the best choice | Many recruiters find it hard to tell what you did where, and some read it as hiding something |
-| **Hybrid (combination)** | A short skills or projects section first, then reverse-chronological experience | Career switchers, and fresh graduates with strong projects | Keep the skills section short and back it with real examples |
+| Reverse-chronological | Jobs listed newest first, each with dates and achievements | Almost everyone with some work history, including internships | Gaps show clearly, so be ready to explain them |
+| Skills-based (functional) | Grouped by skill, with a short job list at the end | Rarely the best choice | Many recruiters find it hard to tell what you did where, and some read it as hiding something |
+| Hybrid (combination) | A short skills or projects section first, then reverse-chronological experience | Career switchers, and fresh graduates with strong projects | Keep the skills section short and back it with real examples |
 
 If you're not sure, use reverse-chronological. If you're changing careers, the hybrid lets you lead with relevant projects or training without hiding your work history. Our [career change and other resume examples](/resume-examples) show both. If you're unsure whether a Singapore employer expects a CV or a resume, see [CV vs resume: what is the difference](/blog/cv-vs-resume).
 
@@ -54,7 +54,7 @@ Two or three lines that say who you are professionally and what you're good at. 
 
 > Operations executive with four years in last-mile logistics. Cut late deliveries by 18% by redesigning driver routes, and trained six new coordinators on SAP.
 
-That's specific. A hiring manager can picture it.
+That's specific. A hiring manager can picture it. For a simple formula and more examples by career stage, see [resume summary examples](/blog/resume-summary-examples).
 
 ### Work experience
 
@@ -79,6 +79,10 @@ Be honest here. If you list Python, expect to be asked about Python. For what to
 ### National Service, if it helps
 
 For many men in Singapore, NS is two years of real experience. If you held a leadership role, managed equipment or people, or picked up skills relevant to the job, include it like any other role, with your rank and vocation and a couple of bullets about what you did. If it's not relevant, a single line is fine.
+
+### Interests (optional)
+
+A one-line interests section at the bottom can help a thin resume or start an interview conversation. Only add it if you have something specific to show, such as a sport with a result, a side project or long-term volunteering. See [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume) for what works, what to skip, and how to word it.
 
 ### Citizenship or work pass status (optional)
 
@@ -124,14 +128,14 @@ Employers know. You can use the line for something more useful.
 
 Good formatting is mostly invisible. The reader should notice your experience, not your design choices.
 
-- **Font:** one clean, common font throughout. Arial, Calibri, Helvetica and Georgia all work well; they're installed almost everywhere, so your resume looks the same on the recruiter's screen as on yours. Avoid decorative or handwriting-style fonts.
-- **Sizes:** body text at 10 to 11 points, your name at 16 to 20, and section headings at 11 to 12 in bold. Going below 10 to squeeze more in makes the page harder to read, not more impressive.
-- **Margins:** about 1.5 to 2 cm on each side. Squeezing them smaller to fit more in makes the page look crowded, and recruiters notice.
-- **Spacing:** a small gap between sections and between jobs, so the eye can find its way. Don't double-space everything.
-- **Bullets:** simple round bullets. Keep each one to one or two lines.
-- **Dates:** right-aligned on the same line as the job title, in one consistent style (*Mar 2022 – Present*).
-- **Colour:** black text on white. A single accent colour for headings is fine; more than that starts to distract.
-- **Consistency:** if one job title is bold, they all are. If one date is abbreviated, they all are. Small inconsistencies make a resume look rushed.
+- Font: one clean, common font throughout. Arial, Calibri, Helvetica and Georgia all work well; they're installed almost everywhere, so your resume looks the same on the recruiter's screen as on yours. Avoid decorative or handwriting-style fonts.
+- Sizes: body text at 10 to 11 points, your name at 16 to 20, and section headings at 11 to 12 in bold. Going below 10 to squeeze more in makes the page harder to read, not more impressive.
+- Margins: about 1.5 to 2 cm on each side. Squeezing them smaller to fit more in makes the page look crowded, and recruiters notice.
+- Spacing: a small gap between sections and between jobs, so the eye can find its way. Don't double-space everything.
+- Bullets: simple round bullets. Keep each one to one or two lines.
+- Dates: right-aligned on the same line as the job title, in one consistent style (*Mar 2022 – Present*).
+- Colour: black text on white. A single accent colour for headings is fine; more than that starts to distract.
+- Consistency: if one job title is bold, they all are. If one date is abbreviated, they all are. Small inconsistencies make a resume look rushed.
 
 If you'd rather not format it yourself, our [free ATS resume template](/ats-resume-template) already follows all of this.
 
@@ -139,11 +143,11 @@ If you'd rather not format it yourself, our [free ATS resume template](/ats-resu
 
 Plenty of Singapore employers, especially larger ones, run resumes through an applicant tracking system (ATS) before a person reads them. You don't need to game it. You just need a resume it can read.
 
-- **Use one column.** Two-column layouts can come out scrambled when the text is extracted.
-- **Use standard headings:** Summary, Experience, Education, Skills.
-- **Keep text as text.** No text inside images, no icons standing in for words, no skill-rating bars.
-- **Save as PDF or Word.** Both are widely accepted. Check the job ad in case it asks for one.
-- **Name the file sensibly:** *Mei_Ling_Tan_Resume.pdf*, not *resume_final_v3_NEW.pdf*.
+- Use one column. Two-column layouts can come out scrambled when the text is extracted.
+- Use standard headings: Summary, Experience, Education, Skills.
+- Keep text as text. No text inside images, no icons standing in for words, no skill-rating bars.
+- Save as PDF or Word. Both are widely accepted. Check the job ad in case it asks for one.
+- Name the file sensibly: *Mei_Ling_Tan_Resume.pdf*, not *resume_final_v3_NEW.pdf*.
 
 A simple test: open your PDF, select all the text, and paste it into a plain text editor. If it comes out in the right order and nothing's missing, an ATS can read it too.
 
