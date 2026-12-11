@@ -30,7 +30,7 @@ Age shouldn't be on the page at all. TAFEP advises employers not to ask for age 
 ## What to leave off
 
 - Your date of birth or age. Also leave out NRIC, photo and marital status, as you would at any age.
-- Graduation years from more than about 15 years ago. List the degree and the university. The year adds nothing.
+- Graduation years from more than about 15 years ago. List the degree and the university. The year adds nothing. The same goes for an older diploma, Nitec or Higher Nitec; our [ITE graduate resume guide](/blog/ite-graduate-resume) shows how to write the qualification name.
 - Your NS year, for the same reason. Keep the NS entry only if it's relevant, and then focus on what you did.
 - Jobs from more than 15 years ago, in full. Summarise them in one line, or drop them if they have nothing to do with the job.
 - Software nobody uses any more. Old versions of tools, discontinued systems, and anything a hiring manager would have to look up.
@@ -55,7 +55,7 @@ Stronger:
 
 > Finance director for a listed group with 14 entities. Led the consolidation and audit process, and cut monthly close from 12 working days to 7.
 
-The second version says more about seniority than the first, without a single year in it. For a formula and more examples, see our [resume summary examples](/blog/resume-summary-examples).
+The second version says more about seniority than the first, without a single year in it. For a formula and more, see our [professional summary examples](/blog/resume-summary-examples#resume-professional-summary-examples).
 
 ## Turn years into evidence
 
@@ -90,6 +90,8 @@ Contract and part-time work after a long full-time career is common. List it lik
 ## Tailor it to each job
 
 The more experience you have, the more each application should leave out. A resume for a finance controller role and one for a teaching or advisory role can draw on the same career and look quite different. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) shows how to pick what fits without inventing anything.
+
+If you're job hunting after a retrenchment, our [retrenchment resume guide for Singapore](/blog/retrenched-resume-singapore) covers how to explain the gap and what to say in interviews.
 
 ## A quick checklist
 

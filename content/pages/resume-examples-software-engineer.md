@@ -77,6 +77,7 @@ Why it works: the summary names one big achievement, not a list of adjectives; l
 - Keep the skills list honest. If it's on your resume, expect a technical question about it. A tool you used once in a tutorial doesn't belong.
 - Link to code if you can. A GitHub or portfolio link in your contact line helps, especially for junior roles. Make sure what's there is something you're happy to discuss.
 - Projects count, especially for fresh graduates: say what you built, what you used, and who used it.
+- Starting out? A two-line objective can replace the summary. See our [resume objective examples for IT jobs](/blog/resume-objective-examples#resume-objective-examples-for-it).
 - Avoid skill-level bars and ratings. "Python: 4 out of 5" means nothing to a reader, and software can't read it.
 
 ## Related examples

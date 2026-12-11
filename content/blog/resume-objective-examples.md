@@ -4,7 +4,7 @@ description: "The best resume objective statements for Singapore jobs: internshi
 h1: Best resume objective statement examples
 lead: A resume objective says what you're aiming for and what you bring to it. It's useful in a few situations, and a summary is better in most others. This guide explains which to use, with examples.
 date: 2026-11-29
-updated: 2026-12-07
+updated: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Fresh graduates, Career change
 cta: Backed by Facts writes the opening lines for each job from your real experience, and flags anything it can't back up.
@@ -13,9 +13,9 @@ cta_link: Try it free →
 
 A resume objective is one or two lines saying what role you want and what you bring to it. Use one when you have little directly relevant experience, for an internship, scholarship, first job or career change. If you have relevant work experience, a [resume summary](/blog/resume-summary-examples) is usually stronger. The best objectives name a specific role, give one piece of real evidence, and say what you'll contribute rather than what you hope to gain.
 
-## Best resume objective statements: examples
+## Resume objective examples
 
-All names are made up. Singapore roles and credentials used for context.
+These resume objective examples cover the situations where an objective works best: internships, first jobs, scholarships, career changes and returning to work. All names are made up. Singapore roles and credentials used for context.
 
 ### Internship
 
@@ -42,6 +42,32 @@ All names are made up. Singapore roles and credentials used for context.
 ### Returning to work
 
 > Experienced accounts executive returning after a two-year career break, looking for a full-time role in SME accounting. Recently refreshed my skills with a Xero certification course.
+
+## Resume objective examples for IT
+
+A good resume objective for an IT job names the role (IT support, software developer, cybersecurity analyst), one tool or certification you can back up, and a project or internship where you used it. In IT, a project you can point to usually says more than a list of languages.
+
+### IT internship
+
+> Year 2 Information Technology student seeking a 6-month software or IT internship. Comfortable with Python and SQL from coursework, and built a Telegram bot that sends timetable reminders to 40 classmates.
+
+### IT support or help desk
+
+> ITE graduate with a Higher Nitec in IT, seeking an IT support role. Handled about 30 help desk tickets a week during a 6-month internship, covering password resets, laptop set-ups and printer issues for a 150-person office.
+
+### Software developer, first job
+
+> Computer Science graduate seeking a junior software developer role. Built a web app for booking shared study rooms in React and Node.js, used by about 200 students each term.
+
+### Cybersecurity
+
+> Cybersecurity diploma graduate applying for a SOC analyst role. Placed in the top 10 of a national capture-the-flag competition and run a home lab to practise log analysis in Splunk.
+
+### Career change into IT
+
+> Accounts executive with five years in financial reporting, moving into a junior data engineer role. Passed the AWS Certified Cloud Practitioner exam and built a pipeline that loads monthly sales data into a cloud database for reporting.
+
+For the rest of an IT resume, see our [software engineer resume examples](/resume-examples/software-engineer).
 
 ## What is the best resume objective statement?
 
@@ -96,7 +122,17 @@ The objective sits right under your name and contact details, where a summary wo
 
 ## Make the rest of the resume back it up
 
-An objective sets up a promise; the rest of the page has to keep it. If your objective mentions a project or a skill, make sure it appears below with detail. For layout ideas, see our [resume examples](/resume-examples) and [free resume templates](/resume-templates). For the interests and activities section, see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume).
+An objective sets up a promise; the rest of the page has to keep it. If your objective mentions a project or a skill, make sure it appears below with detail. For layout ideas, see our [resume examples](/resume-examples) and [free resume templates](/resume-templates). For the interests and activities section, see [good interests to put on a resume](/blog/hobbies-and-interests-in-resume).
+
+## Questions
+
+**What is a good objective for a resume?** One or two lines that name the role you want, give one piece of real evidence such as a degree, project or skill, and say what you'll contribute. "Seeking a challenging role" on its own isn't an objective.
+
+**Should I use a resume objective or a summary?** Use an objective if you have little relevant experience: an internship, first job, scholarship or career change. If you have relevant work experience, a [resume summary](/blog/resume-summary-examples) is usually stronger.
+
+**How long should a resume objective be?** One or two sentences, roughly 25 to 50 words.
+
+**What is a good resume objective for IT?** Name the IT role, one tool or certification, and a project or internship where you used it. The IT examples above show the pattern.
 
 ---
 

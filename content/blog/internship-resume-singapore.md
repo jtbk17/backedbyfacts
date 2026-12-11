@@ -27,7 +27,7 @@ Grades help, but only if they're good. Include your GPA if it's 3.5 or above out
 ## What to include, in order
 
 1. Header: your name, mobile number, school email or personal email, and a LinkedIn or portfolio link if you have one.
-2. Objective or summary (optional): two lines on your course, your year and the kind of internship you want. An objective is fine at this stage. See our [resume objective examples](/blog/resume-objective-examples).
+2. Objective or summary (optional): two lines on your course, your year and the kind of internship you want. An objective is fine at this stage. See our [resume objective examples](/blog/resume-objective-examples), including [resume objectives for IT internships](/blog/resume-objective-examples#resume-objective-examples-for-it).
 3. Education: your school, diploma or degree, expected graduation date, and any relevant modules, awards or scholarships.
 4. Projects: two or three, with what you built or found and how.
 5. Experience: part-time jobs, earlier internships, freelance work or NS.
@@ -35,6 +35,8 @@ Grades help, but only if they're good. Include your GPA if it's 3.5 or above out
 7. Skills: software, programming languages, languages you speak, and certifications.
 
 If you have strong work experience already, swap 4 and 5. Otherwise projects come first, because they show work closest to what an intern does.
+
+Studying at ITE? The same order works for an internship application, and our [ITE graduate resume guide](/blog/ite-graduate-resume) shows how to write your Nitec or Higher Nitec course.
 
 ## Writing project bullets
 

@@ -86,7 +86,7 @@ Keep them while you're in poly, JC or university, especially for internships, if
 
 Read the job ad and look for skills your CCA roles prove: budgeting, event planning, coordinating people, publicity, training. Put the matching CCA first and use the ad's words where they're accurate. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) shows how.
 
-For the rest of a student resume, see our [internship resume guide](/blog/internship-resume-singapore), [skills to put on a resume as a student](/blog/skills-for-student-resume), and the [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore). For interests outside CCAs, see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume).
+For the rest of a student resume, see our [internship resume guide](/blog/internship-resume-singapore), [skills to put on a resume as a student](/blog/skills-for-student-resume), and the [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore). For interests outside CCAs, see [interests to put on a resume](/blog/hobbies-and-interests-in-resume).
 
 ## Questions
 

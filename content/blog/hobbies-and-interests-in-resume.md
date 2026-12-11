@@ -1,10 +1,10 @@
 ---
-title: Best Hobbies for a Resume | Singapore 2026
-description: The best hobbies to put on your resume in Singapore, with sections for freshers, common picks for men, what to avoid, and specific examples.
+title: Best Hobbies and Interests for a Resume | Singapore 2026
+description: The best hobbies and interests to put on a resume in Singapore: what to list, picks for fresh graduates, what to avoid, and specific examples.
 h1: Best hobbies and interests for a resume
 lead: A short interests line can help a thin resume or start an interview conversation. It can also waste space. This guide covers what to list, what to skip, and how to word it.
 date: 2026-11-29
-updated: 2026-12-07
+updated: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
 cta: Keep your experience, CCAs and interests in one place, and Backed by Facts picks what's relevant for each job you apply to.
@@ -25,6 +25,18 @@ The best hobbies are specific and show something an employer values. These tend 
 - Creative work with output: photography for a club newsletter, design for a student magazine, writing published anywhere.
 
 Whatever you list, make it specific. Specific details make an interest believable and give an interviewer something to ask about.
+
+## Good interests to put on a resume
+
+Good interests to put on a resume are ones that connect to the job or show you keep learning: your industry, a language you're studying, a cause you act on, or a skill you're building in your own time. Hobbies are things you do. Interests can also be things you follow or care about. On a resume the two usually share one heading, and the same rule applies to both: be specific.
+
+- Your field: "Follow Singapore fintech news and attend a meetup every couple of months." This works for almost any role, as long as it's true.
+- Languages: "Learning Japanese, JLPT N4 (2025)." A test level makes it believable.
+- Causes you act on: "Beach clean-up volunteer, monthly since 2024." An interest in sustainability reads stronger with something you've done.
+- Skills outside your job: design, writing, data visualisation, or public speaking through a club such as Toastmasters.
+- Culture and history, with detail: "Write a small blog on Singapore heritage buildings."
+
+Leave out interests you can't say more about. "Interested in technology" or "interested in current affairs" invites a follow-up question with nothing behind it.
 
 ## Best hobbies for fresh graduates
 
@@ -87,6 +99,16 @@ Put hobbies at the bottom of your resume, after Skills and Education. Use a plai
 Interests. Football (vice-captain, hall team); volunteer maths tutor (weekly since 2023); building small apps in Python.
 
 Skills like software and languages belong in your Skills section instead. See [skills to put on a resume](/blog/skills-to-put-on-resume) for what goes there.
+
+## Questions
+
+**Should I put hobbies and interests on my resume?** Only if you have space and they show something the rest of the page doesn't, such as leadership, commitment or a skill. If your resume is already full of relevant experience, leave them out.
+
+**What is the difference between hobbies and interests on a resume?** Hobbies are things you do, such as football or photography. Interests can also be things you follow or care about, such as your industry or a cause. Most resumes put both under one heading, Interests.
+
+**How many hobbies should I put on a resume?** Two or three, on one or two lines at the bottom. More than that takes space from your experience.
+
+**What are good interests to put on a resume?** Specific ones that connect to the job: events or reading in your field, a language with a test level, volunteering you do regularly, or a skill you're building in your own time.
 
 ***
 

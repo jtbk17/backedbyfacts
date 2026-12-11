@@ -55,7 +55,7 @@ If you're asked directly whether you were retrenched, say yes. Background checks
 
 A retrenchment is a good moment to look at the whole resume again:
 
-- Update the summary for the roles you're targeting now, not the job you left. Our [resume summary examples](/blog/resume-summary-examples) show the formula.
+- Update the summary for the roles you're targeting now, not the job you left. Our guide to [what makes a good resume summary](/blog/resume-summary-examples#what-is-a-good-resume-summary) shows the formula.
 - If you're switching fields, lead with transferable results and recent training. See our [career change summaries](/blog/resume-summary-examples#resume-summary-examples-for-career-changers).
 - If you're over 40, our [mid-career resume guide](/blog/mid-career-resume-singapore) covers what to trim and what to bring forward.
 - Tailor it for each application. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) shows how.

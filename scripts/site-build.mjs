@@ -254,6 +254,15 @@ export function buildSite({ files, layout, config, today, images = null }) {
       const parent = m.parent && docs.find((x) => !x.isGuide && x.path === m.parent);
       ld.push(breadcrumbs(origin, [["Home", "/"], ...(parent ? [[parent.meta.h1 || parent.meta.title, parent.path]] : []), [m.h1 || m.title, d.path]]));
     }
+    // The free ATS checker is a tool in its own right: free, no sign-up, runs in the browser.
+    if (m.widget === "ats-checker") {
+      ld.push({ "@context": "https://schema.org", "@type": "WebApplication", name: "Free ATS Resume Checker", url: origin + d.path,
+        applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)", browserRequirements: "Requires JavaScript",
+        inLanguage: "en-SG", isAccessibleForFree: true, description: m.description,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "SGD" }, provider: { "@id": orgId },
+        featureList: ["Checks whether software can read your resume text", "Checks contact details, section headings, dates and layout",
+          "Lists which of a job ad's tools and skills your resume shows", "Runs in your browser: your resume isn't uploaded"] });
+    }
     // FAQPage: /faq from its "## Question" headings; any other page from a "## Questions" section.
     const qa = m.schema === "faq" ? faqEntries(d.html) : qaEntries(d.html);
     if (qa.length) ld.push(faqPage(qa));

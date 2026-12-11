@@ -95,7 +95,7 @@ For many men in Singapore, NS is two years of real experience. If you held a lea
 
 ### Interests (optional)
 
-A one-line interests section at the bottom can help a thin resume or start an interview conversation. Only add it if you have something specific to show, such as a sport with a result, a side project or long-term volunteering. See [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume) for what works, what to skip, and how to word it.
+A one-line interests section at the bottom can help a thin resume or start an interview conversation. Only add it if you have something specific to show, such as a sport with a result, a side project or long-term volunteering. See [best hobbies and interests for a resume](/blog/hobbies-and-interests-in-resume) for what works, what to skip, and how to word it.
 
 ### Citizenship or work pass status (optional)
 

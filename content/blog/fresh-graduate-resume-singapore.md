@@ -56,7 +56,7 @@ Weak:
 Better:
 > Business Analytics graduate (NUS) with two data internships. Built Tableau dashboards used by 14 outlet managers and automated a weekly stock report in Python.
 
-The second one is still short. But it gives a recruiter a reason to keep reading. For more examples and a simple formula, see our [resume summary examples](/blog/resume-summary-examples).
+The second one is still short. But it gives a recruiter a reason to keep reading. For a simple formula and more examples, see [how to write a resume summary](/blog/resume-summary-examples).
 
 ## Step 4: Education goes near the top
 
@@ -70,6 +70,8 @@ Include:
 - A few relevant modules, only if they match the job and aren't obvious from your degree title
 
 Skip your O-level or A-level results unless the employer asks for them.
+
+If you studied at ITE, our [ITE graduate resume guide](/blog/ite-graduate-resume) shows how to write a Nitec or Higher Nitec and where your internship goes.
 
 ## Step 5: Experience: internships, part-time work and NS
 
@@ -113,7 +115,7 @@ Interviewers love CCA stories, because they show how you behave when nobody's pa
 
 > Organised a 300-participant inter-faculty sports day as logistics director; managed a $4,000 budget and a team of 12 volunteers.
 
-If your CCA wasn't a leadership role but taught you something relevant, one line is enough. Our guide to [listing CCAs on your resume](/blog/cca-on-resume) has more before and after examples. Hobbies outside school can go in a short interests line; see [hobbies and interests on a resume](/blog/hobbies-and-interests-in-resume) for what to include.
+If your CCA wasn't a leadership role but taught you something relevant, one line is enough. Our guide to [listing CCAs on your resume](/blog/cca-on-resume) has more before and after examples. Hobbies outside school can go in a short interests line; see [good interests to put on a resume](/blog/hobbies-and-interests-in-resume) for what to include.
 
 ## Step 8: Skills
 
@@ -175,6 +177,8 @@ A short gap between graduation and your first job is common. If you've been doin
 > *Freelance content writing, 2 clients, Jul – Oct 2026*
 
 If you haven't done anything specific, leave the gap blank. If an interviewer asks, "I was focused on my job search" is a straight answer. Don't invent activity that didn't happen.
+
+If your first job ended early because the company cut roles, our guide to [showing a retrenchment on your resume](/blog/retrenched-resume-singapore) covers what to write and how to explain it in interviews.
 
 ## A sample layout
 

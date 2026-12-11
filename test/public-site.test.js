@@ -550,6 +550,14 @@ describe("Task 4 (3 Dec 2026): JSON-LD", () => {
     const s2 = build([...pageFiles(), post]);
     expect(ld(s2, "/blog/q").find((x) => x["@type"] === "FAQPage").mainEntity).toEqual([{ "@type": "Question", name: "Is it free?", acceptedAnswer: { "@type": "Answer", text: "Yes." } }]);
   });
+
+  it("ATS checker: a free WebApplication pointing to the Organization; other inner pages have none", () => {
+    const site = build();
+    const app = ld(site, "/ats-resume-checker").find((x) => x["@type"] === "WebApplication");
+    expect(app).toMatchObject({ url: "https://backedbyfacts.com/ats-resume-checker", isAccessibleForFree: true, operatingSystem: "Any (web browser)",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "SGD" }, provider: { "@id": "https://backedbyfacts.com/#organization" } });
+    expect(types(site, "/ats-resume-template")).not.toContain("WebApplication");
+  });
 });
 
 describe("Task 5 (3 Dec 2026): home title", () => {

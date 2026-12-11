@@ -1,8 +1,8 @@
 ---
-title: "Resume Summary Examples for Singapore Jobs (2026)"
-description: "10 resume summary examples grouped by career stage (fresh grad, mid-career and career switcher), with a formula, Singapore context and FAQ answers."
-h1: Resume summary examples
-lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. This guide gives a formula and examples for each stage of your career.
+title: "How to Write a Resume Summary: 10 Examples (Singapore)"
+description: "How to write a good resume summary, with a simple formula and 10 examples for fresh graduates, experienced hires and career switchers in Singapore."
+h1: How to write a resume summary, with examples
+lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. This guide shows how to write one, with a formula and examples for each stage of your career.
 date: 2026-11-29
 updated: 2026-12-11
 author: Backed by Facts
@@ -105,9 +105,9 @@ Lead with the skills and results that carry over, not the job titles that don't.
 
 Then match the words to the job ad where they're true for you. If the ad says "stakeholder management" and you spent years dealing with parents, principals and MOE, that's the phrase to use. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) covers how, and our [career change resume example](/resume-examples/career-change) shows a full resume built this way.
 
-## What makes a great summary for a resume?
+## What is a good resume summary?
 
-A great summary does three things: it names your role and experience level, it gives one concrete result, and it uses the words the job ad uses, where they're true for you. Of the three, the result does most to set a summary apart from a generic one.
+A good resume summary is two or three lines that name your role and experience level, give one concrete result, and use the job ad's words where they're true for you. Of the three, the result does most to set a summary apart from a generic one.
 
 What it doesn't do: list personality traits, repeat your job title without context, or describe what you want from the employer.
 
@@ -121,21 +121,25 @@ Leave out anything that could apply to any candidate from any industry. "Strong 
 
 Also leave out what you want from the job unless it explains something, like a career switch. The summary should be about what you bring, not what you're looking for.
 
-## Resume summary for experienced professionals
+## Resume professional summary examples
 
-If you have five or more years in a field, your summary should do three things your earlier ones didn't: show progression, name the scope of your most recent role, and lead with a concrete result rather than a job title.
+A professional summary is the same thing as a resume summary, written by someone with a few years in their field. It names your role and the scope of your recent work, then gives a concrete result rather than a list of job titles. If you have five or more years in a field, it should also show how your roles grew.
 
 > Human Resources manager with seven years in recruitment and employee relations for a mid-sized manufacturer. Built a structured interview process that improved consistency across hiring teams. IHRP-CP certified.
 
 > Property executive with four years managing a portfolio of 18 commercial strata units. Maintained full occupancy across the portfolio for two consecutive years and drafted all tenancy and lease renewal agreements.
 
-Both examples open with the role and years, say what kind of environment (manufacturer, commercial property), and close with a concrete result. Neither claims anything that couldn't be backed up in an interview.
+> IT support engineer with four years supporting 300 users across two offices. Moved the team's ticket handling to Jira Service Management and cut the average first response from one working day to four hours.
+
+> Sales manager with six years selling B2B software to SMEs in Singapore and Malaysia. Grew a territory from 40 to 110 accounts in three years and coach a team of three account executives.
+
+Each example opens with the role and years, says what kind of environment (manufacturer, commercial property, a two-office company, SME software sales), and closes with a concrete result. Neither claims anything that couldn't be backed up in an interview.
 
 If you're 40 or older, our [mid-career resume guide](/blog/mid-career-resume-singapore) covers the rest of the page.
 
-## How to write a career summary
+## How to write a resume summary
 
-A career summary (also called a professional summary or CV summary) is a short paragraph at the top of your resume. The goal is to give a recruiter one clear reason to keep reading, using real evidence instead of personality adjectives.
+To write a resume summary, start with your role and years of experience, add one result with a number if you have one, and finish with a skill or strength that fits the job. Keep it to two or three sentences. A career summary, professional summary and CV summary are all names for the same paragraph, and the goal is the same: give a recruiter one clear reason to keep reading, using real evidence instead of personality adjectives.
 
 The clearest way to write one is to start with a weak draft and tighten it step by step.
 
@@ -172,6 +176,8 @@ The best summary changes slightly for each application. Lead with the result tha
 ## Questions
 
 **Do I need a summary on my resume?** It isn't required, but it helps. A recruiter skimming dozens of resumes reads the top lines first, and a specific summary tells them why to keep reading. If you have little experience, a short objective can do the same job.
+
+**What is a professional summary on a resume?** It's another name for a resume summary: two or three lines under your name that say what you do, how much experience you have and one result. Some templates call it a profile or personal summary.
 
 **Should a resume summary be written in first person?** Write it without "I". Drop the pronoun and start with your role: "Accounts executive with four years..." rather than "I am an accounts executive...". It reads faster, and it's the usual resume style.
 
