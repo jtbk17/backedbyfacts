@@ -36,7 +36,7 @@ This list is the real work. Once you have it, the resume almost writes itself.
 
 ## Step 1: Keep it to one page
 
-As a fresh graduate, one page is the norm in Singapore. It forces you to choose your strongest points, and recruiters appreciate it. If you're going over, cut the weakest bullets, not the font size.
+As a fresh graduate, aim for one page. It forces you to choose your strongest points. If you're going over, cut the weakest bullets, not the font size.
 
 ## Step 2: The header
 
@@ -89,7 +89,7 @@ Same internship. The second version shows the tools, the scale and the output. I
 
 ### Part-time jobs count
 
-Working in F&B or retail teaches you things employers value: handling difficult customers, working under pressure, being reliable. Keep it to one or two bullets and pick the ones that relate to the job you're applying for.
+Working in F&B or retail teaches you things employers value: handling difficult customers, working under pressure, being reliable. Keep it to one to three bullets and pick the ones that relate to the job you're applying for.
 
 > Trained four new part-timers on the POS system and closing procedures at a 60-seat café.
 
@@ -111,7 +111,7 @@ If you worked in a group, it's fine to say so. Just make your own part clear.
 
 ## Step 7: CCAs and leadership
 
-Interviewers love CCA stories, because they show how you behave when nobody's paying you. Leadership roles are the obvious ones to include, but organising and running anything counts.
+CCA stories are useful in interviews, because they show how you behave when nobody's paying you. Leadership roles are the obvious ones to include, but organising and running anything counts.
 
 > Organised a 300-participant inter-faculty sports day as logistics director; managed a $4,000 budget and a team of 12 volunteers.
 
@@ -128,7 +128,7 @@ Only list what you could use in your first week, or talk about confidently in an
 
 ## Step 9: Tailor it for each job
 
-Most people skip this step. A single generic resume sent to 50 jobs usually does worse than a tailored resume sent to 15.
+This step is easy to skip. We'd rather send a tailored resume to 15 jobs than a generic one to 50.
 
 Tailoring doesn't mean rewriting everything. It means:
 
@@ -136,7 +136,7 @@ Tailoring doesn't mean rewriting everything. It means:
 - Using the same words the job ad uses, *where they're true for you*
 - Cutting bullets that don't relate to this role, to make room for ones that do
 
-If the job asks for Power BI and you've only used Tableau, don't write Power BI. Write Tableau, and be ready to say you're happy to learn. Interviewers respect that. They don't respect a skill that disappears the moment they ask about it.
+If the job asks for Power BI and you've only used Tableau, don't write Power BI. Write Tableau, and be ready to say you're happy to learn. You can stand behind that in an interview. You can't stand behind a skill you've never used.
 
 There's more on this in [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description).
 
@@ -223,4 +223,4 @@ It's easy to look at a blank page and feel like you've done nothing. You haven't
 
 ---
 
-*Backed by Facts turns your internships, projects and CCAs into a fact bank you can reuse, then builds a tailored, one-page resume for each job using only what you've really done. [Try it free](/app).*
+*Backed by Facts turns your internships, projects and CCAs into a fact bank you can reuse, then builds a tailored resume for each job using only what you've really done. [Try it free](/app).*

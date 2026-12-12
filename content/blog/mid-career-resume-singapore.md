@@ -25,7 +25,7 @@ Length. A fresh graduate should fit on one page. You don't have to. Two pages is
 
 The risk is too much, not too little. Younger candidates struggle to fill a page. Your job is to choose. Every line should help the employer decide you can do this particular job.
 
-Age shouldn't be on the page at all. TAFEP advises employers not to ask for age or date of birth on application forms ([TAFEP](https://www.tal.sg/tafep/employment-practices/recruitment/preparing-job-application-forms)), and the Workplace Fairness Act, which covers age discrimination in hiring, is due to take effect by the end of 2027 ([MOM](https://www.mom.gov.sg/newsroom/parliament-questions-and-replies/2025/0926-oral-answer-to-pq-on-age-discrimination-complaints-and-wfa-effective-date)). You don't need to volunteer it.
+Age shouldn't be on the page at all. TAFEP advises employers not to ask for age or date of birth on application forms ([TAFEP](https://www.tal.sg/tafep/employment-practices/recruitment/preparing-job-application-forms)), and the Workplace Fairness Act, which covers age discrimination in hiring, is due to take effect by the end of 2027 ([MOM](https://www.mom.gov.sg/newsroom/press-releases/2025/workplace-fairness--dispute-resolution----bill-press-release)). You don't need to volunteer it.
 
 ## What to leave off
 

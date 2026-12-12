@@ -115,11 +115,11 @@ CCA. Member, Red Cross Youth, 2022 – 2025
 
 Certifications. Basic Cardiac Life Support (BCLS)
 
-Why it works: for nursing, clinical attachments are the experience, so they get their own heading and come before part-time work. Each attachment names the ward type, which is what nurse recruiters look for first. The summary states her registration status plainly rather than claiming a licence she hasn't been granted yet.
+Why it works: for nursing, clinical attachments are the experience, so they get their own heading and come before part-time work. Each attachment names the ward type, so a recruiter can see where she has worked. The summary states her registration status plainly rather than claiming a licence she hasn't been granted yet.
 
 ## Tips for poly diploma resumes
 
-- Write the full diploma name. "Diploma in Business Administration, Singapore Polytechnic" tells the reader more than "Business diploma, SP", and applicant tracking systems match on the full words.
+- Write the full diploma name. "Diploma in Business Administration, Singapore Polytechnic" tells the reader more than "Business diploma, SP", and a search for the full course name will find it.
 - Show your GPA out of 4.0. Include it if it's 3.5 or above, or if the job asks for it, and write it as "GPA 3.7/4.0" so nobody has to guess the scale.
 - Treat your internship as a job. Give it a job title, the company name and dates, and put it under Experience with bullets about what you did.
 - Give your final-year project its own entry. Say what you built or studied, who it was for and what your part was if you worked in a team.

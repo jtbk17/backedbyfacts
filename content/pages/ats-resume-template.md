@@ -18,7 +18,7 @@ Every line in the template tells you what goes there. Replace the guidance with 
 
 ## What's in the template
 
-The sections come in the order most Singapore employers expect for someone with work experience:
+The sections come in an order that suits most people with work experience:
 
 1. Name and contact line: city, mobile number, email and LinkedIn on one line.
 2. Summary: two lines about who you are and your strongest result.
@@ -38,7 +38,7 @@ This is the same template with a made-up marketing executive's details in place 
 > Singapore · +65 9XXX XXXX · meiling.tan@example.com · linkedin.com/in/meilingtan
 >
 > Summary
-> Marketing executive with four years in B2B software. Ran the webinar and email programme that brought in about a third of new sales leads in 2025, and manage a $5,000 monthly ad budget.
+> Marketing executive with over five years in marketing, now in B2B software. Ran the webinar and email programme that brought in about a third of new sales leads in 2025, and manage a $5,000 monthly ad budget.
 >
 > Experience
 > Marketing Executive · Example Software Pte Ltd · Mar 2023 – Present
@@ -62,7 +62,7 @@ This is the same template with a made-up marketing executive's details in place 
 > Tools: HubSpot, Google Analytics, Canva, Excel
 > Languages: English, Mandarin
 
-Notice what the layout does for her. The summary gives a recruiter her role, years and one result in two lines. Each job keeps its title, company and dates on one line, so software can match them up. Every tool in Skills also appears in a bullet above it, which is where a recruiter searching for "HubSpot" will look for proof.
+Notice what the layout does for her. The summary gives a recruiter her role, years and one result in two lines. Each job keeps its title, company and dates on one line, so software can match them up. HubSpot in Skills also appears in a bullet above it, which is where a recruiter searching for "HubSpot" will look for proof.
 
 ## Which version do you need?
 
@@ -70,7 +70,7 @@ This template suits most people with some work experience. If that isn't you, st
 
 - Still studying or just graduated: the [ATS resume template for fresh graduates](/resume-templates#fresh-graduate-resume-template) puts education first, then internships, part-time work, NS, projects and CCAs.
 - A few years in, and you want one page: the [one-page resume template](/resume-templates#one-page-resume-template) fits three jobs on a page.
-- Moving into a new field: the [career change resume template](/resume-templates#career-change-resume-template) puts relevant projects and training before your work history.
+- Moving into a new field: the [career change resume template](/resume-templates#career-change-resume-template) puts relevant projects before your work history.
 
 All of them use the same single-column, ATS-friendly layout.
 
@@ -84,7 +84,7 @@ A template is ATS-friendly when its layout survives that step. This one is built
 - Standard headings. Summary, Experience, Projects, Certifications, Education, Skills: the words tracking systems look for. Creative headings ("My journey") can leave a section unrecognised.
 - Real text only. No icons, logos, photos, charts or skill bars, and no words inside images. Software can't read a picture of text.
 - No tables or text boxes. Content inside them is sometimes skipped or scrambled.
-- Common fonts. Arial in the Word file, Helvetica in the PDF, so nothing needs installing and characters come out as themselves.
+- Common fonts. Arial with Times New Roman headings in the Word file, Helvetica with Times headings in the PDF, so nothing needs installing and characters come out as themselves.
 - Contact details in the page itself, not in Word's header area, which some systems ignore.
 - Dates on the same line as the job, in a plain format such as "Jan 2023 – Present", so software and people can match them up.
 

@@ -53,7 +53,7 @@ A good resume objective for an IT job names the role (IT support, software devel
 
 ### IT support or help desk
 
-> ITE graduate with a Higher Nitec in IT, seeking an IT support role. Handled about 30 help desk tickets a week during a 6-month internship, covering password resets, laptop set-ups and printer issues for a 150-person office.
+> ITE graduate with a Higher Nitec in IT Systems & Networks, seeking an IT support role. Handled about 30 help desk tickets a week during a 6-month internship, covering password resets, laptop set-ups and printer issues for a 150-person office.
 
 ### Software developer, first job
 
@@ -105,7 +105,7 @@ By the time you apply for a full-time role, you usually have something to show: 
 
 Keep it to two sentences: the first names the role and what you bring, the second gives one specific thing that makes you a credible candidate.
 
-> Executive-level, any field
+> New graduate, accounting or audit
 > Graduate with an accountancy degree and a completed internship at a mid-sized audit firm, applying for roles in accounting or audit. Bring hands-on experience testing receivables and fixed assets across three client engagements.
 
 > Pivoting industries, some experience

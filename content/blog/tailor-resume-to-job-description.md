@@ -2,7 +2,7 @@
 title: How to Tailor Your Resume to a Job Description (Honestly)
 description: "A practical method for tailoring your resume to each job description: read the ad, match your real experience, use the right words, and never invent skills."
 h1: How to tailor your resume to a job description (without making things up)
-lead: Tailored resumes get more interviews. But there's a line between tailoring and fiction, and it's easy to cross. This method keeps you on the right side of it.
+lead: A tailored resume makes it easier to see why you fit the job. But there's a line between tailoring and fiction, and it's easy to cross. This method keeps you on the right side of it.
 date: 2026-11-29
 updated: 2026-12-05
 author: Backed by Facts
@@ -23,7 +23,7 @@ Below is a step-by-step method to tailor honestly, with a worked example.
 
 A recruiter reading resumes for a busy role doesn't read each one closely. They scan for evidence that you match the job: the right experience, the right tools, the right kind of results. If that evidence is buried in your fourth bullet under your second job, they may never see it.
 
-Many employers also use an applicant tracking system (ATS) to search and filter applications. These systems are better at matching wording than at understanding meaning. If the job ad says "stakeholder management" and your resume says "worked with department heads", a person might connect the two. A keyword search might not.
+Many employers also use an applicant tracking system (ATS) to search and filter applications. Some can match related terms, but a basic search looks for the exact words. If the job ad says "stakeholder management" and your resume says "worked with department heads", a person might connect the two. A keyword search might not.
 
 So tailoring does two things. It puts your most relevant experience where people look first, and it describes that experience in the words the employer is using. For the basics of an [ATS-friendly resume format](/blog/ats-friendly-resume), see our separate guide.
 
@@ -56,7 +56,7 @@ Be strict. A gap is a gap. You'll deal with those in step 5.
 Before changing a single word, move things around.
 
 - Put the role or project with the strongest matches near the top of its section.
-- Within each role, put the bullets that match the job first. Recruiters read the first two or three bullets of a role. Often that's all they read.
+- Within each role, put the bullets that match the job first. A busy recruiter may not read past the first few bullets of a role.
 - Move skills the job asks for to the start of your skills list.
 
 Reordering alone often makes a resume feel noticeably more relevant, and it involves zero risk of overstating anything. If your summary needs updating to match the new order, see our [resume summary examples](/blog/resume-summary-examples) for a simple formula.
@@ -89,7 +89,7 @@ If the budget was $8,000 and you never measured ROI, that bullet isn't tailored.
 
 ### Numbers: copy them, don't round them up
 
-Numbers make bullets stronger, which is exactly why people are tempted to nudge them. Don't. If your fact says "about 20%", write "about 20%" or "20 per cent", not "25%". If you're not sure of a number, leave it out rather than guess.
+Numbers make bullets stronger, which is exactly why people are tempted to nudge them. Don't. If your fact says "about 20%", write "about 20%" or "about 20 per cent", not "25%". If you're not sure of a number, leave it out rather than guess.
 
 The same goes for dates. If you started a role in 2023, don't write "since 2021" to make your experience sound longer.
 
@@ -141,7 +141,7 @@ That last point is the one people get wrong. "Led HubSpot email campaigns" would
 
 ## How long should tailoring take?
 
-Once you have a solid master resume, tailoring for a single job usually takes 15 to 30 minutes by hand. Most of that time goes into steps 1 and 2: reading the ad carefully and matching requirements to evidence. That's time well spent. It's also good preparation for the interview. If you have an existing resume to work from, [edit it online](/edit-resume-online) without reformatting the original file. To have the app do the matching and checking, see [how Backed by Facts tailors a resume without inventing anything](/how-it-works).
+Once you have a solid master resume, allow about 15 to 30 minutes to tailor it for a single job by hand. Most of that time goes into steps 1 and 2: reading the ad carefully and matching requirements to evidence. That's time well spent. It's also good preparation for the interview. If you have an existing resume to work from, upload it and [edit a clean new version online](/edit-resume-online). To have the app do the matching and checking, see [how Backed by Facts tailors a resume without inventing anything](/how-it-works).
 
 ## The short version
 

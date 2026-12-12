@@ -7,7 +7,7 @@ date: 2026-11-29
 updated: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, ATS
-cta: Backed by Facts shows which of a job's skills your experience backs up, and never adds one you don't have.
+cta: Backed by Facts shows which of a job's skills your experience backs up, and only uses skills from your own list.
 cta_link: See your match free →
 ---
 
@@ -22,13 +22,13 @@ The short answer: put the skills the job ad asks for that you really have, using
 | Where they go | The skills section, and inside your bullets | Inside your bullets, shown with an example |
 | Can a recruiter check them? | Often, with a test or a question | Only through what you did |
 
-Both matter. But a list of soft skills on its own ("excellent communicator, team player, fast learner") is something almost every applicant writes, so it doesn't set you apart. Hard skills are easier to prove, and they're also the words applicant tracking systems search for.
+Both matter. But a list of soft skills on its own ("excellent communicator, team player, fast learner") is something any applicant could write, so it doesn't set you apart. Hard skills are easier to prove, and they're also the words applicant tracking systems search for.
 
 ## How to choose which skills to put on your resume
 
 1. Start with the job ad. Pick out the tools, qualifications and skills it names, especially under "requirements" or "must have". Those are the skills this employer is looking for.
 2. Keep only the ones you really have. If you couldn't answer a question about it in an interview, leave it out.
-3. Use the ad's wording. If the ad says "Microsoft Excel" and you wrote "spreadsheets", change it. Applicant tracking systems and recruiters both look for the exact terms.
+3. Use the ad's wording. If the ad says "Microsoft Excel" and you wrote "spreadsheets", change it. A recruiter's search may look for the exact term.
 4. Back each one up. For each skill you list, there should be a bullet in your experience, projects or education that shows you using it.
 5. Change the list for each job. A skills section written once and sent everywhere won't match most ads well. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) walks through this step by step.
 
@@ -80,7 +80,7 @@ Then back each skill up with a line from one of those experiences. Our [fresh gr
 - Group skills if you have many: for example "Tools", "Languages" and "Certifications". One or two lines per group is enough.
 - Keep it short: roughly 6 to 12 skills that matter for this job, not every tool you've ever opened.
 - No ratings, bars or stars. "Excel: 4 out of 5" means nothing to a reader, and software usually can't read graphics.
-- Be specific about computer skills. Most employers assume basic Microsoft Office. "Excel (pivot tables, XLOOKUP, charts)" says much more.
+- Be specific about computer skills. Basic Microsoft Office says little on its own. "Excel (pivot tables, XLOOKUP, charts)" says much more.
 - Put it after your experience in most resumes. If you're changing careers, a skills-first (hybrid) layout can help; see the [career change resume example](/resume-examples/career-change).
 
 Example:
@@ -98,4 +98,4 @@ Skills. Tools: Excel (pivot tables, XLOOKUP), SQL, Power BI, SAP · Languages: E
 
 The strongest skills sections aren't the longest. They're the ones where every skill listed is proved somewhere else on the page.
 
-That's how [the resume tailor works](/how-it-works): it compares the job ad with your real experience, shows which required skills you've backed up and which you haven't, and never adds a skill you don't have a fact for. [Try it free](/app).
+That's how [the resume tailor works](/how-it-works): it compares the job ad with your real experience, shows which required skills are in your facts or skills list and which aren't, and never adds a skill that isn't in your own list. [Try it free](/app).

@@ -12,7 +12,7 @@ cta_link: Build yours free →
 
 The short answer: you don't need to write "retrenched" on your resume. List the job with its real end date, like any other, and let the bullets show what you achieved. If the gap since then is growing, add a single line that explains it, and keep the fuller explanation for your cover letter or interview, where one honest sentence is enough.
 
-Being retrenched is hard, and the first instinct is often to hide it. There's no need. A retrenchment is a business decision about roles, not a verdict on the person, and recruiters in Singapore see it regularly.
+Being retrenched is hard, and the first instinct is often to hide it. There's no need. A retrenchment is a business decision about roles, not a verdict on the person.
 
 ## What to put on the resume
 
@@ -49,7 +49,7 @@ This is where you explain, briefly. One or two sentences, then move on:
 
 That answer gives the reason, makes clear it wasn't about you, and turns straight back to what you offer. Avoid criticising your old employer, however the retrenchment was handled. Interviewers notice.
 
-If you're asked directly whether you were retrenched, say yes. Background checks and references will confirm the end date and often the reason, so a straight answer is safer.
+If you're asked directly whether you were retrenched, say yes. A background check or reference may confirm the end date and the reason, so a straight answer is safer.
 
 ## Rebuild the resume for where you're going
 
@@ -72,7 +72,7 @@ MyCareersFuture lists jobs from Singapore employers, along with free career reso
 
 **How do I explain retrenchment in an interview?** In one or two sentences: what happened at the company, that it affected your role rather than your performance, and what you're looking for now. Then move on to what you offer.
 
-**Will employers think less of me if I was retrenched?** A retrenchment is a business decision about roles, not a verdict on you, and recruiters in Singapore see it regularly. Answer the question in a sentence or two and don't criticise your former employer.
+**Will employers think less of me if I was retrenched?** A retrenchment is a business decision about roles, not a verdict on you. Answer the question in a sentence or two and don't criticise your former employer.
 
 **How do I explain a gap after retrenchment?** Gaps of a few months need no explanation. For longer ones, add a line with what you've done since, such as courses, freelance work or volunteering.
 

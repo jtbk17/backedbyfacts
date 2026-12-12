@@ -32,7 +32,7 @@ The modern Singapore resume is simpler than most people think. It's short and pl
 2. Pick the layout. Reverse-chronological (latest job first) suits almost everyone. The section below covers the other two.
 3. Put your name, mobile number and email at the top. Add a LinkedIn link if your profile is up to date.
 4. Write a two- or three-line summary: your role or field, your experience, and one result. Our [resume summary examples](/blog/resume-summary-examples) show how.
-5. List your experience, latest first. For each job, give the title, company and dates, then two to five bullets about what you did and what came of it.
+5. List your experience, latest first. For each job, give the title, company and dates, then three to six bullets about what you did and what came of it.
 6. Add education, then skills, certifications and National Service where they help.
 7. Cut anything that doesn't support this job, and leave off the personal details covered below.
 8. Save it as a PDF, check the text copies out cleanly, and give the file a sensible name.
@@ -41,12 +41,12 @@ Now the detail.
 
 ## Which resume format to use
 
-There are three common layouts. Most Singapore employers expect the first.
+There are three common layouts. The first is the safest choice for most Singapore jobs.
 
 | Format | What it looks like | Best for | Watch out for |
 |---|---|---|---|
 | Reverse-chronological | Jobs listed newest first, each with dates and achievements | Almost everyone with some work history, including internships | Gaps show clearly, so be ready to explain them |
-| Skills-based (functional) | Grouped by skill, with a short job list at the end | Rarely the best choice | Many recruiters find it hard to tell what you did where, and some read it as hiding something |
+| Skills-based (functional) | Grouped by skill, with a short job list at the end | Rarely the best choice | It's hard to tell what you did where, and it can look as if you're hiding something |
 | Hybrid (combination) | A short skills or projects section first, then reverse-chronological experience | Career switchers, and fresh graduates with strong projects | Keep the skills section short and back it with real examples |
 
 If you're not sure, use reverse-chronological. If you're changing careers, the hybrid lets you lead with relevant projects or training without hiding your work history. Our [career change and other resume examples](/resume-examples) show both. If you're unsure whether a Singapore employer expects a CV or a resume, see [CV vs resume: what is the difference](/blog/cv-vs-resume).
@@ -105,7 +105,7 @@ Some applicants add a line such as "Singapore Citizen" or "Singapore PR". It's n
 
 ### Your photo
 
-Photos used to be common on Singapore resumes. They aren't any more. TAFEP advises employers to remove photograph fields from application forms ([TAFEP](https://www.tal.sg/tafep/employment-practices/recruitment/preparing-job-application-forms)), and many recruiters would rather not see one. A photo adds nothing about whether you can do the job. It can also invite bias, conscious or not. And applicant tracking systems ignore images anyway.
+You don't need a photo on a Singapore resume. TAFEP advises employers to remove photograph fields from application forms ([TAFEP](https://www.tal.sg/tafep/employment-practices/recruitment/preparing-job-application-forms)). A photo adds nothing about whether you can do the job. It can also invite bias, conscious or not.
 
 If an employer genuinely needs a photo, say for a front-of-house or modelling role, they'll ask for one. Our guide to [personal details on a Singapore resume](/blog/personal-details-on-resume-singapore) goes through every detail, including nationality and work pass status.
 
@@ -117,7 +117,7 @@ Since September 2019, the Personal Data Protection Commission's guidelines have 
 
 ### Date of birth and age
 
-Your age doesn't belong on a resume. Singapore's [Tripartite Guidelines on Fair Employment Practices](https://www.tal.sg/tafep/getting-started/fair/tripartite-guidelines) say employers should hire on merit, regardless of age, race, gender, religion, marital status, family responsibilities or disability, and TAFEP advises employers to leave such fields off application forms. The Workplace Fairness Bill, passed by Parliament in January 2025, puts protection against discrimination on these grounds into law ([MOM press release](https://www.mom.gov.sg/newsroom/press-releases/2025/passing-of-workplace-fairness-bill-marks-next-step-in-building-fair-and-harmonious-workplaces)).
+Your age doesn't belong on a resume. Singapore's [Tripartite Guidelines on Fair Employment Practices](https://www.tal.sg/tafep/getting-started/fair/tripartite-guidelines) say employers should hire on merit, regardless of age, race, gender, religion, marital status, family responsibilities or disability, and TAFEP advises employers to leave such fields off application forms. The Workplace Fairness Act, passed by Parliament in 2025, will put protection against discrimination on grounds such as these into law. It's expected to take effect by the end of 2027 ([MOM press release](https://www.mom.gov.sg/newsroom/press-releases/2025/workplace-fairness--dispute-resolution----bill-press-release)).
 
 Don't volunteer what employers are told not to ask for.
 
@@ -141,7 +141,7 @@ Employers know. You can use the line for something more useful.
 
 Good formatting is mostly invisible. The reader should notice your experience, not your design choices.
 
-- Font: one clean, common font throughout. Arial, Calibri, Helvetica and Georgia all work well; they're installed almost everywhere, so your resume looks the same on the recruiter's screen as on yours. Avoid decorative or handwriting-style fonts.
+- Font: one clean, common font throughout. Arial, Calibri and Georgia all work well; they come with Windows, so your resume should look the same on most recruiters' screens as on yours. Avoid decorative or handwriting-style fonts.
 - Sizes: body text at 10 to 11 points, your name at 16 to 20, and section headings at 11 to 12 in bold. Going below 10 to squeeze more in makes the page harder to read, not more impressive.
 - Margins: about 1.5 to 2 cm on each side. Squeezing them smaller to fit more in makes the page look crowded, and recruiters notice.
 - Spacing: a small gap between sections and between jobs, so the eye can find its way. Don't double-space everything.
@@ -150,7 +150,7 @@ Good formatting is mostly invisible. The reader should notice your experience, n
 - Colour: black text on white. A single accent colour for headings is fine; more than that starts to distract.
 - Consistency: if one job title is bold, they all are. If one date is abbreviated, they all are. Small inconsistencies make a resume look rushed.
 
-If you'd rather not format it yourself, our [free ATS resume template](/ats-resume-template) already follows all of this.
+If you'd rather not format it yourself, our [free ATS resume template](/ats-resume-template) already follows nearly all of this, with a second font for the name and headings.
 
 ## Formatting that works with applicant tracking systems
 
@@ -162,11 +162,11 @@ Plenty of Singapore employers, especially larger ones, run resumes through an ap
 - Save as PDF or Word. Both are widely accepted. Check the job ad in case it asks for one.
 - Name the file sensibly: *Mei_Ling_Tan_Resume.pdf*, not *resume_final_v3_NEW.pdf*.
 
-A simple test: open your PDF, select all the text, and paste it into a plain text editor. If it comes out in the right order and nothing's missing, an ATS can read it too.
+A simple test: open your PDF, select all the text, and paste it into a plain text editor. If it comes out in the right order and nothing's missing, an ATS should be able to read it too.
 
 ## One resume, or one per job?
 
-One "master" resume is a good start. But the resumes that get interviews are usually tailored: they lead with the experience that matches the job and use the same words the job ad uses, where those words are true for you.
+One "master" resume is a good start. But a tailored resume makes a stronger case: it leads with the experience that matches the job and uses the same words the job ad uses, where those words are true for you.
 
 That doesn't mean rewriting from scratch every time, and it never means inventing skills. We've written a separate guide on [how to tailor your resume to a job description without making things up](/blog/tailor-resume-to-job-description). For more on getting past screening software, see our guide to the [ATS-friendly resume](/blog/ats-friendly-resume), and for finished examples, our [resume examples for Singapore jobs](/resume-examples). Or if you already have a resume to adjust, [edit it online](/edit-resume-online) without reformatting the original file. If the application also asks for a cover letter, see our [cover letter examples for Singapore jobs](/blog/cover-letter-singapore).
 
@@ -186,7 +186,7 @@ That doesn't mean rewriting from scratch every time, and it never means inventin
 
 **How long should a resume be in Singapore?** One page for fresh graduates and people with a few years of experience. Two pages is fine for most mid-career roles. Go beyond two only for academic CVs or very senior roles.
 
-**Should I put my photo on my resume in Singapore?** No, unless the employer asks for one. TAFEP advises employers to remove photo fields from application forms, and applicant tracking systems ignore images anyway.
+**Should I put my photo on my resume in Singapore?** No, unless the employer asks for one. TAFEP advises employers to remove photo fields from application forms, and a photo adds nothing about whether you can do the job.
 
 **Should my resume be a PDF or a Word file?** Either is widely accepted. Use PDF unless the job ad asks for Word, and check that the text copies out of the PDF in the right order.
 

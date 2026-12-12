@@ -35,7 +35,7 @@ A resume gets forwarded, saved and uploaded to databases. Keep your NRIC number 
 
 ### Photo
 
-TAFEP advises employers to remove photograph fields from application forms, and to ask for a photo only at the offer stage or with a clear reason. A photo says nothing about whether you can do the job, and applicant tracking systems ignore images anyway. If a role genuinely needs one, such as modelling or some front-of-house jobs, the ad will say so.
+TAFEP advises employers to remove photograph fields from application forms, and to ask for a photo only at the offer stage or with a clear reason. A photo says nothing about whether you can do the job, and it gives an applicant tracking system nothing to match against the job ad. If a role genuinely needs one, such as modelling or some front-of-house jobs, the ad will say so.
 
 ### Date of birth and age
 
@@ -63,13 +63,13 @@ Your current and expected salary don't go on the resume. If the application form
 
 ## Nationality and work pass status
 
-This one is a judgement call, not a rule. Many Singapore Citizens and PRs don't mention it. Some add a short line, such as "Singapore Citizen" or "Singapore PR", because some roles, including many public sector jobs, are open only to Singapore Citizens or PRs.
+This one is a judgement call, not a rule. Many Singapore Citizens and PRs don't mention it. Some add a short line, such as "Singapore Citizen" or "Singapore PR", because some roles are open only to Singapore Citizens or PRs. The job ad will usually say so.
 
 If you'll need a work pass, it helps to say so early. A short, factual line such as "Will require an Employment Pass" saves time on both sides. Don't add your passport number.
 
 ## What the law says
 
-Most of this is guidance today. The Workplace Fairness Act, passed by Parliament in 2025, puts protection against discrimination on grounds such as age, nationality, sex, marital status, pregnancy, caregiving responsibilities, race, religion, disability and mental health conditions into law. It is expected to take effect by the end of 2027 ([Singapore Law Watch](https://www.singaporelawwatch.sg/Headlines/parliament-passes-second-workplace-fairness-bill-paving-way-for-roll-out-in-end-2027)). Until then, the Tripartite Guidelines apply.
+Most of this is guidance today. The Workplace Fairness Act, passed by Parliament in 2025, puts protection against discrimination on grounds such as age, nationality, sex, marital status, pregnancy, caregiving responsibilities, race, religion, disability and mental health conditions into law. It is expected to take effect by the end of 2027 ([MOM](https://www.mom.gov.sg/newsroom/press-releases/2025/workplace-fairness--dispute-resolution----bill-press-release)). Until then, the Tripartite Guidelines apply.
 
 ## What if an application form asks?
 
@@ -81,7 +81,7 @@ For layout, fonts and length, see our guide on [how to write a resume for Singap
 
 **Should I put my NRIC number on my resume?** No. PDPC guidelines restrict organisations from collecting full NRIC numbers without a good reason, and TAFEP advises employers to ask for it only at the job offer stage if they need it.
 
-**Should I put a photo on my resume in Singapore?** No, unless the job ad asks for one. TAFEP advises employers to remove photo fields from application forms, and applicant tracking systems ignore images.
+**Should I put a photo on my resume in Singapore?** No, unless the job ad asks for one. TAFEP advises employers to remove photo fields from application forms, and a photo says nothing about whether you can do the job.
 
 **Should I put my age or date of birth on my resume?** No. TAFEP advises employers to remove age and date of birth fields, and fair employment guidelines say hiring should be on merit, regardless of age.
 

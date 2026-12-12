@@ -1,8 +1,8 @@
 ---
 title: Accounting & Finance Resume Examples (Singapore)
-description: "Accounting and finance resume examples for Singapore: accounts executive, financial analyst and audit associate, with tips on qualifications and software."
+description: "Accounting and finance resume examples for Singapore: accounts executive, financial analyst, audit associate and bank teller, with tips on software."
 h1: Accounting and finance resume examples
-lead: Three accounting and finance resumes, an accounts executive, a financial analyst and an audit associate, with notes on qualifications, the standards you work with, and results to show.
+lead: Four accounting and finance resumes, an accounts executive, a financial analyst, an audit associate and a bank teller, with notes on qualifications, the standards you work with, and results to show.
 path: /resume-examples/accounting-finance
 parent: /resume-examples
 ---
@@ -35,7 +35,7 @@ Experience
 
 - Audited 10 companies in manufacturing and retail under SFRS
 
-Certifications. ACCA, 2020
+Certifications. ACCA, 2021
 
 Skills. Xero, Excel, GST, SFRS
 
@@ -44,7 +44,7 @@ Skills. Xero, Excel, GST, SFRS
 Jasmine Ho\
 Singapore · +65 9XXX XXXX · jasmine.ho@example.com
 
-Summary. Financial analyst with three years in budgeting and forecasting for a regional distributor. Built the monthly forecast model now used by 4 country teams.
+Summary. Financial analyst with four years in budgeting and forecasting for a regional distributor. Built the monthly forecast model now used by 4 country teams.
 
 Experience
 
@@ -58,7 +58,7 @@ Experience
 
 - Tracked capital spending for 12 store renovations against approved budgets
 
-Education. Bachelor of Business (Finance), Nanyang Technological University, 2020
+Education. Bachelor of Business (Banking and Finance), Nanyang Technological University, 2020
 
 Skills. Financial modelling, Excel, Power BI, SAP
 
@@ -67,7 +67,7 @@ Skills. Financial modelling, Excel, Power BI, SAP
 Daniel Lee\
 Singapore · +65 9XXX XXXX · daniel.lee@example.com
 
-Summary. Second-year audit associate, auditing companies in logistics and property under SFRS.
+Summary. Third-year audit associate, auditing companies in logistics and property under SFRS.
 
 Experience
 
@@ -102,17 +102,17 @@ Experience
 - Assisted customers on the shop floor and processed transactions on the POS system
 - Trained two new staff members on the POS and returns procedure
 
-Education. Diploma in Banking and Finance, Temasek Polytechnic, 2022
+Education. Diploma in Banking & Finance, Nanyang Polytechnic, 2022
 
 Skills. Cash handling, customer service, KYC basics, MS Office
 
-Why it works: The title covers both names Singapore employers use for this role. The summary gives scope without invented statistics. Cash accuracy and KYC checks are the two things any branch manager reads for first. The earlier retail role shows existing customer-facing experience, which leads naturally into branch banking.
+Why it works: The title covers both names Singapore employers use for this role. The summary gives scope without invented statistics. Cash accuracy and KYC checks are central to the job, so both appear in the bullets. The earlier retail role shows existing customer-facing experience, which leads naturally into branch banking.
 
 ## Tips for accounting and finance resumes
 
 - Put your qualification where it's seen. ACCA, a degree in accountancy, or the Singapore CA Qualification belongs in your summary and under Certifications. If you're part-way through, say which papers or modules you've completed.
 - Show scope: number of clients, entities, countries or accounts; size of budgets you track.
-- Name the standards and software you work with: SFRS, GST, Xero, SAP, Excel. Hiring managers screen for these.
+- Name the standards and software you work with: SFRS, GST, Xero, SAP, Excel. Use the ones named in the job ad, if you've worked with them.
 - Add one improvement, not only routine duties: a faster close, a template that saved time, an error you caught.
 - Be careful with confidential details. Describe clients by industry and size, not by name, unless their names are public and you have permission.
 

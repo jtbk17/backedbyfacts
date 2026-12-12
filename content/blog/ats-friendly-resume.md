@@ -40,7 +40,7 @@ So "ATS-friendly" really means two things: readable by software, and easy to fin
 
 ### 1. A simple, single-column layout
 
-This matters more than anything else. Resume templates with two columns, sidebars and text boxes look polished, but when software extracts the text, the reading order can break. Your job titles end up next to the wrong dates. Your skills sidebar gets merged into your work history.
+This matters a lot. Resume templates with two columns, sidebars and text boxes look polished, but when software extracts the text, the reading order can break. Your job titles end up next to the wrong dates. Your skills sidebar gets merged into your work history.
 
 One column, top to bottom, avoids all of that.
 
@@ -58,7 +58,7 @@ Some systems skip text inside tables and text boxes, or read it in an odd order.
 
 ### 5. Common fonts and a sensible file
 
-Stick to widely available fonts such as Arial, Calibri or Helvetica. Save your resume as a PDF or Word file, whichever the job ad asks for. Both are fine for modern systems. Avoid uploading scans or photos of a printed resume.
+Stick to widely available fonts such as Arial or Calibri. Save your resume as a PDF or Word file, whichever the job ad asks for. Both are fine for modern systems. Avoid uploading scans or photos of a printed resume.
 
 ### 6. Dates in a consistent format
 
@@ -76,7 +76,7 @@ Recruiters search an ATS using words from the job description. If the job ad ask
 
 So yes, use the employer's words. But only where they're true for you.
 
-This is where a lot of ATS advice goes wrong. Pasting the job description in white text, or listing skills you don't have, might get you past a keyword search. It won't get you past the interview, where you'll be asked about every skill you listed. And recruiters do notice resumes that echo the job ad word for word.
+This is where a lot of ATS advice goes wrong. Pasting the job description in white text, or listing skills you don't have, might get you past a keyword search. It won't get you past the interview, where you'll be asked about every skill you listed. And a resume that echoes the job ad word for word tells the reader little about you.
 
 The honest approach works better:
 
@@ -91,7 +91,7 @@ We go through this step by step in [how to tailor your resume to a job descripti
 
 You don't need special software for a basic check.
 
-1. The copy-paste test. Open your resume PDF, select all the text and paste it into a plain text editor such as Notepad. Does everything appear? Is it in the right order? Are the headings, dates and job titles where they should be? If yes, most ATS software will read it too.
+1. The copy-paste test. Open your resume PDF, select all the text and paste it into a plain text editor such as Notepad. Does everything appear? Is it in the right order? Are the headings, dates and job titles where they should be? If yes, that's a good sign that ATS software can read the text too.
 2. Look for anything that isn't text. Icons, images, charts, a photo. Replace them with words or remove them.
 3. Check your headings. Are they the standard ones listed above?
 4. Compare with the job ad. Do the main skills and duties the employer asked for appear in your resume, in their words, where they're true for you?
@@ -127,4 +127,4 @@ You don't need to build this format from scratch. Our [free ATS resume template 
 
 ---
 
-*Backed by Facts creates ATS-friendly resumes in this format, tailored to each job description, and checks every line against your real experience. [Try it free](/app).*
+*Backed by Facts creates single-column, ATS-friendly resumes, tailored to each job description, and checks every line against your real experience. [Try it free](/app).*

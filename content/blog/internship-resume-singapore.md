@@ -12,7 +12,7 @@ cta_link: Build yours free →
 
 The short answer: an internship resume is one page, with education near the top, followed by projects, any work experience, CCAs and skills. Employers hiring interns don't expect a career. They want evidence that you can learn quickly, finish what you start and work with other people, and your coursework and activities can show all three.
 
-Most internship applications open months before the internship starts, and many students apply to several at once. The resume that works is short, specific and adjusted for each company. This guide covers what goes on it.
+Start looking a few months before you want to begin, and expect to apply to several. The resume that works is short, specific and adjusted for each company. This guide covers what goes on it.
 
 ## What employers look for in an intern
 
@@ -118,7 +118,7 @@ Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to
 > Skills
 > Excel (pivot tables, XLOOKUP), Xero, Power BI (basic), English, Tamil
 
-University students often have one internship behind them by Year 3, so experience goes above projects here. If this is your first internship, use the poly order and lead with projects.
+This student already has an internship, so experience goes above projects here. If this is your first internship, use the poly order and lead with projects.
 
 The names, schools and employers are made up. For a computing student's internship resume, see our [university resume examples](/resume-examples/university-graduate). Keep the real version to one page, in a single column, so applicant tracking systems can read it. Our [free ATS resume template](/ats-resume-template) is already set up this way.
 

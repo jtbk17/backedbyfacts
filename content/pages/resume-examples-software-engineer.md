@@ -9,7 +9,7 @@ parent: /resume-examples
 
 The short answer: a strong software engineer resume names the technologies you actually used, shows the scale of what you built (users, requests, data size, speed), and links to code where you can. One page is enough for most engineers with under five years of experience.
 
-Every person and company below is made up. The level of detail is what works in real Singapore applications.
+Every person and company below is made up. Use them as a guide to the level of detail to aim for.
 
 ![The ATS-friendly resume template, page 1](/img/templates/ats-resume-template.png "760x680")
 
@@ -41,14 +41,14 @@ Projects. TypeScript app for booking campus study rooms (final-year project)
 
 Skills. JavaScript, TypeScript, React, Node.js, Java, Git
 
-Why it works: the load-time bullet gives a before and after; every skill in the list shows up in the experience above it; the internship is cut to one strong line.
+Why it works: the load-time bullet gives a before and after; most skills in the list show up in the experience and project above it; the internship is cut to one strong line.
 
 ## Example 2: mid-level backend engineer
 
 Priya Nair\
 Singapore · +65 9XXX XXXX · priya.nair@example.com
 
-Summary. Backend engineer with five years building Python and Go services for e-commerce. Led the move of order processing to an event-driven design that handles peak sales without manual scaling.
+Summary. Backend engineer with more than six years building Python and Go services for e-commerce. Led the move of order processing to an event-driven design that handles peak sales without manual scaling.
 
 Experience
 
@@ -78,7 +78,7 @@ Why it works: the summary names one big achievement, not a list of adjectives; l
 - Link to code if you can. A GitHub or portfolio link in your contact line helps, especially for junior roles. Make sure what's there is something you're happy to discuss.
 - Projects count, especially for fresh graduates: say what you built, what you used, and who used it.
 - Starting out? A two-line objective can replace the summary. See our [resume objective examples for IT jobs](/blog/resume-objective-examples#resume-objective-examples-for-it).
-- Avoid skill-level bars and ratings. "Python: 4 out of 5" means nothing to a reader, and software can't read it.
+- Avoid skill-level bars and ratings. "Python: 4 out of 5" tells a reader very little, and software often can't read a graphic bar.
 
 ## Related examples
 

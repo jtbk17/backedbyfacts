@@ -12,7 +12,7 @@ cta_link: Build yours free →
 
 The short answer: list National Service under Experience, like a job. Give your appointment or vocation in plain English, your rank, the service (SAF, SPF or SCDF) and your dates. Add two or three bullets about what you were responsible for, with numbers where you have them, and replace every acronym an outsider wouldn't know.
 
-Full-time NS lasts two years and can be served in the Singapore Armed Forces, the Singapore Police Force or the Singapore Civil Defence Force ([CMPB](https://cmpb.gov.sg/about-us/discover-ns)). For many young men, it's the longest stretch of full-time work they've done when they write their first resume. Singapore employers know what NS is. What they don't know is what you did during it, and "3SG, Sect Comd, Alpha Coy" doesn't tell them.
+Full-time NS usually lasts two years and can be served in the Singapore Armed Forces, the Singapore Police Force or the Singapore Civil Defence Force ([CMPB](https://cmpb.gov.sg/about-us/discover-ns)). For many young men, it's the longest stretch of full-time work they've done when they write their first resume. Singapore employers know what NS is. What they don't know is what you did during it, and "3SG, Sect Comd, Alpha Coy" doesn't tell them.
 
 ## Where NS goes on your resume
 
@@ -24,7 +24,7 @@ A separate "National Service" section works if you already have several other jo
 
 > Section Commander, Third Sergeant (3SG) · Singapore Armed Forces · Jan 2025 to Dec 2026
 
-> Logistics Assistant, Corporal (CPL) · Singapore Civil Defence Force · Mar 2025 to Feb 2027
+> Logistics Assistant, Corporal (CPL) · Singapore Civil Defence Force · Mar 2025 to Feb 2027 (expected)
 
 Lead with your appointment or vocation, because that's the job. Write the rank in full, with the abbreviation in brackets if you like. Name the service rather than the unit. If you want to say more, describe the unit type in plain terms, such as "infantry battalion" or "fire station". Use month and year for dates. If you're still serving, use your ORD month as the end date and add "(expected)".
 
@@ -107,13 +107,13 @@ If you went to Specialist Cadet School or Officer Cadet School, say so in plain 
 
 ## Applying for jobs before ORD
 
-You can start applying a few months before ORD. Employers need to know when you're free, so put "Available from March 2027 (after ORD)" in your summary or below your contact details, and in your cover letter. If you'll clear leave before ORD, use your actual last day of service instead.
+You can start applying a few months before ORD. Employers need to know when you're free, so put "Available from March 2027 (after ORD)" in your summary or below your contact details, and in your cover letter. Use your ORD date even if you'll be clearing leave before it. NSFs generally aren't allowed to take paid work while serving, unless their commander approves it as an exception ([MINDEF](https://www.mindef.gov.sg/news-and-events/latest-releases/04may23_fr/)).
 
-Many men apply for internships or contract roles between ORD and university. Our [internship resume guide](/blog/internship-resume-singapore) covers how to fill a page when NS is your only full-time job so far.
+You can also apply for internships or contract roles between ORD and university. Our [internship resume guide](/blog/internship-resume-singapore) covers how to fill a page when NS is your only full-time job so far.
 
 ## Reservist (ICT) commitments: should you mention them?
 
-After full-time NS, you become an Operationally Ready National Serviceman (NSman). The training cycle is typically 10 years, and you may be called up for up to 40 days of activities a year ([MINDEF](https://mindef.gov.sg/web/portal/nsmen/home/nstopics/orns/overview-orns/orns-training-cycle)). Under the Enlistment Act, employers must grant leave for these call-ups and can't dismiss or disadvantage you for them ([MINDEF employer handbook](https://file.go.gov.sg/nsemployerhandbook2024.pdf)). The same handbook says NSmen are notified 6 months ahead for training of 7 days or more, and 3 months ahead for shorter sessions.
+After full-time NS, you become an Operationally Ready National Serviceman (NSman). The training cycle is typically 10 years ([OneNS](https://www.ns.gov.sg/web/profiles/nsman/orns/overview-of-orns)), and you may be called up for up to 40 days of activities a year ([MINDEF](https://ask.gov.sg/mindef/questions/cmh4fdaro01onuk1b7yi025tg)). Under the Enlistment Act, employers must grant leave for these call-ups and can't dismiss or disadvantage you for them ([MINDEF employer handbook](https://file.go.gov.sg/nsemployerhandbook2024.pdf)). The same handbook says NSmen are notified 6 months ahead for training of 7 days or more, and 3 months ahead for shorter sessions.
 
 You don't need to mention reservist on the resume, because Singapore employers expect it. If you have an ICT soon after your start date, tell the employer the dates once you have an offer.
 
@@ -135,7 +135,7 @@ For each application, keep the two or three NS bullets that match the role. A lo
 
 **Should I name my unit?** Usually not. Naming the service (SAF, SPF or SCDF) is enough. If the unit type helps, describe it in plain terms, such as "infantry battalion", and leave out anything sensitive.
 
-**Can I apply for jobs before ORD?** Yes. State your availability date clearly, such as "Available from March 2027", and use your last day of service after clearing leave if it's earlier than your ORD date.
+**Can I apply for jobs before ORD?** Yes. State your availability date clearly, such as "Available from March 2027". Base it on your ORD date, because NSFs generally can't take paid work while serving.
 
 **Do I need to mention reservist on my resume?** No. Singapore employers are required by law to release NSmen for call-ups. If you have in-camp training soon after your start date, tell the employer once you have an offer.
 

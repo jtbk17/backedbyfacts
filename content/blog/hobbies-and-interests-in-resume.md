@@ -7,7 +7,7 @@ date: 2026-11-29
 updated: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
-cta: Keep your experience, CCAs and interests in one place, and Backed by Facts picks what's relevant for each job you apply to.
+cta: Keep your experience and projects in one place, and Backed by Facts picks what's relevant for each job you apply to.
 cta_link: Try it free →
 ---
 
@@ -44,7 +44,7 @@ If your work history is thin, hobbies and CCAs carry more weight. These are stro
 
 - CCA leadership roles: being captain, vice-captain, project director or treasurer shows the same skills as a job. Write it like a job: title, what you did, one result.
 - Competitive or organised sport: a university team, an inter-faculty competition, a placing in anything.
-- Community or volunteer work: tutoring, Willing Hearts, NCC, Red Cross, or anything you did regularly over at least six months.
+- Community or volunteer work: tutoring, Willing Hearts, Red Cross, or anything you did regularly over at least six months.
 - Side projects with output: a website, a GitHub repo with working code, a YouTube channel with real subscribers, a business you ran even briefly.
 - NS activities that translate, such as handling logistics, leading a section or training new recruits.
 
@@ -52,15 +52,15 @@ For fresh graduates, CCAs with a bullet or two often deserve their own section, 
 
 ## Best hobbies for men
 
-There are no hobbies that are better or worse for men specifically. A recruiter cares whether the interest is genuine and well-described, not who listed it. That said, sports and technical hobbies appear on a lot of male candidates' resumes. For each one, this is what makes it worth listing.
+There are no hobbies that are better or worse for men specifically. A recruiter cares whether the interest is genuine and well-described, not who listed it. That said, here are some common hobbies and what makes each one worth listing.
 
-Sports: don't just name the sport. Add a role ("captain", "goalkeeper") or a result ("completed Sundown Marathon 2025") or the commitment ("trained 4 times a week for 2 years"). "Football" on its own says nothing.
+Sports: don't just name the sport. Add a role ("captain", "goalkeeper") or a result ("completed a half marathon in 2025") or the commitment ("trained 4 times a week for 2 years"). "Football" on its own says nothing.
 
 Gaming or esports: relevant if you compete, stream, or contribute to a community. "Avid gamer" is not useful. "Competed in a university-level Valorant tournament" or "content creator with a small YouTube channel on [game]" is.
 
 Technical hobbies: coding projects, electronics, robotics, car mechanics, 3D printing. These are strong if you have something to show. Link to it or describe the project briefly.
 
-Gym and fitness: "Gym" is too generic. "Powerlifting: competing at amateur level" or "Completed NAPFA Gold for the last 3 years" is specific enough to be interesting.
+Gym and fitness: "Gym" is too generic. "Powerlifting: competing at amateur level" or "IPPT Gold for the last 3 years" is specific enough to be interesting.
 
 The same rule applies to everyone: only list it if you can talk about it.
 
@@ -112,4 +112,4 @@ Skills like software and languages belong in your Skills section instead. See [s
 
 ***
 
-_Backed by Facts keeps your experience, CCAs and interests in one place and picks what's relevant for each job you apply to._ [_Try it free_](/app)*.*
+_Backed by Facts keeps your experience and projects in one place and picks what's relevant for each job you apply to._ [_Try it free_](/app)*.*

@@ -97,7 +97,7 @@ export function howChecked(html, checked) {
   }
   if (!seen.size) return "";
   const links = [...seen].map(([host, href]) => `<a href="${href}" rel="noopener" target="_blank">${escapeHtml(SOURCE_NAMES[host] || host)}</a>`).join(", ");
-  return `<p class="how-checked small"><strong>How we checked this:</strong> ${escapeHtml(checked || "the rules and figures in this post come from the official sources it links to")}: ${links}.</p>`;
+  return `<p class="how-checked small"><strong>How we checked this:</strong> ${escapeHtml(checked || "we used the sources linked in this post")}: ${links}.</p>`;
 }
 
 /** The post's own call to action, placed after its first section (data-cta-location="body"). */
@@ -283,7 +283,7 @@ export function buildSite({ files, layout, config, today, images = null }) {
         : guides.slice(0, HOME_POSTS))
       : [];
     const latest = homePosts.length
-      ? `\n<section class="card home-posts" aria-labelledby="latest-posts"><div class="home-posts-head"><h2 id="latest-posts">Latest resume tips</h2><a href="/blog">All articles →</a></div><ul class="post-grid">${homePosts.map((g) => {
+      ? `\n<section class="card home-posts" aria-labelledby="latest-posts"><div class="home-posts-head"><h2 id="latest-posts">Resume tips</h2><a href="/blog">All articles →</a></div><ul class="post-grid">${homePosts.map((g) => {
           const when = g.modified;
           return `<li><a class="post-tile" href="${g.path}">${pic(`/img/blog/${g.path.split("/").pop()}.png`, ` alt="" width="1200" height="630" loading="lazy" decoding="async"`, { thumb: true, sizes: "(min-width: 760px) 260px, calc(100vw - 64px)" })}<strong>${escapeHtml(g.meta.h1 || g.meta.title)}</strong></a><span class="muted small">${escapeHtml(g.meta.description)}</span><span class="muted small"><time datetime="${escapeHtml(when)}">${escapeHtml(longDate(when))}</time></span></li>`;
         }).join("")}</ul></section>`

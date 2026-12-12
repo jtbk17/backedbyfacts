@@ -25,7 +25,7 @@ They are the same thing under different names. "Personal summary" and "personal 
 
 [Your role or field] with [experience] in [area]. [One specific result, with a number if you have one]. [Optional: what you're looking for, or one more strength that fits the job].
 
-That's it. Most good summaries are 30 to 60 words.
+That's it. Most good summaries are 20 to 60 words.
 
 What to leave out:
 
@@ -41,9 +41,9 @@ All names and companies are made up. Singapore roles and credentials used for co
 
 > Business Analytics graduate (NUS) with a data internship. Built Tableau dashboards used by 14 outlet managers and automated a weekly stock report in Python, saving about 3 hours a week.
 
-> Mechanical engineering graduate from NTU with a year-long internship in building services. Supported air-conditioning load calculations for two office projects and prepared drawings in AutoCAD.
+> Mechanical engineering graduate from NTU with a 20-week internship in building services. Supported air-conditioning load calculations for two office projects and prepared drawings in AutoCAD.
 
-> Diploma in Hospitality Management (TP) with six months of part-time work in a 200-room CBD hotel. Handled front-desk operations, trained two new part-timers on the PMS, and maintained a 4.7 guest satisfaction score.
+> Diploma in Hospitality & Tourism Management (TP) with six months of part-time work in a 200-room CBD hotel. Handled front-desk operations, trained two new part-timers on the PMS, and maintained a 4.7 guest satisfaction score.
 
 ### Experienced (3 to 8 years)
 
@@ -113,7 +113,7 @@ What it doesn't do: list personality traits, repeat your job title without conte
 
 ## How long should a resume summary be?
 
-Two to three sentences, or 30 to 60 words. If you need four sentences to cover the main points, that's fine. If you're at five or more, cut the weakest line. Recruiters in Singapore spend about 10 seconds on a first read, so the summary is your one-line pitch before they look at anything else.
+Two to three sentences, or 20 to 60 words. If you need four sentences to cover the main points, that's fine. If you're at five or more, cut the weakest line. Recruiters often skim a resume before reading it closely, so the summary needs to make your case quickly.
 
 ## What should I leave out?
 
@@ -133,7 +133,7 @@ A professional summary is the same thing as a resume summary, written by someone
 
 > Sales manager with six years selling B2B software to SMEs in Singapore and Malaysia. Grew a territory from 40 to 110 accounts in three years and coach a team of three account executives.
 
-Each example opens with the role and years, says what kind of environment (manufacturer, commercial property, a two-office company, SME software sales), and closes with a concrete result. Neither claims anything that couldn't be backed up in an interview.
+Each example opens with the role and years, says what kind of environment (manufacturer, commercial property, a two-office company, SME software sales), and gives at least one concrete detail of the work. None of them claims anything that couldn't be backed up in an interview.
 
 If you're 40 or older, our [mid-career resume guide](/blog/mid-career-resume-singapore) covers the rest of the page.
 
@@ -151,7 +151,7 @@ This tells the reader nothing specific. Any applicant from any industry could ha
 After:
 > Digital marketing manager with five years in e-commerce. Led a team of four to launch a loyalty programme that increased repeat purchases. Comfortable managing agencies, media budgets and analytics in equal measure.
 
-The rewrite names the industry, the team size, the kind of result, and the mix of work, all of which match a specific job ad.
+The rewrite names the industry, the team size, the kind of result, and the mix of work, all of which can be matched to a job ad.
 
 ---
 

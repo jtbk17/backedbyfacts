@@ -6,7 +6,7 @@ lead: Students usually have more skills than they list, and list more than they 
 date: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
-cta: Backed by Facts picks the skills from your projects and part-time work that match each job ad, and only lists what you can back up.
+cta: Backed by Facts picks the skills from your projects and part-time work that match each job ad, and only uses skills from your own list.
 cta_link: Build yours free →
 ---
 
@@ -83,7 +83,7 @@ Many employers use applicant tracking systems that look for these words, so matc
 - "Microsoft Office" on its own. Name the program and what you can do in it.
 - Skills you learned once and forgot.
 - Generic traits such as "hardworking" or "fast learner".
-- Rating bars and star ratings. A reader can't tell what "4 out of 5" means, and applicant tracking systems can't read them.
+- Rating bars and star ratings. A reader can't tell what "4 out of 5" means, and applicant tracking systems often can't read graphics.
 
 For the rest of the page, see our [internship resume guide](/blog/internship-resume-singapore) and our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore). For turning CCAs into skills, see [how to list CCAs on your resume](/blog/cca-on-resume).
 
@@ -93,7 +93,7 @@ For the rest of the page, see our [internship resume guide](/blog/internship-res
 
 **How many skills should I list on a student resume?** Around six to ten. More than that usually means some aren't relevant to the job, or you can't back them all up.
 
-**Should I put Microsoft Office on my resume?** Name the specific program and level instead, such as "Excel (pivot tables, charts)". Plain "Microsoft Office" is assumed for most roles and says little.
+**Should I put Microsoft Office on my resume?** Name the specific program and level instead, such as "Excel (pivot tables, charts)". Plain "Microsoft Office" says little about what you can do.
 
 **Can I list skills from online courses?** Yes, if you finished the course and used the skill. List the certificate separately under certifications, with the provider and year.
 
@@ -101,4 +101,4 @@ For the rest of the page, see our [internship resume guide](/blog/internship-res
 
 ---
 
-*Backed by Facts finds the skills in your projects, CCAs and part-time work that match each job, and never lists a skill you can't back up. [Try it free](/app).*
+*Backed by Facts finds the skills in your projects, CCAs and part-time work that match each job, and never adds a skill that isn't in your own list. [Try it free](/app).*

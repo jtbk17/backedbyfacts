@@ -8,7 +8,7 @@ path: /resume-examples
 
 The short answer: the best resume examples are specific. Each bullet names what the person did, the tools they used, and a real result. Pick the role closest to yours below, use it as a guide for structure and tone, and write your own from your real experience.
 
-Every person and company in these examples is made up. The format, level of detail and kind of results are what effective Singapore resumes look like.
+Every person and company in these examples is made up. Use them for the format, level of detail and kind of results to aim for.
 
 ## Examples by role
 
@@ -20,7 +20,7 @@ Every person and company in these examples is made up. The format, level of deta
 | [University graduate](/resume-examples/university-graduate) | Business and engineering graduates, and a computing student applying for an internship; GPA scales, honours, projects |
 | [Poly diploma](/resume-examples/poly-diploma) | Business, IT and nursing graduates; GPA, internships, final-year projects, NS |
 | [Marketing](/resume-examples/marketing) | SEO and paid ads, content and social; results with context |
-| [Accounting and finance](/resume-examples/accounting-finance) | Accounts executive, financial analyst, audit associate |
+| [Accounting and finance](/resume-examples/accounting-finance) | Accounts executive, financial analyst, audit associate, bank teller |
 | [Career change](/resume-examples/career-change) | Teacher to data analyst, hospitality to customer success; hybrid layout |
 
 ## Entry-level resume examples
@@ -30,8 +30,8 @@ Starting out or still building your first years of experience? These pages inclu
 - [University graduate](/resume-examples/university-graduate): two first-job resumes and one internship resume, from business, engineering and computing degrees.
 - [Poly diploma](/resume-examples/poly-diploma): three fresh polytechnic graduates, in business, IT and nursing, built around internships and final-year projects.
 - [Data analyst](/resume-examples/data-analyst): includes a fresh graduate example built around internship projects and tools, with no prior full-time experience.
-- [Software engineer](/resume-examples/software-engineer): includes a junior example with a portfolio and GitHub links.
-- [Accounting and finance](/resume-examples/accounting-finance): includes an audit associate example straight out of a business or accountancy degree.
+- [Software engineer](/resume-examples/software-engineer): includes a junior example with one internship and a final-year project.
+- [Accounting and finance](/resume-examples/accounting-finance): includes an audit associate in a first job after an accountancy degree.
 - [Career change](/resume-examples/career-change): useful if you have a degree in an unrelated field and are applying for your first role in a new one.
 
 For a step-by-step guide on writing a resume from scratch, see the [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore).
@@ -41,7 +41,7 @@ For a step-by-step guide on writing a resume from scratch, see the [fresh gradua
 Siti Rahman\
 Singapore · +65 9XXX XXXX · siti.rahman@example.com
 
-Summary. Operations executive with six years in logistics. Cut late deliveries by 18% by re-planning routes, and trained six new coordinators.
+Summary. Operations executive with nine years in logistics. Cut late deliveries by 18% by re-planning routes, and trained six new coordinators.
 
 Experience
 
@@ -56,7 +56,7 @@ Experience
 
 - Handled about 60 customer calls a day on shipment status
 
-Certifications. WSH Coordinator
+Certifications. WSQ Advanced Certificate in Workplace Safety and Health (Level B)
 
 Skills. SAP, Excel, Workplace Safety and Health
 
@@ -66,7 +66,7 @@ Why it works: scale is clear (40 trucks, 60 calls a day); the safety checklist a
 
 - One column, no photo or NRIC, and standard headings that applicant tracking systems can read.
 - Specific results with honest numbers: "about 35%" when a figure is rounded.
-- Skills that match the experience above them. Every tool in the skills list appears in a bullet.
+- Skills that match the experience above them. The main tools also appear in a bullet.
 - The most relevant experience first, for the job being applied to.
 
 ## Make your own

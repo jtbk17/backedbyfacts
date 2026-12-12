@@ -41,7 +41,7 @@ Projects. HDB resale price model in Python; placed in the top 15% of a public Ka
 
 Skills. SQL, Python, Tableau, Excel
 
-Why it works: education comes first because it's her strongest credential; each internship bullet names a tool and an outcome; the stock report bullet shows business impact, not just technique.
+Why it works: education comes first because it's her strongest credential; most of the internship bullets name a tool; the stock report bullet shows business impact, not just technique.
 
 ## Example 2: career switcher
 
@@ -60,7 +60,7 @@ Experience
 *Mathematics Teacher, Bedok Secondary School, 2016 – 2024*
 
 - Tracked test results in Excel to spot students who needed extra help
-- Led a team of 4 teachers to redesign the Secondary 2 syllabus
+- Led a team of 4 teachers to redesign the Secondary 2 lesson plans
 
 Certifications. Data Analytics Bootcamp certificate, 2024
 

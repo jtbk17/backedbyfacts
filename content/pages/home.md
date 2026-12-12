@@ -1,7 +1,7 @@
 ---
 title: AI Resume Tailor for Singapore Jobs | Backed by Facts
 description: AI resume tailor for Singapore jobs. Create an ATS-friendly resume (CV) tailored to each job, with every line checked against your real experience.
-h1: The AI resume builder that never makes things up
+h1: The AI resume builder that checks every line against your facts
 lead: Create an ATS-friendly resume (or CV) tailored to every job you apply for. Paste a job ad from MyCareersFuture, LinkedIn or any company site, and every line is checked against what you've actually done.
 hero_note: Free while we launch. No credit card. Built for job seekers in Singapore.
 hero_image: /img/resume-demo.png
@@ -20,8 +20,8 @@ home_posts: resume-summary-examples, hobbies-and-interests-in-resume
 ## How to tailor your resume to a job description in 3 steps
 
 1. Import your resume once. Upload your PDF or Word resume, or your LinkedIn profile. It becomes a list of facts about your work, and you confirm each one, so nothing is guessed.
-2. Paste the job description, or its link. MyCareersFuture and most company career pages can be read straight from the link.
-3. Download a tailored resume you can trust. The AI picks and rewords your most relevant experience for that job. Then our checker tests every line against your facts: numbers, employers, job titles, tools, skills and dates. Anything it can't back up is highlighted for you to fix.
+2. Paste the job description, or its link. MyCareersFuture and many company career pages can be read straight from the link.
+3. Download a tailored resume you can trust. The AI picks and rewords your most relevant experience for that job. Then our checker tests every line against your facts: numbers, employers, job titles, tools, skills and dates. Numbers, dates and names it recognises but can't find in your facts are highlighted for you to fix.
 
 [See how it works in detail →](/how-it-works)
 
@@ -37,19 +37,19 @@ General AI tools can add skills you don't have, round your numbers up or invent 
 
 Backed by Facts works the other way round:
 
-- Nothing is invented. Every line on your resume points to a fact you entered. Tap any line to see which one.
+- Built from your facts. Every line about your experience points to a fact you entered. Tap any line to see which one.
 - Numbers are copied, never inflated. If your fact says "about 20%", your resume can't say 25%.
 - Gaps are shown honestly. If the job wants Python and you've never used it, it's listed as a gap. The keyword is never slipped in.
-- A "100% sourced" badge shows when every line is backed by your facts.
+- A "100% sourced" badge shows when every claim passes our checks.
 
 | What you get | Backed by Facts | Pasting into an AI chatbot |
 |---|---|---|
-| Uses only your real experience | Yes, every line cites a fact | Not checked; it can invent details |
+| Uses only your real experience | Every claim cites a fact | Not checked; it can invent details |
 | Numbers, employers, tools and dates checked | Yes, line by line, by code | No |
 | Missing skills | Shown as gaps for you to answer | Can be added; nothing checks |
-| Shows where each line came from | Yes, tap any line | No |
-| Job match score | Yes | No |
-| ATS-friendly PDF and Word download | Yes | Copy and paste, then format it yourself |
+| Shows where each line came from | Yes, tap any line | Not by default |
+| Job match score | Yes, worked out by fixed rules | Only if you ask |
+| ATS-friendly PDF and Word download | Yes | Depends on the tool; check the layout yourself |
 
 ## See how well you match the job
 
@@ -62,9 +62,9 @@ It's a quick way to see which jobs fit you best, and what to add before you appl
 
 ## ATS-friendly resumes for Singapore job applications
 
-Many employers in Singapore screen resumes with an applicant tracking system (ATS) before a person reads them. Backed by Facts downloads a clean, single-column PDF or Word file with real text that ATS software can read, in a Classic or Compact layout.
+Many employers use an applicant tracking system (ATS) to collect, search and sort applications. Backed by Facts downloads a clean, single-column PDF or Word file with real text that ATS software can read, in a Classic or Compact layout.
 
-Resumes follow Singapore conventions: no photo, no NRIC, no date of birth or marital status, and UK spelling. Local qualifications such as Diplomas and "Honours with Distinction" stay exactly as you write them.
+Resumes follow Singapore conventions: no photo, no NRIC, no date of birth and no marital status. Local qualifications such as Diplomas and "Honours with Distinction" stay exactly as you write them.
 
 Want to check a resume you already have? Try our [free ATS resume checker](/ats-resume-checker): no sign-up, and your resume is checked on your own device.
 
@@ -76,6 +76,6 @@ Want to check a resume you already have? Try our [free ATS resume checker](/ats-
 
 ## Private, and yours
 
-Backed by Facts is free while we launch: no credit card and no trial that runs out. Your facts and resumes are visible only to you, never sold and never used to train AI models, and you can download or delete everything at any time. [Read the privacy policy](/privacy) or the [FAQ](/faq).
+Backed by Facts is free while we launch: no credit card and no trial that runs out. Places are limited while we launch. Other users can't see your facts and resumes, and we see a resume line only if you report it. They're never sold and never used to train AI models, and you can download your data or delete your account at any time. [Read the privacy policy](/privacy) or the [FAQ](/faq).
 
 [Tailor your resume →](/app)

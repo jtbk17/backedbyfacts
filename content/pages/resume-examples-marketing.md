@@ -20,7 +20,7 @@ Every person and company below is made up.
 Marcus Ong\
 Singapore · +65 9XXX XXXX · marcus.ong@example.com
 
-Summary. Digital marketing executive with three years in retail e-commerce. Grew organic traffic by about 35% in a year and manages an $8,000 monthly paid social budget.
+Summary. Digital marketing executive with more than four years in retail e-commerce. Grew organic traffic by about 35% in a year and manages an $8,000 monthly paid social budget.
 
 Experience
 
@@ -35,7 +35,7 @@ Experience
 
 - Designed social media posts in Canva for 4 client brands
 
-Education. Diploma in Business, Ngee Ann Polytechnic, 2021
+Education. Diploma in Business Studies, Ngee Ann Polytechnic, 2021
 
 Skills. SEO, Google Analytics, Meta Ads, Mailchimp, Canva
 
@@ -46,7 +46,7 @@ Why it works: the summary leads with the two results a marketing manager cares a
 Nurul Aisyah\
 Singapore · +65 9XXX XXXX · nurul.aisyah@example.com
 
-Summary. Content marketer with four years writing and running social campaigns for lifestyle brands. Built a brand's Instagram from 2,000 to 18,000 followers in 18 months.
+Summary. Content marketer with six years writing and running social campaigns for lifestyle brands. Built a brand's Instagram from 2,000 to 18,000 followers in 18 months.
 
 Experience
 
@@ -61,11 +61,11 @@ Experience
 
 - Scheduled and reported on posts for 6 client accounts
 
-Education. Bachelor of Arts (Communications), Singapore University of Social Sciences, 2020
+Education. Bachelor of Communication, Singapore University of Social Sciences, 2020
 
 Skills. Copywriting, content planning, Instagram, TikTok, Canva, Google Analytics
 
-Why it works: each result has a time frame; the blog bullet is specific about what "ranking" means; the summary gives one headline achievement instead of a list of traits.
+Why it works: the Instagram result has a starting point and a time frame; the blog bullet is specific about what "ranking" means; the summary gives one headline achievement instead of a list of traits.
 
 ## Tips for marketing resumes
 

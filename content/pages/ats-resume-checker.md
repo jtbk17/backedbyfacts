@@ -27,7 +27,7 @@ The checker runs in your browser. Your file is read and checked on your own phon
 
 ## Why there's no "ATS score"
 
-Many checkers give you a score out of 100. We don't, because there are many different applicant tracking systems, each employer sets theirs up differently, and none of them publish a scoring formula that a checker could copy. A number would look precise without being backed by anything.
+Many checkers give you a score out of 100. We don't, because there are many different applicant tracking systems, each employer sets theirs up differently, and there's no single scoring formula that a checker could copy. A number would look precise without being backed by anything.
 
 Instead, we tell you exactly what we checked, what we found, and how to fix it. Each fix is something that commonly causes problems when software reads a resume.
 
@@ -51,7 +51,7 @@ An applicant tracking system (ATS) is the software many employers use to collect
 
 **Is it really free?** Yes. There's no sign-up and no limit on how often you use it.
 
-**Which files work?** PDF, Word (.docx) and plain text, up to 5 MB. Older .doc files need to be saved as .docx or PDF first. You can also paste your resume text.
+**Which files work?** PDF and Word (.docx) up to 5 MB, and plain text up to 1 MB. Older .doc files need to be saved as .docx or PDF first. You can also paste your resume text.
 
 **Do you keep my resume?** No. It never leaves your device, so there's nothing for us to keep.
 

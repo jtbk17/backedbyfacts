@@ -26,13 +26,13 @@ Write one when:
 - The job ad asks for it. Skipping it can look careless.
 - You're switching careers. Your resume shows where you've been. A cover letter explains why your experience fits where you're going.
 - There's something your resume can't explain: a gap, a move back to Singapore, a reason you're drawn to this particular company.
-- You're applying directly to a hiring manager or a small company, where a person will definitely read it.
+- You're applying directly to a hiring manager or a small company, where a person is more likely to read it.
 
 You can usually skip it when the application form has no place for one, or the role is high-volume and clearly screened by resume alone. A rushed, generic letter is worse than none.
 
 ## How long should a cover letter be?
 
-Short. Three or four paragraphs, around 200 to 300 words. It should fit comfortably on one page with plenty of white space, and be readable in under a minute.
+Short. Three or four paragraphs, around 150 to 300 words. It should fit comfortably on one page with plenty of white space, and be readable in a minute or so.
 
 If you're pasting it into an application form or an email, keep it even tighter.
 
@@ -62,7 +62,7 @@ Here's an example for a marketing executive role. The person and companies are m
 
 > Dear Ms Tan,
 >
-> I'd like to apply for the Marketing Executive role at Peranakan Home. Over the past three years at Lion City Retail, I've grown our organic website traffic by about 35% and managed our paid social campaigns, which is the mix of SEO and performance marketing your team is looking for.
+> I'd like to apply for the Marketing Executive role at Peranakan Home. In three years at Lion City Retail, I've grown our organic website traffic by about 35% in a year and managed our paid social campaigns, which is the mix of SEO and performance marketing your team is looking for.
 >
 > Two pieces of work feel especially relevant. First, I built and ran an SEO content plan from scratch: researching what our customers searched for, writing and briefing the articles, and tracking the results in Google Analytics. Organic traffic grew by about 35% in a year. Second, I manage a monthly Meta Ads budget of $8,000 across three product lines, reviewing results every week and moving spend to what's working.
 >
@@ -75,10 +75,10 @@ Here's an example for a marketing executive role. The person and companies are m
 
 Why it works:
 
-- The first paragraph does the selling. Role, strongest result, and how it matches the job, in three sentences.
+- The first paragraph does the selling. Role, strongest result, and how it matches the job, in two sentences.
 - The evidence is specific and honest. "About 35%" because that's the real, rounded figure. No invented numbers.
 - The company paragraph couldn't be pasted into another letter. It mentions something real about the employer.
-- It's short. Around 230 words.
+- It's short. Around 180 words.
 
 ## More cover letter examples
 
@@ -134,9 +134,9 @@ More on writing a [fresh graduate resume in Singapore](/blog/fresh-graduate-resu
 Why it works:
 
 - The opening names a specific achievement (the forecast model, four country teams) rather than years of experience alone.
-- Both evidence paragraphs connect to the job ad. The reporting overhaul is explicitly linked to the ad's language; stakeholder communication is mentioned because the role is senior.
+- Both pieces of evidence connect to the job. The faster monthly close is explicitly linked to the job ad; stakeholder communication is mentioned because the role is senior.
 - The company paragraph is specific. It mentions the multi-entity structure, which another employer might not have.
-- No real company names. Meridian Holdings and all other employers in these examples are made up.
+- The employers in these examples are made up. Any match with a real company is a coincidence.
 
 ### Example: short email application (operations role)
 
@@ -188,7 +188,7 @@ A good cover letter and a generic resume send mixed signals. The letter says "I'
 
 **Can the cover letter be the email itself?** Yes. When you apply by email, write the letter in the body of the email and attach your resume as a PDF.
 
-**How long should a cover letter be?** Around 200 to 300 words, on one page. If it runs over a page, cut it.
+**How long should a cover letter be?** Around 150 to 300 words, on one page. If it runs over a page, cut it.
 
 **Should I write a cover letter for an internship?** If the application asks for one, yes. Keep it shorter, and lead with your course, a relevant project and why you want this company. Our [internship cover letter guide](/blog/internship-cover-letter) has a full example.
 

@@ -12,7 +12,7 @@ cta_link: Write yours free →
 
 The short answer: an internship cover letter is three or four short paragraphs. Say which internship you're applying for and what you're studying, give one project or experience that shows you can do the work, explain why this company, and close with when you're available. Keep it under 300 words.
 
-Internship applications often ask for a cover letter. For a student with little work history, it's the one place to explain why they're a good bet.
+Some internship applications ask for a cover letter. For a student with little work history, it's the one place to explain why they're a good bet.
 
 ## What makes an internship cover letter different
 
@@ -37,7 +37,7 @@ All names, schools and companies are made up.
 
 > Dear Ms Lim,
 >
-> I'm applying for the Data Analytics Internship (March to August 2027) at Example Logistics. I'm a Year 2 Business Analytics student at Example Polytechnic, and I've spent the past year building dashboards for real users, which is what this role asks for.
+> I'm applying for the Data Analytics Internship (March to August 2027) at Example Logistics. I'm a Year 2 Business Analytics student at Example Polytechnic, and I've built a stock dashboard for real users, which is what this role asks for.
 >
 > In a data visualisation module project, I built a stock tracking dashboard in Excel and Power BI for six stalls in our school canteen. The stall owners now update it daily, and their weekly stock check went from about two hours to 30 minutes. I also work part-time at a supermarket, where I've learned how much small stock errors cost a store.
 >
@@ -86,7 +86,7 @@ If you're applying by email, the cover letter can be the email itself:
 
 ## Things to leave out
 
-- "I am writing to apply for..." as your first line. Start with the role and why you fit.
+- A first line that only says you're applying. Name the role, then say why you fit.
 - A list of personality traits. "Hardworking, passionate and a fast learner" tells the reader nothing. A project with a result does.
 - Repeating your resume line by line. Pick one thing and explain it properly.
 - What you want to gain, with nothing about what you'll do. One line on learning is fine; the rest should be about the work.
@@ -105,7 +105,7 @@ For the resume that goes with it, see our guide to [writing an internship resume
 
 **Are cover letters necessary for internships?** If the application asks for one, yes. If it's optional, a short, specific letter can still help, especially when your resume is thin. Skip it only if the form has no place for one.
 
-**How long should an internship cover letter be?** Three or four short paragraphs, around 200 to 300 words. It should fit on one page with space to spare.
+**How long should an internship cover letter be?** Three or four short paragraphs, around 150 to 300 words. It should fit on one page with space to spare.
 
 **What do I write if I have no work experience?** Use a school project, a CCA role or a part-time job instead. Say what you did, with a number or result if you have one, and link it to a task in the internship ad.
 

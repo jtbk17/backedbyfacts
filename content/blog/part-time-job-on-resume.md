@@ -72,7 +72,7 @@ Look for numbers you can honestly stand behind: how many customers, how many sta
 
 You have two options.
 
-Mix it in with your other experience, in reverse-chronological order (latest first). This works when part-time work is most of your experience, which is the case for many fresh graduates.
+Mix it in with your other experience, in reverse-chronological order (latest first). This works when part-time work is most of your experience.
 
 Put it in a separate "Additional experience" section below your main roles. This works when you have internships or full-time jobs that are more relevant, and the part-time work is there to fill in the picture.
 

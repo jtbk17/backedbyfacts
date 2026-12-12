@@ -55,8 +55,8 @@ Before:
 
 After:
 
-> Member, Basketball Team · Example Secondary School · 2019 to 2022
-> - Trained 3 times a week for 4 years; team placed 3rd in the zonal B Division championships in 2021
+> Member, Basketball Team · Example Secondary School · 2016 to 2019
+> - Trained 3 times a week for 4 years; team placed 3rd in the zonal B Division championships in 2019
 
 Before:
 

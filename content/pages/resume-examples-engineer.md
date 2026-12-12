@@ -20,7 +20,7 @@ Every person and company below is made up. Each example is shortened to its most
 Ahmad Yusof\
 Singapore · +65 9XXX XXXX · ahmad.yusof@example.com
 
-Summary. Civil engineer with six years on residential and infrastructure projects, from design to site supervision. Kept a $3M drainage upgrade within budget and on schedule.
+Summary. Civil engineer with eight years on residential and infrastructure projects, from design to site supervision. Kept a $3M drainage upgrade within budget and on schedule.
 
 Experience
 
@@ -35,7 +35,7 @@ Experience
 
 - Supervised daily works for a 12-storey residential block, from piling to handover
 
-Education. Bachelor of Engineering (Civil), National University of Singapore, 2018
+Education. Bachelor of Engineering (Civil Engineering), National University of Singapore, 2018
 
 Skills. AutoCAD, Revit, Microsoft Project · English, Malay
 
@@ -58,7 +58,7 @@ Experience
 
 - Carried out maintenance checks on pumps and chillers across 3 factory sites
 
-Education. Bachelor of Engineering (Mechanical), Nanyang Technological University, 2020
+Education. Bachelor of Engineering (Mechanical Engineering), Nanyang Technological University, 2020
 
 Skills. SolidWorks, AutoCAD, HVAC load calculation
 
@@ -67,7 +67,7 @@ Skills. SolidWorks, AutoCAD, HVAC load calculation
 Rachel Koh\
 Singapore · +65 9XXX XXXX · rachel.koh@example.com
 
-Summary. Electrical engineer with five years in building electrical systems, from design to testing and commissioning.
+Summary. Electrical engineer with seven years in building electrical systems, from design to testing and commissioning.
 
 Experience
 
@@ -81,7 +81,7 @@ Experience
 
 - Supported inspections and prepared test reports for building handovers
 
-Education. Diploma in Electrical Engineering, Singapore Polytechnic, 2016 · Bachelor of Engineering (Electrical), Singapore Institute of Technology, 2019
+Education. Diploma in Electrical & Electronic Engineering, Singapore Polytechnic, 2016 · Bachelor of Engineering (Electrical and Electronic Engineering), Nanyang Technological University, 2019
 
 Skills. AutoCAD, ETAP, electrical testing and commissioning
 

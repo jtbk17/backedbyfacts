@@ -85,7 +85,7 @@ ITE graduates often apply to a mix of roles: assistant, technician, executive tr
 ## What to leave off
 
 - Your NRIC number, photo, date of birth, race and religion. Our guide to [personal details on a Singapore resume](/blog/personal-details-on-resume-singapore) explains why.
-- PSLE results. Your ITE certificate is what employers look at.
+- PSLE results. Your ITE certificate is the more recent and relevant qualification.
 - Generic phrases such as "hardworking and willing to learn". Your internship bullets show this better.
 
 For more on writing a first resume, see our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore).
@@ -94,7 +94,7 @@ For more on writing a first resume, see our [fresh graduate resume guide](/blog/
 
 **How do I write Nitec or Higher Nitec on my resume?** Use the full name ITE uses: "Higher Nitec in Accounting" or "Higher Nitec in IT Systems & Networks", followed by your ITE college and years of study.
 
-**Should I include my N or O Level results?** Optional. Once you have your ITE certificate, most employers focus on that. A single line for N or O Levels is fine if the job asks for them.
+**Should I include my N or O Level results?** Optional. Once you have your ITE certificate, that's the more recent qualification. A single line for N or O Levels is fine if the job asks for them.
 
 **How do I put my ITE internship on my resume?** List it like a job, with "(Internship)" after the title, the company, the dates and two or three bullets about the tools you used and the work you did.
 

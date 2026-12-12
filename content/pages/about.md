@@ -8,15 +8,15 @@ path: /about
 
 ## A tailored resume gets read
 
-Most applications pass through an [applicant tracking system (ATS)](/blog/ats-friendly-resume) before a person sees them. The system looks for the skills, tools and job titles named in the job description. A resume that uses the same words, for experience you really have, is easier for the system to match and easier for a recruiter to scan.
+Many employers use an [applicant tracking system (ATS)](/blog/ats-friendly-resume) to collect and search applications. Recruiters can search it for the skills, tools and job titles in the job description. A resume that uses the same words, for experience you really have, is easier for the system to match and easier for a recruiter to scan.
 
-That is why a resume written for one specific job gives you a better chance of an interview than a single version sent everywhere. It shows the right experience first, in the language the employer already used.
+That is why a resume written for one specific job makes your fit easier to see than a single version sent everywhere. It shows the right experience first, in the language the employer already used.
 
 ## Doing it by hand doesn't scale
 
-Everyone knows they should [tailor their resume to each job description](/blog/tailor-resume-to-job-description). Few people do it for every application, because it takes too long. Each job means rereading the description, picking out the keywords, deciding which experience to lead with and rewording bullet points without overstating anything.
+You've probably been told to [tailor their resume to each job description](/blog/tailor-resume-to-job-description). Doing it for every application takes time. Each job means rereading the description, picking out the keywords, deciding which experience to lead with and rewording bullet points without overstating anything.
 
-Do that for twenty applications and it becomes a second job. So most people send the same resume everywhere and hope for the best.
+Do that for twenty applications and it becomes a second job. It's tempting to send the same resume everywhere.
 
 ## Why I built Backed by Facts
 
@@ -26,7 +26,7 @@ Enter your experience once, as facts you confirm. Then paste any job description
 
 ## Tailored, never invented
 
-A resume that gets you an interview has to hold up in the interview. So Backed by Facts never makes things up. Every line on your resume points to a fact you entered. Numbers are copied, never inflated, and skills you don't have are shown as gaps, not added.
+A resume that gets you an interview has to hold up in the interview. So Backed by Facts works only from your facts. Every claim on your resume points to one you entered. Numbers are copied, never inflated, and skills you don't have are shown as gaps, not added.
 
 Your data is yours. It is never sold and never used to train AI models. [Read the privacy policy](/privacy) or see the [frequently asked questions](/faq).
 

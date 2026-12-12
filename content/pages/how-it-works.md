@@ -2,7 +2,7 @@
 title: How Our AI Resume Tailor Works | Backed by Facts
 description: "See how Backed by Facts tailors your resume to a job description: import your resume, paste the job ad, and every line is checked against your real experience."
 h1: How the AI resume tailor works
-lead: A tailored resume in a few minutes, where every line can be traced back to something you really did.
+lead: A tailored resume in a few minutes, where every claim can be traced back to a fact you entered.
 path: /how-it-works
 ---
 
@@ -10,7 +10,7 @@ path: /how-it-works
 
 Your fact bank is a list of short, true statements about your work: "Built 6 Tableau dashboards for 14 cafe outlets", "Filed quarterly GST returns for 25 clients".
 
-- Import your resume (PDF or Word) or your LinkedIn "Save to PDF" export. The AI turns it into facts, and you review each one before it's used. Anything with a number or company name that isn't in your file is left out, not guessed.
+- Import your resume (PDF or Word) or your LinkedIn "Save to PDF" export. The AI turns it into facts, and you review each one before it's used. Facts with a number that isn't in your file are left out, and an employer name we can't find in it is removed.
 - Add facts any time, or answer a few quick questions and let the app help you word one.
 - Add numbers. If a fact is vague ("Improved website traffic"), the app asks whether you have a number for it.
 
@@ -18,7 +18,7 @@ Your fact bank is a list of short, true statements about your work: "Built 6 Tab
 
 ## 2. Paste a job
 
-Paste the job ad, or a link from MyCareersFuture or most company career pages. The app reads what the job asks for: must-have skills, nice-to-haves and the main duties. See our guide on [how to tailor your resume to a job description](/blog/tailor-resume-to-job-description) for the method the app uses.
+Paste the job ad, or a link from MyCareersFuture or many company career pages. The app reads what the job asks for: must-have skills, nice-to-haves and the main duties. See our guide on [how to tailor your resume to a job description](/blog/tailor-resume-to-job-description) for the method the app uses.
 
 ![The Tailor to a job screen with a job ad pasted in](/img/how-job.png "728x768")
 
@@ -27,7 +27,7 @@ Paste the job ad, or a link from MyCareersFuture or most company career pages. T
 The AI picks your most relevant facts and rewords them for the job. Then our own checker, not another AI, tests every line:
 
 - every number must be in the facts the line is based on;
-- every employer, job title, tool and skill must be in those facts ("JS" and "JavaScript" count as the same);
+- employers, job titles, tools and skills it recognises must be in those facts ("JS" and "JavaScript" count as the same);
 - years must fall within the dates of that job;
 - one line can't mix two employers' achievements.
 
@@ -54,6 +54,6 @@ Download a clean, single-column PDF or Word file in a Classic or Compact layout.
 
 ## Your data
 
-Your facts and resumes are private to you. They're never used to train AI models, and you can download or delete everything from your account page. [Read the privacy policy](/privacy) or see the [frequently asked questions](/faq).
+Other users can't see your facts and resumes, and we see a resume line only if you report it. They're never used to train AI models, and you can download your data or delete your account from your account page. [Read the privacy policy](/privacy) or see the [frequently asked questions](/faq).
 
 [Get started free →](/app)

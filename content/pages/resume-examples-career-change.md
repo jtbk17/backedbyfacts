@@ -32,7 +32,7 @@ Experience
 *Mathematics Teacher, Bedok Secondary School, 2016 – 2024*
 
 - Tracked test results in Excel to spot students who needed extra help
-- Led a team of 4 teachers to redesign the Secondary 2 syllabus
+- Led a team of 4 teachers to redesign the Secondary 2 lesson plans
 - Taught mathematics to about 120 students a year
 
 Certifications. Data Analytics Bootcamp certificate, 2024
@@ -74,7 +74,7 @@ A career change summary has one job: make it clear in two lines what you're appl
 
 > Former secondary school teacher moving into instructional design. Eight years building structured lessons and assessments, plus an instructional design certificate completed this year. Looking for roles creating learning content for adult professionals.
 
-> Finance executive with six years in financial planning and analysis, moving into human resources. Hands-on involvement in annual headcount reviews and performance cycles across two companies. Completing IHRP-CP this year.
+> Finance executive with six years in financial planning and analysis, moving into human resources. Hands-on involvement in annual headcount reviews and performance cycles across two companies. Completing IHRP-CA this year.
 
 Both name the destination in the first line, ground the crossover in something specific, and are honest about what is still new ("completing this year"). Neither overstates the old role to sound like the new field.
 

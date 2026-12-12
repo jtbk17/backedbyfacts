@@ -36,7 +36,7 @@ Education comes right after the summary, followed by internships, part-time work
 
 ## Career change resume template
 
-A hybrid layout: relevant projects and training first, then your work history, so a recruiter sees what you can do in the new field before what you did in the old one.
+A hybrid layout: relevant projects first, then your work history, with courses and certifications after, so a recruiter sees what you can do in the new field before what you did in the old one.
 
 ![Career change resume template, page 1](/img/templates/career-change-resume-template.png "760x643")
 
@@ -48,7 +48,7 @@ A hybrid layout: relevant projects and training first, then your work history, s
 - One column and standard headings, so the text comes out in the right order when software reads it. Read more about [how applicant tracking systems read resumes](/blog/ats-friendly-resume).
 - Real text only: no photos, icons, charts or skill bars.
 - Singapore conventions: no photo, NRIC, date of birth or marital status. Our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore) explains why, with links to the official guidance.
-- Common fonts: Arial in Word, Helvetica in the PDF.
+- Common fonts: Arial or Helvetica for the text, and Times for the headings in three of the four.
 
 Not sure what a recruiter means by "CV"? Here's [CV vs resume: what is the difference](/blog/cv-vs-resume).
 

@@ -54,9 +54,9 @@ In a team project, say what your part was. "Led the database design" tells an em
 
 ## Applying for your poly internship
 
-If you're still in poly and applying for an internship, the same resume works with a few changes. Put "Expected 2027" (or your own graduation year) beside your diploma, move your best module projects into the space the internship would fill, and state your internship dates in the summary:
+If you're still in poly and applying for an internship, the same resume works with a few changes. Put "Expected 2028" (or your own graduation year) beside your diploma, move your best module projects into the space the internship would fill, and state your internship dates in the summary:
 
-> Year 3 Mechanical Engineering student seeking a 6-month internship from March 2027. Built a belt-driven sorting rig for a module project and wrote its maintenance checklist.
+> Year 2 Mechanical Engineering student seeking a 6-month internship from March 2027. Built a belt-driven sorting rig for a module project and wrote its maintenance checklist.
 
 Use the dates your school gives you, so the company knows you can stay for the full attachment. Our [internship resume guide](/blog/internship-resume-singapore) has a full sample for a poly student, and the [internship cover letter guide](/blog/internship-cover-letter) has a letter to go with it.
 
@@ -68,13 +68,13 @@ For CCAs, list roles with responsibility, such as treasurer or event lead, with 
 
 ## National Service, before or after ORD
 
-Many male poly graduates enlist soon after graduating. If you're applying before enlistment, state your timing in the summary: "Enlisting in March 2027" or "Available from June 2029, after ORD".
+Many male poly graduates enlist soon after graduating. If you're applying before enlistment, state your timing in the summary: "Enlisting in March 2027" or "Available from March 2029, after ORD".
 
 After ORD, list NS under experience like a job, with your rank, vocation and dates, and one or two bullets about responsibility you can talk about, such as leading a section or handling stores. Leave out anything you're not allowed to describe.
 
 ## Should you include O Level results?
 
-Usually not. Once you have a diploma, employers look at that. Include your O Levels on a single line only if the job ad asks for them, or if a specific grade matters for the role, such as an English grade for a writing job. PSLE results don't belong on the page.
+Usually not. Your diploma is the more recent and relevant qualification. Include your O Levels on a single line only if the job ad asks for them, or if a specific grade matters for the role, such as an English grade for a writing job. PSLE results don't belong on the page.
 
 ## Going to work or going to university
 
@@ -94,13 +94,13 @@ If you've accepted a university place and want work before matriculation, add th
 > Diploma in Logistics and Supply Chain Management, Example Polytechnic · 2021 to 2024 · GPA 3.6 / 4.0
 >
 > Internship
-> Operations Intern · Example Logistics Pte Ltd · Mar 2024 to Aug 2024
+> Operations Intern · Example Logistics Pte Ltd · Mar 2023 to Aug 2023
 >
 > Final-year project
 > Warehouse picking route analysis for a retail client · 2023 to 2024
 >
 > Experience
-> Section Commander, Singapore Army · 2024 to 2026
+> Section Commander, Third Sergeant (3SG) · Singapore Armed Forces · 2024 to 2026
 > Retail Assistant (Part-time) · Example Mart · 2022 to 2023
 >
 > Skills
@@ -128,7 +128,7 @@ Poly graduates often apply for executive, technician and trainee roles at the sa
 
 **Can I write a resume as a fresh poly grad with no work experience?** Yes. Your internship, final-year project, CCAs and part-time work all count. Write each as an entry with dates and one or two bullets about what you did and what came of it.
 
-**Should I include my O Level results?** Usually not. Your diploma is what employers look at. Add one line for O Levels only if the job ad asks for them or a specific grade matters for the role.
+**Should I include my O Level results?** Usually not. Your diploma is the more recent and relevant qualification. Add one line for O Levels only if the job ad asks for them or a specific grade matters for the role.
 
 **How do I list NS on a poly graduate resume?** After ORD, list it under experience with your rank, vocation and dates, plus one or two bullets. Before enlistment, state your enlistment or ORD date in the summary so employers know when you're available.
 
