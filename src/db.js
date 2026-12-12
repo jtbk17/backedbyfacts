@@ -401,16 +401,16 @@ export async function usageToday(db, userId) {
 
 // ---------------------------------------------------------------- privacy: delete + export
 
-const USER_TABLES = ["email_tokens", "applications", "cover_letter_lines", "cover_letters", "resume_lines", "tailored_resumes", "job_postings", "profiles", "roles", "education", "facts", "skills", "usage", "sessions"];
+// feedback includes copies of reported resume lines (owner decision 2026-12-12: deleted too).
+const USER_TABLES = ["feedback", "email_tokens", "applications", "cover_letter_lines", "cover_letters", "resume_lines", "tailored_resumes", "job_postings", "profiles", "roles", "education", "facts", "skills", "usage", "sessions"];
 
 /** Statements that permanently remove every row belonging to a user. */
 export function deleteUserStatements(db, userId) {
   return [
     // sign-in links are keyed by email, so remove them before the users row goes
     db.prepare("DELETE FROM login_links WHERE email = (SELECT email FROM users WHERE id = ?)").bind(userId),
-    // events and feedback are kept for aggregate stats, but anonymised (plan §5)
+    // events are kept for aggregate stats, but anonymised (plan §5)
     db.prepare("UPDATE events SET user_id = NULL WHERE user_id = ?").bind(userId),
-    db.prepare("UPDATE feedback SET user_id = NULL WHERE user_id = ?").bind(userId),
     ...USER_TABLES.map((t) => db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId)),
     db.prepare("DELETE FROM users WHERE id = ?").bind(userId),
   ];
@@ -438,7 +438,7 @@ export async function exportUserData(db, userId) {
   const prefs = await db.prepare("SELECT email_reminders FROM users WHERE id = ?").bind(userId).first();
   return {
     exportedAt: new Date().toISOString(),
-    note: "This is everything Backed by Facts stores about you. Deleted facts are kept for 90 days, then erased. Job descriptions, tailored resumes, cover letters and your job tracker are kept until you delete them. Your resume files are never stored.",
+    note: "Your account details, facts, jobs, tailored resumes, cover letters, job tracker and feedback. Not included: the activity log (email hello@backedbyfacts.com for it) and short-lived security records. Deleted facts are kept for 90 days, then erased. Job descriptions, tailored resumes, cover letters and your job tracker are kept until you delete them. Your resume files are never stored.",
     account: {
       email: account ? account.email : null,
       createdAt: account ? account.created_at : null,

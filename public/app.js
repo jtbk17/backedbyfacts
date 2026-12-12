@@ -1793,7 +1793,7 @@ async function Account() {
 
     h("section", { class: "card" },
       h("h2", {}, "Download my data"),
-      h("p", { class: "muted" }, "Get a copy of everything stored about you, as a JSON file."),
+      h("p", { class: "muted" }, "Get your account details, facts, jobs, resumes, cover letters, job tracker and feedback as a JSON file. The activity log isn't included; email hello@backedbyfacts.com if you want it."),
       h("button", { class: "btn", onclick: async () => {
         try {
           const data = await api("GET", "/api/account/export");
@@ -1820,7 +1820,7 @@ async function Account() {
 
     h("section", { class: "card danger-zone" },
       h("h2", {}, "Delete my account"),
-      h("p", {}, "Permanently deletes your account, profile, roles, education, facts, skills and usage history. This can't be undone. Consider downloading your data first."),
+      h("p", {}, "Permanently deletes your account, profile, roles, education, facts, skills, jobs, resumes, cover letters, job tracker, feedback and usage history. Activity log entries are kept but no longer linked to you. This can't be undone. Consider downloading your data first."),
       h("div", { class: "row" }, confirmBox, delBtn)),
     st);
 }

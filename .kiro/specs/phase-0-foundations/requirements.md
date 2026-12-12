@@ -99,7 +99,7 @@ Phase 0 adds no new AI features. It changes only how existing AI calls are gated
 2. WHEN submitted THEN a `feedback` row SHALL be saved with type, message, `page_url`, `user_agent` and `user_id` (null if signed out), status `new`. **(AT-0.9)**
 3. Signed-out submissions SHALL be limited to 3 per hour per IP, and a filled honeypot field SHALL be silently discarded.
 4. Feedback SHALL appear in the admin area. (The full hub is Phase 5.)
-5. On account deletion, the user's feedback SHALL be anonymised (`user_id = NULL`).
+5. On account deletion, the user's feedback SHALL be deleted, including copies of reported resume lines (owner decision 2026-12-12; was: anonymised).
 
 ### Requirement 10: File upload safety
 

@@ -137,15 +137,33 @@ describe("AT-0.9 feedback", () => {
     expect(cleanPageUrl("https://evil.example/#/bank", ORIGIN)).toBeNull();
   });
 
-  it("admins see it; the author gets it in their export; deleting the account anonymises it", async () => {
+  it("admins see it; the author gets it in their export; deleting the account deletes it, and only theirs", async () => {
     env.ADMIN_EMAILS = "boss@x.com";
     const c = await login("a@x.com");
     await call(c, "POST", "/api/feedback", { type: "feature_request", message: "Cover letters please" });
     expect((await call(c, "GET", "/api/account/export")).body.feedback).toMatchObject([{ type: "feature_request", message: "Cover letters please" }]);
     const admin = await login("boss@x.com");
     expect((await call(admin, "GET", "/api/admin/feedback")).body.feedback).toMatchObject([{ message: "Cover letters please", signed_in: 1 }]);
+    // Other people's feedback, and feedback sent while signed out, stays.
+    await call(admin, "POST", "/api/feedback", { type: "bug", message: "From someone else" });
+    await call(null, "POST", "/api/feedback", { type: "bug", message: "Signed out" });
     await call(c, "POST", "/api/account/delete", { confirm: "DELETE" });
-    expect(rows("SELECT user_id, message FROM feedback")).toEqual([{ user_id: null, message: "Cover letters please" }]);
+    expect(rows("SELECT message FROM feedback ORDER BY id")).toEqual([{ message: "From someone else" }, { message: "Signed out" }]);
+  });
+
+  it("deleting the account also deletes the copy of a resume line they reported", async () => {
+    const c = await login("a@x.com");
+    const { id } = rows("SELECT id FROM users WHERE email = 'a@x.com'")[0];
+    env.DB.raw.prepare("INSERT INTO feedback (user_id, type, message, created_at, resume_line_id, fact_ids) VALUES (?, 'wrong_content', 'Line: \"Led 9 people\"', '2026-12-12T00:00:00Z', 'L1', '[\"F1\"]')").run(id);
+    await call(c, "POST", "/api/account/delete", { confirm: "DELETE" });
+    expect(rows("SELECT * FROM feedback")).toEqual([]);
+  });
+
+  it("the data download says what it leaves out", async () => {
+    const c = await login("a@x.com");
+    const { note } = (await call(c, "GET", "/api/account/export")).body;
+    expect(note).toMatch(/Not included: the activity log/);
+    expect(note).not.toMatch(/everything/i);
   });
 });
 
