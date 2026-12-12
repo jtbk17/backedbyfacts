@@ -137,7 +137,7 @@ For each application, keep the two or three NS bullets that match the role. A lo
 
 **Can I apply for jobs before ORD?** Yes. State your availability date clearly, such as "Available from March 2027", and use your last day of service after clearing leave if it's earlier than your ORD date.
 
-**Do I need to mention reservist on my resume?** No. Singapore employers are required by law to release NSmen for call-ups. If you have in-camp training soon after your start date, tell the employer once you've accepted an offer.
+**Do I need to mention reservist on my resume?** No. Singapore employers are required by law to release NSmen for call-ups. If you have in-camp training soon after your start date, tell the employer once you have an offer.
 
 **What if my NS vocation has nothing to do with the job?** Pick the bullets that show transferable work: managing people, handling equipment or records, dealing with the public, or working shifts reliably. Keep the entry short and let more relevant experience go first.
 

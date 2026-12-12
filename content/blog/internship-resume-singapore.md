@@ -22,7 +22,7 @@ An internship supervisor is taking a risk on someone with little track record. Y
 - Do you finish things? Projects with an outcome answer this better than a list of skills.
 - Will you fit into a team? Group projects, CCAs and part-time jobs answer this.
 
-Grades help, but only if they're good. Include your GPA if it's 3.5 or above out of 4.0. Otherwise leave it off and let your projects do the work.
+Grades help, but only if they're good. Include your GPA if it's strong for your school's scale: about 3.5 or above out of 4.0 at a polytechnic or SMU, or about 4.0 or above out of 5.0 at universities that use a 5-point scale, such as NUS, NTU, SIT and SUSS. Write the scale beside it, as in "GPA 4.2 / 5.0". Otherwise leave it off and let your projects do the work.
 
 ## What to include, in order
 
@@ -66,7 +66,9 @@ An internship ad usually lists a handful of skills or tools. Read it, then:
 
 Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) walks through it in more detail, without making anything up.
 
-## A sample layout
+## Sample layouts
+
+### Poly student
 
 > Tan Wei Jie
 > +65 9XXX XXXX · weijie.tan@email.com · linkedin.com/in/weijietan
@@ -90,7 +92,35 @@ Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to
 > Skills
 > Excel, Power BI, SQL (basic), English, Mandarin
 
-The name, school and employer are made up. Keep the real version to one page, in a single column, so applicant tracking systems can read it. Our [free ATS resume template](/ats-resume-template) is already set up this way.
+### University student
+
+> Kavitha Nair
+> +65 9XXX XXXX · kavitha.nair@email.com · linkedin.com/in/kavithanair
+>
+> Objective
+> Year 3 Accountancy student seeking a 10-week audit internship from May 2027.
+>
+> Education
+> Bachelor of Accountancy, Example University · Expected 2028 · GPA 4.2 / 5.0
+> Relevant modules: Audit and Assurance, Financial Reporting, Data Analytics for Accounting
+>
+> Experience
+> Finance Intern · Example Foods Pte Ltd · May 2026 to Jul 2026
+> - Matched about 150 supplier statements a month to the ledger and followed up on differences
+> - Set up an Excel template for staff claims that the finance team still uses
+>
+> Projects
+> Ratio analysis of 5 listed retailers, presented to a class of 40 · 2026
+>
+> CCAs
+> Honorary Treasurer, Accounting Society · 2025 to 2026
+>
+> Skills
+> Excel (pivot tables, XLOOKUP), Xero, Power BI (basic), English, Tamil
+
+University students often have one internship behind them by Year 3, so experience goes above projects here. If this is your first internship, use the poly order and lead with projects.
+
+The names, schools and employers are made up. For a computing student's internship resume, see our [university resume examples](/resume-examples/university-graduate). Keep the real version to one page, in a single column, so applicant tracking systems can read it. Our [free ATS resume template](/ats-resume-template) is already set up this way.
 
 ## Common mistakes
 
@@ -104,11 +134,13 @@ If the application asks for a cover letter too, see our guide to [writing an int
 
 ## Questions
 
+**What should I include on a resume for an internship?** Your contact details, your course and expected graduation date, two or three projects, any work experience, CCAs and skills. A two-line objective at the top is optional.
+
 **How do I write a resume for an internship with no experience?** Lead with education, then projects, CCAs and any part-time work. Write each one as a bullet that says what you did and what came of it, with a number where you have one. Employers hiring interns expect little work experience.
 
-**Should I include my GPA on an internship resume?** Include it if it's strong, roughly 3.5 or above out of 4.0, or if the application asks for it. Otherwise leave it off and let your projects and modules show your ability.
+**What GPA is too low for a resume?** As a rule of thumb, leave it off if it's below about 3.5 out of 4.0, or about 4.0 out of 5.0, unless the application asks for it. If you include it, always write the scale.
 
-**How long should an internship resume be?** One page. Supervisors read many applications at once, and a focused page is easier to scan than two half-empty ones.
+**Is a 2 page resume OK for an internship?** Keep it to one page. Students rarely have enough relevant material for two, and a focused page is easier to scan than two half-empty ones.
 
 **Should I write an objective or a summary?** At this stage an objective is fine: one or two lines on your course, your year and the internship you want. Once you have work experience, switch to a summary.
 

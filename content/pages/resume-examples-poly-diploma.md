@@ -124,10 +124,24 @@ Why it works: for nursing, clinical attachments are the experience, so they get 
 - Treat your internship as a job. Give it a job title, the company name and dates, and put it under Experience with bullets about what you did.
 - Give your final-year project its own entry. Say what you built or studied, who it was for and what your part was if you worked in a team.
 - O Levels are optional. Once you have a diploma, most employers don't need your O Level results. Add them only if the job ad asks.
+- Leave off your photo and NRIC number. Our guide to [personal details on a Singapore resume](/blog/personal-details-on-resume-singapore) explains why.
 - Keep it to one page. A diploma, an internship, a project and some part-time work fit comfortably. Cut older or unrelated jobs before you shrink the font.
+
+## Questions
+
+**How do I put a diploma on a resume?** Write the full diploma name, the polytechnic's full name and your graduation year, such as "Diploma in Business Administration, Singapore Polytechnic, 2025". Put it near the top, above your internship.
+
+**Is a 3.7 GPA good to put on a resume?** Yes, if it's out of 4.0, the scale polytechnics use. We suggest including a poly GPA of 3.5 or above, written with the scale: "GPA 3.7/4.0".
+
+**How do I list National Service on a resume?** As its own entry under Experience, with the service, your dates and one or two bullets about practical tasks. Our [National Service resume guide](/blog/national-service-on-resume) has examples for common roles.
+
+**Should I include a photo on my resume?** No, unless the job ad asks for one. Leave off your NRIC number too.
+
+**Do I need to include my O Level results?** Usually not. Once you have a diploma, add them only if the job ad asks.
 
 ## Related examples
 
+- [University graduate resume examples](/resume-examples/university-graduate)
 - [Software engineer resume examples](/resume-examples/software-engineer)
 - [Engineering resume examples](/resume-examples/engineer)
 - [Data analyst resume example](/resume-examples/data-analyst)

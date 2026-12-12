@@ -52,6 +52,14 @@ The final-year project, or capstone, is often the closest thing you have to a fi
 
 In a team project, say what your part was. "Led the database design" tells an employer more than "worked in a team of five".
 
+## Applying for your poly internship
+
+If you're still in poly and applying for an internship, the same resume works with a few changes. Put "Expected 2027" (or your own graduation year) beside your diploma, move your best module projects into the space the internship would fill, and state your internship dates in the summary:
+
+> Year 3 Mechanical Engineering student seeking a 6-month internship from March 2027. Built a belt-driven sorting rig for a module project and wrote its maintenance checklist.
+
+Use the dates your school gives you, so the company knows you can stay for the full attachment. Our [internship resume guide](/blog/internship-resume-singapore) has a full sample for a poly student, and the [internship cover letter guide](/blog/internship-cover-letter) has a letter to go with it.
+
 ## Part-time work and CCAs
 
 Part-time jobs show you can be trusted with customers, cash or stock. Add "(Part-time)" to the job title and give one bullet each. Our guide to [listing part-time jobs on your resume](/blog/part-time-job-on-resume) has examples for F&B, retail and tutoring.
@@ -98,7 +106,7 @@ If you've accepted a university place and want work before matriculation, add th
 > Skills
 > SAP (basic), Excel (pivot tables, VLOOKUP), English, Malay
 
-The person, school and companies are made up. Keep your real version to one page and one column so applicant tracking systems can read it, as our [free ATS resume template](/ats-resume-template) does. For the skills line, see [skills for a student resume](/blog/skills-for-student-resume).
+The person, school and companies are made up. For three more, see our [poly diploma resume examples](/resume-examples/poly-diploma). Keep your real version to one page and one column so applicant tracking systems can read it, as our [free ATS resume template](/ats-resume-template) does. For the skills line, see [skills for a student resume](/blog/skills-for-student-resume).
 
 ## Tailor it to each job
 
@@ -112,7 +120,11 @@ Poly graduates often apply for executive, technician and trainee roles at the sa
 
 ## Questions
 
-**How do I write my diploma on my resume?** Use the full course name from your certificate, then the polytechnic and your years of study, for example "Diploma in Mechanical Engineering · Singapore Polytechnic · 2023 to 2026". Add your GPA out of 4.0 if it's 3.5 or above.
+**How do I put a diploma on my resume?** Use the full course name from your certificate, then the polytechnic and your years of study, for example "Diploma in Mechanical Engineering · Singapore Polytechnic · 2023 to 2026".
+
+**Is a 3.7 GPA good to put on a resume?** Yes, for a poly diploma. Polytechnic GPAs are out of 4.0, and we suggest including yours if it's 3.5 or above. Write it as "GPA 3.7 / 4.0" so the scale is clear.
+
+**What do I put on a resume for a poly internship?** Your diploma with the expected graduation year, your best module projects, any part-time work and CCAs, and your internship dates in the summary.
 
 **Can I write a resume as a fresh poly grad with no work experience?** Yes. Your internship, final-year project, CCAs and part-time work all count. Write each as an entry with dates and one or two bullets about what you did and what came of it.
 
@@ -120,7 +132,7 @@ Poly graduates often apply for executive, technician and trainee roles at the sa
 
 **How do I list NS on a poly graduate resume?** After ORD, list it under experience with your rank, vocation and dates, plus one or two bullets. Before enlistment, state your enlistment or ORD date in the summary so employers know when you're available.
 
-**Should a poly graduate resume be one page?** Yes. A diploma, one internship, a project and some part-time work fit comfortably on one page, and recruiters read a short resume more closely.
+**Should a poly graduate resume be one page?** Yes. A diploma, one internship, a project and some part-time work fit comfortably on one page.
 
 ---
 

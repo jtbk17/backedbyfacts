@@ -72,7 +72,7 @@ MyCareersFuture lists jobs from Singapore employers, along with free career reso
 
 **How do I explain retrenchment in an interview?** In one or two sentences: what happened at the company, that it affected your role rather than your performance, and what you're looking for now. Then move on to what you offer.
 
-**Will employers think less of me if I was retrenched?** Most won't. Retrenchments are common during restructuring, and employers judge you on your skills and results. What hurts is avoiding the question or being negative about your former employer.
+**Will employers think less of me if I was retrenched?** A retrenchment is a business decision about roles, not a verdict on you, and recruiters in Singapore see it regularly. Answer the question in a sentence or two and don't criticise your former employer.
 
 **How do I explain a gap after retrenchment?** Gaps of a few months need no explanation. For longer ones, add a line with what you've done since, such as courses, freelance work or volunteering.
 

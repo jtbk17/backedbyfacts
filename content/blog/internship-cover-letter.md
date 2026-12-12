@@ -1,6 +1,6 @@
 ---
 title: "Cover Letter for an Internship: Example (Singapore)"
-description: "How to write a cover letter for an internship in Singapore, with a full example for a poly student, a short email version and a simple four-part structure."
+description: "How to write a cover letter for an internship in Singapore, with full examples for poly and university students, a short email version and a simple structure."
 h1: How to write a cover letter for an internship
 lead: An internship cover letter doesn't need work experience. It needs a clear reason you want this role, one piece of evidence you can do it, and fewer than 300 words.
 date: 2026-12-11
@@ -31,7 +31,7 @@ The supervisor reading it wants to know you'll turn up, learn fast and be useful
 3. Why this company: something specific about their work, products or team.
 4. Close: your available dates, and a line inviting them to get in touch.
 
-## Example: business analytics intern
+## Example: poly student, business analytics intern
 
 All names, schools and companies are made up.
 
@@ -50,6 +50,24 @@ All names, schools and companies are made up.
 > +65 9XXX XXXX
 
 About 190 words. It names the role and dates, proves one skill with a result, gives a company-specific reason, and makes the dates clear.
+
+## Example: university student, engineering intern
+
+> Dear Mr Rajan,
+>
+> I'm applying for the Mechanical Engineering Internship (May to August 2027) at Example Cooling Systems. I'm a Year 3 Mechanical Engineering student at Example University, and I've spent two semesters working on the kind of heat exchanger problems your job ad describes.
+>
+> For my design project, our team of four built a small water-cooled test rig. I sized the pump and piping, ran the flow tests and wrote the test report. Our first design fell short of the target flow rate, so I re-measured the pressure losses and changed two fittings, which brought it within 5% of the target.
+>
+> Your company services chillers in hospitals, where downtime affects patients. I'd like to see how maintenance is planned when a system can't simply be switched off, and I can help with test records, drawings in SolidWorks and site checks.
+>
+> I'm available full-time from 10 May to 6 August 2027. Thank you for your time.
+>
+> Yours sincerely,
+> Daniel Koh
+> +65 9XXX XXXX
+
+This one leans on a design project, including a first attempt that didn't work. Saying what went wrong and what you did about it is stronger evidence than a project that sounds perfect.
 
 ## Short email version
 
@@ -72,6 +90,7 @@ If you're applying by email, the cover letter can be the email itself:
 - A list of personality traits. "Hardworking, passionate and a fast learner" tells the reader nothing. A project with a result does.
 - Repeating your resume line by line. Pick one thing and explain it properly.
 - What you want to gain, with nothing about what you'll do. One line on learning is fine; the rest should be about the work.
+- An AI draft you haven't checked. ChatGPT can help with wording, but it doesn't know what you did, and it may invent details. Every claim in the letter should be one you can explain.
 - A letter that could be sent to any company. If you can swap the company name and nothing else changes, rewrite paragraph 3.
 
 ## Addressing and sending
@@ -82,13 +101,17 @@ For the resume that goes with it, see our guide to [writing an internship resume
 
 ## Questions
 
-**Do I need a cover letter for an internship?** If the application asks for one, yes. If it's optional, a short, specific letter can still help, especially when your resume is thin. Skip it only if the form has no place for one.
+**What should I put in my cover letter for an internship?** The role you're applying for, your course and year, one project or job that shows you can do the work, a specific reason you want that company, and your available dates.
+
+**Are cover letters necessary for internships?** If the application asks for one, yes. If it's optional, a short, specific letter can still help, especially when your resume is thin. Skip it only if the form has no place for one.
 
 **How long should an internship cover letter be?** Three or four short paragraphs, around 200 to 300 words. It should fit on one page with space to spare.
 
 **What do I write if I have no work experience?** Use a school project, a CCA role or a part-time job instead. Say what you did, with a number or result if you have one, and link it to a task in the internship ad.
 
 **Who do I address an internship cover letter to?** The contact person named in the job ad, by title and surname. If no one is named, use "Dear Hiring Manager".
+
+**Can I use ChatGPT to write a cover letter?** You can use it to help with wording, but give it your real details and check every line. Remove anything you didn't do, and add the company-specific reason yourself.
 
 **Should I mention my school's internship programme?** Yes, briefly, if the internship is part of your course. State the required dates or duration, since the company needs to know you can stay for the full period.
 

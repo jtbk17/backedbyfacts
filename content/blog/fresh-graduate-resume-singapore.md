@@ -1,7 +1,7 @@
 ---
 title: "Fresh Graduate Resume Singapore (Uni and Poly): Guide"
 description: "How to write a one-page fresh graduate resume in Singapore, for university and polytechnic graduates, using internships, projects, CCAs and NS."
-h1: "Fresh graduate resume in Singapore: a step-by-step guide"
+h1: "Fresh graduate resume in Singapore: university and polytechnic guide"
 lead: You have more to put on a resume than you think. This guide shows how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
 date: 2026-11-29
 updated: 2026-12-11
@@ -66,12 +66,12 @@ Include:
 - Degree or diploma, and your major
 - University or polytechnic
 - Graduation month and year (or expected graduation)
-- GPA or honours classification, if it helps you (write it exactly as your institution awards it)
+- GPA or honours classification, if it helps you (write it exactly as your institution awards it, with the scale: NUS, NTU, SIT and SUSS use 5.0, while SMU and the polytechnics use 4.0)
 - A few relevant modules, only if they match the job and aren't obvious from your degree title
 
 Skip your O-level or A-level results unless the employer asks for them.
 
-If you studied at ITE, our [ITE graduate resume guide](/blog/ite-graduate-resume) shows how to write a Nitec or Higher Nitec and where your internship goes. If you have a diploma, our [poly graduate resume guide](/blog/poly-graduate-resume) covers your course name, GPA and final-year project.
+If you studied at ITE, our [ITE graduate resume guide](/blog/ite-graduate-resume) shows how to write a Nitec or Higher Nitec and where your internship goes. If you have a diploma, our [poly graduate resume guide](/blog/poly-graduate-resume) covers your course name, GPA and final-year project. For full sample resumes, see our [university graduate resume examples](/resume-examples/university-graduate) and [poly diploma resume examples](/resume-examples/poly-diploma).
 
 ## Step 5: Experience: internships, part-time work and NS
 
@@ -200,11 +200,26 @@ One column, clear headings, saved as a PDF. That's it.
 - Exaggerating. If a number isn't real, it will come up in an interview and cost you more than leaving it out.
 - Including everything. Every bullet should earn its place for *this* job.
 - Fancy templates. Two columns, icons and skill bars look nice but can confuse applicant tracking systems. Keep it plain.
+- Sending an AI draft unchecked. A general chatbot may add skills or numbers you never had, and you're the one who'll be asked about them.
 - Typos. Read it out loud. Then ask a friend to read it.
 
 ## You have more than you think
 
 It's easy to look at a blank page and feel like you've done nothing. You haven't. You've done internships, group projects, CCAs, maybe two years of NS. Your job now is to describe them clearly and honestly. One specific line at a time.
+
+## Questions
+
+**What should I put in my resume if I am a fresh graduate?** Your contact line, a two-line summary, your degree or diploma, then internships, part-time work and NS, two or three projects, CCAs and a short skills list. Write each bullet as what you did and what came of it.
+
+**How do I write a resume for my first job with no experience?** Lead with your education, then use school projects, CCAs, volunteering and part-time work as your evidence. Give each one a name, dates and one or two bullets with a result, and keep the resume to one page.
+
+**Should a university graduate and a poly graduate write different resumes?** The layout is the same: one page, with education near the top. The difference is in the education line, where a university graduate gives the degree and honours class and a poly graduate gives the full diploma name, each with a GPA and its scale if it's strong.
+
+**What should I not put on my resume?** Leave off your photo, NRIC number, date of birth and home address. Skip O Level and A Level results unless the employer asks for them, and cut any bullet that doesn't relate to the job.
+
+**What is a red flag on a resume?** A claim you can't back up, such as an exaggerated number or a skill you can't discuss in an interview. Typos and bullets that only list duties also weaken a resume.
+
+**Can ChatGPT write my resume?** It can draft one, but it may add skills, numbers or results you never had. Check every line against what you've actually done before you send it.
 
 ---
 
