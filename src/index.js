@@ -172,10 +172,8 @@ async function handleOAuthCallback(url, env) {
   // GitHub sets COOP: same-origin, permanently severing window.opener once the popup
   // passes through github.com. Write the token to localStorage instead; the admin
   // page picks it up via a 'storage' event (fires cross-window for same-origin writes).
-  // DEBUG: show first 120 chars for 4 s so we can confirm success/error from exchange.
-  const html = `<!doctype html><html><body><pre id=d style="font:14px monospace;padding:1em"></pre><script>(function(){
+  const html = `<!doctype html><html><body><script>(function(){
   var m=${JSON.stringify(msg)};
-  document.getElementById('d').textContent=m.slice(0,120);
   try{localStorage.setItem('sveltia-cms-auth-token',m);}catch(e){}
   setTimeout(function(){window.close();},4000);
 })();<\/script></body></html>`;
