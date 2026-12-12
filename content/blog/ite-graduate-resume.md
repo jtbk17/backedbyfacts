@@ -22,7 +22,7 @@ Use the full, official name of the certificate and course, so employers and appl
 
 > Higher Nitec in IT Systems & Networks · ITE College East · 2023 to 2025
 
-ITE's certificates are the National ITE Certificate (Nitec) and the Higher National ITE Certificate (Higher Nitec), with the Technical Diploma and Work-Study Diploma building on them ([ITE](https://www.ite.edu.sg/admissions/certification-system)). Write "Nitec" or "Higher Nitec" as ITE does. If you're continuing to a diploma, add it above with "Expected" and the year.
+ITE's certificates are the National ITE Certificate (Nitec) and the Higher National ITE Certificate (Higher Nitec), with the Technical Diploma and Work-Study Diploma building on them ([ITE](https://www.ite.edu.sg/admissions/certification-system)). Write "Nitec" or "Higher Nitec" as ITE does. If you're continuing to a diploma, add it above with "Expected" and the year. If you've finished your diploma, our [poly graduate resume guide](/blog/poly-graduate-resume) shows how to write it.
 
 You can include your GPA if it's strong, and any awards or scholarships. Your N or O Level results can go on one line below, or be left off once you have your ITE certificate.
 

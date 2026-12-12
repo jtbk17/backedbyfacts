@@ -1,6 +1,6 @@
 ---
-title: "Fresh Graduate Resume in Singapore: Guide & Example"
-description: How to write a one-page fresh graduate resume in Singapore using internships, projects, CCAs and NS, plus tips for university and scholarship applications.
+title: "Fresh Graduate Resume Singapore (Uni and Poly): Guide"
+description: "How to write a one-page fresh graduate resume in Singapore, for university and polytechnic graduates, using internships, projects, CCAs and NS."
 h1: "Fresh graduate resume in Singapore: a step-by-step guide"
 lead: You have more to put on a resume than you think. This guide shows how to turn internships, projects, CCAs and National Service into a one-page resume that gets read.
 date: 2026-11-29
@@ -71,7 +71,7 @@ Include:
 
 Skip your O-level or A-level results unless the employer asks for them.
 
-If you studied at ITE, our [ITE graduate resume guide](/blog/ite-graduate-resume) shows how to write a Nitec or Higher Nitec and where your internship goes.
+If you studied at ITE, our [ITE graduate resume guide](/blog/ite-graduate-resume) shows how to write a Nitec or Higher Nitec and where your internship goes. If you have a diploma, our [poly graduate resume guide](/blog/poly-graduate-resume) covers your course name, GPA and final-year project.
 
 ## Step 5: Experience: internships, part-time work and NS
 
@@ -85,7 +85,7 @@ Before:
 After:
 > Cleaned two years of point-of-sale data with SQL and built six Tableau dashboards tracking weekly sales for 14 outlets.
 
-Same internship. The second version shows the tools, the scale and the output. If you're still studying and applying for one, see our [internship resume guide](/blog/internship-resume-singapore).
+Same internship. The second version shows the tools, the scale and the output. If you're still studying and applying for one, see our [internship resume guide](/blog/internship-resume-singapore). If the application also asks for a cover letter, we have an [internship cover letter example](/blog/internship-cover-letter) you can work from.
 
 ### Part-time jobs count
 
@@ -97,7 +97,7 @@ For formatting and more bullet examples, see [how to list part-time jobs on your
 
 ### National Service
 
-If you served, NS is real work experience. Treat it like a job: your rank and vocation, the dates, and one to three bullets about responsibilities or achievements. Leading a section, managing stores, planning exercises and handling logistics all translate well to civilian roles.
+If you served, NS is real work experience. Treat it like a job: your rank and vocation, the dates, and one to three bullets about responsibilities or achievements. Leading a section, managing stores, planning exercises and handling logistics all translate well to civilian roles. Our guide to [putting National Service on your resume](/blog/national-service-on-resume) has before and after bullets for common NS roles.
 
 ## Step 6: Projects
 
@@ -124,7 +124,7 @@ A short, honest list. Group it if that helps:
 - Tools: Excel, SQL, Tableau, Python
 - Languages: English, Mandarin
 
-Only list what you could use in your first week, or talk about confidently in an interview. If you did one online tutorial in R two years ago, leave R out.
+Only list what you could use in your first week, or talk about confidently in an interview. If you did one online tutorial in R two years ago, leave R out. For ideas by course, see our guide to [skills to put on a student resume](/blog/skills-for-student-resume).
 
 ## Step 9: Tailor it for each job
 

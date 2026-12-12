@@ -17,6 +17,7 @@ Every person and company in these examples is made up. The format, level of deta
 | [Software engineer](/resume-examples/software-engineer) | Junior and mid-level backend examples; tech stacks, GitHub links, scale |
 | [Engineering](/resume-examples/engineer) | Civil, mechanical and electrical; projects, licences, safety work |
 | [Data analyst](/resume-examples/data-analyst) | Fresh graduate and career switcher; tools, projects, entry-level tips |
+| [Poly diploma](/resume-examples/poly-diploma) | Business, IT and nursing graduates; GPA, internships, final-year projects, NS |
 | [Marketing](/resume-examples/marketing) | SEO and paid ads, content and social; results with context |
 | [Accounting and finance](/resume-examples/accounting-finance) | Accounts executive, financial analyst, audit associate |
 | [Career change](/resume-examples/career-change) | Teacher to data analyst, hospitality to customer success; hybrid layout |
@@ -25,6 +26,7 @@ Every person and company in these examples is made up. The format, level of deta
 
 Starting out or still building your first years of experience? These pages include examples written for early-career candidates.
 
+- [Poly diploma](/resume-examples/poly-diploma): three fresh polytechnic graduates, in business, IT and nursing, built around internships and final-year projects.
 - [Data analyst](/resume-examples/data-analyst): includes a fresh graduate example built around internship projects and tools, with no prior full-time experience.
 - [Software engineer](/resume-examples/software-engineer): includes a junior example with a portfolio and GitHub links.
 - [Accounting and finance](/resume-examples/accounting-finance): includes an audit associate example straight out of a business or accountancy degree.

@@ -48,13 +48,13 @@ Treat a school project like a job. Name it, give the context, then say what you 
 > Marketing module group project · Sep 2025 to Nov 2025
 > Led a team of 4 to plan a social media campaign for a local café, and presented the plan to the café owner, who used two of our post ideas.
 
-Notice what these have: a tool or method, a number, and a result someone outside the classroom cared about. "Did a group project on marketing" has none of them.
+Notice what these have: a tool or method, a number, and a result someone outside the classroom cared about. "Did a group project on marketing" has none of them. Your CCA roles can be written the same way, and our guide to [listing CCAs on your resume](/blog/cca-on-resume) has before and after examples.
 
 ## Part-time work and NS
 
 Part-time jobs show that you turn up and can be trusted with customers, cash or stock, which is what an intern supervisor wants to know. Add "(Part-time)" to the job title and give one or two bullets. Our guide to [listing part-time jobs on your resume](/blog/part-time-job-on-resume) has examples for F&B, retail and tutoring.
 
-If you've completed National Service, list it like a job: rank, vocation, dates and one or two bullets about responsibilities you can talk about in an interview.
+If you've completed National Service, list it like a job: rank, vocation, dates and one or two bullets about responsibilities you can talk about in an interview. Our guide to [National Service on your resume](/blog/national-service-on-resume) shows how to put NS jargon into plain English.
 
 ## Tailor it to each internship
 
@@ -96,11 +96,11 @@ The name, school and employer are made up. Keep the real version to one page, in
 
 - Two pages. An intern resume should fit on one.
 - Listing every module. Pick three or four that match the role.
-- Skills with no evidence. If you list Python, a project should show it.
+- Skills with no evidence. If you list Python, a project should show it. Our guide to [skills for a student resume](/blog/skills-for-student-resume) has examples by course.
 - One resume for every company. A resume shaped to the ad shows you read it.
 - A photo, NRIC number or date of birth. None of these belong on a Singapore resume. Our [resume format guide](/blog/resume-format-singapore) explains why.
 
-If the application asks for a cover letter too, see our guide to [writing an internship cover letter](/blog/internship-cover-letter).
+If the application asks for a cover letter too, see our guide to [writing an internship cover letter](/blog/internship-cover-letter). When you finish your course and start applying for full-time jobs, our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) covers what to change.
 
 ## Questions
 
