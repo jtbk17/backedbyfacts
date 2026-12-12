@@ -57,6 +57,30 @@ describe("contact details are hidden from the AI during import", () => {
     expect(restoreContacts("[EMAIL_1] · [PHONE_1] · [LINK_1]", values)).toBe("jane.doe@gmail.com · +65 9123 4567 · linkedin.com/in/janedoe");
   });
 
+  it("hides Singapore phone numbers with or without +65, a space or a hyphen", () => {
+    for (const p of ["91234567", "9123 4567", "9123-4567", "81234567", "6123 4567", "3123 4567", "+65 9123 4567", "+6591234567",
+      "+65-9123-4567", "65 9123 4567", "6591234567", "(65) 9123 4567", "(+65) 9123-4567", "9000 1234"]) {
+      for (const line of [p, `Tel: ${p}`, `HP ${p}.`, `Singapore 680123 | ${p} | a@b.com`, `${p}/${p}`, `(${p})`]) {
+        const { text, values } = redactContacts(line);
+        expect(text.replace("680123", "").replace(/\[\w+\]/g, ""), line).not.toMatch(/\d/);
+        expect(restoreContacts(text, values)).toBe(line);
+      }
+    }
+    expect(redactContacts("Tel91234567").text).toBe("Tel[PHONE_1]");
+    // A postal code or a year on the next line stays; another country's number is hidden whole.
+    expect(redactContacts("Singapore 680123\n91234567\n2014 - 2018").text).toBe("Singapore 680123\n[PHONE_1]\n2014 - 2018");
+    expect(redactContacts("+65 9123 4567\n2019 to 2021").text).toBe("[PHONE_1]\n2019 to 2021");
+    expect(redactContacts("+61 9876 5432").text).toBe("[PHONE_1]");
+  });
+
+  it("leaves years, salaries, postal codes and other numbers alone", () => {
+    for (const line of ["2014 – 2018", "2014-2018", "1998 - 2002", "Mar 2019 to Aug 2021", "Salary $6,500 to $8,000", "S$91234567 in sales", "SGD 85000000 budget",
+      "S$85,000,000 revenue", "Singapore 680123", "S(389123)", "Grew users from 3000-5000", "6500 - 8000 orders a month", "80000000 rows", "Started 30112024",
+      "Student ID TP91234567", "Cut costs by 35%", "1,200,000 users", "8,123,456 page views", "ISO 9001 and ISO 45001", "GPA 3.65/4.00", "Order 9123456", "Intake 2024/2025"]) {
+      expect(redactContacts(line).text, line).toBe(line);
+    }
+  });
+
   it("end to end: AI never receives them, the user still gets them back", async () => {
     const c = await login("a@x.com");
     aiReplies.push({

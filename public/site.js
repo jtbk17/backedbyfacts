@@ -88,12 +88,6 @@
     var cfg = {};
     if (internal && !debug) cfg.traffic_type = "internal";
     if (debug) cfg.debug_mode = true;
-    // /app: server-side events (POST /api/pv) handle all hash-route page_views.
-    // Suppress the automatic page_view here to avoid a duplicate for the /app
-    // shell URL. Marketing pages send their own page_view as normal.
-    if (location.pathname === "/app" || location.pathname.startsWith("/app/")) {
-      cfg.send_page_view = false;
-    }
     gtag("config", id, cfg);
     // Google's script (~180 KB) loads only after the page has finished loading,
     // so it never competes with the page's own text and pictures (PageSpeed).

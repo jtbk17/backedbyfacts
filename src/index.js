@@ -51,17 +51,15 @@ const COMMON_HEADERS = {
 };
 // API routes — no content served, so nothing is allowed.
 const API_CSP = "default-src 'none'; frame-ancestors 'none'";
-// GA4 (Measurement Protocol events come from the server, not the browser; gtag
-// is loaded for the _ga cookie and consent signal — no second config call).
+// Google Analytics: public website pages only. The app's events are sent by our server.
 const GA_HOSTS = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
 // Cloudflare Web Analytics: cookie-free visitor counter on public pages only.
 const CF_ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com";
 const CF_ANALYTICS_BEACON = "https://cloudflareinsights.com";
-// /app: same GA allowlist as public pages so site.js can load gtag and set the
-// _ga cookie (required for server-side Measurement Protocol events). Cloudflare
-// Analytics is not needed on the app page so it stays out.
+// /app: our own code only. No Google or Cloudflare analytics hosts, so no outside
+// script can run or receive anything there (privacy policy; owner decision 2026-12-12).
 const APP_CSP =
-  `default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
 // Public website pages (marketing, blog, guides) — also allows Cloudflare Analytics.
 const PUBLIC_CSP =
   `default-src 'self'; script-src 'self' https://www.googletagmanager.com ${CF_ANALYTICS_SCRIPT}; style-src 'self'; img-src 'self' data: ${GA_HOSTS}; connect-src 'self' ${GA_HOSTS} ${CF_ANALYTICS_BEACON}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`;
@@ -597,7 +595,7 @@ export default {
 };
 
 // ---------------------------------------------------------------- pages
-//   /app                      → the app (APP_CSP allows GA for server-side events, noindex)
+//   /app                      → the app (APP_CSP: no Google code, noindex)
 //   /, /how-it-works, /faq, /guides, /guides/x, /privacy → public pages (PUBLIC_CSP, GA4 allowed)
 //   /file.ext                 → static file
 //   /x/ → /x, /x.html → /x, /index.html → /   (one address per page, 301)
@@ -651,5 +649,6 @@ async function servePage(request, env, url) {
 async function notFoundPage(env, url) {
   const page = await assetAt(env, url, "/404.html");
   const res = new Response(page.status === 200 ? page.body : "Not found", { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
-  return withSecurityHeaders(res, url, PUBLIC_CSP);
+  // Under /app/ the website's analytics script is blocked too.
+  return withSecurityHeaders(res, url, url.pathname.startsWith("/app/") ? APP_CSP : PUBLIC_CSP);
 }

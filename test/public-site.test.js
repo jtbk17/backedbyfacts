@@ -222,7 +222,7 @@ beforeEach(() => {
 const get = (path, init) => worker.fetch(new Request(ORIGIN + path, init), env, { waitUntil: () => {} });
 
 describe("AT-P.5 / P.7 routing and security rules", () => {
-  it("public pages allow GA + Cloudflare; app allows GA for site.js but not Cloudflare; app isn't indexed", async () => {
+  it("public pages allow GA + Cloudflare; the app allows no outside analytics and isn't indexed", async () => {
     const home = await get("/");
     expect(home.status).toBe(200);
     expect(await home.text()).toBe("<html>home</html>");
@@ -231,10 +231,13 @@ describe("AT-P.5 / P.7 routing and security rules", () => {
     const app = await get("/app");
     expect(await app.text()).toBe("<html>app</html>");
     const csp = app.headers.get("content-security-policy");
-    // App now allows GA (so site.js can set the _ga cookie for server-side events),
-    // but not Cloudflare Analytics (marketing pages only).
-    expect(csp).toContain("https://www.googletagmanager.com");
-    expect(csp).not.toMatch(/cloudflareinsights/);
+    // Privacy policy: no Google code runs in the app, on /app or any address under it.
+    expect(csp).toContain("script-src 'self';");
+    for (const p of ["/app", "/app/", "/app/index.html", "/app/anything"]) {
+      expect((await get(p)).headers.get("content-security-policy") || "", p).not.toMatch(/google|cloudflareinsights/i);
+    }
+    const shell = readFileSync("public/index.html", "utf8");
+    expect(shell).not.toMatch(/<script[^>]*site\.js|googletagmanager|google-analytics|name="ga-id"/);
     expect(app.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     const api = await get("/api/me");
     expect(api.headers.get("content-security-policy")).toBe("default-src 'none'; frame-ancestors 'none'");
