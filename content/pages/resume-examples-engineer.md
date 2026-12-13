@@ -1,6 +1,6 @@
 ---
-title: "Engineering Resume Examples: Civil, Mechanical, Electrical"
-description: Civil, mechanical and electrical engineering resume examples for Singapore jobs, with tips on projects, licences, safety and the numbers to show.
+title: "3 Engineering Resume Examples for Singapore Jobs (2026)"
+description: "Civil, mechanical and electrical engineering resume examples for Singapore jobs, with tips on projects, licences, safety and the numbers to show."
 h1: Engineering resume examples
 lead: Three engineering resumes, one each for civil, mechanical and electrical engineers, with notes on how to present projects, registrations and licences, and safety work.
 path: /resume-examples/engineer

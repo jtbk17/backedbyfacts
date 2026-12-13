@@ -1,6 +1,6 @@
 ---
-title: "Best Resume Objective Statements | Singapore 2026"
-description: "The best resume objective statements for Singapore jobs: internship, first job, career change and returning to work. With a formula, examples and FAQ answers."
+title: "13 Resume Objective Examples (Incl. IT) | Singapore 2026"
+description: "13 resume objective examples to adapt: internship, first job, career change, returning to work and 5 for IT roles. Plus a simple 3-part formula."
 h1: Best resume objective statement examples
 lead: A resume objective says what you're aiming for and what you bring to it. It's useful in a few situations, and a summary is better in most others. This guide explains which to use, with examples.
 date: 2026-11-29

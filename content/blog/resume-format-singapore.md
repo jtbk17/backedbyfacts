@@ -1,6 +1,6 @@
 ---
-title: "How to Write a Resume in Singapore: Format & Layout"
-description: "How to write a resume for Singapore jobs, step by step: the best format, fonts and length, and what to leave off (photo, NRIC, age), with sources."
+title: "How to Write a Resume in Singapore: 8 Steps (2026)"
+description: "Write a resume for Singapore jobs in 8 steps: the format employers expect, fonts and length, and 7 things to leave off, like your photo and NRIC."
 h1: How to write a resume for Singapore jobs
 lead: The steps to write one, which layout to use, which fonts and sizes, how long it should be, and what to leave off. With links to the official guidance behind the photo, NRIC and age advice.
 date: 2026-11-29
