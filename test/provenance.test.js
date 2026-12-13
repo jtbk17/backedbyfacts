@@ -157,6 +157,58 @@ describe("R9 injection leftovers", () => {
   });
 });
 
+describe("R10 scope and ownership — AT-2.12", () => {
+  const fbBank = {
+    roles: [role("R0", "Operations Assistant", "Sample F&B Chain", "2024", "2025")],
+    facts: [
+      fact("S1", "R0", "Coordinated deliveries for 3 outlets"),
+      fact("S2", "R0", "Handled customer complaints over phone and email"),
+      fact("S3", "R0", "Used Excel to track weekly stock levels"),
+    ],
+  };
+  const fbCtx = makeContext(fbBank, { currentYear: 2026 });
+  const sc = (text, ids, section = "role:R0") => checkLine({ text, kind: "claim", fact_ids: ids, section }, fbCtx);
+  const sr = (text, ids) => { const r = sc(text, ids); return r.status === "valid" ? "valid" : `${r.flag_reason}${r.flag_detail ? `: ${r.flag_detail}` : ""}`; };
+
+  it("flags scope word not in cited fact (Rule A)", () => {
+    expect(sr("Oversaw delivery coordination", ["S1"])).toBe("unsupported scope: oversaw");
+    expect(sr("Led a customer service team handling complaints over phone and email", ["S2"])).toBe("unsupported scope: led");
+    expect(sr("Optimized dispatch routes and vendor timelines for delivery schedules across outlets", ["S1"])).toBe("unsupported scope: optimized");
+  });
+
+  it("flags end-to-end when not in cited fact", () => {
+    expect(sr("Handled end-to-end customer complaint resolution", ["S2"])).toBe("unsupported scope: end-to-end");
+  });
+
+  it("flags built when cited fact only says used", () => {
+    expect(sr("Built and maintained Excel stock-tracking reports to track weekly stock levels", ["S3"])).toBe("unsupported scope: built");
+  });
+
+  it("flags unquantified result word when fact has no result or number (Rule B)", () => {
+    expect(sr("Used Excel to track weekly stock levels, reducing food waste and overstock costs", ["S3"])).toBe("unsupported scope: reducing");
+  });
+
+  it("valid: exact or rephrased lines that do not inflate", () => {
+    expect(sr("Coordinated deliveries for 3 outlets", ["S1"])).toBe("valid");
+    expect(sr("Logistics coordination: scheduled deliveries for 3 outlets", ["S1"])).toBe("valid");
+    expect(sr("Handled customer complaints by phone and email", ["S2"])).toBe("valid");
+  });
+
+  it("valid: scope word allowed when cited fact uses the same word", () => {
+    const ledBank = {
+      roles: [role("R1", "Team Lead", "Acme", "2023", "2024")],
+      facts: [fact("L1", "R1", "Led a team of 4 to deliver weekly reports")],
+    };
+    const ledCtx = makeContext(ledBank, { currentYear: 2026 });
+    expect(checkLine({ text: "Led a 4-person team to deliver weekly reports", kind: "claim", fact_ids: ["L1"], section: "role:R1" }, ledCtx).status).toBe("valid");
+  });
+
+  it("valid: result word allowed when cited fact carries a number (Rule B)", () => {
+    // F4 from the main bank has metric 40%; result words in a line citing it are allowed.
+    expect(reason("Cut rework by 40% while cleaning survey data", ["F4"])).toBe("valid");
+  });
+});
+
 describe("checkResume", () => {
   it("checks every line and records the fact versions", () => {
     const out = checkResume([

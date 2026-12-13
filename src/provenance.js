@@ -12,6 +12,7 @@
 //   4. number not in source
 //   5. date mismatch      — a year outside the cited facts' dates (and not in their text)
 //   6. unsupported term   — an org, job title, tool or skill not in the cited facts
+//   6a. unsupported scope — scope/ownership word or unquantified result not in cited facts
 //   7. unexpected content — a link/email not in the facts, copied instructions, too long
 //
 // The job description is never evidence: nothing here reads it.
@@ -29,8 +30,90 @@ export const REASONS = {
   number: "number not in source",
   date: "date mismatch",
   term: "unsupported term",
+  scope: "unsupported scope",
   unexpected: "unexpected content",
 };
+
+// Scope/ownership word groups (Rule 6a-A). Each group shares a stem; a scope word
+// in a resume line is allowed only when at least one cited fact — including role
+// title and org text from evidenceOf — uses any word from the same group.
+//
+// False-positive trade-off: evidenceOf includes the role's job title, so a title
+// such as "Team Lead" or "Operations Manager" lets lines for that role use "led"
+// or "managed". This is intentional — the title confirms seniority. The edge case
+// is a company whose name contains a scope word (e.g. "Pioneer Corp"): its org
+// string in the evidence would allow "pioneered" in a line for that role. Those
+// are rare; treat any such false positive as a user_override candidate.
+const SCOPE_GROUPS = [
+  ["lead", "led", "leading"],
+  ["manage", "managed", "managing", "manager"],
+  ["oversee", "oversaw", "overseeing"],
+  ["supervise", "supervised", "supervising"],
+  ["direct", "directed", "directing", "director"],
+  ["head", "headed"],
+  ["spearhead", "spearheaded", "spearheading"],
+  ["own", "owned", "owning"],
+  ["build", "built", "building"],
+  ["develop", "developed", "developing"],
+  ["create", "created", "creating"],
+  ["design", "designed", "designing"],
+  ["launch", "launched", "launching"],
+  ["establish", "established", "establishing"],
+  ["streamline", "streamlined", "streamlining"],
+  ["optimise", "optimised", "optimising", "optimize", "optimized", "optimizing"],
+  ["overhaul", "overhauled", "overhauling"],
+  ["transform", "transformed", "transforming"],
+  ["pioneer", "pioneered", "pioneering"],
+  ["end-to-end"],
+];
+// word → group index (built at module load; never changes at runtime)
+const SCOPE_MAP = new Map(SCOPE_GROUPS.flatMap((g, i) => g.map((w) => [w, i])));
+
+// Result words for Rule 6a-B: a claimed outcome (e.g. "reducing food waste") is
+// allowed only when the cited fact also states a result word or carries a
+// number/metric that could back the claim.
+const RESULT_WORDS = new Set([
+  "reduced", "reduce", "reducing",
+  "cut", "cuts", "cutting",
+  "saved", "save", "saving", "savings",
+  "improved", "improve", "improving",
+  "increased", "increase", "increasing",
+  "boosted", "boost", "boosting",
+  "lowered", "lower", "lowering",
+  "eliminated", "eliminate", "eliminating",
+  "minimised", "minimized", "minimise", "minimize", "minimising", "minimizing",
+  "maximised", "maximized", "maximise", "maximize", "maximising", "maximizing",
+]);
+
+// Tokens the scope/result checks operate on: "end-to-end" kept as a unit.
+const scopeTokens = (text) => (String(text || "").toLowerCase().match(/\bend-to-end\b|[a-z]+/g) || []);
+
+/**
+ * Rules 6a-A and 6a-B: scope/ownership word and unquantified result.
+ * Returns the offending word to use as flag_detail, or null if the line is clean.
+ */
+function checkScope(lineText, evidenceAll) {
+  const lineToks = scopeTokens(lineText);
+  const evToks = scopeTokens(evidenceAll);
+  // Rule A: a scope/ownership word with no word from the same group in the cited facts.
+  for (const tok of lineToks) {
+    const gIdx = SCOPE_MAP.get(tok);
+    if (gIdx === undefined) continue;
+    if (evToks.some((e) => SCOPE_MAP.get(e) === gIdx)) continue;
+    return tok;
+  }
+  // Rule B: a result word with neither a result word nor a non-year number in the cited facts.
+  // Role date ranges (e.g. "2023 – 2024") always provide year numbers; excluding them avoids
+  // treating role dates as metric backing for a result claim.
+  const evHasResult = evToks.some((e) => RESULT_WORDS.has(e));
+  const evHasNumber = sourceNumbers(evidenceAll).some((v) => !/^(?:19|20)\d{2}$/.test(v));
+  if (!evHasResult && !evHasNumber) {
+    for (const tok of lineToks) {
+      if (RESULT_WORDS.has(tok)) return tok;
+    }
+  }
+  return null;
+}
 
 const arr = (v) => (Array.isArray(v) ? v : []);
 const str = (v) => (typeof v === "string" ? v.trim() : "");
@@ -177,6 +260,10 @@ export function checkLine(line, ctx) {
   for (const t of findTerms(masked(text, ctx), ctx.vocab)) {
     if (!termSupported(t, evidenceAll, ctx)) return flag(REASONS.term, t.term, base);
   }
+
+  // 6a. Scope and ownership.
+  const scopeWord = checkScope(text, evidenceAll);
+  if (scopeWord !== null) return flag(REASONS.scope, scopeWord, base);
 
   // 7. Injection leftovers.
   if (text.length > MAX_LINE) return flag(REASONS.unexpected, "too long", base);

@@ -94,9 +94,11 @@ export function findTerms(line, vocab) {
     const word = clean(m[0]);
     const atStart = SENTENCE_BREAK.test(text.slice(0, start));
     // Hyphenated words are judged by their parts ("Cross-Functional" → both ordinary).
+    // A leading pure-digit part ("4" in "4-person") is a quantity modifier, not a
+    // code/acronym — skip it and judge the remaining parts only.
     const parts = word.split("-").filter(Boolean);
-    const nameLike = parts.length > 1 && !/\d/.test(word)
-      ? parts.some((p, i) => isNameLike(p, atStart && i === 0))
+    const nameLike = parts.length > 1 && (!/\d/.test(word) || /^\d+$/.test(parts[0]))
+      ? parts.some((p, i) => !/^\d+$/.test(p) && isNameLike(p, atStart && i === 0))
       : isNameLike(word, atStart);
     if (nameLike) out.push({ term: word, type: "name", start });
   }
