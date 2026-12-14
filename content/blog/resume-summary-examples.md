@@ -4,7 +4,7 @@ description: "How to write a good resume summary, with a simple formula and 10 e
 h1: How to write a resume summary, with examples
 lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. This guide shows how to write one, with a formula and examples for each stage of your career.
 date: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-14
 author: Backed by Facts
 tags: Resume writing, Career change
 cta: Get a summary written for each job from your own facts, with every number and tool checked against what you've done.
@@ -19,7 +19,7 @@ A resume summary is a short paragraph, usually two or three sentences, at the to
 
 ## Personal summary, professional summary or profile?
 
-They are the same thing under different names. "Personal summary" and "personal profile" are common in British English, which Singapore largely follows. American templates tend to say "professional summary", and many simply say "Profile". Use whichever heading your template uses. What matters is what goes in it: your role, your experience and one result, not a list of personality traits.
+They are the same thing under different names. "Personal summary" and "personal profile" are common in British English, which Singapore largely follows. American templates tend to say "professional summary", and many simply say "Profile" or "profile summary". On a CV, the same section is often called a CV summary. Use whichever heading your template uses. What matters is what goes in it: your role, your experience and one result, not a list of personality traits.
 
 ## A simple formula
 
@@ -184,6 +184,10 @@ The best summary changes slightly for each application. Lead with the result tha
 **Where does the summary go on a resume?** Directly under your name and contact details, above your experience. Give it a plain heading such as "Summary" or "Profile" so applicant tracking systems recognise it.
 
 **Can I use the same summary for every job?** You can start from one, but adjust it for each application. Lead with the result that matters most for that job, and use the job ad's words where they're true for you.
+
+**What should I write in the summary of my resume?** Your role or field, how much experience you have, and one specific result that matters for the job. For a summary for a resume with experience, lead with your strongest number; for a fresh graduate, lead with your course and best project or internship.
+
+**How do I write a summary for my CV?** The same way as a resume summary: two or three lines under your name, no "I", with your role, experience and one result. In Singapore a CV and a resume are usually the same document, so the examples above work for both.
 
 **What is the difference between a resume summary and a cover letter?** The summary is two or three lines on your resume. A cover letter is a separate page of three or four paragraphs that explains why you want this job and how your experience fits it. Our [cover letter examples](/blog/cover-letter-singapore) cover when you need one.
 

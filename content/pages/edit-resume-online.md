@@ -1,6 +1,6 @@
 ---
-title: Edit Your Resume Online, Free | Backed by Facts
-description: Upload your resume, check what we read from it, then edit, tailor and download it as Word or PDF, free. See how editing your resume online works, step by step.
+title: "Edit Your Resume Online Free: Update and Download"
+description: "Edit and update your resume online for free: upload it, fix any line, tailor it to a job and download a Word or PDF soft copy."
 h1: Edit your resume online
 lead: Upload your resume, check what we read from it, then edit any line, tailor it to a job and download it as Word or PDF. Free, in your browser, no software to install.
 path: /edit-resume-online
@@ -38,6 +38,17 @@ You can also:
 
 Download your resume as a Word (.docx) or PDF file, free. Both are single-column with real, selectable text, so applicant tracking systems can read them. There's no watermark.
 
+## Update an old resume
+
+If you're editing a resume you wrote a few years ago, upload it as it is and use the review step to bring it up to date:
+
+- Add your latest job and its results as new facts. The newest role should have the most detail.
+- Cut or shorten roles from more than ten years ago, and anything that doesn't support the jobs you're applying for now.
+- Refresh your skills list: drop tools you no longer use and add ones you've picked up since.
+- Check the dates, job titles and numbers are still right before you tailor anything.
+
+Then paste a job ad to build a fresh version, and download it as a soft copy in Word or PDF.
+
 ## What you can't do here (yet)
 
 - Edit the original file's design. You get a clean new layout, not your old template with changes.
@@ -48,5 +59,15 @@ If you'd rather edit a template by hand in Word or Google Docs, download one of 
 ## Your data
 
 Other users can't see your facts and resumes, and we see a resume line only if you report it. They're never sold or used to train AI models, and you can download your data or delete your account from your account page. Details are in the [privacy policy](/privacy).
+
+## Questions
+
+**Can I edit my resume online for free?** Yes. Uploading, editing and downloading your resume as Word or PDF are free, with no watermark. Tailoring a new version for a job is limited to 5 a day.
+
+**Can I edit a PDF resume?** Yes. Upload the PDF and we read its text into a list of facts you can check and edit. You then get a new, clean resume built from those facts; the original PDF isn't changed.
+
+**How do I get a soft copy of my resume?** Download it as a Word (.docx) or PDF file from the resume screen. Both are single-column with real text, ready to upload to a job portal or attach to an email.
+
+**Will the AI change what I wrote?** It rewords lines to fit the job you're applying for, but every line is checked against your facts. If a line names a number, date or tool that isn't in your facts, it's highlighted for you to fix or keep.
 
 [Upload and edit your resume free →](/app)

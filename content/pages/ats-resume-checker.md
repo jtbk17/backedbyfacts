@@ -1,6 +1,6 @@
 ---
 title: Free ATS Resume Checker (No Sign-Up) | Backed by Facts
-description: Check if applicant tracking systems can read your resume, and which of a job ad's skills it shows. Free, no sign-up, and your resume never leaves your device.
+description: "Free resume checker: see if applicant tracking systems can read your resume or CV, and which of the job ad's skills it shows. No sign-up."
 h1: Free ATS resume checker
 lead: See whether applicant tracking software can read your resume, and which of the job's tools and skills it shows. Free, no sign-up, and your resume is checked on your own device.
 path: /ats-resume-checker

@@ -1,10 +1,10 @@
 ---
-title: "How to Write a Resume in Singapore: 8 Steps (2026)"
+title: "How to Write a Resume in Singapore: Format + 8 Steps"
 description: "Write a resume for Singapore jobs in 8 steps: the format employers expect, fonts and length, and 7 things to leave off, like your photo and NRIC."
 h1: How to write a resume for Singapore jobs
 lead: The steps to write one, which layout to use, which fonts and sizes, how long it should be, and what to leave off. With links to the official guidance behind the photo, NRIC and age advice.
 date: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-14
 author: Backed by Facts
 tags: Resume format
 cta: "Backed by Facts downloads your resume in this format: one column, no photo or NRIC, tailored to each job."
@@ -17,7 +17,7 @@ Ask five people how a Singapore resume should look and you'll get five answers. 
 
 Most of that advice is out of date. Some of it was never right.
 
-The modern Singapore resume is simpler than most people think. It's short and plain, and it leaves out a surprising amount. This guide covers what goes in, what stays out, and why.
+The modern Singapore resume format is simpler than most people think. It's short and plain, and it leaves out a surprising amount. This guide covers what goes in, what stays out, and why.
 
 ## The short version
 
@@ -39,9 +39,9 @@ The modern Singapore resume is simpler than most people think. It's short and pl
 
 Now the detail.
 
-## Which resume format to use
+## Best resume format for Singapore jobs
 
-There are three common layouts. The first is the safest choice for most Singapore jobs.
+There are three common layouts. The first is the safest resume format for a job application in Singapore, and what most people mean by a Singapore-style resume.
 
 | Format | What it looks like | Best for | Watch out for |
 |---|---|---|---|
@@ -49,7 +49,7 @@ There are three common layouts. The first is the safest choice for most Singapor
 | Skills-based (functional) | Grouped by skill, with a short job list at the end | Rarely the best choice | It's hard to tell what you did where, and it can look as if you're hiding something |
 | Hybrid (combination) | A short skills or projects section first, then reverse-chronological experience | Career switchers, and fresh graduates with strong projects | Keep the skills section short and back it with real examples |
 
-If you're not sure, use reverse-chronological. If you're changing careers, the hybrid lets you lead with relevant projects or training without hiding your work history. Our [career change and other resume examples](/resume-examples) show both. If you're unsure whether a Singapore employer expects a CV or a resume, see [CV vs resume: what is the difference](/blog/cv-vs-resume).
+If you're not sure, use reverse-chronological. To start from a ready-made layout, use one of our [free resume templates for Singapore jobs](/resume-templates). If you're changing careers, the hybrid lets you lead with relevant projects or training without hiding your work history. Our [career change and other resume examples](/resume-examples) show both. If you're unsure whether a Singapore employer expects a CV or a resume, see [CV vs resume: what is the difference](/blog/cv-vs-resume).
 
 ## What to include
 
@@ -190,7 +190,7 @@ That doesn't mean rewriting from scratch every time, and it never means inventin
 
 **Should my resume be a PDF or a Word file?** Either is widely accepted. Use PDF unless the job ad asks for Word, and check that the text copies out of the PDF in the right order.
 
-**What is the best resume format for Singapore jobs?** Reverse-chronological, in a single column, with standard headings: Summary, Experience, Education and Skills. Career switchers can use a hybrid format with a short projects or skills section first.
+**Is there a standard Singapore resume format?** There's no official one, but employers expect the same things: one or two pages, reverse-chronological, a single column with standard headings, and no photo, NRIC or date of birth.
 
 **Do I need a different resume for each job?** Keep one master resume, then adjust the summary, the order of your bullets and the skills section for each job, using the job ad's words where they're true for you.
 

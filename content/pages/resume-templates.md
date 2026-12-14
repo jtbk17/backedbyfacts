@@ -1,12 +1,21 @@
 ---
 title: "4 Free Resume Templates (Word & PDF) | Singapore 2026"
 description: "Download 4 free resume templates in Word and PDF: ATS-friendly, one-page, fresh graduate and career change. Single column, made for Singapore jobs. No sign-up."
-h1: Free resume templates
+h1: Free resume templates for Singapore jobs
 lead: Four free resume templates in Word and PDF, each a clean single-column layout that applicant tracking systems can read. Pick the one that fits where you are in your career.
 path: /resume-templates
 ---
 
-All four are free to download, with no sign-up. Each line in the template tells you what to write there; replace it with your own details and save as a PDF when you're done. They open in Microsoft Word, Google Docs and Pages. Not sure which to pick? Start with the [ATS resume template](/ats-resume-template), which suits most people with some work experience.
+All four are free to download as a Word resume template or a PDF, with no sign-up. Each line in the template tells you what to write there; replace it with your own details and save as a PDF when you're done. They open in Microsoft Word, Google Docs and Pages. Not sure which to pick? Start with the [ATS resume template](/ats-resume-template), which suits most people with some work experience.
+
+## Which template should you use?
+
+| If you are... | Use |
+|---|---|
+| Applying with some work experience | ATS-friendly resume template |
+| Keeping three or more jobs to one page | One-page resume template |
+| Looking for your first job after a degree, diploma or Nitec | Fresh graduate resume template |
+| Moving into a new field | Career change resume template (a hybrid layout) |
 
 ## ATS-friendly resume template
 
@@ -36,7 +45,7 @@ Education comes right after the summary, followed by internships, part-time work
 
 ## Career change resume template
 
-A hybrid layout: relevant projects first, then your work history, with courses and certifications after, so a recruiter sees what you can do in the new field before what you did in the old one.
+A hybrid resume template: relevant projects first, then your work history, with courses and certifications after, so a recruiter sees what you can do in the new field before what you did in the old one.
 
 ![Career change resume template, page 1](/img/templates/career-change-resume-template.png "760x643")
 
@@ -53,6 +62,18 @@ A hybrid layout: relevant projects first, then your work history, with courses a
 Not sure what a recruiter means by "CV"? Here's [CV vs resume: what is the difference](/blog/cv-vs-resume).
 
 Already have a resume? [Edit your resume online](/edit-resume-online) to tailor it to a job, or check it with our [free ATS resume checker](/ats-resume-checker).
+
+Applying with a cover letter as well? Download the matching [free cover letter template](/cover-letter-template).
+
+## Questions
+
+**Are these resume templates really free?** Yes. Every free resume template download here is free, with no sign-up and no watermark.
+
+**Can I download a resume template as a PDF or Word file?** Yes. Each template comes as a Word (.docx) file you can edit and a PDF you can print or check against. Edit the Word file, then save it as a PDF to send.
+
+**Are these templates ATS-friendly?** Yes. All four use one column, standard headings and real text, which applicant tracking systems read in the right order. The [ATS resume template page](/ats-resume-template) explains what that means in detail.
+
+**Can I copy and paste my old resume into a template?** You can, but paste as plain text (in Word, Paste Special, then Unformatted Text) so the old formatting doesn't come with it. Then cut anything that doesn't fit the job you're applying for.
 
 ## Tailor it to each job
 

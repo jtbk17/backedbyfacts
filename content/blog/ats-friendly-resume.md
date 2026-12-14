@@ -4,7 +4,7 @@ description: "What an ATS resume is, the 7 format rules that help tracking syste
 h1: "ATS-friendly resume: what it means and the right format"
 lead: Applicant tracking systems read your resume before a person does. This guide covers what they look for, which formatting trips them up, and how to get yours through cleanly.
 date: 2026-11-29
-updated: 2026-12-05
+updated: 2026-12-14
 author: Backed by Facts
 tags: ATS, Resume format
 cta: Backed by Facts builds a single-column, ATS-friendly resume for each job from your real experience, with every line checked against what you've done.
@@ -13,7 +13,7 @@ cta_link: Build yours free →
 
 "Make sure your resume is ATS-friendly." If you've looked for a job in Singapore recently, someone has probably told you this. Fewer people explain what it actually means.
 
-It's less mysterious than it sounds. And once you understand what the software is doing, most of the advice falls into place. If you just want a layout that already works, download our free [ATS resume template](/ats-resume-template) in Word or PDF, then read on for why it's built that way.
+The ATS-friendly resume meaning is simple: an ATS-friendly (or ATS-compliant) resume is one that this software can read correctly, so your details end up in the right fields. It's less mysterious than it sounds. And once you understand what the software is doing, most of the advice falls into place. If you just want a layout that already works, download our free [ATS resume template](/ats-resume-template) in Word or PDF, then read on for why it's built that way.
 
 ## What is an ATS?
 
@@ -124,6 +124,16 @@ You don't need to build this format from scratch. Our [free ATS resume template 
 - Contact details in the page body, not the document header
 - The employer's own terms, used where they're true for you
 - Passes the copy-paste test
+
+## Questions
+
+**What does ATS-friendly mean?** It means applicant tracking software can read your resume and pull out your name, job titles, employers, dates and skills correctly. In practice that means one column, standard headings and real text.
+
+**Is an ATS-compliant resume the same as an ATS-friendly one?** Yes. Both terms describe the same thing: a resume in an ATS resume format that tracking systems can read without losing or scrambling your details.
+
+**Is a PDF resume ATS-friendly?** Usually, yes. A PDF made from Word or Google Docs has real, selectable text that modern systems read well. A scan or photo of a printed resume is not. Send Word instead if the job ad asks for it.
+
+**Do Singapore employers use an ATS?** Many do, especially larger employers and anyone hiring through a job portal or careers page. You often can't tell in advance, so it's safest to format every resume as if one will read it.
 
 ---
 

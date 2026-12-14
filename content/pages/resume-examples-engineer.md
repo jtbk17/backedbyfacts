@@ -85,12 +85,12 @@ Education. Diploma in Electrical & Electronic Engineering, Singapore Polytechnic
 
 Skills. AutoCAD, ETAP, electrical testing and commissioning
 
-## Tips for engineering resumes
+## Engineering skills and tips for your resume
 
 - Describe projects by type, size and your role. "Worked on a residential project" says little. "Supervised a 12-storey residential block from piling to handover" says a lot.
 - List registrations and licences you actually hold, with the issuing body, under Certifications. In Singapore that might be professional engineer registration with the Professional Engineers Board, or a licence from the Energy Market Authority for electrical work. Leave out anything you're still working towards, or say "in progress" plainly.
 - Show safety and compliance work. Risk assessments, method statements and inspections matter to hiring managers in construction and plant roles.
-- Name the software (AutoCAD, Revit, SolidWorks, ETAP) inside your bullets, not only in a list.
+- Name the software (AutoCAD, Revit, SolidWorks, ETAP) inside your bullets, not only in a list. The same goes for an engineering CV, which in Singapore usually means the same document.
 - Use real numbers: budget, schedule, number of buildings or sites, energy or cost savings, defects found. Say "about" or "projected" when that's what the number is.
 
 ## Related examples

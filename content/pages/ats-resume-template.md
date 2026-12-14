@@ -1,5 +1,5 @@
 ---
-title: "Free ATS Resume Template (Word and PDF) | Singapore"
+title: "Free ATS Resume and CV Template (Word, PDF) | Singapore"
 description: "Free ATS-friendly resume template for Singapore jobs. Download it in Word and PDF: a single-column format that applicant tracking systems can read. No sign-up."
 h1: Free ATS resume template (Word and PDF)
 lead: A clean, single-column resume template that applicant tracking systems can read without trouble. Free to download in Word and PDF, no sign-up needed.
@@ -30,7 +30,7 @@ The sections come in an order that suits most people with work experience:
 
 Want a different order or length? Our other [free resume templates](/resume-templates) include a one-page version, a fresh graduate version with education first, and a career change version.
 
-## ATS resume template example, filled in
+## ATS-friendly resume sample, filled in
 
 This is the same template with a made-up marketing executive's details in place of the guidance. The name, companies and figures are invented.
 
@@ -132,6 +132,12 @@ One page for fresh graduates and most people with a few years' experience; up to
 
 **Is it really free?**
 Yes. No sign-up, no email address, no watermark.
+
+**Which resume template is best for ATS?**
+One with a single column, standard headings such as Experience and Education, real text instead of icons or skill bars, and your contact details in the page body. This template is built that way, and so are our other [free resume templates](/resume-templates).
+
+**Can I use this as an ATS CV template?**
+Yes. In Singapore a CV and a resume are usually the same one- or two-page document, so this works whichever word the job ad uses. Name the file with "CV" if the ad asks for a CV.
 
 ## Want it tailored to each job, automatically?
 

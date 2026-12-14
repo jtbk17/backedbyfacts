@@ -4,7 +4,7 @@ description: "Tailor your resume to each job ad in 7 steps, with a worked exampl
 h1: How to tailor your resume to a job description (without making things up)
 lead: A tailored resume makes it easier to see why you fit the job. But there's a line between tailoring and fiction, and it's easy to cross. This method keeps you on the right side of it.
 date: 2026-11-29
-updated: 2026-12-05
+updated: 2026-12-14
 author: Backed by Facts
 tags: Resume writing, Job applications, ATS
 cta: "Backed by Facts does these steps with you: paste a job ad, and it picks your most relevant experience and checks every line."
@@ -29,7 +29,7 @@ So tailoring does two things. It puts your most relevant experience where people
 
 ## Step 1: Read the job ad properly
 
-Don't skim it. Print it or paste it somewhere and mark it up. You're looking for three things:
+Don't skim it. To align your resume with the job description, you first need to know exactly what it asks for. Print it or paste it somewhere and mark it up. You're looking for three things:
 
 - Must-haves. Usually under "Requirements". These are the skills, tools, qualifications or experience the employer considers essential.
 - Nice-to-haves. Often signalled by "preferred", "a plus", "an advantage" or "good to have".
@@ -39,7 +39,7 @@ Notice the specific words. "Data visualisation" or "dashboards"? "Clients" or "c
 
 ## Step 2: Match each requirement to real evidence
 
-Now go through the list of must-haves, one at a time, and ask a simple question for each: *where have I actually done this?*
+This is the step that makes it a resume based on the job description rather than a generic one, and it works the same way when you tailor your CV. Go through the list of must-haves, one at a time, and ask a simple question for each: *where have I actually done this?*
 
 Write the answer down. A specific job, project or CCA, and what you did there.
 
@@ -152,6 +152,16 @@ Once you have a solid master resume, allow about 15 to 30 minutes to tailor it f
 5. Handle gaps honestly: find real evidence, show the closest skill, or leave it out.
 6. Trim what doesn't fit this job.
 7. Read it against the ad one last time.
+
+## Questions
+
+**How do I match my resume to a job description?** List the job ad's must-haves, find where you've really done each one, move those examples to the top of your resume, and describe them in the ad's words where that's still true.
+
+**Is it OK to copy words from the job description?** Yes, for skills and tools you really have. Using the ad's exact term, such as "stakeholder management", helps a recruiter and an ATS search find it. Copying in skills you don't have is what gets caught in the interview.
+
+**Should I tailor my CV for every job?** Yes, at least the summary, the order of your bullets and your skills list. A few minutes per application is usually enough once you have a strong base resume.
+
+**Can a tool tailor my resume to a job description for me?** Yes. [Backed by Facts](/) builds a tailored resume from your confirmed experience for each job ad you paste in, and checks every line against your facts.
 
 ---
 

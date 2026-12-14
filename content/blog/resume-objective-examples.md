@@ -4,7 +4,7 @@ description: "13 resume objective examples to adapt: internship, first job, care
 h1: Best resume objective statement examples
 lead: A resume objective says what you're aiming for and what you bring to it. It's useful in a few situations, and a summary is better in most others. This guide explains which to use, with examples.
 date: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-14
 author: Backed by Facts
 tags: Resume writing, Fresh graduates, Career change
 cta: Backed by Facts writes the opening lines for each job from your real experience, and flags anything it can't back up.
@@ -22,6 +22,12 @@ These resume objective examples cover the situations where an objective works be
 > Second-year Business Analytics student seeking a data analyst internship. Comfortable with SQL and Python from coursework, and built a dashboard of HDB resale prices as a personal project.
 
 > Civil engineering student (NUS, Year 3) applying for a structural engineering internship. Completed modules in structural analysis and reinforced concrete design; looking to apply them on a real project.
+
+### Student (part-time or holiday job)
+
+> Year 2 Business student at Temasek Polytechnic looking for a part-time retail assistant role on weekends. Bring a year of customer service at a bubble tea shop, where I handled the till and opening checks.
+
+> NTU Year 1 student seeking a holiday job in administration from May to July. Comfortable with Excel and Google Sheets from coursework, and keep the accounts for my hall's welfare committee.
 
 ### First job after graduation
 
@@ -129,6 +135,10 @@ An objective sets up a promise; the rest of the page has to keep it. If your obj
 **What is a good objective for a resume?** One or two lines that name the role you want, give one piece of real evidence such as a degree, project or skill, and say what you'll contribute. "Seeking a challenging role" on its own isn't an objective.
 
 **Should I use a resume objective or a summary?** Use an objective if you have little relevant experience: an internship, first job, scholarship or career change. If you have relevant work experience, a [resume summary](/blog/resume-summary-examples) is usually stronger.
+
+**How do I write a resume objective?** Name the role you want, add one piece of real evidence such as your course, a project or a skill, and say what you'll bring to the job. Keep it to one or two sentences, and rewrite it for each application.
+
+**Can I use one objective for multiple jobs?** Only if the jobs are the same kind of role. An objective that names a specific role is stronger, so change at least the role and the evidence for each application.
 
 **How long should a resume objective be?** One or two sentences, roughly 25 to 50 words.
 

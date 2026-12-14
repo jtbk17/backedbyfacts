@@ -1,7 +1,7 @@
 ---
-title: Resume Examples for Singapore Jobs | Backed by Facts
+title: "Resume Samples and Examples for Singapore Jobs (2026)"
 description: "Professional, ATS-friendly resume examples for Singapore jobs: software, engineering, data, marketing, accounting and career change, with notes on each."
-h1: Resume examples for Singapore jobs
+h1: Resume samples and examples for Singapore jobs
 lead: Professional, ATS-friendly resume examples for common roles in Singapore, from fresh graduates to career switchers, each with notes on what makes it work.
 path: /resume-examples
 ---
@@ -19,7 +19,7 @@ Every person and company in these examples is made up. Use them for the format, 
 | [Data analyst](/resume-examples/data-analyst) | Fresh graduate and career switcher; tools, projects, entry-level tips |
 | [University graduate](/resume-examples/university-graduate) | Business and engineering graduates, and a computing student applying for an internship; GPA scales, honours, projects |
 | [Poly diploma](/resume-examples/poly-diploma) | Business, IT and nursing graduates; GPA, internships, final-year projects, NS |
-| [Marketing](/resume-examples/marketing) | SEO and paid ads, content and social; results with context |
+| [Marketing](/resume-examples/marketing) | SEO and paid ads, content and social, and an entry-level marketing assistant; results with context |
 | [Accounting and finance](/resume-examples/accounting-finance) | Accounts executive, financial analyst, audit associate, bank teller |
 | [Career change](/resume-examples/career-change) | Teacher to data analyst, hospitality to customer success; hybrid layout |
 
@@ -62,12 +62,20 @@ Skills. SAP, Excel, Workplace Safety and Health
 
 Why it works: scale is clear (40 trucks, 60 calls a day); the safety checklist and the WSH certification support each other; an earlier customer service role is cut down to one strong line.
 
-## What good examples have in common
+## What good resume samples have in common
 
 - One column, no photo or NRIC, and standard headings that applicant tracking systems can read.
 - Specific results with honest numbers: "about 35%" when a figure is rounded.
 - Skills that match the experience above them. The main tools also appear in a bullet.
 - The most relevant experience first, for the job being applied to.
+
+## Questions
+
+**What does a good resume look like for Singapore jobs?** One or two pages in a single column, with your name and contact line, a short summary, experience with specific results, education and skills. No photo, NRIC or date of birth.
+
+**Can I copy a resume sample?** Copy the structure, not the words. Recruiters see the same sample lines often, and every claim on your resume should be something you can talk about in an interview.
+
+**Is there a resume sample I can download as a PDF?** Our [free resume templates](/resume-templates) come in Word and PDF, with guidance on every line. Fill one in using the examples on this page as a guide.
 
 ## Make your own
 

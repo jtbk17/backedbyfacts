@@ -17,7 +17,7 @@ home_posts: resume-summary-examples, hobbies-and-interests-in-resume
 <!-- 2026-12-03: home title changed from "Free AI Resume Builder, ATS-Friendly | Backed by Facts" to "Free AI Resume Builder for Singapore Jobs | Backed by Facts" (owner brief, Task 5): leads with the main search term and the market. -->
 
 
-## How to tailor your resume to a job description in 3 steps
+## Tailor your resume to a job description in 3 steps
 
 1. Import your resume once. Upload your PDF or Word resume, or your LinkedIn profile. It becomes a list of facts about your work, and you confirm each one, so nothing is guessed.
 2. Paste the job description, or its link. MyCareersFuture and many company career pages can be read straight from the link.

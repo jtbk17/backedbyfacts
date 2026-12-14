@@ -1,8 +1,8 @@
 ---
-title: "2 Marketing Resume Examples for Singapore Jobs (2026)"
-description: "2 digital marketing resume examples for Singapore jobs: a performance marketer and a content and social marketer, with the results and tools each one shows."
+title: "3 Marketing Resume Examples for Singapore Jobs (2026)"
+description: "3 marketing resume examples for Singapore jobs: a performance marketer, a content and social marketer and an entry-level marketing assistant."
 h1: Marketing resume examples
-lead: Two digital marketing resumes, one focused on SEO and paid ads, one on content and social media, with notes on the numbers and tools that hiring managers look for.
+lead: Three marketing resumes, one focused on SEO and paid ads, one on content and social media and one for an entry-level marketing assistant, with notes on the numbers and tools that hiring managers look for.
 path: /resume-examples/marketing
 parent: /resume-examples
 ---
@@ -67,6 +67,32 @@ Skills. Copywriting, content planning, Instagram, TikTok, Canva, Google Analytic
 
 Why it works: the Instagram result has a starting point and a time frame; the blog bullet is specific about what "ranking" means; the summary gives one headline achievement instead of a list of traits.
 
+## Example 3: marketing assistant (entry level)
+
+Jasmine Koh\
+Singapore · +65 9XXX XXXX · jasmine.koh@example.com
+
+Summary. Mass Communication diploma graduate with a six-month marketing internship and a year of part-time retail work. Ran the internship company's Instagram giveaway that brought in about 900 new followers.
+
+Experience
+
+*Marketing Intern, Kallang Outdoor Gear Pte Ltd, Mar 2025 – Aug 2025*
+
+- Planned and ran an Instagram giveaway that brought in about 900 new followers in two weeks
+- Wrote product descriptions for 40 new items on the online store
+- Compiled a weekly report of social media reach and engagement in Google Sheets
+- Helped set up the company's booth at a 3-day outdoor fair, handing out about 1,500 flyers
+
+*Part-time Retail Assistant, Bugis Book Corner, 2024 – 2025*
+
+- Set up monthly window and table displays for new releases
+
+Education. Diploma in Mass Communication, Ngee Ann Polytechnic, 2025
+
+Skills. Instagram, TikTok, Canva, Google Sheets, copywriting, English and Mandarin
+
+Why it works: the internship is treated like a job, with real results; the weekly report shows comfort with numbers early; the part-time job adds a relevant, visual skill without taking up space.
+
 ## Tips for marketing resumes
 
 - Pick results you can explain. For each number, be ready to say how you measured it and what you did to move it.
@@ -82,4 +108,4 @@ Why it works: the Instagram result has a starting point and a time frame; the bl
 - [Accounting and finance resume examples](/resume-examples/accounting-finance)
 - [Engineering resume examples](/resume-examples/engineer): civil, mechanical and electrical
 
-Get the layout from our [resume templates in Word and PDF](/resume-templates), write a matching [cover letter](/blog/cover-letter-singapore), or build a tailored resume for each job with [Backed by Facts](/app), free.
+Many Singapore job ads ask for a marketing CV rather than a resume; it means the same document. Get the layout from our [resume templates in Word and PDF](/resume-templates), write a matching [cover letter](/blog/cover-letter-singapore), or build a tailored resume for each job with [Backed by Facts](/app), free.

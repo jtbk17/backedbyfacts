@@ -1,13 +1,14 @@
 // One-off: build the free resume templates (public/downloads/) with the app's
 // own export code (public/export.js), so each template matches real downloads
 // exactly. Re-run after changing the text:  node scripts/make-template.mjs
+// To rebuild only some files, name them:  node scripts/make-template.mjs cover-letter-template
 
 import { writeFileSync, mkdirSync } from "node:fs";
 import * as PDFLib from "pdf-lib";
 import * as docx from "docx";
 
 globalThis.window = { PDFLib, docx }; // export.js expects the browser globals
-const { buildPdf, buildDocx } = await import("../public/export.js");
+const { buildPdf, buildDocx, buildCoverLetterPdf, buildCoverLetterDocx } = await import("../public/export.js");
 
 const line = (section, text) => ({ section, kind: "claim", text, status: "valid", fact_ids: [] });
 const header = { name: "Your Full Name", contact: "Singapore · +65 9XXX XXXX · your.name@example.com · linkedin.com/in/yourname" };
@@ -111,9 +112,38 @@ export const TEMPLATES = [
   },
 ];
 
+// The free cover letter template, built with the app's own cover letter export.
+// The date line is a placeholder, so the template never shows a stale date.
+const para = (n, text) => ({ section: `para:${n}`, kind: "claim", text, status: "valid", fact_ids: [] });
+export const LETTERS = [
+  {
+    slug: "cover-letter-template",
+    v: {
+      header, posting: { title: "Cover letter template" },
+      letter: { greeting: "Dear Ms or Mr Surname (or Dear Hiring Manager),", tone: "formal" },
+      lines: [
+        para(1, "Opening: name the job and the company, then give your strongest, most relevant result in one sentence. Example: I'd like to apply for the Operations Executive role at Company Name. In four years at my current company, I cut late deliveries by 18% by re-planning routes with our drivers."),
+        para(2, "Evidence: two or three specific things you've done that match the job ad's main requirements. Say what you did and what changed because of it, and use real numbers only. Don't repeat your resume line by line; add the context a bullet point can't."),
+        para(3, "Why this company: one or two sentences about something specific to them, such as a product, a project or the customers they serve. If you could swap in another company's name and it still made sense, make it more specific."),
+        para(4, "Close: thank them for their time and say you'd welcome the chance to discuss the role. Keep the whole letter to one page, around 150 to 300 words."),
+      ],
+    },
+  },
+];
+const placeholderDate = { toLocaleDateString: () => "Date, e.g. 14 December 2026" };
+
 if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}` || process.argv[1].endsWith("make-template.mjs")) {
   mkdirSync("public/downloads", { recursive: true });
-  for (const t of TEMPLATES) {
+  const only = process.argv.slice(2);
+  const wanted = (t) => !only.length || only.includes(t.slug);
+  for (const t of LETTERS.filter(wanted)) {
+    const pdf = await buildCoverLetterPdf(t.v, placeholderDate);
+    writeFileSync(`public/downloads/${t.slug}.pdf`, Buffer.from(await pdf.blob.arrayBuffer()));
+    const word = await buildCoverLetterDocx(t.v, placeholderDate);
+    writeFileSync(`public/downloads/${t.slug}.docx`, Buffer.from(await word.blob.arrayBuffer()));
+    console.log(`wrote public/downloads/${t.slug}.pdf and .docx`);
+  }
+  for (const t of TEMPLATES.filter(wanted)) {
     const pdf = await buildPdf(t.v, t.layout);
     writeFileSync(`public/downloads/${t.slug}.pdf`, Buffer.from(await pdf.blob.arrayBuffer()));
     const word = await buildDocx(t.v, t.layout);

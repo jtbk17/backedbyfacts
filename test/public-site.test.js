@@ -12,13 +12,13 @@ const config = JSON.parse(readFileSync(new URL("../site.config.json", import.met
 const realFiles = () => ["pages", "blog"].flatMap((d) => readdirSync(new URL(`../content/${d}/`, import.meta.url)).filter((n) => n.endsWith(".md"))
   .map((n) => ({ name: `${d}/${n}`, text: readFileSync(new URL(`../content/${d}/${n}`, import.meta.url), "utf8") })));
 const pageFiles = () => realFiles().filter((f) => f.name.startsWith("pages/"));
-const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-12-12" });
+const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-12-14" });
 const page = (site, path) => site.pages.find((p) => p.path === path);
 
 describe("AT-P.1 pages, sitemap, robots", () => {
   it("every real page has its own title, description, canonical, OG tags; the template isn't published", () => {
     const site = build();
-    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/about", "/ats-resume-checker", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cca-on-resume", "/blog/contract-jobs-on-resume", "/blog/internship-cover-letter", "/blog/internship-resume-singapore", "/blog/ite-graduate-resume", "/blog/personal-details-on-resume-singapore", "/blog/retrenched-resume-singapore", "/blog/skills-for-student-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/hobbies-and-interests-in-resume", "/blog/mid-career-resume-singapore", "/blog/national-service-on-resume", "/blog/part-time-job-on-resume", "/blog/poly-graduate-resume", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/skills-to-put-on-resume", "/blog/tailor-resume-to-job-description", "/blog/tag/ats", "/blog/tag/career-change", "/blog/tag/fresh-graduates", "/blog/tag/job-applications", "/blog/tag/resume-format", "/blog/tag/resume-writing", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/poly-diploma", "/resume-examples/software-engineer", "/resume-examples/university-graduate", "/resume-templates"].sort());
+    expect(site.pages.map((p) => p.path).sort()).toEqual(["/", "/about", "/ats-resume-checker", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cca-on-resume", "/blog/contract-jobs-on-resume", "/blog/internship-cover-letter", "/blog/internship-resume-singapore", "/blog/ite-graduate-resume", "/blog/personal-details-on-resume-singapore", "/blog/retrenched-resume-singapore", "/blog/skills-for-student-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/hobbies-and-interests-in-resume", "/blog/mid-career-resume-singapore", "/blog/national-service-on-resume", "/blog/part-time-job-on-resume", "/blog/poly-graduate-resume", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/skills-to-put-on-resume", "/blog/tailor-resume-to-job-description", "/blog/tag/ats", "/blog/tag/career-change", "/blog/tag/fresh-graduates", "/blog/tag/job-applications", "/blog/tag/resume-format", "/blog/tag/resume-writing", "/cover-letter-template", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/poly-diploma", "/resume-examples/software-engineer", "/resume-examples/university-graduate", "/resume-templates"].sort());
     const titles = new Set();
     for (const p of site.pages) {
       const title = /<title>([^<]+)<\/title>/.exec(p.html)[1];
@@ -71,7 +71,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
   it("sitemap lists exactly the public pages; robots allows them, blocks /api/, points to the sitemap", () => {
     const site = build();
     const locs = [...site.sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    expect(locs).toEqual(["/", "/about", "/ats-resume-checker", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cca-on-resume", "/blog/contract-jobs-on-resume", "/blog/internship-cover-letter", "/blog/internship-resume-singapore", "/blog/ite-graduate-resume", "/blog/personal-details-on-resume-singapore", "/blog/retrenched-resume-singapore", "/blog/skills-for-student-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/hobbies-and-interests-in-resume", "/blog/mid-career-resume-singapore", "/blog/national-service-on-resume", "/blog/part-time-job-on-resume", "/blog/poly-graduate-resume", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/skills-to-put-on-resume", "/blog/tailor-resume-to-job-description", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/poly-diploma", "/resume-examples/software-engineer", "/resume-examples/university-graduate", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p).sort());
+    expect(locs).toEqual(["/", "/about", "/ats-resume-checker", "/ats-resume-template", "/blog", "/blog/ats-friendly-resume", "/blog/cca-on-resume", "/blog/contract-jobs-on-resume", "/blog/internship-cover-letter", "/blog/internship-resume-singapore", "/blog/ite-graduate-resume", "/blog/personal-details-on-resume-singapore", "/blog/retrenched-resume-singapore", "/blog/skills-for-student-resume", "/blog/cover-letter-singapore", "/blog/cv-vs-resume", "/blog/fresh-graduate-resume-singapore", "/blog/hobbies-and-interests-in-resume", "/blog/mid-career-resume-singapore", "/blog/national-service-on-resume", "/blog/part-time-job-on-resume", "/blog/poly-graduate-resume", "/blog/resume-format-singapore", "/blog/resume-objective-examples", "/blog/resume-summary-examples", "/blog/skills-to-put-on-resume", "/blog/tailor-resume-to-job-description", "/cover-letter-template", "/edit-resume-online", "/faq", "/how-it-works", "/privacy", "/resume-examples", "/resume-examples/accounting-finance", "/resume-examples/career-change", "/resume-examples/data-analyst", "/resume-examples/engineer", "/resume-examples/marketing", "/resume-examples/poly-diploma", "/resume-examples/software-engineer", "/resume-examples/university-graduate", "/resume-templates"].map((p) => "https://backedbyfacts.com" + p).sort());
     expect(site.robots).toBe("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://backedbyfacts.com/sitemap.xml\n");
     expect(site.notFound).toContain('<meta name="robots" content="noindex">');
   });
@@ -178,7 +178,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     const site = build();
     const crumbs = [...page(site, "/ats-resume-template").html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
       .map((m) => JSON.parse(m[1])).find((x) => x["@type"] === "BreadcrumbList");
-    expect(crumbs.itemListElement.map((i) => i.name)).toEqual(["Home", "Free resume templates", "Free ATS resume template (Word and PDF)"]);
+    expect(crumbs.itemListElement.map((i) => i.name)).toEqual(["Home", "Free resume templates for Singapore jobs", "Free ATS resume template (Word and PDF)"]);
   });
 
   it("refuses a blog post dated after the build day", () => {
@@ -412,7 +412,7 @@ describe("PageSpeed fixes", () => {
       const sized = /-(480|960)\.webp$/.exec(f);
       images.set(f.slice("../public".length), sized ? Number(sized[1]) : readFileSync(new URL(f.replace(/\.webp$/, ".png"), import.meta.url)).readUInt32BE(16));
     }
-    const site = buildSite({ files: realFiles(), layout, config, today: "2026-12-12", images });
+    const site = buildSite({ files: realFiles(), layout, config, today: "2026-12-14", images });
     const missing = [];
     let pictures = 0;
     for (const p of site.pages) {
@@ -542,11 +542,11 @@ describe("Task 4 (3 Dec 2026): JSON-LD", () => {
   it("FAQPage from a page's own Questions section, word for word; none on pages without one", () => {
     const site = build();
     const faq = ld(site, "/ats-resume-template").find((x) => x["@type"] === "FAQPage");
-    expect(faq.mainEntity.map((q) => q.name)).toEqual(["Will this template get my resume past every ATS?", "Word or PDF?", "Can I use it in Google Docs or Pages?", "How long should my resume be?", "Is it really free?"]);
+    expect(faq.mainEntity.map((q) => q.name)).toEqual(["Will this template get my resume past every ATS?", "Word or PDF?", "Can I use it in Google Docs or Pages?", "How long should my resume be?", "Is it really free?", "Which resume template is best for ATS?", "Can I use this as an ATS CV template?"]);
     expect(faq.mainEntity[4].acceptedAnswer.text).toBe("Yes. No sign-up, no email address, no watermark.");
     expect(ld(site, "/ats-resume-checker").find((x) => x["@type"] === "FAQPage").mainEntity[0].name).toBe("Is it really free?");
     expect(types(site, "/privacy")).not.toContain("FAQPage");
-    expect(types(site, "/blog/ats-friendly-resume")).not.toContain("FAQPage");
+    expect(types(site, "/blog/ats-friendly-resume")).toContain("FAQPage");
     expect(types(site, "/blog/cv-vs-resume")).toContain("FAQPage");
     // A post with a Questions section gets FAQPage too.
     const post = { name: "blog/q.md", text: "---\ntitle: Q title for a test post here\ndescription: About Q, a guide for job seekers in Singapore with practical steps.\ndate: 2026-11-01\n---\n## A\n\nText\n\n## Questions\n\n**Is it free?** Yes.\n\n**Not a question** no.\n" };

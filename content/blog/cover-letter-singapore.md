@@ -1,10 +1,10 @@
 ---
 title: "5 Cover Letter Examples for Singapore Jobs (2026)"
-description: "5 cover letter examples for Singapore jobs: marketing, fresh graduate, career change, finance and a short email version. Plus a 4-part structure to follow."
+description: "How to write a cover letter for a Singapore job application: 5 examples, a copy-and-fill template and the 4-part format employers expect."
 h1: How to write a cover letter in Singapore, with examples
 lead: Many applications in Singapore don't ask for a cover letter. When one is asked for, or when you have a story your resume can't tell, a short, specific letter can tip the balance.
 date: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-14
 author: Backed by Facts
 tags: Job applications, Career change
 cta: Backed by Facts writes a cover letter for a specific job from your real experience, and checks every sentence against your facts.
@@ -36,7 +36,7 @@ Short. Three or four paragraphs, around 150 to 300 words. It should fit comforta
 
 If you're pasting it into an application form or an email, keep it even tighter.
 
-## A simple structure
+## Cover letter format: a simple structure
 
 ### 1. Opening: the job, and why you
 
@@ -55,6 +55,24 @@ One short paragraph on why you want *this* job at *this* organisation. Something
 ### 4. Close
 
 Thank them, say you'd welcome a conversation, and sign off. No need for anything elaborate.
+
+## Cover letter template for Singapore jobs
+
+Copy this into your own document and replace everything in square brackets. Keep the four parts, then cut until it fits on one page. If you'd rather start from a formatted file, download the free [cover letter template in Word or PDF](/cover-letter-template).
+
+> Dear [Ms or Mr Surname, or Hiring Manager],
+>
+> I'd like to apply for the [job title] role at [company]. [One sentence with your strongest, most relevant result, and how it matches what the job ad asks for.]
+>
+> [Evidence: two or three specific things you've done that match the job's main requirements. Say what you did and what changed because of it. Use real numbers only.]
+>
+> [Why this company: one or two sentences about something specific to them, such as a product, a project or the customers they serve.]
+>
+> Thank you for considering my application. I'd welcome the chance to discuss how I could help your team.
+>
+> Yours sincerely,
+> [Your full name]
+> [+65 phone number] · [email]
 
 ## Example cover letter: marketing executive
 
@@ -189,6 +207,8 @@ A good cover letter and a generic resume send mixed signals. The letter says "I'
 **Can the cover letter be the email itself?** Yes. When you apply by email, write the letter in the body of the email and attach your resume as a PDF.
 
 **How long should a cover letter be?** Around 150 to 300 words, on one page. If it runs over a page, cut it.
+
+**Is an application letter the same as a cover letter?** Yes. Singapore job ads use "application letter", "letter of application" and "cover letter" for the same one-page letter that goes with your resume.
 
 **Should I write a cover letter for an internship?** If the application asks for one, yes. Keep it shorter, and lead with your course, a relevant project and why you want this company. Our [internship cover letter guide](/blog/internship-cover-letter) has a full example.
 

@@ -88,7 +88,13 @@ For full career change resumes using the hybrid layout, see the two examples abo
 - Don't relabel your old job. A teacher who used Excel isn't a "data analyst" in that role. Honest framing is more convincing than a stretched title, and it holds up in interviews.
 - Expect questions about the switch. Have a two-sentence answer for "why this change?" ready; your summary is a good starting point.
 
-More on layouts: the hybrid format is compared with the others in our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore).
+Start from the [career change resume template](/resume-templates#career-change-resume-template), which uses the hybrid layout. More on layouts: the hybrid format is compared with the others in our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore).
+
+## Questions
+
+**How do I write a resume for a career shift?** Name the new field in your summary, put relevant projects, courses and volunteer work first, then list your work history with the achievements that transfer. Keep your old job titles as they were.
+
+**Should I use a hybrid resume for a career change?** Usually, yes. A hybrid layout shows a short projects or skills section first, so the recruiter sees what you can do in the new field, then your full work history so nothing looks hidden.
 
 ## Related examples
 

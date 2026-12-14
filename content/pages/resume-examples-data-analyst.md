@@ -75,6 +75,7 @@ Why it works: projects come before experience because they're the strongest evid
 - Projects carry weight at entry level. A good project has real (or realistic public) data, a clear question, and a result you can explain in two sentences.
 - Data analyst vs data scientist: analyst roles stress SQL, spreadsheets, dashboards and communication; scientist roles add statistics, machine learning and coding depth. Use the title that matches what you've actually done.
 - Don't inflate tools. If you've only followed a course in R, leave R out, or list it under "learning".
+- A data analyst CV follows the same rules. In Singapore, job ads use "CV" and "resume" for the same one- or two-page document.
 
 ## Related examples
 

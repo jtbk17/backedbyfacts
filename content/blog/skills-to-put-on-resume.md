@@ -4,7 +4,7 @@ description: "Hard skill examples for 8 fields, from admin and data to healthcar
 h1: Skills to put on a resume
 lead: The best skills to put on your resume are the ones the job asks for and you can back up. This guide shows how to choose them, with examples by field and a way to format the section.
 date: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-14
 author: Backed by Facts
 tags: Resume writing, ATS
 cta: Backed by Facts shows which of a job's skills your experience backs up, and only uses skills from your own list.
@@ -12,6 +12,12 @@ cta_link: See your match free →
 ---
 
 The short answer: put the skills the job ad asks for that you really have, using the ad's own wording. List hard skills (tools, software, languages, certifications) in a short skills section, and show soft skills through your experience bullets instead of listing them. Every skill you list should appear somewhere in your experience too.
+
+## List of skills to put on a resume
+
+![List of skills to put on a resume, in four groups. Digital and office: Microsoft Excel, Google Workspace, PowerPoint, data entry, Canva, Salesforce, HubSpot, scheduling. Technical and analytical: SQL, Python, Power BI, Tableau, Google Analytics, SAP, Xero, AutoCAD, financial reporting, project scheduling. Soft skills: communication, teamwork, leadership, problem-solving, time management, customer service, stakeholder management, adaptability. Languages and certifications: English, Mandarin, Malay, Tamil, first aid or BCLS, WSQ certificates, Google certificates, Class 3 driving licence. Rule of thumb: 6 to 12 skills per resume, each backed up in your experience.](/img/skills-list.png "760x800")
+
+These skill set examples cover most Singapore job ads. Use the list to spot what you already have, then keep only the ones the job asks for and you can prove. The sections below explain how to show each kind.
 
 ## Hard skills vs soft skills
 
@@ -32,7 +38,7 @@ Both matter. But a list of soft skills on its own ("excellent communicator, team
 4. Back each one up. For each skill you list, there should be a bullet in your experience, projects or education that shows you using it.
 5. Change the list for each job. A skills section written once and sent everywhere won't match most ads well. Our guide to [tailoring your resume to a job description](/blog/tailor-resume-to-job-description) walks through this step by step.
 
-## Hard skill examples by field
+## Skills examples by field
 
 These are common examples, not a list to copy. Pick the ones that are true for you and named in the job you're applying for.
 
@@ -72,7 +78,7 @@ You have more skills than you think. Look at:
 - CCAs, volunteering and NS: organising events, managing a budget, leading a team, training others.
 - Courses you've taken on your own: online certificates, or SkillsFuture courses with a certificate you can name.
 
-Then back each skill up with a line from one of those experiences. Our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how, and our list of [skills to put on a resume as a student](/blog/skills-for-student-resume) has examples by course. For CCAs, see [how to list CCAs on your resume](/blog/cca-on-resume).
+Then back each skill up with a line from one of those experiences. Our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) shows how, and our guide to [skills for a student resume](/blog/skills-for-student-resume) has examples by course. For CCAs, see [how to list CCAs on your resume](/blog/cca-on-resume).
 
 ## How to format your skills section
 
@@ -93,6 +99,16 @@ Skills. Tools: Excel (pivot tables, XLOOKUP), SQL, Power BI, SAP · Languages: E
 - Outdated or obvious tools, such as "email" or "internet browsing", unless the ad asks for them.
 - Vague adjectives on their own: "hardworking", "detail-oriented", "motivated". Show these in your bullets instead.
 - Skills unrelated to this job, unless your resume has room to spare.
+
+## Questions
+
+**What skills should I put on my resume?** The skills the job ad asks for that you really have, in the ad's own wording. List hard skills such as tools, software and languages in a skills section, and show soft skills through your experience bullets.
+
+**What are examples of skills?** Hard skills include Microsoft Excel, SQL, SAP, AutoCAD and languages such as Mandarin. Soft skills include communication, teamwork, leadership and problem-solving. The list near the top of this guide groups common ones by type.
+
+**What is a skill set?** Your skill set is the mix of hard and soft skills you bring to a job. On a resume, it's the six to twelve skills most relevant to the role, each backed up somewhere in your experience.
+
+**How do I describe my skills on a resume?** Be specific and give proof. Write "Excel (pivot tables, XLOOKUP)" instead of "computer skills", and show soft skills with a result, such as "Trained 4 new staff on the till and stock system".
 
 ## Make your skills match your experience
 
