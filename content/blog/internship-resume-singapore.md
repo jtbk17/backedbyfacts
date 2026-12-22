@@ -150,4 +150,4 @@ If the application asks for a cover letter too, see our guide to [writing an int
 
 ---
 
-*Backed by Facts builds an internship resume from your real projects and activities, tailored to each role, and checks every line against what you've actually done. [Try it free](/app).*
+*Backed by Facts builds an internship resume from your real projects and activities, tailored to each role, and checks every line against the facts you've confirmed. [Try it free](/app).*

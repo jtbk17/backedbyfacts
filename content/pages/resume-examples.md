@@ -1,8 +1,8 @@
 ---
 title: "Resume Samples and Examples for Singapore Jobs (2026)"
-description: "Professional, ATS-friendly resume examples for Singapore jobs: software, engineering, data, marketing, accounting and career change, with notes on each."
+description: "ATS-friendly resume examples for Singapore jobs: software, engineering, data, marketing, accounting and career change, with notes on each."
 h1: Resume samples and examples for Singapore jobs
-lead: Professional, ATS-friendly resume examples for common roles in Singapore, from fresh graduates to career switchers, each with notes on what makes it work.
+lead: ATS-friendly resume examples for common roles in Singapore, from fresh graduates to career switchers, each with notes on what makes it work.
 path: /resume-examples
 ---
 
@@ -73,7 +73,7 @@ Why it works: scale is clear (40 trucks, 60 calls a day); the safety checklist a
 
 **What does a good resume look like for Singapore jobs?** One or two pages in a single column, with your name and contact line, a short summary, experience with specific results, education and skills. No photo, NRIC or date of birth.
 
-**Can I copy a resume sample?** Copy the structure, not the words. Recruiters see the same sample lines often, and every claim on your resume should be something you can talk about in an interview.
+**Can I copy a resume sample?** Copy the structure, not the words. Every claim on your resume should be something you can talk about in an interview.
 
 **Is there a resume sample I can download as a PDF?** Our [free resume templates](/resume-templates) come in Word and PDF, with guidance on every line. Fill one in using the examples on this page as a guide.
 
@@ -87,6 +87,6 @@ Use these as a guide, not as text to copy. The strongest resume is built from wh
 - Starting out? Follow the [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore)
 - Browse all our [resume guides and articles](/blog)
 
-Or let Backed by Facts do the heavy lifting: import your resume once, paste a job ad, and get a tailored, ATS-friendly resume, with every line checked against what you've actually done.
+Or let Backed by Facts do the heavy lifting: import your resume once, paste a job ad, and get a tailored, ATS-friendly resume, with every line checked against the facts you've confirmed.
 
 [Build your resume free →](/app)

@@ -104,4 +104,4 @@ For more on writing a first resume, see our [fresh graduate resume guide](/blog/
 
 ---
 
-*Backed by Facts turns your ITE course, internship and part-time work into a resume tailored to each job, with every line checked against what you've actually done. [Try it free](/app).*
+*Backed by Facts turns your ITE course, internship and part-time work into a resume tailored to each job, with every line checked against the facts you've confirmed. [Try it free](/app).*

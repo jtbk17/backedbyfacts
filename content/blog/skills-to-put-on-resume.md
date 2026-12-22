@@ -17,7 +17,7 @@ The short answer: put the skills the job ad asks for that you really have, using
 
 ![List of skills to put on a resume, in four groups. Digital and office: Microsoft Excel, Google Workspace, PowerPoint, data entry, Canva, Salesforce, HubSpot, scheduling. Technical and analytical: SQL, Python, Power BI, Tableau, Google Analytics, SAP, Xero, AutoCAD, financial reporting, project scheduling. Soft skills: communication, teamwork, leadership, problem-solving, time management, customer service, stakeholder management, adaptability. Languages and certifications: English, Mandarin, Malay, Tamil, first aid or BCLS, WSQ certificates, Google certificates, Class 3 driving licence. Rule of thumb: 6 to 12 skills per resume, each backed up in your experience.](/img/skills-list.png "760x800")
 
-These skill set examples cover most Singapore job ads. Use the list to spot what you already have, then keep only the ones the job asks for and you can prove. The sections below explain how to show each kind.
+These skill set examples cover common office, technical, people and language skills. Use the list to spot what you already have, then keep only the ones the job asks for and you can prove. The sections below explain how to show each kind.
 
 ## Hard skills vs soft skills
 

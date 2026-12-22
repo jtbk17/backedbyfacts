@@ -14,7 +14,7 @@ That is why a resume written for one specific job makes your fit easier to see t
 
 ## Doing it by hand doesn't scale
 
-You've probably been told to [tailor their resume to each job description](/blog/tailor-resume-to-job-description). Doing it for every application takes time. Each job means rereading the description, picking out the keywords, deciding which experience to lead with and rewording bullet points without overstating anything.
+You've probably been told to [tailor your resume to each job description](/blog/tailor-resume-to-job-description). Doing it for every application takes time. Each job means rereading the description, picking out the keywords, deciding which experience to lead with and rewording bullet points without overstating anything.
 
 Do that for twenty applications and it becomes a second job. It's tempting to send the same resume everywhere.
 

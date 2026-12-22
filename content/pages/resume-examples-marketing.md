@@ -2,7 +2,7 @@
 title: "3 Marketing Resume Examples for Singapore Jobs (2026)"
 description: "3 marketing resume examples for Singapore jobs: a performance marketer, a content and social marketer and an entry-level marketing assistant."
 h1: Marketing resume examples
-lead: Three marketing resumes, one focused on SEO and paid ads, one on content and social media and one for an entry-level marketing assistant, with notes on the numbers and tools that hiring managers look for.
+lead: Three marketing resumes, one focused on SEO and paid ads, one on content and social media and one for an entry-level marketing assistant, with notes on the numbers and tools to show.
 path: /resume-examples/marketing
 parent: /resume-examples
 ---
@@ -39,7 +39,7 @@ Education. Diploma in Business Studies, Ngee Ann Polytechnic, 2021
 
 Skills. SEO, Google Analytics, Meta Ads, Mailchimp, Canva
 
-Why it works: the summary leads with the two results a marketing manager cares about most; the budget shows trust and scale; every tool listed is used in a bullet.
+Why it works: the summary leads with a growth result and the budget he manages; the budget shows trust and scale; every tool listed is used in a bullet.
 
 ## Example 2: content and social media marketer
 

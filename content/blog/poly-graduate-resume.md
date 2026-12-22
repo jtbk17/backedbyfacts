@@ -24,7 +24,7 @@ Use the full course name exactly as it appears on your certificate, followed by 
 
 Write the polytechnic's name in full: Singapore Polytechnic, Ngee Ann Polytechnic, Temasek Polytechnic, Nanyang Polytechnic or Republic Polytechnic. A recruiter from overseas or an applicant tracking system may not recognise "NP" or "TP". Copy the course name from your certificate, since course names change.
 
-Poly GPAs are out of 4.0. Include yours if it's 3.5 or above, or if the job ad asks for it, and write it as "GPA 3.7 / 4.0" on the same line or the line below. Add any Director's List, course medals or scholarships there too. If your GPA is lower, leave it off and let your internship and project carry the page.
+Poly GPAs are out of 4.0. We suggest including yours if it's 3.5 or above, or if the job ad asks for it. Write it as "GPA 3.7 / 4.0" on the same line or the line below. Add any Director's List, course medals or scholarships there too. If your GPA is lower, leave it off and let your internship and project carry the page.
 
 If you came to poly from ITE, list your Nitec or Higher Nitec on the line below. Our [ITE graduate resume guide](/blog/ite-graduate-resume) shows how to write it.
 
@@ -136,4 +136,4 @@ Poly graduates often apply for executive, technician and trainee roles at the sa
 
 ---
 
-*Backed by Facts turns your diploma, internship and final-year project into a resume tailored to each job, with every line checked against what you've actually done. [Try it free](/app).*
+*Backed by Facts turns your diploma, internship and final-year project into a resume tailored to each job, with every line checked against the facts you've confirmed. [Try it free](/app).*

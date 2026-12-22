@@ -1,6 +1,6 @@
 ---
 title: "How to Write a Resume in Singapore: Format + 8 Steps"
-description: "Write a resume for Singapore jobs in 8 steps: the format employers expect, fonts and length, and 7 things to leave off, like your photo and NRIC."
+description: "Write a resume for Singapore jobs in 8 steps: the format to use, fonts and length, and 7 things to leave off, like your photo and NRIC."
 h1: How to write a resume for Singapore jobs
 lead: The steps to write one, which layout to use, which fonts and sizes, how long it should be, and what to leave off. With links to the official guidance behind the photo, NRIC and age advice.
 date: 2026-11-29
@@ -13,11 +13,9 @@ cta_link: Build yours free →
 
 The short answer: to write a resume for most Singapore jobs, use a one- or two-page reverse-chronological resume (latest job first) in a single column, with a clear font at 10 to 11 points and standard headings. Leave off your photo, NRIC number, age and marital status. Fresh graduates should aim for one page.
 
-Ask five people how a Singapore resume should look and you'll get five answers. An uncle remembers attaching a passport photo. A friend swears by a two-column template full of icons. A recruiter on LinkedIn says one page, no exceptions.
+Singapore has no official resume format. There is official guidance on what employers should ask you for, though. TAFEP tells employers to [remove fields for age, race, religion, marital status and photographs](https://www.tal.sg/tafep/employment-practices/recruitment/preparing-job-application-forms) from job application forms. That's why this guide leaves them off your resume.
 
-Most of that advice is out of date. Some of it was never right.
-
-The modern Singapore resume format is simpler than most people think. It's short and plain, and it leaves out a surprising amount. This guide covers what goes in, what stays out, and why.
+The advice on length, fonts and layout is ours, and we explain the reason for each choice. This guide covers what goes in, what stays out, and why.
 
 ## The short version
 
@@ -143,7 +141,7 @@ Good formatting is mostly invisible. The reader should notice your experience, n
 
 - Font: one clean, common font throughout. Arial, Calibri and Georgia all work well; they come with Windows, so your resume should look the same on most recruiters' screens as on yours. Avoid decorative or handwriting-style fonts.
 - Sizes: body text at 10 to 11 points, your name at 16 to 20, and section headings at 11 to 12 in bold. Going below 10 to squeeze more in makes the page harder to read, not more impressive.
-- Margins: about 1.5 to 2 cm on each side. Squeezing them smaller to fit more in makes the page look crowded, and recruiters notice.
+- Margins: about 1.5 to 2 cm on each side. Squeezing them smaller to fit more in makes the page look crowded.
 - Spacing: a small gap between sections and between jobs, so the eye can find its way. Don't double-space everything.
 - Bullets: simple round bullets. Keep each one to one or two lines.
 - Dates: right-aligned on the same line as the job title, in one consistent style (*Mar 2022 – Present*).
@@ -190,10 +188,10 @@ That doesn't mean rewriting from scratch every time, and it never means inventin
 
 **Should my resume be a PDF or a Word file?** Either is widely accepted. Use PDF unless the job ad asks for Word, and check that the text copies out of the PDF in the right order.
 
-**Is there a standard Singapore resume format?** There's no official one, but employers expect the same things: one or two pages, reverse-chronological, a single column with standard headings, and no photo, NRIC or date of birth.
+**Is there a standard Singapore resume format?** No, there's no official format. We recommend one or two pages, latest job first, in a single column with standard headings. Leave out your photo, NRIC number and date of birth, in line with TAFEP's guidance to employers on application forms.
 
 **Do I need a different resume for each job?** Keep one master resume, then adjust the summary, the order of your bullets and the skills section for each job, using the job ad's words where they're true for you.
 
 ---
 
-*Backed by Facts builds Singapore-format resumes like this from your own experience, and checks every line against what you've actually done. [Try it free](/app).*
+*Backed by Facts builds Singapore-format resumes like this from your own experience, and checks every line against the facts you've confirmed. [Try it free](/app).*

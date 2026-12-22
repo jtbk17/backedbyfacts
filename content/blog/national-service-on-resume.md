@@ -2,7 +2,7 @@
 title: "National Service on Your Resume: Guide for NSFs"
 description: "How to put National Service on your resume in Singapore: where it goes, how to format rank and vocation, and before and after bullets for common NS roles."
 h1: How to put National Service on your resume
-lead: Two years of NS is real work experience, but most first resumes after ORD bury it in one line of acronyms. This guide shows how to write it so a civilian employer understands what you did.
+lead: Two years of NS is real work experience, but a line of acronyms won't tell a civilian employer what you did. This guide shows how to write it in plain English.
 date: 2026-12-12
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
@@ -30,7 +30,7 @@ Lead with your appointment or vocation, because that's the job. Write the rank i
 
 ## Translate the jargon
 
-This is where most NS entries fail. Read each bullet as someone who never served would, and replace anything that needs explaining. All examples below are made up, so use your own numbers.
+Read each bullet as someone who never served would, and replace anything that needs explaining. All examples below are made up, so use your own numbers.
 
 Section commander
 
@@ -115,7 +115,7 @@ You can also apply for internships or contract roles between ORD and university.
 
 After full-time NS, you become an Operationally Ready National Serviceman (NSman). The training cycle is typically 10 years ([OneNS](https://www.ns.gov.sg/web/profiles/nsman/orns/overview-of-orns)), and you may be called up for up to 40 days of activities a year ([MINDEF](https://ask.gov.sg/mindef/questions/cmh4fdaro01onuk1b7yi025tg)). Under the Enlistment Act, employers must grant leave for these call-ups and can't dismiss or disadvantage you for them ([MINDEF employer handbook](https://file.go.gov.sg/nsemployerhandbook2024.pdf)). The same handbook says NSmen are notified 6 months ahead for training of 7 days or more, and 3 months ahead for shorter sessions.
 
-You don't need to mention reservist on the resume, because Singapore employers expect it. If you have an ICT soon after your start date, tell the employer the dates once you have an offer.
+You don't need to mention reservist on the resume. Whether you have reservist duties says nothing about how well you can do the job. If you have an ICT soon after your start date, tell the employer the dates once you have an offer.
 
 ## NS between poly and university
 
@@ -129,7 +129,7 @@ For each application, keep the two or three NS bullets that match the role. A lo
 
 ## Questions
 
-**Should I put National Service on my resume?** Yes. It's full-time work with real responsibility, and Singapore employers expect to see it. List it under Experience with your role, rank, service and dates.
+**Should I put National Service on my resume?** Yes. It's full-time work with real responsibility, and it explains what you did in those two years. List it under Experience with your role, rank, service and dates.
 
 **How do I write NS on my resume?** Write your appointment or vocation first, then your rank, then the service: "Storeman, Corporal (CPL) · Singapore Armed Forces · Jan 2025 to Dec 2026". Add two or three bullets in plain English about what you were responsible for.
 
@@ -143,4 +143,4 @@ For each application, keep the two or three NS bullets that match the role. A lo
 
 ---
 
-*Backed by Facts turns your NS role, studies and part-time work into a resume tailored to each job, with every line checked against what you've actually done. [Try it free](/app).*
+*Backed by Facts turns your NS role, studies and part-time work into a resume tailored to each job, with every line checked against the facts you've confirmed. [Try it free](/app).*

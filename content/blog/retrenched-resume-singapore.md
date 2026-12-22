@@ -2,11 +2,11 @@
 title: "Retrenched? How to Show It on Your Resume (Singapore)"
 description: "How to handle a retrenchment on your resume in Singapore: what to write, how to explain the gap, what to say in interviews, and the support available."
 h1: How to show a retrenchment on your resume
-lead: Retrenchment is about the company, not your performance, and Singapore employers know it. This guide covers what to put on your resume, what to leave for the interview, and how to handle the gap while you look.
+lead: Retrenchment is about the company, not your performance. This guide covers what to put on your resume, what to leave for the interview, and how to handle the gap while you look.
 date: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Career change
-cta: Backed by Facts rebuilds your resume around your strongest results and tailors it to each job, with every line checked against your real experience.
+cta: Backed by Facts rebuilds your resume around your strongest results and tailors it to each job, with every line checked against the facts you've confirmed.
 cta_link: Build yours free →
 ---
 
@@ -62,7 +62,7 @@ A retrenchment is a good moment to look at the whole resume again:
 
 ## Support while you look
 
-If you're a Singapore Citizen or PR, the SkillsFuture Jobseeker Support scheme offers up to $6,000 over six months to eligible people who lost their job involuntarily, including through retrenchment. You need to be 21 or older, have earned an average of $5,000 a month or less over the past 12 months, and have worked at least six of those months in Singapore, among other criteria. Check the official page before you apply ([SkillsFuture Jobseeker Support](https://www.swda.gov.sg/home/individuals/funding-training-allowance/jobseeker-support)).
+If you're a Singapore Citizen or PR, the SkillsFuture Jobseeker Support scheme offers up to $6,000 over six months to eligible people who lost their job involuntarily, including through retrenchment. You need to be 21 or older, have earned an average of $5,000 a month or less over the past 12 months, and have worked at least six of those months in Singapore, among other criteria. The money isn't automatic: once you're approved, you earn points for job search activities such as career coaching or sending applications, and you're paid for each month in which you reach the minimum points. Check the official page before you apply ([SkillsFuture Jobseeker Support](https://www.swda.gov.sg/home/individuals/funding-training-allowance/jobseeker-support)).
 
 MyCareersFuture lists jobs from Singapore employers, along with free career resources.
 

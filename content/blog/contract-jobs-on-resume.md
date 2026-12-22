@@ -2,7 +2,7 @@
 title: "How to List Contract and Agency Jobs on Your Resume"
 description: "How to list contract, temp and agency jobs on your resume in Singapore: which company to name, how to show renewals, and how to group short contracts."
 h1: How to list contract and agency jobs on your resume
-lead: Contract and agency work is common in Singapore, from temp admin roles to multi-year outsourced IT contracts. Listed badly, it looks like job-hopping. Listed well, it shows range.
+lead: Contract and agency work ranges from temp admin roles to multi-year outsourced IT contracts. Listed badly, it looks like job-hopping. Listed well, it shows range.
 date: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Resume format
@@ -98,4 +98,4 @@ For short-term jobs held alongside studies, see our guide to [listing part-time 
 
 ---
 
-*Backed by Facts lays out contract, agency and permanent roles clearly, picks the bullets that match each job, and checks every line against what you've done. [Try it free](/app).*
+*Backed by Facts lays out contract, agency and permanent roles clearly, picks the bullets that match each job, and checks every line against the facts you've confirmed. [Try it free](/app).*

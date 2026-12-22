@@ -7,7 +7,7 @@ date: 2026-11-29
 updated: 2026-12-14
 author: Backed by Facts
 tags: ATS, Resume format
-cta: Backed by Facts builds a single-column, ATS-friendly resume for each job from your real experience, with every line checked against what you've done.
+cta: Backed by Facts builds a single-column, ATS-friendly resume for each job from your real experience, with every line checked against the facts you've confirmed.
 cta_link: Build yours free →
 ---
 
@@ -54,11 +54,11 @@ Anything inside an image is invisible to most ATS software. That includes your n
 
 ### 4. No tables or text boxes for important content
 
-Some systems skip text inside tables and text boxes, or read it in an odd order. If your work history sits inside a table, it may come out scrambled.
+Some systems skip text inside tables and text boxes, or read it in an odd order. If your work history sits inside a table, it may come out scrambled. Workable, which makes an ATS, says tables and columns can split words onto different lines and [advises against using them](https://resources.workable.com/stories-and-insights/how-ATS-reads-resumes).
 
 ### 5. Common fonts and a sensible file
 
-Stick to widely available fonts such as Arial or Calibri. Save your resume as a PDF or Word file, whichever the job ad asks for. Both are fine for modern systems. Avoid uploading scans or photos of a printed resume.
+Stick to widely available fonts such as Arial or Calibri. Save your resume as a PDF or Word file, whichever the job ad asks for. Both are widely accepted, though some ATS makers, including Workable, prefer Word. Avoid uploading scans or photos of a printed resume.
 
 ### 6. Dates in a consistent format
 
@@ -131,10 +131,10 @@ You don't need to build this format from scratch. Our [free ATS resume template 
 
 **Is an ATS-compliant resume the same as an ATS-friendly one?** Yes. Both terms describe the same thing: a resume in an ATS resume format that tracking systems can read without losing or scrambling your details.
 
-**Is a PDF resume ATS-friendly?** Usually, yes. A PDF made from Word or Google Docs has real, selectable text that modern systems read well. A scan or photo of a printed resume is not. Send Word instead if the job ad asks for it.
+**Is a PDF resume ATS-friendly?** Usually, yes. A PDF made from Word or Google Docs has real, selectable text that many systems can read. A scan or photo of a printed resume is not. Send Word instead if the job ad asks for it.
 
 **Do Singapore employers use an ATS?** Many do, especially larger employers and anyone hiring through a job portal or careers page. You often can't tell in advance, so it's safest to format every resume as if one will read it.
 
 ---
 
-*Backed by Facts creates single-column, ATS-friendly resumes, tailored to each job description, and checks every line against your real experience. [Try it free](/app).*
+*Backed by Facts creates single-column, ATS-friendly resumes, tailored to each job description, and checks every line against the facts you've confirmed. [Try it free](/app).*

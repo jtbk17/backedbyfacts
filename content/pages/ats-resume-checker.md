@@ -55,6 +55,6 @@ An applicant tracking system (ATS) is the software many employers use to collect
 
 **Do you keep my resume?** No. It never leaves your device, so there's nothing for us to keep.
 
-**What should I do after checking?** Fix anything marked, then tailor your resume for each job. [See how Backed by Facts works](/how-it-works): it picks your most relevant experience and checks every line against your facts. It's free.
+**What should I do after checking?** Fix anything marked, then tailor your resume for each job. [See how Backed by Facts works](/how-it-works): it picks your most relevant experience and checks every line against your facts. It's free while we launch, with up to 5 tailored resumes a day.
 
 For answers to common questions, see our [resume and ATS FAQ](/faq).

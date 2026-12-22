@@ -105,7 +105,7 @@ Skills like software and languages belong in your Skills section instead. See [s
 
 **Should I put hobbies and interests on my resume or CV?** Only if you have space and they show something the rest of the page doesn't, such as leadership, commitment or a skill. If your resume is already full of relevant experience, leave them out.
 
-**What is the difference between hobbies and interests on a resume?** Hobbies are things you do, such as football or photography. Interests can also be things you follow or care about, such as your industry or a cause. Most resumes put both under one heading, Interests.
+**What is the difference between hobbies and interests on a resume?** Hobbies are things you do, such as football or photography. Interests can also be things you follow or care about, such as your industry or a cause. You can put both under one heading, Interests.
 
 **What does "area of interest" mean on a CV?** It usually means the field or type of role you want to work in, such as "data analytics" or "supply chain", not your hobbies. Some application forms ask for it separately; answer with the work you're aiming for.
 

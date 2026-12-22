@@ -2,7 +2,7 @@
 title: "How to List CCAs on Your Resume (With Examples)"
 description: "How to put CCAs on your resume in Singapore: which ones to include, where the section goes, and before and after bullets for leadership and member roles."
 h1: How to list CCAs on your resume
-lead: CCAs are often the best evidence a student has of leadership, teamwork and commitment. Most resumes waste them on a one-line list. This guide shows how to turn them into bullets an employer will read.
+lead: CCAs can be a student's best evidence of leadership, teamwork and commitment, but a one-line list doesn't show it. This guide shows how to turn them into bullets an employer will read.
 date: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
@@ -80,7 +80,7 @@ Community service and volunteering can sit in the same section, or in a separate
 
 ## Secondary school CCAs: keep or cut?
 
-Keep them while you're in poly, JC or university, especially for internships, if they show leadership or a long commitment. Once you have tertiary-level CCAs or work experience, swap them out. Most employers don't need to see secondary school activities once you've graduated.
+Keep them while you're in poly, JC or university, especially for internships, if they show leadership or a long commitment. Once you have tertiary-level CCAs or work experience, swap them out. Secondary school activities add little once you've graduated.
 
 ## Connect CCAs to the job
 
@@ -102,4 +102,4 @@ For the rest of a student resume, see our [internship resume guide](/blog/intern
 
 ---
 
-*Backed by Facts turns your CCAs, projects and part-time work into resume bullets tailored to each job, and checks every line against what you've actually done. [Try it free](/app).*
+*Backed by Facts turns your CCAs, projects and part-time work into resume bullets tailored to each job, and checks every line against the facts you've confirmed. [Try it free](/app).*

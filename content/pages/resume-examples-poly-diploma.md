@@ -120,10 +120,10 @@ Why it works: for nursing, clinical attachments are the experience, so they get 
 ## Tips for poly diploma resumes
 
 - Write the full diploma name. "Diploma in Business Administration, Singapore Polytechnic" tells the reader more than "Business diploma, SP", and a search for the full course name will find it.
-- Show your GPA out of 4.0. Include it if it's 3.5 or above, or if the job asks for it, and write it as "GPA 3.7/4.0" so nobody has to guess the scale.
+- Show your GPA out of 4.0. We suggest including it if it's 3.5 or above, or if the job asks for it. Write it as "GPA 3.7/4.0" so nobody has to guess the scale.
 - Treat your internship as a job. Give it a job title, the company name and dates, and put it under Experience with bullets about what you did.
 - Give your final-year project its own entry. Say what you built or studied, who it was for and what your part was if you worked in a team.
-- O Levels are optional. Once you have a diploma, most employers don't need your O Level results. Add them only if the job ad asks.
+- O Levels are optional. Your diploma is the more recent and relevant qualification, so add O Level results only if the job ad asks.
 - Leave off your photo and NRIC number. Our guide to [personal details on a Singapore resume](/blog/personal-details-on-resume-singapore) explains why.
 - Keep it to one page. A diploma, an internship, a project and some part-time work fit comfortably. Cut older or unrelated jobs before you shrink the font.
 

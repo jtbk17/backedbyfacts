@@ -8,7 +8,7 @@ path: /edit-resume-online
 
 The short answer: upload your resume as a PDF or Word file, review the facts we read from it, and build an edited version that you can change line by line and download as Word or PDF. Downloading is free; tailoring a new version for a job is limited to 5 a day.
 
-One thing to know up front: Backed by Facts doesn't change your original file in place. It reads your resume into a list of facts that you check, then builds new, clean versions from them. That's what lets every line be checked against what you've actually done.
+One thing to know up front: Backed by Facts doesn't change your original file in place. It reads your resume into a list of facts that you check, then builds new, clean versions from them. That's what lets every line be checked against the facts you've confirmed.
 
 ## 1. Upload your resume
 
@@ -36,7 +36,7 @@ You can also:
 
 ## 4. Download as Word or PDF
 
-Download your resume as a Word (.docx) or PDF file, free. Both are single-column with real, selectable text, so applicant tracking systems can read them. There's no watermark.
+Download your resume as a Word (.docx) or PDF file, free. Both are single-column with real, selectable text, which avoids layout problems that commonly trip up applicant tracking systems. There's no watermark.
 
 ## Update an old resume
 
@@ -52,7 +52,7 @@ Then paste a job ad to build a fresh version, and download it as a soft copy in 
 ## What you can't do here (yet)
 
 - Edit the original file's design. You get a clean new layout, not your old template with changes.
-- Choose from dozens of designs. There are two layouts, both built to be read reliably by screening software.
+- Choose from dozens of designs. There are two layouts, both built to be easy for screening software to read.
 
 If you'd rather edit a template by hand in Word or Google Docs, download one of our [resume templates in Word and PDF](/resume-templates) instead.
 
