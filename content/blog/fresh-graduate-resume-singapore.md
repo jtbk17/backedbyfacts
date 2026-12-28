@@ -7,13 +7,13 @@ date: 2026-11-29
 updated: 2026-12-11
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
-cta: Turn your internships, projects and CCAs into a resume tailored to each job, with every line checked against what you've actually done.
+cta: Turn your internships, projects and CCAs into a resume tailored to each job, with every line checked against the facts you've confirmed.
 cta_link: Start free →
 ---
 
-Writing your first proper resume is strange. You've spent years doing things. Modules, internships, a CCA you actually cared about, maybe NS. And now you have to squeeze it all onto one page that a stranger will skim in under a minute.
+Writing your first proper resume is strange. You've spent years doing things. Modules, internships, a CCA you actually cared about, maybe NS. And now you have to squeeze it all onto one page that a stranger will skim.
 
-Most fresh grads make the same mistake. They describe what they were *responsible for* instead of what they *did*. The page fills up, but it doesn't say much.
+A common mistake is to describe what you were *responsible for* instead of what you *did*. The page fills up, but it doesn't say much.
 
 This guide walks through it section by section. By the end you should have a one-page resume that's specific, honest, and built around the job you want.
 
@@ -75,7 +75,7 @@ If you studied at ITE, our [ITE graduate resume guide](/blog/ite-graduate-resume
 
 ## Step 5: Experience: internships, part-time work and NS
 
-This is where most fresh grad resumes fall flat. Use this formula: action + what you did + result.
+This is the easiest section to fill with vague duties. Use this formula: action + what you did + result.
 
 Take an internship bullet:
 

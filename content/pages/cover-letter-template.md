@@ -80,6 +80,6 @@ Only sometimes. Write one when the job ad asks for it, when you're changing care
 
 ## Want it written for each job?
 
-Backed by Facts writes a cover letter for a specific job from your real experience, checks every sentence against your facts, and downloads it in this same layout as Word or PDF. It's free.
+Backed by Facts writes a cover letter for a specific job from your real experience, checks every sentence against your facts, and downloads it in this same layout as Word or PDF. It's free while we launch, with up to 5 cover letters a day.
 
 [Write your cover letter free →](/app)

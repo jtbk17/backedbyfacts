@@ -8,7 +8,7 @@ schema: faq
 
 ## Is Backed by Facts free?
 
-Yes. It's free while we're launching: no credit card and no trial that runs out. There's a daily limit on tailored resumes, and places are limited while we launch.
+Yes. It's free while we're launching: no credit card and no trial that runs out. You can make up to 5 tailored resumes a day, and places are limited while we launch.
 
 ## Will the AI make things up on my resume?
 
@@ -48,7 +48,7 @@ Yes. Tap any line to edit it, link a different fact, use your original wording, 
 
 ## What file formats can I download?
 
-PDF and Word (.docx), in a Classic or Compact layout. Both are single-column and easy for applicant tracking systems (ATS) to read.
+PDF and Word (.docx), in a Classic or Compact layout. Both are single-column and built to be easy for applicant tracking systems (ATS) to read.
 
 ## Does it follow Singapore resume conventions?
 

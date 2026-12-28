@@ -79,7 +79,7 @@ Some employers worry that experienced candidates won't keep up with current tool
 
 ## Re-employment, contract and part-time roles
 
-From 1 July 2026, Singapore's retirement age is 64 and the re-employment age is 69. Employers must offer re-employment to eligible employees up to 69 ([Allen & Gledhill](https://www.allenandgledhill.com/sg/publication/articles/32838/retirement-and-re-employment-ages-to-be-raised-to-64-and-69-from-1-july-2026)).
+Since 1 July 2026, Singapore's minimum retirement age has been 64 ([MOM](https://www.mom.gov.sg/employment-practices/retirement)). Employers must offer re-employment to eligible employees up to age 69 ([MOM](https://www.mom.gov.sg/employment-practices/re-employment)).
 
 You don't need to mention any of this on a resume. If you were re-employed by the same company after retirement age, list it as a continuation of the role, with whatever changed in scope:
 
@@ -105,4 +105,4 @@ If you're job hunting after a retrenchment, our [retrenchment resume guide for S
 
 ---
 
-*Backed by Facts builds Singapore-format resumes from your own experience, picks what matches each job, and checks every line against what you've actually done. [Try it free](/app).*
+*Backed by Facts builds Singapore-format resumes from your own experience, picks what matches each job, and checks every line against the facts you've confirmed. [Try it free](/app).*

@@ -93,4 +93,4 @@ For layout, fonts and length, see our guide on [how to write a resume for Singap
 
 ---
 
-*Backed by Facts builds resumes with only the details a Singapore employer needs, tailored to each job and checked against your real experience. [Try it free](/app).*
+*Backed by Facts builds resumes with only the details a Singapore employer needs, tailored to each job and checked against the facts you've confirmed. [Try it free](/app).*

@@ -7,11 +7,11 @@ date: 2026-11-29
 updated: 2026-12-28
 author: Backed by Facts
 tags: Resume writing, Career change
-cta: Get a summary written for each job from your own facts, with every number and tool checked against what you've done.
+cta: Get a summary written for each job from facts you've confirmed, with every number and tool checked against them.
 cta_link: Try it free →
 ---
 
-A good resume summary is two or three lines that say what you do, how long you've done it, and your strongest relevant result. It sits right under your name and contact details. Keep it under 60 words, skip personality adjectives, and give evidence instead. Write a fresh one for each application, using the words the job ad uses.
+A good resume summary is two or three lines that say what you do, how long you've done it, and your strongest relevant result. It sits right under your name and contact details. Keep it under about 45 words, skip personality adjectives, and give evidence instead. Write a fresh one for each application, using the words the job ad uses.
 
 ## What is a resume summary?
 
@@ -25,7 +25,7 @@ They are the same thing under different names. "Personal summary" and "personal 
 
 [Your role or field] with [experience] in [area]. [One specific result, with a number if you have one]. [Optional: what you're looking for, or one more strength that fits the job].
 
-That's it. Most good summaries are 20 to 60 words.
+Aim for 20 to 45 words. That's our rule of thumb, not an official limit. The finished examples on this page run from 21 to 44 words.
 
 What to leave out:
 
@@ -71,7 +71,7 @@ Use this formula:
 
 What you've done + one result or skill that carries over + the role you're moving into
 
-Keep it to 30 to 60 words, and leave out apologies and phrases like "looking for a new challenge". That line is about what you want. The summary should be about what you bring.
+Keep it to 30 to 45 words, and leave out apologies and phrases like "looking for a new challenge". That line is about what you want. The summary should be about what you bring.
 
 ### Teacher to training and learning & development
 
@@ -113,7 +113,7 @@ What it doesn't do: list personality traits, repeat your job title without conte
 
 ## How long should a resume summary be?
 
-Two to three sentences, or 20 to 60 words. If you need four sentences to cover the main points, that's fine. If you're at five or more, cut the weakest line. Recruiters often skim a resume before reading it closely, so the summary needs to make your case quickly.
+Two to three sentences, or roughly 20 to 45 words. If you need four sentences to cover the main points, that's fine. If you're at five or more, cut the weakest line. Recruiters often skim a resume before reading it closely, so the summary needs to make your case quickly.
 
 ## Resume professional summary examples
 

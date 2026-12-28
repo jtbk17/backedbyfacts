@@ -1,7 +1,7 @@
 // Public website, SEO and analytics: AT-P.1, P.5, P.6, P.7.
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { buildSite, frontMatter, faqEntries, longDate } from "../scripts/site-build.mjs";
+import { buildSite, frontMatter, faqEntries, longDate, postText } from "../scripts/site-build.mjs";
 import worker from "../src/index.js";
 import { createD1 } from "./d1-shim.js";
 import { clearConfigCache } from "../src/config.js";
@@ -484,6 +484,14 @@ describe("Task 3 (3 Dec 2026): blog CTAs, bylines, dates, sources", () => {
       text: "---\ntitle: Y title for a test post here\ndescription: About Y, a guide for job seekers in Singapore with practical steps.\n---\n## A\n\nText" };
     const html = build([...pageFiles(), f]).pages.find((p) => p.path === "/blog/y").html;
     expect(html).toContain('First published <time datetime="2026-11-01">1 November 2026</time> · Updated <time datetime="2026-11-15">15 November 2026</time>');
+  });
+
+  it("rewording a post's closing promo line doesn't count as an update; changing its text does", () => {
+    const a = "## A\n\nText\n\n---\n\n*Backed by Facts does one thing. [Try it free](/app).*\n";
+    expect(postText(a)).toBe("## A\n\nText");
+    expect(postText(a.replace("one thing", "another thing"))).toBe(postText(a));
+    expect(postText(a.replace("Text", "New text"))).not.toBe(postText(a));
+    expect(postText("A\n\n---\n\nB")).toBe("A\n\n---\n\nB");
   });
 
   it("\"How we checked this\" only on posts that cite outside sources, linking each source once", () => {

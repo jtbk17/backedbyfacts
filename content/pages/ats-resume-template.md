@@ -1,8 +1,8 @@
 ---
 title: "Free ATS Resume and CV Template (Word, PDF) | Singapore"
-description: "Free ATS-friendly resume template for Singapore jobs. Download it in Word and PDF: a single-column format that applicant tracking systems can read. No sign-up."
+description: "Free ATS-friendly resume template for Singapore jobs. Download it in Word and PDF: a single-column format built for applicant tracking systems. No sign-up."
 h1: Free ATS resume template (Word and PDF)
-lead: A clean, single-column resume template that applicant tracking systems can read without trouble. Free to download in Word and PDF, no sign-up needed.
+lead: A clean, single-column resume template built to be easy for applicant tracking systems to read. Free to download in Word and PDF, no sign-up needed.
 path: /ats-resume-template
 parent: /resume-templates
 ---
@@ -114,7 +114,7 @@ Then tailor it for each job: reorder your bullets so the most relevant come firs
 
 ## Check it before you send it
 
-Open your finished PDF, select all the text and paste it into a plain text editor. If it comes out in the right order, with nothing missing, software can read it too. Or run it through our [free ATS resume checker](/ats-resume-checker), which checks the text, headings, dates, contact details and layout on your own device.
+Open your finished PDF, select all the text and paste it into a plain text editor. If it comes out in the right order with nothing missing, that's a good sign. It isn't a guarantee, because systems read files differently. Workable, which makes one of these systems, [advises against tables, columns, headers and footers](https://resources.workable.com/stories-and-insights/how-ATS-reads-resumes). This template uses none of them. You can also run it through our [free ATS resume checker](/ats-resume-checker), which checks the text, headings, dates, contact details and layout on your own device.
 
 ## Questions
 
@@ -122,7 +122,7 @@ Open your finished PDF, select all the text and paste it into a plain text edito
 No template can promise that. There are many tracking systems, and each employer sets theirs up differently. What this template does is avoid the layout problems that commonly stop software reading a resume. What gets you shortlisted is still what you write in it.
 
 **Word or PDF?**
-Edit the Word file, then send a PDF unless the employer asks for Word. A PDF looks the same on every screen. If an application form only accepts .doc or .docx, send the Word version.
+Edit the Word file, then send a PDF unless the employer asks for Word. A PDF looks the same on every screen. If an application form only accepts .doc or .docx, send the Word version. Some ATS makers, such as [Workable](https://resources.workable.com/stories-and-insights/how-ATS-reads-resumes), prefer Word files, so keep both ready.
 
 **Can I use it in Google Docs or Pages?**
 Yes. Upload the Word file to Google Drive and open it with Google Docs, or open it in Pages on a Mac. Check the fonts and spacing after converting, then download it as PDF.
@@ -143,6 +143,6 @@ Yes. In Singapore a CV and a resume are usually the same one- or two-page docume
 
 A template gets the format right. The harder part is the content: choosing your most relevant experience for each job, and describing it in the employer's language without stretching the truth.
 
-That's what Backed by Facts does. Import your resume once, paste a job ad, and get an ATS-friendly resume tailored to that job in this same clean format. Every line is checked against what you've actually done, so nothing is made up. It's free.
+That's what Backed by Facts does. Import your resume once, paste a job ad, and get an ATS-friendly resume tailored to that job in this same clean format. Every line is checked against the facts you've confirmed, and numbers, dates and names it can't match are flagged for you to fix. It's free while we launch, with up to 5 tailored resumes a day.
 
 [Build your tailored resume free →](/app)

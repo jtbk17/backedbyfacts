@@ -52,6 +52,12 @@ export function frontMatter(src) {
   return { meta, body: m[2] };
 }
 
+/**
+ * A post's text without its closing "Backed by Facts ... Try it free" line, so
+ * rewording that promo doesn't make the post look newly updated.
+ */
+export const postText = (body) => String(body).replace(/\n(?:---|\*\*\*)\n+[*_]+Backed by Facts[^\n]*\s*$/, "").trim();
+
 function makeMarked() {
   const marked = new Marked({ gfm: true });
   marked.use({
@@ -83,7 +89,9 @@ function makeMarked() {
 }
 
 // Names for the official sources posts link to (anything else shows its web address).
-const SOURCE_NAMES = { "www.pdpc.gov.sg": "PDPC", "pdpc.gov.sg": "PDPC", "www.tal.sg": "TAFEP", "tal.sg": "TAFEP", "www.mom.gov.sg": "Ministry of Manpower", "mom.gov.sg": "Ministry of Manpower" };
+const SOURCE_NAMES = { "www.pdpc.gov.sg": "PDPC", "pdpc.gov.sg": "PDPC", "www.tal.sg": "TAFEP", "tal.sg": "TAFEP", "www.mom.gov.sg": "Ministry of Manpower", "mom.gov.sg": "Ministry of Manpower",
+  "www.mindef.gov.sg": "MINDEF", "cmpb.gov.sg": "CMPB", "www.ns.gov.sg": "OneNS", "ask.gov.sg": "AskGov", "file.go.gov.sg": "NS employer handbook",
+  "www.ite.edu.sg": "ITE", "skillsfuture.gov.sg": "SkillsFuture", "www.swda.gov.sg": "SkillsFuture Jobseeker Support", "resources.workable.com": "Workable" };
 
 /**
  * "How we checked this" (owner brief 2026-12-03): one line linking the outside sources a

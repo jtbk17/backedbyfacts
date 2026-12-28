@@ -1,8 +1,8 @@
 ---
 title: AI Resume Tailor for Singapore Jobs | Backed by Facts
-description: AI resume tailor for Singapore jobs. Create an ATS-friendly resume (CV) tailored to each job, with every line checked against your real experience.
+description: AI resume tailor for Singapore jobs. Create an ATS-friendly resume (CV) tailored to each job, with every line checked against the facts you've confirmed.
 h1: The AI resume builder that checks every line against your facts
-lead: Create an ATS-friendly resume (or CV) tailored to every job you apply for. Paste a job ad from MyCareersFuture, LinkedIn or any company site, and every line is checked against what you've actually done.
+lead: Create an ATS-friendly resume (or CV) tailored to every job you apply for. Paste a job ad from MyCareersFuture, LinkedIn or any company site, and every line is checked against the facts you've confirmed.
 hero_note: Free while we launch. No credit card. Built for job seekers in Singapore.
 hero_image: /img/resume-demo.png
 hero_alt: A tailored resume in Backed by Facts. One line is open to show the fact it's based on, and another line is highlighted because the tool it names isn't in the person's facts.
@@ -51,6 +51,8 @@ Backed by Facts works the other way round:
 | Job match score | Yes, worked out by fixed rules | Only if you ask |
 | ATS-friendly PDF and Word download | Yes | Depends on the tool; check the layout yourself |
 
+The checker looks at numbers, employers, job titles, tools, skills and dates. It can't judge every word, and it can't tell whether a fact you entered is true. Read each line before you send it.
+
 ## See how well you match the job
 
 Every tailored resume comes with a job match score: how much of what the job asks for (must-have skills, main duties and nice-to-haves) your experience covers. For anything missing, you're asked one question: *"Do you have real experience with this?"*
@@ -72,10 +74,10 @@ Want to check a resume you already have? Try our [free ATS resume checker](/ats-
 
 - Fresh graduates from NUS, NTU, SMU, SUSS, SIT, SUTD and the polytechnics, turning internships, CCAs and projects into a resume for each job.
 - Career switchers who need to show how their real experience fits a new field, without stretching the truth.
-- Anyone applying to many jobs on MyCareersFuture, LinkedIn, JobStreet or company sites, who wants a tailored resume for each application in minutes, not hours.
+- Anyone applying to many jobs on MyCareersFuture, LinkedIn, JobStreet or company sites, who wants a tailored resume for each application without rewriting it by hand.
 
 ## Private, and yours
 
-Backed by Facts is free while we launch: no credit card and no trial that runs out. Places are limited while we launch. Other users can't see your facts and resumes, and we see a resume line only if you report it. They're never sold and never used to train AI models, and you can download your data or delete your account at any time. [Read the privacy policy](/privacy) or the [FAQ](/faq).
+Backed by Facts is free while we launch, with up to 5 tailored resumes a day: no credit card and no trial that runs out. Places are limited while we launch. Other users can't see your facts and resumes, and we see a resume line only if you report it. They're never sold and never used to train AI models, and you can download your data or delete your account at any time. [Read the privacy policy](/privacy) or the [FAQ](/faq).
 
 [Tailor your resume →](/app)

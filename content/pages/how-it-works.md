@@ -1,6 +1,6 @@
 ---
 title: How Our AI Resume Tailor Works | Backed by Facts
-description: "See how Backed by Facts tailors your resume to a job description: import your resume, paste the job ad, and every line is checked against your real experience."
+description: "See how Backed by Facts tailors your resume to a job description: import your resume, paste the job ad, and every line is checked against your facts."
 h1: How the AI resume tailor works
 lead: A tailored resume in a few minutes, where every claim can be traced back to a fact you entered.
 path: /how-it-works
@@ -48,7 +48,7 @@ You get a job match score based on how many of the job's requirements your facts
 
 ## 5. Download
 
-Download a clean, single-column PDF or Word file in a Classic or Compact layout. It's easy for applicant tracking systems (ATS) to read and has no photo, NRIC or date of birth. Downloads wait until every flagged line has been handled. Want to check a resume you already have? Try the [ATS resume checker](/ats-resume-checker). If you'd rather start from a file, our [resume format PDF or Word](/resume-templates) templates are free.
+Download a clean, single-column PDF or Word file in a Classic or Compact layout. It's built to be easy for applicant tracking systems (ATS) to read, and has no photo, NRIC or date of birth. Downloads wait until every flagged line has been handled. Want to check a resume you already have? Try the [ATS resume checker](/ats-resume-checker). If you'd rather start from a file, our [resume format PDF or Word](/resume-templates) templates are free.
 
 ![The download bar: Classic layout, and the PDF and Word buttons locked while 1 line needs attention](/img/how-download.png "728x177")
 

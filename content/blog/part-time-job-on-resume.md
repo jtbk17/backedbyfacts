@@ -38,7 +38,7 @@ Give it one to three bullets. Fewer than your main jobs is fine.
 
 ## Writing the bullet points
 
-Write about what you did and what came of it, not your roster. Most part-time bullets fail because they describe the job, not the person doing it.
+Write about what you did and what came of it, not your roster. A weak bullet describes the job, not the person doing it.
 
 Weak:
 
@@ -123,4 +123,4 @@ The same part-time job can support very different applications. For a customer s
 
 ---
 
-*Backed by Facts turns your part-time jobs, internships and projects into a resume tailored to each job, and checks every line against what you've actually done. [Try it free](/app).*
+*Backed by Facts turns your part-time jobs, internships and projects into a resume tailored to each job, and checks every line against the facts you've confirmed. [Try it free](/app).*

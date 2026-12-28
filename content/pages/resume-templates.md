@@ -2,7 +2,7 @@
 title: "4 Free Resume Templates (Word & PDF) | Singapore 2026"
 description: "Download 4 free resume templates in Word and PDF: ATS-friendly, one-page, fresh graduate and career change. Single column, made for Singapore jobs. No sign-up."
 h1: Free resume templates for Singapore jobs
-lead: Four free resume templates in Word and PDF, each a clean single-column layout that applicant tracking systems can read. Pick the one that fits where you are in your career.
+lead: Four free resume templates in Word and PDF, each a clean single-column layout built to be easy for applicant tracking systems to read. Pick the one that fits where you are in your career.
 path: /resume-templates
 ---
 
@@ -54,7 +54,7 @@ A hybrid resume template: relevant projects first, then your work history, with 
 
 ## What all four have in common
 
-- One column and standard headings, so the text comes out in the right order when software reads it. Read more about [how applicant tracking systems read resumes](/blog/ats-friendly-resume).
+- One column and standard headings, so software is more likely to read the text in the right order. Read more about [how applicant tracking systems read resumes](/blog/ats-friendly-resume).
 - Real text only: no photos, icons, charts or skill bars.
 - Singapore conventions: no photo, NRIC, date of birth or marital status. Our guide to the [best resume format for Singapore jobs](/blog/resume-format-singapore) explains why, with links to the official guidance.
 - Common fonts: Arial or Helvetica for the text, and Times for the headings in three of the four.
@@ -71,13 +71,13 @@ Applying with a cover letter as well? Download the matching [free cover letter t
 
 **Can I download a resume template as a PDF or Word file?** Yes. Each template comes as a Word (.docx) file you can edit and a PDF you can print or check against. Edit the Word file, then save it as a PDF to send.
 
-**Are these templates ATS-friendly?** Yes. All four use one column, standard headings and real text, which applicant tracking systems read in the right order. The [ATS resume template page](/ats-resume-template) explains what that means in detail.
+**Are these templates ATS-friendly?** Yes. All four use one column, standard headings and real text, which avoids layout problems that commonly trip up applicant tracking systems. No template can promise to work with every system. The [ATS resume template page](/ats-resume-template) explains what that means in detail.
 
 **Can I copy and paste my old resume into a template?** You can, but paste as plain text (in Word, Paste Special, then Unformatted Text) so the old formatting doesn't come with it. Then cut anything that doesn't fit the job you're applying for.
 
 ## Tailor it to each job
 
-A template gets the layout right. Choosing what to put in it for each job is the harder part. Backed by Facts builds a tailored resume in this same clean format from your real experience, checks every line against your facts, and lets you download it as Word or PDF. It's free.
+A template gets the layout right. Choosing what to put in it for each job is the harder part. Backed by Facts builds a tailored resume in this same clean format from your real experience, checks every line against your facts, and lets you download it as Word or PDF. It's free while we launch, with up to 5 tailored resumes a day.
 
 For more tips on what to write in each section, see our [resume guides and articles](/blog).
 

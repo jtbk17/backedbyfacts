@@ -1,6 +1,6 @@
 ---
 title: "5 Cover Letter Examples for Singapore Jobs (2026)"
-description: "How to write a cover letter for a Singapore job application: 5 examples, a copy-and-fill template and the 4-part format employers expect."
+description: "How to write a cover letter for a Singapore job application: 5 examples, a copy-and-fill template and a simple 4-part format."
 h1: How to write a cover letter in Singapore, with examples
 lead: Many applications in Singapore don't ask for a cover letter. When one is asked for, or when you have a story your resume can't tell, a short, specific letter can tip the balance.
 date: 2026-11-29
@@ -11,7 +11,7 @@ cta: Backed by Facts writes a cover letter for a specific job from your real exp
 cta_link: Write yours free →
 ---
 
-Plenty of job seekers in Singapore never write a cover letter. Many online applications don't ask for one, and recruiters are busy.
+Many online applications in Singapore don't ask for a cover letter.
 
 So is it worth the effort? Sometimes very much so. Sometimes not at all. This guide covers both, and gives you a structure and cover letter examples for an experienced hire, a fresh graduate and others, for when you do need one.
 

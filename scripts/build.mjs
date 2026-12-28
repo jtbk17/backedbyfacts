@@ -11,12 +11,12 @@ import { build } from "esbuild";
 import { rmSync, mkdirSync, cpSync, readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 import { execFileSync } from "node:child_process";
-import { buildSite, frontMatter } from "./site-build.mjs";
+import { buildSite, frontMatter, postText } from "./site-build.mjs";
 
 /**
  * A blog post's dates from git (owner brief 2026-12-03): created = when the file
  * was first committed; updated = the last commit that changed the post's TEXT
- * (front-matter-only edits, like adding a call to action, don't count), or today
+ * (front matter and the closing promo line don't count), or today
  * if the text has uncommitted changes. null without git.
  */
 function gitPostDates(file) {
@@ -24,8 +24,8 @@ function gitPostDates(file) {
     const run = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
     const log = run("log", "--format=%H %cs", "--", file).trim().split("\n").filter(Boolean).map((l) => l.split(" "));
     if (!log.length) return null;
-    const bodyAt = (hash) => { try { return frontMatter(run("show", `${hash}:${file}`)).body.trim(); } catch { return null; } };
-    const now = frontMatter(readFileSync(file, "utf8")).body.trim();
+    const bodyAt = (hash) => { try { return postText(frontMatter(run("show", `${hash}:${file}`)).body); } catch { return null; } };
+    const now = postText(frontMatter(readFileSync(file, "utf8")).body);
     if (now !== bodyAt(log[0][0])) return { created: log.at(-1)[1], updated: new Date().toISOString().slice(0, 10) };
     let updated = log.at(-1)[1];
     for (let i = 0; i < log.length - 1; i++) {

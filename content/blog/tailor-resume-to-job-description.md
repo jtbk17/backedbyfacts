@@ -141,7 +141,7 @@ That last point is the one people get wrong. "Led HubSpot email campaigns" would
 
 ## How long should tailoring take?
 
-Once you have a solid master resume, allow about 15 to 30 minutes to tailor it for a single job by hand. Most of that time goes into steps 1 and 2: reading the ad carefully and matching requirements to evidence. That's time well spent. It's also good preparation for the interview. If you have an existing resume to work from, upload it and [edit a clean new version online](/edit-resume-online). To have the app do the matching and checking, see [how Backed by Facts tailors a resume without inventing anything](/how-it-works).
+Allow up to an hour per job to do it properly by hand. That's about how long each one took the person who built Backed by Facts, back when they were job hunting. It should get quicker once you have a full master resume to pick from. Most of the time goes into steps 1 and 2: reading the ad carefully and matching requirements to evidence. That's time well spent. It's also good preparation for the interview. If you have an existing resume to work from, upload it and [edit a clean new version online](/edit-resume-online). To have the app do the matching and checking, see [how Backed by Facts tailors a resume without inventing anything](/how-it-works).
 
 ## The short version
 
@@ -159,7 +159,7 @@ Once you have a solid master resume, allow about 15 to 30 minutes to tailor it f
 
 **Is it OK to copy words from the job description?** Yes, for skills and tools you really have. Using the ad's exact term, such as "stakeholder management", helps a recruiter and an ATS search find it. Copying in skills you don't have is what gets caught in the interview.
 
-**Should I tailor my CV for every job?** Yes, at least the summary, the order of your bullets and your skills list. A few minutes per application is usually enough once you have a strong base resume.
+**Should I tailor my CV for every job?** Yes, at least the summary, the order of your bullets and your skills list. How long it takes depends on how closely your base resume already fits the job.
 
 **Can a tool tailor my resume to a job description for me?** Yes. [Backed by Facts](/) builds a tailored resume from your confirmed experience for each job ad you paste in, and checks every line against your facts.
 

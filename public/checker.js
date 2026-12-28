@@ -86,7 +86,7 @@ function mount(root) {
             ],
         h("p", { class: "muted small" }, "We check the tools and skills we recognise (about 190, from Excel to Kubernetes). We don't judge soft skills, years of experience or duties.")) : null,
       h("div", { class: "checker-cta card" },
-        h("p", {}, h("strong", {}, "Want a version tailored to this job?"), " Backed by Facts builds a resume for each job from your real experience, and checks every line against what you've actually done."),
+        h("p", {}, h("strong", {}, "Want a version tailored to this job?"), " Backed by Facts builds a resume for each job from your real experience, and checks every line against the facts you've confirmed."),
         h("a", { class: "btn btn-primary", href: "/app", "data-cta-location": "body" }, "Build it free →")),
     );
     out.querySelector("#results").focus();
