@@ -12,7 +12,7 @@ const config = JSON.parse(readFileSync(new URL("../site.config.json", import.met
 const realFiles = () => ["pages", "blog"].flatMap((d) => readdirSync(new URL(`../content/${d}/`, import.meta.url)).filter((n) => n.endsWith(".md"))
   .map((n) => ({ name: `${d}/${n}`, text: readFileSync(new URL(`../content/${d}/${n}`, import.meta.url), "utf8") })));
 const pageFiles = () => realFiles().filter((f) => f.name.startsWith("pages/"));
-const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-12-14" });
+const build = (files = realFiles()) => buildSite({ files, layout, config, today: "2026-12-28" });
 const page = (site, path) => site.pages.find((p) => p.path === path);
 
 describe("AT-P.1 pages, sitemap, robots", () => {
@@ -114,7 +114,7 @@ describe("AT-P.1 pages, sitemap, robots", () => {
     expect(tiles).toEqual(["/blog/post-04", "/blog/post-03", "/blog/post-02"]);
     // With home_posts set (the real home page), it shows exactly the pinned posts, in that order.
     const pinned = [...page(build(), "/").html.matchAll(/class="post-tile" href="([^"]+)"/g)].map((x) => x[1]);
-    expect(pinned).toEqual(["/blog/resume-summary-examples", "/blog/hobbies-and-interests-in-resume"]);
+    expect(pinned).toEqual(["/blog/national-service-on-resume", "/blog/personal-details-on-resume-singapore", "/blog/resume-format-singapore", "/blog/fresh-graduate-resume-singapore", "/blog/internship-resume-singapore", "/blog/cca-on-resume"]);
     expect(page(build(pageFiles()), "/").html).not.toContain("home-posts");
     // Footer: grouped links, the blog link only when there are posts, sticky sign-up button present.
     const home = page(site, "/").html;
@@ -412,7 +412,7 @@ describe("PageSpeed fixes", () => {
       const sized = /-(480|960)\.webp$/.exec(f);
       images.set(f.slice("../public".length), sized ? Number(sized[1]) : readFileSync(new URL(f.replace(/\.webp$/, ".png"), import.meta.url)).readUInt32BE(16));
     }
-    const site = buildSite({ files: realFiles(), layout, config, today: "2026-12-14", images });
+    const site = buildSite({ files: realFiles(), layout, config, today: "2026-12-28", images });
     const missing = [];
     let pictures = 0;
     for (const p of site.pages) {

@@ -4,7 +4,7 @@ description: "How to write a good resume summary, with a simple formula and 10 e
 h1: How to write a resume summary, with examples
 lead: A resume summary is the two or three lines at the top that tell a recruiter who you are and why you fit. This guide shows how to write one, with a formula and examples for each stage of your career.
 date: 2026-11-29
-updated: 2026-12-14
+updated: 2026-12-28
 author: Backed by Facts
 tags: Resume writing, Career change
 cta: Get a summary written for each job from your own facts, with every number and tool checked against what you've done.
@@ -115,12 +115,6 @@ What it doesn't do: list personality traits, repeat your job title without conte
 
 Two to three sentences, or 20 to 60 words. If you need four sentences to cover the main points, that's fine. If you're at five or more, cut the weakest line. Recruiters often skim a resume before reading it closely, so the summary needs to make your case quickly.
 
-## What should I leave out?
-
-Leave out anything that could apply to any candidate from any industry. "Strong communication skills", "passionate about growth", "results-driven team player": these say nothing because anyone can claim them.
-
-Also leave out what you want from the job unless it explains something, like a career switch. The summary should be about what you bring, not what you're looking for.
-
 ## Resume professional summary examples
 
 A professional summary is the same thing as a resume summary, written by someone with a few years in their field. It names your role and the scope of your recent work, then gives a concrete result rather than a list of job titles. If you have five or more years in a field, it should also show how your roles grew.
@@ -139,7 +133,7 @@ If you're 40 or older, our [mid-career resume guide](/blog/mid-career-resume-sin
 
 ## How to write a resume summary
 
-To write a resume summary, start with your role and years of experience, add one result with a number if you have one, and finish with a skill or strength that fits the job. Keep it to two or three sentences. A career summary, professional summary and CV summary are all names for the same paragraph, and the goal is the same: give a recruiter one clear reason to keep reading, using real evidence instead of personality adjectives.
+To write a resume summary, start with your role and years of experience, add one result with a number if you have one, and finish with a skill or strength that fits the job. Keep it to two or three sentences. Give a recruiter one clear reason to keep reading, using real evidence instead of personality adjectives.
 
 The clearest way to write one is to start with a weak draft and tighten it step by step.
 

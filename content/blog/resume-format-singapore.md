@@ -75,7 +75,7 @@ Each bullet should be something you actually did, ideally with a result. "Handle
 
 Numbers help. But only real ones. If you don't know the exact figure, leave it out or say "about". Inflated numbers are easy to spot in an interview, and awkward to defend.
 
-With 20 years or more behind you, you don't need to list every job. Our [mid-career resume guide](/blog/mid-career-resume-singapore) covers how much history to show.
+With 20 years or more behind you, you don't need to list every job. Our [mid-career resume guide](/blog/mid-career-resume-singapore) covers how much history to show. If you were retrenched, see [how to show a retrenchment on your resume](/blog/retrenched-resume-singapore).
 
 ### Education
 
@@ -91,7 +91,7 @@ Be honest here. If you list Python, expect to be asked about Python. For what to
 
 ### National Service, if it helps
 
-For many men in Singapore, NS is two years of real experience. If you held a leadership role, managed equipment or people, or picked up skills relevant to the job, include it like any other role, with your rank and vocation and a couple of bullets about what you did. If it's not relevant, a single line is fine.
+For many men in Singapore, NS is two years of real experience. If you held a leadership role, managed equipment or people, or picked up skills relevant to the job, include it like any other role, with your rank and vocation and a couple of bullets about what you did. If it's not relevant, a single line is fine. Our guide to [National Service on your resume](/blog/national-service-on-resume) shows how to word common roles.
 
 ### Interests (optional)
 

@@ -714,11 +714,11 @@ details.advanced summary { cursor: pointer; font-weight: 600; color: var(--muted
 .home-posts-head h2 { margin: 0; }
 .site-main .post-grid { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .site-main .post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.post-tile { display: flex; flex-direction: column; gap: 0.35rem; height: 100%; text-decoration: none; color: var(--ink); }
+.post-tile { display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; color: var(--ink); }
 .post-tile img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 .post-tile strong { color: var(--accent); line-height: 1.35; }
 .post-tile:hover strong { text-decoration: underline; }
-.post-tile .small { line-height: 1.45; }
+.post-grid .small { display: block; line-height: 1.45; margin-top: 0.35rem; }
 @media (min-width: 900px) { .site-main > .home-posts { max-width: 860px; margin-left: auto; margin-right: auto; } }
 /* Admin: space between a table and the next small heading */
 .card .reqs + .section-label, .card .facts-list + .section-label { margin-top: 1.25rem; }

@@ -12,7 +12,7 @@ hero_caption: Tap any line to see the fact behind it. Anything that isn't backed
 path: /
 schema: home
 updated: 2026-12-05
-home_posts: resume-summary-examples, hobbies-and-interests-in-resume
+home_posts: national-service-on-resume, personal-details-on-resume-singapore, resume-format-singapore, fresh-graduate-resume-singapore, internship-resume-singapore, cca-on-resume
 ---
 <!-- 2026-12-03: home title changed from "Free AI Resume Builder, ATS-Friendly | Backed by Facts" to "Free AI Resume Builder for Singapore Jobs | Backed by Facts" (owner brief, Task 5): leads with the main search term and the market. -->
 

@@ -4,6 +4,7 @@ description: "How to put National Service on your resume in Singapore: where it 
 h1: How to put National Service on your resume
 lead: Two years of NS is real work experience, but most first resumes after ORD bury it in one line of acronyms. This guide shows how to write it so a civilian employer understands what you did.
 date: 2026-12-12
+updated: 2026-12-28
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
 cta: Add your NS role, studies and part-time work once, and Backed by Facts tailors your resume to each job you apply for.
@@ -92,11 +93,67 @@ After:
 
 > - Responded to calls for help from the public at a neighbourhood police centre and wrote incident reports
 
+Infantry trooper
+
+Before:
+
+> - Rifleman, outfield and guard duty
+
+After:
+
+> - Worked in a 7-person section on field exercises lasting several days, and looked after issued equipment with no losses
+
+Signaller
+
+Before:
+
+> - Sig, set up comms for CP
+
+After:
+
+> - Set up and tested radio links for a command post, and fixed faults during exercises
+
+Firefighter (SCDF)
+
+Before:
+
+> - FF, rota duty, turnout
+
+After:
+
+> - Responded to fire and rescue calls as part of a crew, and checked the crew's equipment at the start of each shift
+
+Military police
+
+Before:
+
+> - MP, access control
+
+After:
+
+> - Checked passes and vehicles at a camp entrance, and wrote up incidents for the duty officer
+
+Technician
+
+Before:
+
+> - Maint tech, servicing of vehicles
+
+After:
+
+> - Serviced about 15 vehicles a month and kept the maintenance records used for safety inspections
+
 Each bullet says what you did, how much of it, and what came of it. If a number is an estimate, round it down and use "about". You should be able to explain every figure in an interview.
 
 ## Leadership courses and awards
 
 If you went to Specialist Cadet School or Officer Cadet School, say so in plain terms: "Completed the SAF's specialist (section leader) course, 2025". Courses with a civilian equivalent, such as first aid or a driving licence, go in a Certifications or Licences section with the year, if you actually hold them. An award such as Best Soldier can be a bullet under the NS entry, with a few words on what it was for.
+
+## NS courses and certificates you can list
+
+Some SAF courses come with Workforce Skills Qualifications (WSQ) recognition. A [2017 MINDEF fact sheet](https://www.mindef.gov.sg/news-and-events/latest-releases/03mar17_fs6/) said 23 courses were accredited then, including Basic Military Training and Officer Cadet School. The list may have changed, so name only the certificates you were given. Put them under Certifications, with the year.
+
+In February 2026, MINDEF said a trial with selected SAF training institutes would start in the second half of the year ([MINDEF](https://www.mindef.gov.sg/news-and-events/latest-releases/27feb26-fs3/)). It will show NS certificates in the SkillsFuture Career and Skills Passport. If yours appear there, an employer can see a government-verified record.
 
 ## What to leave off
 
@@ -132,6 +189,8 @@ For each application, keep the two or three NS bullets that match the role. A lo
 **Should I put National Service on my resume?** Yes. It's full-time work with real responsibility, and Singapore employers expect to see it. List it under Experience with your role, rank, service and dates.
 
 **How do I write NS on my resume?** Write your appointment or vocation first, then your rank, then the service: "Storeman, Corporal (CPL) · Singapore Armed Forces · Jan 2025 to Dec 2026". Add two or three bullets in plain English about what you were responsible for.
+
+**Can I list WSQ certificates from NS on my resume?** Yes, if you were given one. Put the exact name on the certificate and the year under Certifications, and keep your NS role under Experience.
 
 **Should I name my unit?** Usually not. Naming the service (SAF, SPF or SCDF) is enough. If the unit type helps, describe it in plain terms, such as "infantry battalion", and leave out anything sensitive.
 

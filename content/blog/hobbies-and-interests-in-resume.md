@@ -4,7 +4,7 @@ description: The best hobbies and interests to put on a resume in Singapore: wha
 h1: Best hobbies and interests for a resume
 lead: A short interests line can help a thin resume or start an interview conversation. It can also waste space. This guide covers what to list, what to skip, and how to word it.
 date: 2026-11-29
-updated: 2026-12-14
+updated: 2026-12-28
 author: Backed by Facts
 tags: Resume writing, Fresh graduates
 cta: Keep your experience and projects in one place, and Backed by Facts picks what's relevant for each job you apply to.
@@ -50,20 +50,6 @@ If your work history is thin, hobbies and CCAs carry more weight. These are stro
 
 For fresh graduates, CCAs with a bullet or two often deserve their own section, not just a one-liner under Interests. See our [fresh graduate resume guide](/blog/fresh-graduate-resume-singapore) for how to structure the whole page. Part-time work belongs under experience, not hobbies: see [how to list part-time jobs on your resume](/blog/part-time-job-on-resume).
 
-## Best hobbies for men
-
-There are no hobbies that are better or worse for men specifically. A recruiter cares whether the interest is genuine and well-described, not who listed it. That said, here are some common hobbies and what makes each one worth listing.
-
-Sports: don't just name the sport. Add a role ("captain", "goalkeeper") or a result ("completed a half marathon in 2025") or the commitment ("trained 4 times a week for 2 years"). "Football" on its own says nothing.
-
-Gaming or esports: relevant if you compete, stream, or contribute to a community. "Avid gamer" is not useful. "Competed in a university-level Valorant tournament" or "content creator with a small YouTube channel on [game]" is.
-
-Technical hobbies: coding projects, electronics, robotics, car mechanics, 3D printing. These are strong if you have something to show. Link to it or describe the project briefly.
-
-Gym and fitness: "Gym" is too generic. "Powerlifting: competing at amateur level" or "IPPT Gold for the last 3 years" is specific enough to be interesting.
-
-The same rule applies to everyone: only list it if you can talk about it.
-
 ## What to avoid
 
 - Passive interests: "watching Netflix", "listening to music", "travelling" with no detail. These say nothing because they apply to almost everyone.
@@ -89,6 +75,7 @@ The same rule applies to everyone: only list it if you can talk about it.
 | Technology | Built a budgeting app in Python for personal use; code on GitHub |
 | Fitness | Running: completed 2 half marathons; training for my first full marathon |
 | Gym | Strength training three times a week for four years; follow a written programme and track progress |
+| Gaming | Competed in a university-level Valorant tournament |
 | Photography | Shoot events for my university's student newsletter |
 
 Every example on the right is something a person could be asked about, and each one hints at a skill: organising, teaching, coding, planning, commitment.
