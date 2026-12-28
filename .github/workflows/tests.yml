@@ -1,0 +1,24 @@
+name: Tests
+
+# Runs on every branch and pull request. deploy.yml calls it for main, so
+# nothing goes live unless it passes.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request: {}
+  workflow_call: {}
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm ci
+      - run: npm test

@@ -35,7 +35,7 @@ describe("ATS checker in the browser", () => {
   it("each template PDF and Word file is read and checked; PDFs read as single column; nothing is sent anywhere", async () => {
     const dir = new URL("../../public/downloads/", import.meta.url);
     const files = readdirSync(dir).filter((f) => /\.(pdf|docx)$/.test(f));
-    expect(files.length).toBe(8);
+    expect(files.length).toBe(10);
     for (const f of files) {
       requests.length = 0;
       await upload(f, readFileSync(new URL(f, dir)), f.endsWith(".pdf") ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
